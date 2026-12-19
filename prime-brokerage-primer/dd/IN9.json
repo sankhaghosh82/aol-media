@@ -1,0 +1,314 @@
+{
+"why": "On a swap the **bank owns the shares** and the client owns a contract. Every **swap order** becomes the bank’s own **hedge order**, and the **hedge’s fill price is the swap’s price**: the client bears the execution. Two hedge orders in the same share can be **crossed inside the bank at the mid** without a share changing owner, saving each side the spread and the exchange fee. The bank can also fill from a **VWAP cross** or from its **central risk book (CRB)**, which acts as principal and tiers flow by markout. An **internal-only** order fills inside the bank within its limit or comes back unfilled. Because no beneficial owner changes, **internal crosses do not print** in the US, EU or UK; only the swaps are reported, which principal trading firms call a **transparency gap**.",
+"flow": {
+"h": "Harbour Point’s 300,000-share internal-only order, Thursday 12 November 2026",
+"s": [
+[
+"10:30:00 Order",
+"Buy 300,000 Halden on swap, limit $40.05, good till 11:00, internal only. NBBO $40.01 × $40.03."
+],
+[
+"Gateway",
+"Checks account, limit and size; becomes Northbridge’s internal-only hedge order."
+],
+[
+"10:30 Cross",
+"Crossing engine matches Larch’s resting hedge sell: 120,000 at the mid $40.02."
+],
+[
+"10:30–10:52 Wait",
+"No other hedge sell; the CRB warehouses 80,000 and chooses not to sell. Halden drifts up."
+],
+[
+"10:52 CRB",
+"CRB offers 80,000 at the new mid $40.04: filled."
+],
+[
+"11:00 Expiry",
+"100,000 cancelled and returned; nothing sent to any exchange."
+]
+]
+},
+"maths": [
+{
+"n": "Swap P&L is set by the hedge fill",
+"tex": "\\text{P\\&L}=Q\\,(P_t-P_{fill})",
+"say": "The fill price of the bank’s hedge becomes the starting price of the client’s swap.",
+"vars": [
+[
+"Q",
+"10{,}000"
+],
+[
+"P_{fill}",
+"\\$40.03"
+],
+[
+"P_t",
+"\\$41.00"
+]
+],
+"der": [
+[
+"Gain.",
+"10{,}000\\times0.97=\\$9{,}700"
+],
+[
+"One cent better fill.",
+"10{,}000\\times0.01=\\$100"
+]
+]
+},
+{
+"n": "Spread saved by an internal cross",
+"tex": "\\text{Saving}=Q\\,(P_{touch}-P_{mid})",
+"say": "Each side saves half the spread against trading at the touch.",
+"vars": [
+[
+"Q",
+"120{,}000"
+],
+[
+"P_{mid}",
+"\\$40.02"
+],
+[
+"P_{touch}",
+"\\$40.03\\ /\\ \\$40.01"
+]
+],
+"der": [
+[
+"Each side.",
+"120{,}000\\times0.01=\\$1{,}200"
+],
+[
+"Fees avoided.",
+"240{,}000\\times0.003=\\$720"
+]
+]
+},
+{
+"n": "VWAP of the benchmark hour",
+"tex": "\\text{VWAP}=\\frac{\\sum p_i q_i}{\\sum q_i}",
+"say": "Known only when the hour ends.",
+"vars": [
+[
+"p_i q_i",
+"4{,}002{,}000;\\ 6{,}007{,}500;\\ 2{,}004{,}000"
+],
+[
+"\\sum q_i",
+"300{,}000"
+]
+],
+"der": [
+[
+"Value.",
+"\\$12{,}013{,}500"
+],
+[
+"VWAP.",
+"\\$40.045"
+],
+[
+"Cross notional.",
+"30{,}000\\times40.045=\\$1{,}201{,}350"
+]
+]
+},
+{
+"n": "Markout from the CRB’s side",
+"tex": "M=(P_{fill}-m_{+5})\\,Q",
+"say": "Negative means the CRB sold too cheaply.",
+"vars": [
+[
+"P_{fill}",
+"\\$40.04"
+],
+[
+"m_{+5}",
+"\\$40.06"
+],
+[
+"Q",
+"10{,}000"
+]
+],
+"der": [
+[
+"Dollars.",
+"-0.02\\times10{,}000=-\\$200"
+],
+[
+"Basis points.",
+"-0.02/40.04=-5.0\\text{bp}"
+]
+]
+},
+{
+"n": "Average price of the internal-only order",
+"tex": "\\bar P=\\frac{120{,}000\\times40.02+80{,}000\\times40.04}{200{,}000}",
+"say": "Two fills at the mid.",
+"vars": [
+[
+"\\text{value}",
+"\\$8{,}005{,}600"
+]
+],
+"der": [
+[
+"Average.",
+"\\$40.028"
+],
+[
+"Versus offer.",
+"\\$1{,}200+\\$800=\\$2{,}000"
+],
+[
+"Cost of waiting at \\$40.20.",
+"100{,}000\\times0.172=\\$17{,}200"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Trade blotter: Harbour Point’s internal-only order",
+"tag": "Illustrative (primer ch. 144A, Table 144A.3)",
+"lines": [
+"**10:30 | Crossing engine, Larch’s hedge sell | 120,000 @ $40.02 | $4,802,400 | leaves 180,000.** FIX 35=8: LastQty(32) 120,000, LastPx(31) 40.02, CumQty(14) 120,000, LeavesQty(151) 180,000.",
+"**10:52 | Crossing engine, CRB principal | 80,000 @ $40.04 | $3,203,200 | leaves 100,000.** AvgPx(6) 40.028.",
+"**11:00 | Expired | 100,000 returned | 0 open.**",
+"Total: **200,000 @ $40.028 = $8,005,600**, 2.2 cents inside the limit; **$2,000** better than the offer at each fill."
+],
+"r": "The client gets price and no footprint, and keeps the risk of the 100,000 it did not get."
+},
+{
+"t": "Who holds what at 11:00: position attribution",
+"tag": "Illustrative (primer ch. 144A)",
+"lines": [
+"**Harbour Point:** long 200,000 Halden on swap at $40.028; 100,000 still to decide.",
+"**Larch:** closed 120,000 of its long swap at $40.02.",
+"**Swap desk:** short 200,000 through the swap, long 200,000 hedge shares (120,000 ex-Larch, 80,000 ex-CRB): flat.",
+"**CRB:** sold the 80,000 it bought at 09:40 in a facilitation block; Halden risk gone.",
+"**Bank as a whole:** owns the same 200,000 shares at 11:00 as at 10:30; only which swap they hedge has changed."
+],
+"r": "An internal cross relabels risk inside the bank; it does not change the bank’s total position."
+},
+{
+"t": "One swap, two price scenarios",
+"tag": "Illustrative (primer ch. 144A)",
+"lines": [
+"Hedge buys 10,000 at $40.03; notional **$400,300**, financed at SOFR + 30bp.",
+"Next day $41.00: client gains **$9,700**, paid through daily margin; the bank’s hedge gains the same; the bank is flat and earns the financing spread.",
+"Next day $39.50: client loses **$5,300**; the hedge loses the same.",
+"Fill at $40.02 instead: client **$100** better off."
+],
+"r": "The client bears the execution price, so it cares how the bank hedges."
+},
+{
+"t": "The transparency gap in numbers",
+"tag": "Observed example (FIA EPTA, April 2024, via ch. 144A)",
+"lines": [
+"Two clients each buy 1 million shares through one broker’s VWAP algorithm, one in cash and one through a CFD.",
+"Each fills 55% on exchanges and MTFs, 5% at other SIs, 39% in the broker’s own SI, 1% elsewhere OTC.",
+"Cash client: all **1,000,000** printed. CFD client: only **610,000**; the **390,000** hedged in the broker’s own SI against another hedge are not printed."
+],
+"r": "Same order, same fills, 39% less public data when it is synthetic."
+}
+],
+"table": {
+"t": "Three ways to fill a hedge order inside the bank",
+"h": [
+"",
+"Crossing engine",
+"VWAP cross",
+"CRB"
+],
+"r": [
+[
+"Other side",
+"Another client’s hedge order or a bank desk",
+"An order for the same benchmark period",
+"The CRB, as principal"
+],
+[
+"Price",
+"NBBO mid when matched",
+"The period VWAP, known at the end",
+"Set by the CRB; the mid in the example"
+],
+[
+"Fill certainty",
+"Only if an opposite order is there",
+"Only if an opposite order for the period exists",
+"Only if the CRB chooses"
+],
+[
+"Anonymous",
+"Yes",
+"Yes",
+"The CRB knows the flow through its tiering"
+],
+[
+"Tiering",
+"None",
+"None",
+"Yes, by markout"
+],
+[
+"Example",
+"120,000 at $40.02",
+"30,000 at $40.045",
+"80,000 at $40.04"
+]
+],
+"cap": "Illustrative, on Northbridge’s terms; Primer ch. 144A, Table 144A.2."
+},
+"desk": [
+"Onboarding agrees the internal-only FIX tag (user-defined range 20000–39999) or a dedicated session and tests messages before the first live order.",
+"Operations keep complete internal records of every cross: there is no outside trade or settlement to reconcile against.",
+"Risk watches the CRB’s inventory, because CRB fills turn its positions into hedges without changing the bank’s total.",
+"Ask the six questions before switching it on: which fill routes, whose orders are in the engine, how a cross is priced in locked or fast markets, whether flow is tiered, what the CRB sees of unfilled interest, and which barriers stand between them."
+],
+"wrong": [
+"**‘On a swap the client owns the shares through the bank.’** It owns a contract; the bank owns the hedge, or none if opposite swaps offset.",
+"**‘All three internal fills match two clients.’** A CRB fill has the bank on the other side, choosing timing and price.",
+"**‘If no shares move, nobody saves anything.’** Each side saved $1,200 on 120,000 shares."
+],
+"links": [
+"IN3",
+"IN5",
+"IN7",
+"IN8",
+"SY1"
+],
+"recall": [
+[
+"What sets the price of a client’s swap?",
+"The fill price of the bank’s hedge order."
+],
+[
+"Saving per side on a 120,000-share cross at the mid?",
+"$1,200, plus $720 of fees avoided in total."
+],
+[
+"Harbour Point’s fills and average?",
+"120,000 at $40.02 and 80,000 at $40.04: 200,000 at $40.028."
+],
+[
+"Why does an internal cross not print?",
+"No change of beneficial owner within one broker-dealer."
+],
+[
+"SEC fine on Morgan Stanley in September 2020?",
+"$5m, for splitting swap-hedge aggregation units."
+]
+],
+"mem": {
+"cue": "The hedge price is the swap price",
+"idea": "Cross hedges inside the bank at the mid; nothing prints, only the swaps are reported.",
+"pic": "magnet"
+}
+}

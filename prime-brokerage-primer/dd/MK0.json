@@ -1,0 +1,258 @@
+{
+"why": "Before any product, the primer fixes **one map and one language**. The map puts the **prime broker at the hub** of the firms that let a hedge fund trade, borrow, finance and settle, with **19 numbered flows** from investors to regulators. Every transaction moves **three things: cash, securities and collateral**. The language fixes **basis points, magnitudes, currencies, day counts, settlement dates, latency units and the four exposure measures**, so that a sentence like ‘SOFR + 40bp on an ACT/360 debit, 300% gross, 70% net’ can be read without a pause. Small spreads on big balances are the business: **1bp a year on the $3.69tn of Form PF prime borrowing is $369m a year**.",
+"flow": {
+"h": "Following one financed long and one short through Figure B",
+"s": [
+[
+"a. Margin",
+"The fund puts up only its margin; the rest of the purchase is a loan from the prime broker."
+],
+[
+"c–d. Buy",
+"The prime pays the market for the shares and receives them into the fund’s account."
+],
+[
+"g. Borrow",
+"For a short, the prime borrows shares from an agent lender acting for beneficial owners."
+],
+[
+"h. Collateral and fee",
+"The prime pledges collateral to the lender and pays a lending fee."
+],
+[
+"e–f. Sell",
+"The borrowed shares are delivered to the buyer; the sale proceeds stay with the prime as security."
+],
+[
+"b. Credits",
+"Rebates on short proceeds and dividends on longs are credited back to the fund."
+]
+]
+},
+"maths": [
+{
+"n": "Interest on a financing balance",
+"tex": "I = P \\times r \\times \\frac{d}{B}",
+"say": "Principal times annual rate times days over the year basis of that currency’s money market.",
+"vars": [
+[
+"P",
+"\\text{principal}"
+],
+[
+"r",
+"\\text{annual rate, decimal}"
+],
+[
+"d",
+"\\text{actual days}"
+],
+[
+"B",
+"360\\ \\text{(USD, EUR, CHF)}\\ \\text{or}\\ 365\\ \\text{(GBP, JPY, HKD)}"
+]
+],
+"der": [
+[
+"Dollars, ACT/360.",
+"100\\text{m}\\times0.05\\times\\tfrac{30}{360}=416{,}667"
+],
+[
+"Sterling, ACT/365.",
+"100\\text{m}\\times0.05\\times\\tfrac{30}{365}=410{,}959"
+],
+[
+"Ratio.",
+"\\tfrac{365}{360}\\approx1.014"
+]
+]
+},
+{
+"n": "Gross and net exposure",
+"tex": "\\text{GMV}=\\text{LMV}+\\text{SMV},\\quad \\text{NMV}=\\text{LMV}-\\text{SMV}",
+"say": "Both market values are positive magnitudes; leverage divides each by the fund’s equity at the prime.",
+"vars": [
+[
+"\\text{LMV}",
+"\\$1.85\\text{bn}"
+],
+[
+"\\text{SMV}",
+"\\$1.15\\text{bn}"
+],
+[
+"E",
+"\\$1\\text{bn}"
+]
+],
+"der": [
+[
+"Gross.",
+"1.85+1.15=3.0\\ \\Rightarrow\\ 300\\%"
+],
+[
+"Net.",
+"1.85-1.15=0.70\\ \\Rightarrow\\ 70\\%"
+]
+]
+},
+{
+"n": "Value of one basis point",
+"tex": "\\$3.69\\text{tn}\\times0.0001=\\$369\\text{m}",
+"say": "Why the business argues over single basis points.",
+"vars": [
+[
+"1\\text{bp}",
+"0.01\\%"
+]
+],
+"der": [
+[
+"Per year.",
+"3{,}690\\text{bn}\\times0.0001=0.369\\text{bn}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Kestrel’s two financing spreads",
+"tag": "From the primer (opening pages, Table A)",
+"lines": [
+"Kestrel’s prime charges its debit balance at **SOFR + 40bp** and pays **SOFR − 30bp** on short-sale proceeds.",
+"Across the whole book the two spreads are worth about **$3.4m** and **$3.5m** a year to the prime.",
+"Add borrow fees above the prime’s own cost, swap financing spreads and futures clearing, and the map’s ‘who earns what’ table is filled in."
+],
+"r": "The prime earns on both sides of the fund’s balance sheet: what it lends and what it holds."
+},
+{
+"t": "One month of financing in two currencies",
+"tag": "From the primer (notation)",
+"lines": [
+"$100m for 30 days at 5.00%, ACT/360: **$416,667**.",
+"£100m for 30 days at 5.00%, ACT/365: **£410,959**.",
+"Same quoted rate, about **1.4%** more interest in dollars, because 365 ÷ 360 ≈ 1.014."
+],
+"r": "Always ask which day count sits behind a quoted rate."
+},
+{
+"t": "Reading Kestrel’s exposure",
+"tag": "From the primer (notation)",
+"lines": [
+"Equity $1bn; LMV $1.85bn; SMV $1.15bn.",
+"GMV $3.0bn = **300% gross**; NMV $0.70bn = **70% net**: Kestrel is net long.",
+"Gross is how big the book is; net is how much market direction it carries."
+],
+"r": "Two numbers, two different risks."
+}
+],
+"table": {
+"t": "Who earns what from whom",
+"h": [
+"Who earns",
+"From whom",
+"For what",
+"Chapters"
+],
+"r": [
+[
+"Prime broker",
+"Fund",
+"Spread over the benchmark on the debit balance",
+"12, 52"
+],
+[
+"Prime broker",
+"Fund",
+"Spread kept on short proceeds; borrow fees above its cost",
+"12, 57"
+],
+[
+"Bank swap desk",
+"Fund",
+"Financing spread on swaps and CFDs",
+"65, 66"
+],
+[
+"Beneficial owners and agent lenders",
+"Prime broker",
+"Lending fees, typically 80–90% to the owner",
+"56, 61"
+],
+[
+"Management company",
+"Fund",
+"Management and performance fees",
+"19"
+],
+[
+"Executing brokers",
+"Fund",
+"Commissions",
+"3"
+],
+[
+"FCM",
+"Fund",
+"Clearing fees and a spread on margin cash",
+"76"
+],
+[
+"Administrator, auditor, lawyer",
+"Fund",
+"Service fees",
+"23"
+],
+[
+"CCPs and CSDs",
+"Members",
+"Clearing and settlement fees",
+"4"
+]
+],
+"cap": "Primer, opening pages, Table A."
+},
+"desk": [
+"Read every rate with its benchmark, spread and day count together.",
+"Quote changes in rates as basis points or percentage points, never ambiguously: 4% to 5% is one point, a 25% rise in the rate.",
+"Dates: US moved to T+1 in May 2024; the EU, UK and Switzerland move together in October 2027; HKEX targets the second half of 2028.",
+"Latency: 1ms = 1,000µs = 1,000,000ns, the units of Volume X."
+],
+"wrong": [
+"**Reading 300% gross as $3bn of borrowed money.** Part of gross is shorts, whose proceeds sit with the prime as collateral.",
+"**Mixing percentage points with percent.** A rate moving from 4% to 5% has risen one point, or 25%.",
+"**Ignoring the day count.** The same 5% costs about 1.4% more on ACT/360 than ACT/365."
+],
+"links": [
+"MK1",
+"MK16",
+"MK2"
+],
+"recall": [
+[
+"What three things does every trade move?",
+"Cash, securities and collateral."
+],
+[
+"How many numbered flows are on Figure A?",
+"19."
+],
+[
+"1bp a year on $3.69tn?",
+"$369m."
+],
+[
+"Kestrel gross and net?",
+"300% and 70%."
+],
+[
+"Share of lending revenue typically kept by beneficial owners?",
+"80–90%."
+]
+],
+"mem": {
+"cue": "Three flows, one hub",
+"idea": "Cash, securities and collateral all pass through the prime broker.",
+"pic": "compass"
+}
+}

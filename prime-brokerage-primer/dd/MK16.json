@@ -1,0 +1,233 @@
+{
+"why": "Prime brokerage finances, lends and holds **securities**, so it starts with what they are and who owns them. A **share** is a residual claim; a **bond** a loan cut into pieces whose price moves against its yield by its **duration**; an **ETF** stays near NAV through **creation and redemption**; a **derivative** derives its value from an underlying, and **delta-one** products are financing businesses. **Institutions own 47%** of the world’s listed equity and **69% of the US**, and they lend what they hold: **$55.8tn lendable, $4.2tn on loan, 6.0% utilisation** in Q3 2026. A long/short book is then read with four numbers: **LMV, SMV, GMV and NMV**.",
+"flow": {
+"h": "From an owner’s share to a short seller’s delivery",
+"s": [
+[
+"Own",
+"A pension fund holds a share for twenty years and does not need it in between."
+],
+[
+"Offer",
+"Its agent lender puts it on the lendable list."
+],
+[
+"Borrow",
+"A prime broker borrows it to deliver a client’s short sale."
+],
+[
+"Secure",
+"The borrower posts collateral worth more than the shares and passes back dividends."
+],
+[
+"Recall",
+"The lender gives up mainly the vote, and can recall the shares to exercise it."
+],
+[
+"Earn",
+"The lender earns a fee on an asset it would hold anyway."
+]
+]
+},
+"maths": [
+{
+"n": "Duration",
+"tex": "\\frac{\\Delta P}{P}\\approx -D_{mod}\\,\\Delta y",
+"say": "A one point rise in yield cuts the price by about the modified duration in percent.",
+"vars": [
+[
+"D_{mod}",
+"4.45"
+],
+[
+"\\Delta y",
+"\\pm1\\ \\text{point}"
+]
+],
+"der": [
+[
+"Estimate.",
+"-4.45\\%"
+],
+[
+"Actual at 5\\%.",
+"\\$95.67\\ (-\\$4.33)"
+],
+[
+"Actual at 3\\%.",
+"\\$104.58\\ (+\\$4.58)"
+]
+]
+},
+{
+"n": "DV01",
+"tex": "\\text{DV01}=V\\times D_{mod}\\times0.0001",
+"say": "Dollar value of one basis point.",
+"vars": [
+[
+"V",
+"\\$10\\text{m}"
+],
+[
+"D_{mod}",
+"4.45"
+]
+],
+"der": [
+[
+"Multiply.",
+"10\\text{m}\\times4.45\\times0.0001=\\$4{,}452"
+]
+]
+},
+{
+"n": "Utilisation",
+"tex": "u=\\frac{\\text{on loan}}{\\text{lendable}}",
+"say": "How much of what is offered is actually borrowed.",
+"vars": [
+[
+"\\text{on loan}",
+"\\$4{,}191\\text{bn}"
+],
+[
+"\\text{lendable}",
+"\\$55{,}755\\text{bn}"
+]
+],
+"der": [
+[
+"Divide.",
+"4{,}191/55{,}755=6.0\\%"
+]
+]
+},
+{
+"n": "Long/short exposure",
+"tex": "\\text{GMV}=L+S,\\ \\ \\text{NMV}=L-S",
+"say": "Gross is the size of the book, net the bet on the market.",
+"vars": [
+[
+"L",
+"\\$130\\text{m}"
+],
+[
+"S",
+"\\$90\\text{m}"
+],
+[
+"E",
+"\\$100\\text{m}"
+]
+],
+"der": [
+[
+"Gross.",
+"220\\%"
+],
+[
+"Net.",
+"40\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Building a $100m long/short book",
+"tag": "From the primer (ch. 2)",
+"lines": [
+"Capital $100m. Longs: A $50m, B $45m, C $35m. Shorts: D $40m, E $30m, a sector ETF $20m.",
+"LMV = **$130m**; SMV = **$90m**.",
+"GMV = **$220m**, gross leverage **220%**; NMV = **$40m**, net leverage **40%**.",
+"The ETF short hedges sector exposure; it is borrowed from lenders like any share."
+],
+"r": "Two books with the same net can carry very different gross, and so very different financing and borrow needs."
+},
+{
+"t": "A five-year bond, one point either way",
+"tag": "From the primer (ch. 2)",
+"lines": [
+"A 5-year 4% bond yielding 4% is priced at **$100.00**, modified duration **4.45**.",
+"Yield to 5%: price **$95.67**, down $4.33. Yield to 3%: **$104.58**, up $4.58.",
+"The gain beats the loss: that asymmetry is **convexity**.",
+"On $10m, one basis point is worth about **$4,452**."
+],
+"r": "Duration gives the size of the move, convexity the curve."
+},
+{
+"t": "Securities lending by asset class, Q3 2026",
+"tag": "Observed (S&P Global, via ch. 2)",
+"lines": [
+"Equities: $43,720bn lendable, $1,955bn on loan, **3.5%**, fee 0.84%.",
+"Government bonds: $5,897bn, $1,760bn, **24.0%**, 0.19%.",
+"Exchange-traded products: $1,056bn, $151bn, 8.5%, **1.35%**, the dearest class; lenders earned **$518m**, up 85% on a year earlier.",
+"All securities: **$5,354m** of lender revenue in the quarter."
+],
+"r": "Supply vastly exceeds demand overall, but not stock by stock."
+}
+],
+"table": {
+"t": "Who owns listed equity, end-2024 (OECD)",
+"h": [
+"Owner",
+"World",
+"United States"
+],
+"r": [
+[
+"Institutional investors",
+"47%",
+"69%"
+],
+[
+"China, for contrast",
+"institutions about 9%",
+"public sector about a third"
+]
+],
+"cap": "OECD Corporate Governance Factbook 2025, via Primer ch. 2, Table 2.2."
+},
+"desk": [
+"Alphabet’s A, B and C classes lend and borrow separately; check the line before locating.",
+"A shares tend to trade above H shares: the AH Premium Index stood at 129.58 in November 2026, about a 30% premium.",
+"Depositary receipts were invented by a J.P. Morgan predecessor: Guaranty Trust’s 1927 ADR for Selfridges.",
+"Global bonds outstanding were about $160.7tn at end-2025, slightly more than $157.8tn of world equity."
+],
+"wrong": [
+"**Treating a short as a negative long.** A short can lose more than its starting value, because a share’s price has no ceiling.",
+"**Reading low overall utilisation as easy borrowing.** Specials are scarce stock by stock.",
+"**Thinking a lender gives up the economics.** It keeps the price exposure and the dividends; it mainly gives up the vote."
+],
+"links": [
+"MK0",
+"MK1",
+"SL1"
+],
+"recall": [
+[
+"Institutions’ share of listed equity, world and US?",
+"47% and 69%."
+],
+[
+"Lendable, on loan and utilisation in Q3 2026?",
+"$55.8tn, $4.2tn, 6.0%."
+],
+[
+"DV01 of $10m at duration 4.45?",
+"$4,452."
+],
+[
+"$320m long, $240m short, $200m equity?",
+"280% gross, 40% net."
+],
+[
+"What keeps an ETF near NAV?",
+"Creation and redemption by authorised participants."
+]
+],
+"mem": {
+"cue": "Gross is the size, net is the bet",
+"idea": "Four numbers describe every long/short book.",
+"pic": "seesaw"
+}
+}
