@@ -1,0 +1,83 @@
+{
+"why": "In a leveraged credit agreement **EBITDA** is a defined term, not an accounting number. **Add-backs** (cost savings, synergies, restructuring charges, often “run-rate” for 18–24 months) raise it, and every unit of EBITDA supports several units of debt through leverage-based baskets. That is why the definition is the most negotiated paragraph in Article 1.",
+"mem": {
+"pic": "magnet",
+"cue": "**“Every add-back is debt capacity.”**",
+"idea": "EBITDA × multiple = room to borrow."
+},
+"maths": [
+{
+"n": "Debt capacity from add-backs",
+"tex": "\\Delta D=m\\times\\Delta E",
+"say": "At a leverage limit m, each extra unit of covenant EBITDA E allows m more debt.",
+"der": [
+[
+"Reported EBITDA 100, add-backs 30.",
+"E=130"
+],
+[
+"Ratio-based incurrence at 5.0×.",
+"5\\times130=650"
+],
+[
+"Without add-backs.",
+"5\\times100=500"
+],
+[
+"Extra debt from add-backs.",
+"150"
+]
+]
+}
+],
+"table": {
+"t": "Common add-backs",
+"h": [
+"Add-back",
+"Lender-friendly",
+"Borrower-friendly"
+],
+"r": [
+[
+"Run-rate cost savings",
+"Capped at 15–20% of EBITDA, 12 months",
+"Uncapped, 24 months"
+],
+[
+"Restructuring charges",
+"Itemised",
+"Any non-recurring"
+],
+[
+"Pro forma acquisitions",
+"Audited only",
+"Including projected synergies"
+],
+[
+"Stock-based pay",
+"No",
+"Yes"
+]
+]
+},
+"wrong": [
+"**Comparing leverage across deals** without reading each EBITDA definition.",
+"**Ignoring “greater of” grower baskets**, which increase with EBITDA."
+],
+"recall": [
+[
+"Why do add-backs matter?",
+"They increase debt capacity under ratio and grower baskets."
+],
+[
+"Typical cap on run-rate synergies in a tighter deal?",
+"About 15–20% of EBITDA, realised within 12–18 months."
+]
+],
+"links": [
+"D5",
+"H5",
+"H10",
+"F8"
+]
+}

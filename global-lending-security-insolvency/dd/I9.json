@@ -1,0 +1,105 @@
+{
+"why": "The **waterfall** is the order in which insolvency proceeds are paid. Secured creditors are paid from their assets; everyone else shares what is left by rank. The details differ by country, and they decide recoveries: in England the floating charge bears expenses, preferential claims and the prescribed part; in France, new money and employee super-priority can come first; in India, the section 53 order puts secured creditors and workmen side by side.",
+"mem": {
+"pic": "waterfall",
+"cue": "**“Fixed, fees, staff, tax, slice, floating, rest.”**",
+"idea": "The English order for a floating charge."
+},
+"flow": {
+"h": "The English order",
+"s": [
+[
+"Fixed-charge assets",
+"To the fixed chargeholder, after costs of realising them."
+],
+[
+"Expenses",
+"Administrator’s or liquidator’s costs."
+],
+[
+"Preferential",
+"Employees (wages up to GBP 800, holiday pay, pensions)."
+],
+[
+"Secondary preferential",
+"HMRC for VAT, PAYE and NICs (since Dec 2020)."
+],
+[
+"Prescribed part",
+"Ring-fenced for unsecured creditors, cap GBP 800,000."
+],
+[
+"Floating chargeholder",
+"What is left."
+],
+[
+"Unsecured, then shareholders",
+"Pari passu, then any surplus."
+]
+]
+},
+"maths": [
+{
+"n": "Floating-charge recovery",
+"tex": "R_F=F-E-P-H-PP(N)",
+"say": "Floating realisations less expenses, preferential, HMRC and prescribed part.",
+"vars": [
+[
+"F",
+"floating realisations"
+],
+[
+"N",
+"F-E-P-H"
+]
+],
+"der": [
+[
+"F = 400, E = 60, P = 20, H = 50.",
+"N=270"
+],
+[
+"Prescribed part.",
+"\\min(54,0.8)=0.8"
+],
+[
+"Lender recovery from floating assets.",
+"R_F=269.2"
+]
+]
+}
+],
+"ex": [
+{
+"t": "India: section 53 waterfall",
+"tag": "Illustrative",
+"lines": [
+"Liquidation proceeds Rs 1,000 crore; costs Rs 50 crore.",
+"Secured creditors relinquishing security (claims 1,500) and workmen’s dues for 24 months (claims 30) share pari passu: 950 × 1,500/1,530 = **931.4** and 18.6.",
+"Nothing left for other employees, unsecured or government dues."
+],
+"r": "Government dues rank below unsecured financial creditors in an IBC liquidation.",
+"src": "Primer ch. IIC.13"
+}
+],
+"wrong": [
+"**Applying the prescribed part without the cap.**",
+"**Forgetting HMRC returned to preferential status** in December 2020, cutting floating-charge recoveries."
+],
+"recall": [
+[
+"Prescribed part cap?",
+"GBP 800,000."
+],
+[
+"Where do workmen rank under s.53 IBC?",
+"Pari passu with secured creditors who relinquish security."
+]
+],
+"links": [
+"S3",
+"I7",
+"E2",
+"A13"
+]
+}

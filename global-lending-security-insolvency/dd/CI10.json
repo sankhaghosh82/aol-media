@@ -1,0 +1,337 @@
+{
+"why": "A **collateralised loan obligation (CLO)** is the single largest buyer of leveraged loans: it holds well over half of the US broadly syndicated market. It is a **special purpose company** that buys **150 to 300 senior secured loans** and funds them with notes rated **AAA down to BB**, plus an **equity** tranche that keeps whatever is left. A **collateral manager** trades the loans within rules set in the indenture. Two **waterfalls** pay interest and principal down the stack, and the **overcollateralisation (OC)** and **interest coverage (IC)** tests switch cash away from the equity to repay the AAA when the pool weakens. The **7.5% CCC limit** makes downgrades bite before defaults do. The market is about **USD 1tn** in the US and **EUR 300bn** in Europe, and because CLOs are the marginal buyer, their **eligibility rules** shape term loan B documents and decide who can join an **LME** or a debt-for-equity swap.",
+"mem": {
+"pic": "funnel",
+"cue": "**“Buy two hundred loans, pay AAA first, watch the junior OC.”**",
+"idea": "Diversify the loans, tranche the risk, test the cushion."
+},
+"flow": {
+"h": "A CLO from warehouse to call",
+"s": [
+[
+"Warehouse",
+"A bank lends 80–85% to the manager’s vehicle to buy loans for 3–9 months; equity investors take the first loss."
+],
+[
+"Price and close",
+"The notes are sold to investors and the warehouse is repaid on day 0."
+],
+[
+"Ramp and effective date",
+"The manager buys the remaining loans within about six months; the rating agencies confirm and the tests must be met."
+],
+[
+"Reinvest",
+"For 4–5 years the manager reinvests principal and trades within the quality tests and sale limits."
+],
+[
+"Test every payment date",
+"OC and IC tests run down the interest waterfall; a failing test diverts cash to repay the AAA."
+],
+[
+"Amortise, refinance or reset",
+"After reinvestment the AAA is repaid first; after non-call the equity majority can refinance, reset or call the deal."
+]
+]
+},
+"maths": [
+{
+"n": "The overcollateralisation test and the cure",
+"tex": "OC_j=\\\\frac{A}{D_j},\\\\qquad A=P-(C-0.075P)(1-p)-F(1-r),\\\\qquad x=\\\\frac{t\\\\,D_j-A}{t-1}",
+"say": "Adjusted collateral A haircuts the CCC excess to market price p and defaulted loans F to assumed recovery r. If A ÷ D falls below the trigger t, x of AAA must be redeemed to restore it.",
+"vars": [
+[
+"P",
+"par of the pool"
+],
+[
+"C",
+"CCC loans"
+],
+[
+"F",
+"defaulted loans"
+],
+[
+"D_j",
+"notes in class j and above"
+],
+[
+"t",
+"OC trigger"
+]
+],
+"der": [
+[
+"At closing.",
+"500/445=112.4\\\\%"
+],
+[
+"CCC excess 22.5 at 70; defaults 20 at 40%.",
+"A=500-6.75-12.0=481.25"
+],
+[
+"Junior OC.",
+"481.25/445=108.1\\\\%<108.5\\\\%"
+],
+[
+"Cure.",
+"x=(1.085\\\\times445-481.25)/0.085=18.5"
+]
+]
+},
+{
+"n": "The equity arbitrage",
+"tex": "E_{cash}=P(b+s_A)-\\\\sum_k N_k(b+s_k)-fP,\\\\qquad R_E=\\\\frac{E_{cash}-P\\\\,d\\\\,(1-r)}{E}",
+"say": "Equity earns the gap between loan spreads and the weighted cost of the notes, less fees, then absorbs credit losses, about nine times levered.",
+"vars": [
+[
+"b",
+"SOFR"
+],
+[
+"s_A",
+"loan spread"
+],
+[
+"N_k,s_k",
+"note sizes and spreads"
+],
+[
+"f",
+"fees"
+],
+[
+"d,r",
+"default and recovery rates"
+]
+],
+"der": [
+[
+"Loans 500 at S+330.",
+"500\\\\times7.50\\\\%=37.50"
+],
+[
+"Notes 445 at a weighted S+164.",
+"445\\\\times5.84\\\\%=25.98"
+],
+[
+"Fees 0.45%.",
+"E_{cash}=37.50-25.98-2.25=9.27"
+],
+[
+"Cash-on-cash and net of 2% defaults at 60% recovery.",
+"9.27/55=16.9\\\\%;\\\\;(9.27-4.0)/55=9.6\\\\%"
+]
+]
+},
+{
+"n": "Tranche break-even defaults",
+"tex": "d^{*}=\\\\frac{\\\\text{subordination}}{1-r}",
+"say": "Ignoring excess spread and reinvestment, a tranche loses money once cumulative losses exceed the notes and equity below it.",
+"vars": [
+[
+"r",
+"recovery rate"
+]
+],
+"der": [
+[
+"AAA: 190 below it.",
+"190/500=38\\\\%"
+],
+[
+"At 60% recovery.",
+"38/0.40=95\\\\%"
+],
+[
+"At 30% recovery.",
+"38/0.70=54\\\\%"
+],
+[
+"BB: 55 of equity below it, 30% recovery.",
+"11/0.70=16\\\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Apex: the CLO holders of the term loan B",
+"tag": "From the primer",
+"lines": [
+"About **360** of Apex’s **600** TLB (60%) is held by **120 CLOs**, typically 2 to 5 each.",
+"In year 3 Apex loses its largest customer; S&P cuts it to **B−**, then to **CCC+**.",
+"At B− little happens; at CCC+ every CLO near its 7.5% limit carries the excess at market, many sell and the price falls from **99 to 88**.",
+"CLOs past their reinvestment period may not be able to extend maturity beyond their own legal final.",
+"In an uptier with new money, CLOs struggle to fund and may be left out; in a debt-for-equity swap they are limited in holding equity."
+],
+"r": "In a downturn the CLO base is a forced seller, which is why sponsors choose private credit for volatile businesses.",
+"src": "Primer ch. IIIE.10, section 10.14"
+},
+{
+"t": "Refinancing the AAA",
+"tag": "From the primer",
+"lines": [
+"The CLO was issued with AAAs at **S+150**; two years later AAAs price at **S+122**.",
+"Refinancing the **310** AAA saves 0.28% × 310 = **0.87** a year, all of which flows to the equity.",
+"That is 0.87 ÷ 55 = **+1.6%** a year on the equity.",
+"Cost: about 0.5% of the refinanced notes, about **1.55** in legal and arranging fees."
+],
+"r": "Payback is under two years, which is why US refinancings reached a record USD 111.5bn and resets USD 150.1bn by October 2026.",
+"src": "Primer ch. IIIE.10, sections 10.5 and 10.7"
+}
+],
+"table": {
+"t": "CLOs in nineteen systems",
+"h": [
+"System",
+"CLOs as lenders to local borrowers",
+"Notes"
+],
+"r": [
+[
+"United States",
+"Core: majority of syndicated loans",
+"Cayman issuer, Delaware co-issuer; about USD 1tn"
+],
+[
+"England and Wales",
+"Core in European CLOs; managers in London",
+"Interest to an Irish CLO free of UK withholding under the treaty"
+],
+[
+"New York",
+"Governing law of US indentures",
+"UCC security and account control"
+],
+[
+"France",
+"Core",
+"CLOs buy after origination, avoiding the banking monopoly on lending"
+],
+[
+"Germany",
+"Core",
+"Loan interest generally free of withholding; buying avoids licensing"
+],
+[
+"Netherlands",
+"Core",
+"Dutch issuers used historically; conditional withholding only for related low-tax lenders"
+],
+[
+"Hong Kong",
+"Limited",
+"Little CLO-eligible loan supply"
+],
+[
+"Mainland China",
+"None",
+"Domestic “CLOs” are bank NPL and SME securitisations"
+],
+[
+"Japan",
+"Banks and insurers are among the largest AAA buyers",
+"JFSA rule requires investors to confirm retention"
+],
+[
+"Korea",
+"Insurers buy AAA and AA",
+"No local CLOs"
+],
+[
+"Singapore",
+"Small",
+"Managers based there for Asian credit"
+],
+[
+"Malaysia",
+"None",
+"No CLO-eligible syndicated supply"
+],
+[
+"Indonesia",
+"None",
+"No CLO-eligible syndicated supply"
+],
+[
+"Thailand",
+"None",
+"No CLO-eligible syndicated supply"
+],
+[
+"Australia",
+"Some Australian TLBs in US CLOs",
+"10% interest withholding unless section 128F applies"
+],
+[
+"India",
+"None",
+"ECB rules and withholding make loans unsuitable"
+],
+[
+"Brazil",
+"None for local loans",
+"Some US dollar loans of Brazilian groups"
+],
+[
+"UAE",
+"Sovereign funds and banks buy CLO notes",
+"Regional CLO proposals"
+],
+[
+"Saudi Arabia",
+"Sovereign funds and banks buy CLO notes",
+"No local CLOs"
+],
+[
+"Turkey",
+"None",
+"No local CLOs"
+]
+]
+},
+"desk": [
+"Read the **monthly trustee report** in order: OC and IC cushions, CCC against 7.5%, defaulted carrying values, WARF, WAS, WARR and diversity, then trades and par loss.",
+"For an equity investor the **junior OC cushion** is the single number to watch: 3.89% on the S&P US BSL index in October 2026.",
+"Draft a TLB to be **CLO-eligible**: free assignability with a disqualified lender list, USD 1m minimums, two ratings, no unusual PIK or equity features.",
+"In a restructuring, **map the CLO holders** early: check reinvestment periods, legal finals and workout baskets before proposing extensions, new money or equity.",
+"Remember the **tax wall**: a US CLO relies on the trading safe harbour, so it must buy loans after closing and never act as original lender."
+],
+"wrong": [
+"**Reading a failed OC test as an AAA loss.** The test protects the AAA by diverting equity cash to repay it.",
+"**Ignoring recoveries.** Break-even defaults depend as much on recovery as on default rates; falling BSL recoveries hurt BB and equity most.",
+"**Treating CCC as default.** A downgrade alone can cut the OC through the market-value haircut and force sales.",
+"**Assuming a CLO can join any deal.** Eligibility criteria, equity limits and legal finals often keep CLOs out of new-money and debt-for-equity steps."
+],
+"recall": [
+[
+"AAA subordination in the primer’s 500 CLO?",
+"190 ÷ 500 = 38%."
+],
+[
+"Junior OC after a 22.5 CCC excess at 70 and 20 of defaults at 40%?",
+"481.25 ÷ 445 = 108.1%, below 108.5%."
+],
+[
+"AAA to redeem to cure?",
+"About 18.5."
+],
+[
+"Equity cash-on-cash before losses?",
+"9.27 ÷ 55 = 16.9%."
+],
+[
+"Why can a US CLO not originate?",
+"The trading safe harbour covers trading, not lending; originating would create US effectively connected income."
+]
+],
+"links": [
+"CI18",
+"CI17",
+"H10",
+"D8",
+"F6"
+]
+}

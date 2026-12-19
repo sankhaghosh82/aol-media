@@ -1,0 +1,64 @@
+{
+"why": "Covenants are the lender’s early-warning system. **Financial covenants** test numbers (leverage, interest cover, fixed-charge cover) at each quarter. **Maintenance** covenants are tested regularly; **incurrence** covenants only when the borrower does something (borrows, pays a dividend). **Covenant-lite** loans have no maintenance covenant for term lenders, often only a springing covenant for the revolver.",
+"mem": {
+"pic": "ladder",
+"cue": "**“Maintenance every quarter; incurrence only when acting.”**",
+"idea": "The two covenant styles."
+},
+"maths": [
+{
+"n": "Leverage and headroom",
+"tex": "L=\\frac{\\text{Net debt}}{\\text{EBITDA}},\\quad h=1-\\frac{L}{L_{\\max}}",
+"say": "Headroom is how far EBITDA can fall before breach.",
+"der": [
+[
+"Net debt 500, EBITDA 125, covenant 5.0×.",
+"L=4.0\\times"
+],
+[
+"EBITDA at breach.",
+"500/5.0=100"
+],
+[
+"Headroom.",
+"1-100/125=20\\%"
+]
+]
+},
+{
+"n": "Equity cure",
+"tex": "\\text{Cure}=\\text{Net debt}-L_{\\max}\\times\\text{EBITDA}",
+"say": "Equity injected to reduce debt to the covenant level (or added to EBITDA, if the document allows).",
+"der": [
+[
+"EBITDA falls to 90.",
+"500/90=5.56\\times"
+],
+[
+"Debt reduction needed.",
+"500-5.0\\times90=50"
+]
+]
+}
+],
+"wrong": [
+"**Using reported EBITDA.** The covenant uses defined EBITDA with add-backs.",
+"**Forgetting springing tests** apply only when the revolver is drawn above a threshold (often 35–40%)."
+],
+"recall": [
+[
+"Headroom at 4.0× against 5.0×?",
+"20% of EBITDA."
+],
+[
+"What is an incurrence covenant?",
+"A test applied only when the borrower takes a specified action."
+]
+],
+"links": [
+"D4",
+"D7",
+"H1",
+"H5"
+]
+}

@@ -1,0 +1,45 @@
+{
+"why": "Germany has two rescue paths. **Inside insolvency**, the debtor can stay in control (**self-administration**), prepare a plan under a three-month **protective shield**, and use an **insolvency plan**. **Before insolvency**, **StaRUG** (2021) lets a company facing imminent illiquidity restructure chosen creditors with **75%** of voting rights in each group and cross-class cram down.",
+"mem": {
+"pic": "umbrella",
+"cue": "**“StaRUG: 75% of the group, before insolvency, shareholders out.”**",
+"idea": "Germany’s preventive tool."
+},
+"maths": [
+{
+"n": "StaRUG group vote",
+"tex": "\\frac{\\text{yes}_g}{\\text{total rights}_g}\\ge75\\%",
+"say": "Measured against all voting rights in the group, not just those voting.",
+"der": [
+[
+"Group claims 400; 290 vote yes; 60 abstain.",
+"290/400=72.5\\%<75\\%"
+],
+[
+"Group fails; plan needs cross-class cram down.",
+""
+]
+]
+}
+],
+"wrong": [
+"**Counting only those who vote.** StaRUG measures against all voting rights in the group.",
+"**Calling StaRUG insolvency.** Once illiquid or over-indebted, the filing duty applies."
+],
+"recall": [
+[
+"StaRUG group majority?",
+"75% of voting rights in the group."
+],
+[
+"Two StaRUG cases that wiped out shareholders?",
+"Leoni (2023) and Varta (2024)."
+]
+],
+"links": [
+"U5",
+"U2",
+"U9",
+"I6"
+]
+}

@@ -1,0 +1,48 @@
+{
+"why": "A **NAV facility** lends to a fund late in its life against the **value of its portfolio**, not investor commitments. Lenders take security over the fund’s holding vehicles, accounts and distributions, and size the loan by **loan-to-value (LTV)**, typically 10–25%. As values fall or distributions dry up, LTV rises and **cash sweeps** step up.",
+"mem": {
+"pic": "vault",
+"cue": "**“LTV up, sweep up, distributions stop.”**",
+"idea": "NAV facility mechanics."
+},
+"maths": [
+{
+"n": "LTV after a markdown",
+"tex": "LTV=\\frac{L}{NAV(1-\\delta)}",
+"say": "Loan L over NAV after a markdown δ.",
+"der": [
+[
+"Loan 150, NAV 1,000.",
+"15\\%"
+],
+[
+"NAV falls 25%.",
+"150/750=20\\%"
+],
+[
+"Sweep steps up at 20%.",
+"\\text{e.g. 50\\% to 75\\% of distributions}"
+]
+]
+}
+],
+"wrong": [
+"**Assuming the portfolio companies are obligors.** Security sits at the holdco level; lenders are structurally subordinated to portfolio debt.",
+"**Ignoring LP consent.** ILPA guidance (2024) asks for transparency on NAV loans used for distributions."
+],
+"recall": [
+[
+"Typical NAV facility LTV?",
+"10–25%."
+],
+[
+"What happens to LTV if NAV falls 25% from 15%?",
+"It rises to 20%."
+]
+],
+"links": [
+"FF9",
+"DL5",
+"FF3"
+]
+}

@@ -1,0 +1,67 @@
+{
+"why": "A subscription line lends against **uncalled investor commitments**. The **borrowing base** decides how much: each eligible investor’s uncalled commitment times an **advance rate**, after **concentration limits**. Strong investors are **included** (90% in the SEC-filed BDC example), others **designated** (65%), and some are **excluded**. When investors fund calls or suffer exclusion events, the base falls, and a **deficiency** must be cured.",
+"mem": {
+"pic": "layers",
+"cue": "**“90 for the best, 65 for the rest, cut the concentration.”**",
+"idea": "How the base is built."
+},
+"maths": [
+{
+"n": "Borrowing base",
+"tex": "BB=\\sum_i a_i\\min(U_i,\\;k\\cdot\\textstyle\\sum U)",
+"say": "Advance rate a_i times uncalled commitment U_i, capped by concentration limit k.",
+"der": [
+[
+"Apex Fund IV: commitments 3,000, excluded 300.",
+"\\text{eligible }2{,}700"
+],
+[
+"After advance rates and concentration.",
+"BB=1{,}795\\;(59.8\\%)"
+],
+[
+"Year 4: base 502.6 against 480 drawn.",
+"\\text{headroom }22.6"
+],
+[
+"Two shocks cut the base by 89.6.",
+"413.0-480=-67.0\\text{ deficiency}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Curing the Year 4 deficiency",
+"tag": "From the primer",
+"lines": [
+"Base falls to **413.0** against **480** outstanding: deficiency **67.0**.",
+"Cure options: repay from cash, call capital, or add eligible investors.",
+"Typical cure period: call notice period (often 10 business days) plus a short margin.",
+"Failure to cure is an event of default, and the lender can call capital directly under its security."
+],
+"r": "See DL2 for both shocks.",
+"src": "Primer ch. IIID.5 and IIID.8"
+}
+],
+"wrong": [
+"**Counting called-and-paid capital** in the base. Only uncalled commitments count.",
+"**Ignoring concentration.** One large investor may count only up to its cap."
+],
+"recall": [
+[
+"Advance rates in the cited BDC facility?",
+"90% included, 65% designated."
+],
+[
+"Apex Year 4 deficiency?",
+"67.0."
+]
+],
+"links": [
+"FF4",
+"FF6",
+"FF7",
+"DL2"
+]
+}

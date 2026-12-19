@@ -1,0 +1,125 @@
+{
+"why": "A **fixed charge** attaches to specific assets that the borrower cannot deal with without consent. A **floating charge** hovers over a changing pool (stock, receivables, cash) and lets the borrower trade until it **crystallises**. The label in the document does not decide: **control** does. In England the floating charge pays for expenses, preferential creditors and the prescribed part. New York has no such split: a UCC **all-asset lien** gives a single blanket security interest, perfected by filing and control.",
+"mem": {
+"pic": "anchor",
+"cue": "**“Control makes it fixed.”**",
+"idea": "Spectrum Plus: if the borrower can use the proceeds freely, the charge floats."
+},
+"flow": {
+"h": "From floating to fixed",
+"s": [
+[
+"Floating charge granted",
+"Over all present and future assets, borrower trades freely."
+],
+[
+"Business as usual",
+"Stock sold, receivables collected, cash spent."
+],
+[
+"Crystallisation event",
+"Default notice, administration, liquidation or automatic triggers."
+],
+[
+"Charge fixes",
+"It attaches to the assets then held."
+],
+[
+"Waterfall applies",
+"Expenses, preferential creditors and prescribed part come first."
+]
+]
+},
+"maths": [
+{
+"n": "Prescribed part",
+"tex": "PP=\\min\\bigl(0.5\\times10\\text{k}+0.2\\,(N-10\\text{k}),\\;800\\text{k}\\bigr)",
+"say": "For net floating-charge property N above GBP 10,000.",
+"vars": [
+[
+"N",
+"net property after expenses and preferential claims"
+]
+],
+"der": [
+[
+"N = GBP 2m.",
+"0.005+0.2\\times1.99=\\text{GBP }0.403\\text{m}"
+],
+[
+"N = GBP 270m.",
+"\\min(54.0,\\;0.8)=\\text{GBP }0.8\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Same receivables, two drafting choices",
+"tag": "Illustrative",
+"lines": [
+"Receivables of GBP 50m; expenses GBP 3m and preferential claims GBP 4m in the administration.",
+"**Fixed charge with a blocked account**: lender takes the 50m (subject to costs of realising that asset).",
+"**Floating charge (free use of proceeds)**: 50 − 3 − 4 − prescribed part 0.8 = **42.2m**.",
+"The difference, **7.8m**, is the price of letting the borrower use its cash."
+],
+"r": "Lenders push for control over key accounts; borrowers resist because it limits trading.",
+"src": "Primer ch. I.5; Re Spectrum Plus [2005] UKHL 41"
+}
+],
+"table": {
+"t": "Fixed, floating and the UCC lien",
+"h": [
+"Feature",
+"Fixed charge",
+"Floating charge",
+"UCC all-asset lien"
+],
+"r": [
+[
+"Asset dealing",
+"Needs consent",
+"Free until crystallisation",
+"Free, but lien follows proceeds"
+],
+[
+"Behind expenses and preferential claims",
+"No",
+"Yes",
+"No (but DIP priming and carve-outs)"
+],
+[
+"Appoint administrator",
+"No",
+"Yes, if qualifying floating charge",
+"Not applicable"
+],
+[
+"Perfection",
+"Companies House",
+"Companies House",
+"UCC-1 plus control"
+]
+]
+},
+"wrong": [
+"**Trusting the label.** A charge called “fixed” over book debts without control is floating (Agnew v CIR, 2001; Spectrum Plus, 2005).",
+"**Ignoring s.245.** A floating charge given in the 12 months before insolvency (2 years if connected) is invalid except for new value."
+],
+"recall": [
+[
+"What decides if a charge is fixed?",
+"Whether the lender controls the asset and its proceeds."
+],
+[
+"Three claims ahead of a floating charge in England?",
+"Expenses, preferential creditors and the prescribed part."
+]
+],
+"links": [
+"S1",
+"I9",
+"E2",
+"E8"
+]
+}

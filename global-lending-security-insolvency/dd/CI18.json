@@ -1,0 +1,328 @@
+{
+"why": "**Private asset-based finance (ABF)** lends against **pools of contractual cash flows and hard assets**: the instalments on 20,000 equipment leases, the rent on 3,000 railcars, the royalties on a music catalogue. The originator matters mainly as **servicer** and source of new assets; the lender is repaid by the pool. That is why ABF is far larger than direct lending: it finances the consumer and commercial credit of the whole economy. KKR puts the private market at about **USD 6.1tn**, and other estimates run to **USD 13tn** or more depending on the definition. The economics are the **excess spread** between the pool yield and the cost of funding, losses and servicing. The legal core is **true sale**, the **true lease test** and the special registers for aircraft, rail and ships. **Tricolor** and **First Brands** showed that the real risk is **control**: assets that did not exist, were financed twice, or whose cash went elsewhere.",
+"mem": {
+"pic": "pipe",
+"cue": "**“Lend on the things, own the cash, check every tape.”**",
+"idea": "Assets repay, structure protects, control decides."
+},
+"flow": {
+"h": "A warehouse from origination to take-out",
+"s": [
+[
+"Originate",
+"The lessor or lender writes equipment leases or consumer loans to its credit criteria."
+],
+[
+"Sell to the SPV",
+"True sale of eligible assets into a bankruptcy-remote SPV; UCC-1 against the seller, or notice or registered deed in civil law systems."
+],
+[
+"Advance",
+"Senior lender advances 80–90% of eligible assets; mezzanine 5–10%; the originator keeps the equity."
+],
+[
+"Collect",
+"Obligors pay into a lender-controlled collection account; the servicer reports a loan-level tape that is reconciled."
+],
+[
+"Test",
+"Delinquency, default and excess spread triggers stop new advances and start amortisation if performance slips."
+],
+[
+"Take out",
+"The warehouse is refinanced by a term ABS or a portfolio sale; if the originator fails, the backup servicer steps in."
+]
+]
+},
+"maths": [
+{
+"n": "Equity residual and break-even loss rate",
+"tex": "E_{res}=P\\,y-S\\,r_S-M\\,r_M-P\\,s-P\\,\\ell,\\qquad \\ell^{*}=y-\\frac{S\\,r_S+M\\,r_M}{P}-s",
+"say": "Pool income less note interest, servicing and losses goes to equity. The break-even loss rate ℓ* is the excess spread as a share of the pool. Illustrative derivation from the primer’s numbers.",
+"vars": [
+[
+"P",
+"pool"
+],
+[
+"y",
+"pool yield"
+],
+[
+"S,M",
+"senior and mezzanine notes"
+],
+[
+"s",
+"servicing rate"
+],
+[
+"\\ell",
+"annual loss rate"
+]
+],
+"der": [
+[
+"Pool 500 at 11.0%.",
+"P\\,y=55.0"
+],
+[
+"Interest 27.4 + 4.1; servicing 5.0; losses 7.5.",
+"E_{res}=11.0\\;(29\\%\\text{ on }37.5)"
+],
+[
+"Break-even.",
+"\\ell^{*}=\\tfrac{55.0-31.5-5.0}{500}=3.7\\%"
+],
+[
+"At 4.0% losses.",
+"E_{res}=-1.5"
+]
+]
+},
+{
+"n": "Lease rent with a residual",
+"tex": "C=R\\cdot\\frac{1-(1+y)^{-n}}{y}+\\frac{V_n}{(1+y)^{n}}",
+"say": "The lessor recovers cost C from n rents R plus the present value of the residual V_n it expects to realise.",
+"vars": [
+[
+"C",
+"equipment cost"
+],
+[
+"R",
+"annual rent in arrears"
+],
+[
+"V_n",
+"residual value at the end of the term"
+]
+],
+"der": [
+[
+"Cost 100, five years, 8%, residual 25.",
+"\\text{annuity factor }3.993"
+],
+[
+"PV of residual.",
+"25/1.469=17.0"
+],
+[
+"Rent.",
+"R=(100-17.0)/3.993=20.8"
+],
+[
+"Residual only 15.",
+"\\text{loss }10/1.469=6.8\\approx\\tfrac13\\text{ of a year’s rent}"
+]
+]
+},
+{
+"n": "The double pledge",
+"tex": "\\text{True advance}=\\frac{a_A C+a_B D}{C}",
+"say": "If D of the same collateral C is pledged to a second facility, total borrowing can exceed the collateral.",
+"vars": [
+[
+"C",
+"real collateral"
+],
+[
+"D",
+"collateral pledged twice"
+],
+[
+"a_A,a_B",
+"advance rates"
+]
+],
+"der": [
+[
+"100 of loans at 85% to Warehouse A.",
+"85"
+],
+[
+"60 of the same loans at 85% to Warehouse B.",
+"51"
+],
+[
+"True advance rate.",
+"136/100=136\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Tricolor: perfected, and still unsecured",
+"tag": "From the primer",
+"lines": [
+"Subprime auto lender and dealer; Chapter 7 filed **10 September 2025**.",
+"Funded loans through warehouses, securitised them and used the proceeds to repay the warehouses.",
+"Prosecutors allege about **USD 2.2bn** of collateral pledged against about **USD 1.4bn** of real loans by August 2025.",
+"The trustee found **31,408** loans pledged or sold to two or more facilities, about **USD 548m** of false collateral, largely “clone loans”.",
+"Fifth Third, JPMorgan and Barclays reported about **USD 495m** of combined charges; the investor suit against the banks was dismissed in December 2026."
+],
+"r": "A loan-level registry with unique identifiers, reconciled across facilities, would have caught the overlap on day one.",
+"src": "Primer ch. IIIE.18, section 18.10"
+},
+{
+"t": "Apex: fitting ABF into a credit agreement",
+"tag": "From the primer",
+"lines": [
+"Servers costing **80** (liquidation value **24**): sale and leaseback at about **60**, priced on Apex’s credit; the lessor files a precautionary UCC-1.",
+"Customer instalment receivables of about **40**: forward flow sale at **96%** of par = **38.4** cash; needs a carve-out from the term loan collateral.",
+"Trade receivables of about **90**: ABL or a receivables securitisation, but never both.",
+"Each needs a basket: permitted receivables financing, sale and leaseback, capital lease debt."
+],
+"r": "Exclude sold receivables from any borrowing base, route their cash to the buyer and cap and report the total: the First Brands lesson in the documents.",
+"src": "Primer ch. IIIE.18, section 18.12"
+}
+],
+"table": {
+"t": "ABF in nineteen systems",
+"h": [
+"System",
+"True sale and vehicle",
+"Perfection highlights"
+],
+"r": [
+[
+"United States",
+"UCC Article 9 sale of accounts and chattel paper; true sale opinions",
+"UCC-1; title notation for vehicles; Cape Town and section 1110 for aircraft"
+],
+[
+"England and Wales",
+"Equitable assignment; hire purchase and leases",
+"Companies House for charges; notice to obligors for priority"
+],
+[
+"New York",
+"Governing law of most US ABF documents",
+"As US"
+],
+[
+"France",
+"FCT; Dailly assignment",
+"Crédit-bail must be published to bind third parties"
+],
+[
+"Germany",
+"Receivables sale; Refinanzierungsregister",
+"Security transfer of title, no register"
+],
+[
+"Netherlands",
+"Silent assignment by registered deed",
+"Pledge by registered deed; notification for full effect"
+],
+[
+"Brazil",
+"FIDC under CVM Resolution 175",
+"Fiduciary transfer registered with the registry or vehicle office"
+],
+[
+"Hong Kong",
+"Common law assignment",
+"Companies Registry for charges"
+],
+[
+"Singapore",
+"Common law assignment; MAS true sale guidance",
+"ACRA charge registration; Cape Town in force"
+],
+[
+"India",
+"RBI 2021 securitisation directions; retention",
+"CERSAI; hypothecation noted on vehicle registration"
+],
+[
+"Indonesia",
+"EBA asset-backed securities under OJK",
+"Fiducia registry"
+],
+[
+"Malaysia",
+"Securities Commission ABS guidelines; ijarah",
+"Companies Commission charge registration"
+],
+[
+"Thailand",
+"Royal Decree on SPVs for Securitisation",
+"Business Security Act 2015 registration"
+],
+[
+"Australia",
+"Equitable assignment; trust securitisation",
+"PPSA, including PPS leases over one year"
+],
+[
+"UAE",
+"DIFC and ADGM securitisation rules",
+"Emirates Integrated Registries movables register"
+],
+[
+"Turkey",
+"Asset-backed securities under capital markets law",
+"Leasing contracts registered in the Financial Leasing Association system"
+],
+[
+"Saudi Arabia",
+"Emerging securitisation framework; ijarah",
+"Commercial Pledge Law movables register"
+],
+[
+"Mainland China",
+"ABS under CSRC and the interbank market",
+"Unified movables registry (PBOC Credit Reference Center)"
+],
+[
+"Japan",
+"Trust-based securitisation",
+"Registration under the Act on Special Provisions"
+]
+]
+},
+"desk": [
+"Ask **who controls the cash** before asking whether the lien is perfected: collections into a lender-controlled account with daily sweeps and direct-pay notices.",
+"Reconcile the **loan-level tape** against source documents, a custodian’s records and lien searches; ask whether any asset is financed elsewhere.",
+"Price **residual value** with someone who knows the secondary market; that is why lessors specialise by asset.",
+"Map **rent versus interest** for withholding: the US portfolio interest exemption covers interest only, and many treaties treat equipment rent as a royalty. Ireland, Singapore and Hong Kong have aircraft leasing regimes for that reason.",
+"In the originator’s insolvency, true-sold assets are outside the estate; recharacterised ones are collateral subject to the stay. A **backup servicer** keeps collections flowing."
+],
+"wrong": [
+"**Thinking perfection is protection.** Both Tricolor and First Brands were control failures, not asset performance failures.",
+"**Calling every lease a lease.** If the lessee cannot terminate and can buy for nominal consideration, UCC 1-203 makes it a security interest; unperfected, the lessor is unsecured.",
+"**Adding up market estimates.** USD 6tn, 8tn, 13tn and 40tn count different things; quote the definition with the number.",
+"**Counting receivables twice.** Receivables sold to an ABF buyer must leave any ABL borrowing base."
+],
+"recall": [
+[
+"Name the five ABF structures.",
+"Warehouse, forward flow, portfolio purchase, back leverage and significant risk transfer."
+],
+[
+"Equity return in the 500 warehouse?",
+"11.0 on 37.5, about 29%."
+],
+[
+"Break-even loss rate in that warehouse?",
+"About 3.7% a year (illustrative)."
+],
+[
+"Rent on 100 machine, 25 residual, 8%, five years?",
+"About 20.8 a year."
+],
+[
+"What does section 1110 give aircraft financiers?",
+"A 60-day period after which the debtor must cure and perform or surrender the aircraft."
+]
+],
+"links": [
+"CI17",
+"S4",
+"S6",
+"I4",
+"I10"
+]
+}

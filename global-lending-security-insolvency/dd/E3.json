@@ -1,0 +1,110 @@
+{
+"why": "England offers four rescue tools that bind dissenters. A **CVA** binds unsecured creditors at 75% by value. A **scheme** (Part 26) binds each class at 75% by value and a majority in number. A **restructuring plan** (Part 26A, 2020) adds **cross-class cram down**. A **Part A1 moratorium** gives breathing space. After **Adler** (2024), **Thames Water** and **Petrofac** (2025), the court asks hard questions about fairness when it crams down.",
+"mem": {
+"pic": "scale",
+"cue": "**“75% in the class, no worse off, share fairly.”**",
+"idea": "Plan voting and the post-Adler fairness test."
+},
+"flow": {
+"h": "A Part 26A plan",
+"s": [
+[
+"Financial difficulty",
+"Condition A: difficulties affecting ability to carry on business."
+],
+[
+"Convening hearing",
+"Class composition and notice."
+],
+[
+"Class meetings",
+"Each class votes: 75% by value of those voting."
+],
+[
+"Cram down test",
+"Condition A: dissenters no worse off than the relevant alternative. Condition B: one in-the-money class voted for it."
+],
+[
+"Sanction",
+"Court discretion: fair distribution of benefits (Adler, Thames Water)."
+]
+]
+},
+"maths": [
+{
+"n": "No worse off test",
+"tex": "\\text{Plan}_j\\ge\\text{RA}_j\\;\\;\\forall\\text{ dissenting classes }j",
+"say": "Each dissenting class must get at least what it would in the relevant alternative.",
+"der": [
+[
+"Senior notes: plan 72, liquidation 45.",
+"72\\ge45\\;\\checkmark"
+],
+[
+"Junior notes: plan 5, liquidation 0.",
+"5\\ge0\\;\\checkmark"
+],
+[
+"But if seniors get 100%+ while juniors are wiped without reason.",
+"\\text{Adler: departure from pari passu needs justification}"
+]
+]
+}
+],
+"table": {
+"t": "English tools compared",
+"h": [
+"Tool",
+"Binds secured?",
+"Vote",
+"Cram down"
+],
+"r": [
+[
+"CVA",
+"No, without consent",
+"75% by value, 50% unconnected",
+"No"
+],
+[
+"Scheme",
+"Yes, by class",
+"75% value + majority number per class",
+"No"
+],
+[
+"Restructuring plan",
+"Yes, by class",
+"75% by value per class",
+"Yes"
+],
+[
+"Part A1 moratorium",
+"Stay only",
+"None",
+"Not applicable"
+]
+]
+},
+"wrong": [
+"**Assuming no worse off is enough.** Since Adler, the court also checks how the restructuring surplus is shared.",
+"**Ignoring Gibbs.** English plans compromise English-law debt; foreign-law debt may need recognition."
+],
+"recall": [
+[
+"Plan threshold?",
+"75% by value in each class."
+],
+[
+"What does Condition B require?",
+"At least one class with a genuine economic interest in the relevant alternative voted for the plan."
+]
+],
+"links": [
+"E2",
+"I6",
+"CS6",
+"X2",
+"DL1"
+]
+}

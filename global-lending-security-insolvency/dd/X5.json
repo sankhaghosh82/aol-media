@@ -1,0 +1,79 @@
+{
+"why": "Even when interest is paid gross, the borrower may not be able to **deduct** all of it. Most systems now cap net interest at **30% of tax EBITDA** (UK corporate interest restriction, EU ATAD, US §163(j)). Thin capitalisation rules and transfer pricing add limits on related-party debt. The result is that the **after-tax cost** of a leveraged loan rises as leverage rises.",
+"mem": {
+"pic": "lever",
+"cue": "**“Thirty percent of EBITDA, then it stops.”**",
+"idea": "The interest cap."
+},
+"maths": [
+{
+"n": "Disallowed interest",
+"tex": "\\text{Disallowed}=\\max(0,\\,I-0.3\\,E_{\\text{tax}})",
+"say": "Net interest above 30% of tax EBITDA is not deductible (subject to de minimis and carry-forward).",
+"der": [
+[
+"Tax EBITDA 200, net interest 80.",
+"0.3\\times200=60"
+],
+[
+"Disallowed.",
+"80-60=20"
+],
+[
+"Extra tax at 25%.",
+"20\\times0.25=5"
+]
+]
+}
+],
+"table": {
+"t": "Interest caps",
+"h": [
+"Regime",
+"Cap",
+"De minimis"
+],
+"r": [
+[
+"UK CIR",
+"30% tax-EBITDA (or group ratio)",
+"GBP 2m"
+],
+[
+"EU ATAD",
+"30% EBITDA",
+"Up to EUR 3m"
+],
+[
+"US §163(j)",
+"30% adjusted taxable income",
+"Small business exemption"
+],
+[
+"Germany Zinsschranke",
+"30% EBITDA",
+"EUR 3m"
+]
+]
+},
+"wrong": [
+"**Modelling full deductibility in a leveraged buyout.**",
+"**Ignoring related-party rules**, which can recharacterise interest as dividends."
+],
+"recall": [
+[
+"Typical interest cap?",
+"30% of tax EBITDA."
+],
+[
+"UK de minimis?",
+"GBP 2m."
+]
+],
+"links": [
+"X3",
+"H1",
+"E10",
+"U10"
+]
+}

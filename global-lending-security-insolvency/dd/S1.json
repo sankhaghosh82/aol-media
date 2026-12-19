@@ -1,0 +1,154 @@
+{
+"why": "Every legal system asks the same three questions about security. **Attachment**: has the security been created between lender and borrower? **Perfection**: has the lender done what the law needs to make it effective against **third parties**, above all a liquidator? **Priority**: if two people claim the same asset, who wins? A lender that attaches but fails to perfect has a promise that disappears in insolvency.",
+"mem": {
+"pic": "chain",
+"cue": "**“Attach, perfect, prioritise.”**",
+"idea": "Create it, publicise it, then win the ranking."
+},
+"flow": {
+"h": "From signature to priority",
+"s": [
+[
+"Value given",
+"The lender advances money or commits to."
+],
+[
+"Debtor has rights",
+"The borrower owns or has rights in the asset."
+],
+[
+"Security agreement signed",
+"Attachment: binding between the parties (UCC §9-203; English charge deed)."
+],
+[
+"Perfection step",
+"File (UCC-1; Companies House within **21 days**), notify, take possession or **control**."
+],
+[
+"Third parties bound",
+"Liquidator, administrator and later creditors now take subject to it."
+],
+[
+"Priority contest",
+"First to file or perfect (UCC §9-322); in England, order of creation subject to registration and notice."
+]
+]
+},
+"maths": [
+{
+"n": "Recovery with and without perfection",
+"tex": "R=\\begin{cases}\\min(V,D)&\\text{perfected}\\\\ D\\cdot d&\\text{unperfected}\\end{cases}",
+"say": "A perfected lender recovers up to the asset value; an unperfected one shares the unsecured dividend d.",
+"vars": [
+[
+"V",
+"value of the collateral"
+],
+[
+"D",
+"debt"
+],
+[
+"d",
+"unsecured dividend rate"
+]
+],
+"der": [
+[
+"Debt 100, collateral worth 80, unsecured dividend 10%.",
+""
+],
+[
+"Perfected.",
+"R=\\min(80,100)=80"
+],
+[
+"Unperfected (charge not registered in 21 days).",
+"R=100\\times0.10=10"
+],
+[
+"Cost of a missed filing.",
+"80-10=70"
+]
+]
+}
+],
+"ex": [
+{
+"t": "A late Companies House filing",
+"tag": "Illustrative",
+"lines": [
+"Debenture signed 1 March; registration deadline is 21 days beginning the day after creation.",
+"The filing is missed; the borrower enters administration in September.",
+"Under **s.859H Companies Act 2006** the charge is void against the administrator and creditors.",
+"The debt becomes immediately payable but is **unsecured**.",
+"A court order for late registration (s.859F) is unlikely once insolvency is imminent."
+],
+"r": "Perfection is a calendar task; closing checklists exist to stop this happening.",
+"src": "Primer ch. I.4–I.5"
+}
+],
+"table": {
+"t": "Perfection methods by system",
+"h": [
+"System",
+"Main register",
+"Other methods",
+"Deadline"
+],
+"r": [
+[
+"England",
+"Companies House (s.859A)",
+"Notice for assignments; land at HM Land Registry",
+"21 days"
+],
+[
+"New York (UCC)",
+"UCC-1 in the debtor’s state of organisation",
+"Control (deposit accounts, securities), possession",
+"None, but priority by time"
+],
+[
+"Australia",
+"PPSR",
+"Control, possession",
+"20 business days for some PMSIs; else priority by time"
+],
+[
+"France",
+"Registre des sûretés mobilières",
+"Notification; possession for gage",
+"Varies by asset"
+],
+[
+"Germany",
+"None for movables",
+"Transfer of title (Sicherungsübereignung), notification for pledges of claims",
+"Pledge of claims needs notice"
+]
+]
+},
+"wrong": [
+"**Filing in the wrong place.** Under the UCC a registered organisation is located in its **state of organisation**, not where its offices are.",
+"**Assuming attachment is enough.** It binds the borrower but not the liquidator.",
+"**Forgetting asset registers.** Land, ships, aircraft and IP have their own registries."
+],
+"recall": [
+[
+"What three things attach a UCC security interest?",
+"Value, rights in the collateral, and an authenticated security agreement (or possession/control)."
+],
+[
+"What happens to an English charge not registered in 21 days?",
+"Void against a liquidator, administrator and creditors; the debt becomes payable but unsecured."
+]
+],
+"links": [
+"S2",
+"S3",
+"S4",
+"E8",
+"D10"
+]
+}

@@ -1,0 +1,124 @@
+{
+"why": "When a borrower pays interest abroad, its country may **withhold** tax. The loan agreement decides who bears it. The **gross-up clause** makes the borrower pay extra so the lender receives the full amount, but usually only if the lender is a **qualifying lender** (one that should not suffer withholding). The lender then gives **tax forms** or treaty claims to reduce the rate.",
+"mem": {
+"pic": "funnel",
+"cue": "**“Net ÷ (1 − rate).”**",
+"idea": "The gross-up formula."
+},
+"maths": [
+{
+"n": "Gross-up",
+"tex": "G=\\frac{N}{1-w}",
+"say": "To deliver net interest N after withholding at rate w, the borrower pays G.",
+"vars": [
+[
+"w",
+"withholding rate"
+]
+],
+"der": [
+[
+"Net 8.0 on 100, Indonesia 20%.",
+"G=8/0.8=10.0"
+],
+[
+"Cost increase.",
+"10.0/8.0-1=25\\%"
+],
+[
+"Treaty rate 10%.",
+"G=8/0.9=8.89"
+],
+[
+"Saving from treaty.",
+"10.0-8.89=1.11\\text{ a year per 100}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Indonesia via Singapore",
+"tag": "Illustrative",
+"lines": [
+"Domestic WHT on interest to non-residents: **20%**.",
+"Singapore lender with a certificate of domicile (DGT form): treaty rate **10%**.",
+"On USD 100m at 8%: gross-up cost falls from USD 2.0m to about USD 0.89m a year.",
+"Beneficial ownership and anti-abuse tests must be met; a conduit fails."
+],
+"r": "See DL3 for the full deal.",
+"src": "Primer ch. IIC.9, IIC.14"
+}
+],
+"table": {
+"t": "Withholding on interest to an offshore lender",
+"h": [
+"Country",
+"Domestic rate",
+"Common exemptions"
+],
+"r": [
+[
+"UK",
+"20%",
+"UK bank lender, quoted Eurobond, treaty"
+],
+[
+"US",
+"30%",
+"Portfolio interest (not bank loans in ordinary course), treaty, ECI"
+],
+[
+"Germany",
+"Generally none on ordinary loans",
+"Exceptions for profit-participating loans and real-estate secured loans"
+],
+[
+"France",
+"0% (except non-cooperative states)",
+""
+],
+[
+"India",
+"20% plus surcharge",
+"Treaty 10–15%"
+],
+[
+"Indonesia",
+"20%",
+"Treaty 10% (e.g. Singapore)"
+],
+[
+"Brazil",
+"15%; 25% to tax havens",
+"Some treaties"
+],
+[
+"China",
+"10%",
+"Treaty 7% (e.g. Hong Kong)"
+]
+]
+},
+"wrong": [
+"**Assuming the portfolio interest exemption covers bank loans.** It excludes interest to a bank on a loan in the ordinary course of its business.",
+"**Forgetting FATCA**: a separate 30% that the gross-up usually excludes."
+],
+"recall": [
+[
+"Gross-up on net 6 with 15% WHT?",
+"6 ÷ 0.85 = 7.06."
+],
+[
+"What is a qualifying lender?",
+"One that can be paid without withholding, as defined in the agreement."
+]
+],
+"links": [
+"X4",
+"X5",
+"F3",
+"DL3",
+"E10"
+]
+}

@@ -1,0 +1,119 @@
+{
+"why": "Every insolvency regime makes four design choices. **Entry**: who can start it and on what test? **Control**: do directors stay (debtor-in-possession) or does an officeholder take over? **Stay**: how wide is the freeze on enforcement, and does it bind secured creditors? **Cram down**: can a plan bind dissenting classes? Turn these four dials and you can describe any country’s system in one line.",
+"mem": {
+"pic": "gear",
+"cue": "**“Entry, control, stay, cram down.”**",
+"idea": "Four dials describe every regime."
+},
+"flow": {
+"h": "The four dials",
+"s": [
+[
+"Entry",
+"Insolvency test (cash flow, balance sheet) or none (Chapter 11)."
+],
+[
+"Control",
+"Debtor-in-possession (US, StaRUG, WHOA) or officeholder (administration, IBC)."
+],
+[
+"Stay",
+"Automatic (§362, administration) or by application; secured creditors in or out."
+],
+[
+"Cram down",
+"Cross-class (Part 26A, Chapter 11, StaRUG, WHOA, Singapore) or none (Hong Kong scheme)."
+]
+]
+},
+"table": {
+"t": "Dial settings in eight systems",
+"h": [
+"System",
+"Entry",
+"Control",
+"Stay on secured",
+"Cross-class cram down"
+],
+"r": [
+[
+"England (plan)",
+"Financial difficulty",
+"Debtor",
+"Only with moratorium",
+"Yes"
+],
+[
+"US Chapter 11",
+"No test",
+"Debtor",
+"Yes, automatic",
+"Yes"
+],
+[
+"Germany StaRUG",
+"Imminent illiquidity",
+"Debtor",
+"By order, up to 8 months",
+"Yes"
+],
+[
+"Netherlands WHOA",
+"Reasonably likely insolvency",
+"Debtor",
+"By order",
+"Yes"
+],
+[
+"France sauvegarde",
+"Difficulties, not insolvent",
+"Debtor plus administrator",
+"Yes",
+"Yes (classes)"
+],
+[
+"India IBC",
+"Default ≥ Rs 1 crore",
+"Resolution professional",
+"Yes",
+"CoC 66%"
+],
+[
+"Singapore",
+"Scheme or JM",
+"Debtor or JM",
+"Yes (s.64)",
+"Yes"
+],
+[
+"Hong Kong",
+"Scheme",
+"Debtor",
+"No statutory stay",
+"No"
+]
+]
+},
+"wrong": [
+"**Confusing debtor-in-possession with no supervision.** US DIPs have fiduciary duties and court oversight.",
+"**Thinking a stay always binds secured creditors.** In many systems (Brazil fiduciary transfer, Hong Kong) it does not."
+],
+"recall": [
+[
+"Which major system has no insolvency entry test?",
+"US Chapter 11."
+],
+[
+"Which system lacks a statutory stay for schemes?",
+"Hong Kong."
+]
+],
+"links": [
+"I3",
+"I4",
+"I6",
+"E9",
+"U9",
+"A14"
+]
+}

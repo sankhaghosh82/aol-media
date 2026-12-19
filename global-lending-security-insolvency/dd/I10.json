@@ -1,0 +1,77 @@
+{
+"why": "Insolvency law looks back. Payments and security given shortly before the collapse can be **unwound** so that one creditor does not jump the queue. For lenders the danger is taking **new security for old debt** late, or being repaid early by a borrower already in trouble.",
+"mem": {
+"pic": "clock",
+"cue": "**“Old debt, new security, late: at risk.”**",
+"idea": "Fresh value protects; old debt does not."
+},
+"table": {
+"t": "Look-back periods",
+"h": [
+"Attack",
+"England",
+"US",
+"Germany",
+"India"
+],
+"r": [
+[
+"Preference",
+"6 months, 2 years connected (s.239)",
+"90 days, 1 year insiders (§547)",
+"3 months congruent; up to 10 years for intentional prejudice",
+"2 years related, 1 year others (s.43)"
+],
+[
+"Undervalue",
+"2 years (s.238)",
+"2 years (§548); state law 4–6",
+"4 years gratuitous",
+"1 year (s.45)"
+],
+[
+"Floating charge for old debt",
+"12 months, 2 years connected (s.245)",
+"Not applicable",
+"Covered by preference rules",
+"Not applicable"
+]
+]
+},
+"maths": [
+{
+"n": "Days inside the window",
+"tex": "\\text{At risk}\\iff t_{\\text{insolvency}}-t_{\\text{security}}<W",
+"say": "Security is exposed if granted within window W before the onset of insolvency.",
+"der": [
+[
+"US: lien perfected 20 March, filing 1 June.",
+"73\\text{ days}<90"
+],
+[
+"Old debt, no new value.",
+"\\text{avoidable under §547}"
+]
+]
+}
+],
+"wrong": [
+"**Thinking desire to prefer is irrelevant in England.** Under s.239 it must be shown, but is presumed for connected parties.",
+"**Relying on new value without timing.** Security must be contemporaneous with the advance."
+],
+"recall": [
+[
+"US preference period?",
+"90 days; one year for insiders."
+],
+[
+"English s.245 period?",
+"12 months; 2 years if connected."
+]
+],
+"links": [
+"I9",
+"S1",
+"L7"
+]
+}

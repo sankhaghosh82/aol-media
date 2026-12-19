@@ -1,0 +1,92 @@
+{
+"why": "Outside bankruptcy, a New York secured lender enforces under **UCC Article 9**. It can take possession without court if it can do so without a **breach of the peace** (§9-609), dispose of collateral in a **commercially reasonable** way (§9-610), or keep it in satisfaction of the debt (strict foreclosure, §9-620). Control over deposit accounts and securities lets a lender sweep cash or sell shares quickly.",
+"mem": {
+"pic": "key",
+"cue": "**“File, control or possess; sell it reasonably.”**",
+"idea": "Perfection methods and the enforcement rule."
+},
+"flow": {
+"h": "Enforcing a UCC security interest",
+"s": [
+[
+"Default",
+"Under the security agreement."
+],
+[
+"Control assets first",
+"Instruct the bank under the DACA; exercise voting on pledged shares."
+],
+[
+"Repossess",
+"Self-help if no breach of the peace; else replevin."
+],
+[
+"Notify",
+"Reasonable notice of disposition to debtor and secondary obligors."
+],
+[
+"Dispose",
+"Public or private sale, commercially reasonable (UCC Article 9 sale, often of the equity of the holding company)."
+],
+[
+"Apply proceeds",
+"Costs, secured debt, then subordinate interests; surplus or deficiency (§9-615)."
+]
+]
+},
+"table": {
+"t": "Perfection by collateral type (UCC)",
+"h": [
+"Collateral",
+"Method",
+"Section"
+],
+"r": [
+[
+"Most assets (general intangibles, receivables, equipment)",
+"File UCC-1",
+"§9-310"
+],
+[
+"Deposit accounts",
+"Control only",
+"§9-104, §9-312(b)"
+],
+[
+"Investment property",
+"Control (priority) or filing",
+"§9-106"
+],
+[
+"Certificated securities",
+"Delivery",
+"§9-313"
+],
+[
+"Goods",
+"Filing or possession",
+"§9-313"
+]
+]
+},
+"wrong": [
+"**Filing for a deposit account.** It does not perfect; only control does.",
+"**A rushed UCC sale.** Not commercially reasonable means the deficiency claim can be lost or reduced."
+],
+"recall": [
+[
+"How is a deposit account perfected?",
+"By control."
+],
+[
+"What limits self-help repossession?",
+"No breach of the peace."
+]
+],
+"links": [
+"S1",
+"S3",
+"E5",
+"CS2"
+]
+}

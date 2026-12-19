@@ -1,0 +1,84 @@
+{
+"why": "India’s **IBC** (2016) moved control from the promoter to the creditors. On default of **Rs 1 crore**, a creditor applies to the **NCLT**; on admission a moratorium starts and a resolution professional runs the company. The **committee of creditors** (financial creditors) approves a resolution plan by **66%**. Recoveries have averaged **30.56%** of admitted claims, about **167%** of liquidation value.",
+"mem": {
+"pic": "compass",
+"cue": "**“1 crore, 66%, 330 days, no promoters.”**",
+"idea": "Four IBC numbers."
+},
+"flow": {
+"h": "The CIRP",
+"s": [
+[
+"Application",
+"Financial creditor (s.7), operational (s.9) or debtor (s.10)."
+],
+[
+"Admission",
+"NCLT admits; moratorium (s.14); IRP appointed."
+],
+[
+"Committee of creditors",
+"Financial creditors vote by debt share."
+],
+[
+"Resolution plan",
+"Bids; s.29A bars defaulting promoters."
+],
+[
+"Approval",
+"66% of CoC, then NCLT."
+],
+[
+"Or liquidation",
+"s.53 waterfall."
+]
+]
+},
+"maths": [
+{
+"n": "Dissenting creditor floor",
+"tex": "R_{\\text{dissent}}\\ge LV_i",
+"say": "Dissenting financial creditors must receive at least their liquidation value (s.30(2)).",
+"der": [
+[
+"Claim 100, liquidation value 18, plan offers 30.",
+"30\\ge18\\;\\checkmark"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Essar Steel",
+"tag": "From the primer",
+"lines": [
+"ArcelorMittal plan approved by the CoC.",
+"NCLAT ordered equal treatment of secured and operational creditors.",
+"Supreme Court (Nov 2019) reversed: the **commercial wisdom** of the CoC prevails.",
+"Financial creditors recovered about 90% in a landmark resolution."
+],
+"r": "The CoC decides; courts defer.",
+"src": "Primer ch. IIC.13"
+}
+],
+"wrong": [
+"**Treating the 330 days as firm.** Average resolution times are well above it.",
+"**Assuming offshore lenders are excluded.** ECB lenders are financial creditors."
+],
+"recall": [
+[
+"CoC approval threshold?",
+"66%."
+],
+[
+"What does s.29A do?",
+"Bars defaulting promoters and connected persons from bidding."
+]
+],
+"links": [
+"A12",
+"CS9",
+"I9",
+"I11"
+]
+}

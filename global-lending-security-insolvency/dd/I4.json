@@ -1,0 +1,106 @@
+{
+"why": "Without a **moratorium** each creditor races to seize assets, destroying going-concern value for all. The stay freezes that race. The questions for a lender are what it covers (secured enforcement? set-off? netting?), how long it lasts, and what protection the lender gets while frozen (adequate protection in the US).",
+"mem": {
+"pic": "shield",
+"cue": "**“Freeze the race to the assets.”**",
+"idea": "The stay protects the common pool."
+},
+"flow": {
+"h": "What a lender checks",
+"s": [
+[
+"Trigger",
+"Automatic on filing, or court order?"
+],
+[
+"Scope",
+"Secured enforcement, set-off, ipso facto clauses?"
+],
+[
+"Carve-outs",
+"Financial collateral, netting, market contracts."
+],
+[
+"Duration",
+"Fixed period or until plan."
+],
+[
+"Protection",
+"Adequate protection, relief from stay, interest."
+]
+]
+},
+"table": {
+"t": "Stays compared",
+"h": [
+"System",
+"Trigger",
+"Length",
+"Secured creditors"
+],
+"r": [
+[
+"US §362",
+"Automatic on filing",
+"Until plan or relief",
+"Bound; adequate protection (§361)"
+],
+[
+"England administration",
+"Automatic (Sch B1 para 43)",
+"Usually 1 year, extendable",
+"Bound; need consent or leave"
+],
+[
+"England Part A1",
+"Filing",
+"20 business days, extendable",
+"Bound, with exceptions for financial collateral"
+],
+[
+"Singapore s.64",
+"Automatic 30 days on application",
+"Court can extend",
+"Bound"
+],
+[
+"Germany StaRUG",
+"Stabilisation order",
+"Up to 8 months",
+"Can be bound"
+],
+[
+"France sauvegarde",
+"Opening judgment",
+"Observation 6 months, renewable",
+"Bound"
+],
+[
+"Brazil RJ",
+"Order",
+"180 days, extendable once",
+"Fiduciary transfer outside, except essential assets"
+]
+]
+},
+"wrong": [
+"**Assuming netting survives everywhere.** It does only where netting legislation carves it out.",
+"**Ignoring ipso facto bans.** The US (§365(e)) and England (CIGA 2020, s.233B) stop suppliers terminating on insolvency."
+],
+"recall": [
+[
+"What protection does a US secured creditor get during the stay?",
+"Adequate protection under §361."
+],
+[
+"How long is Brazil’s stay?",
+"180 days, extendable once."
+]
+],
+"links": [
+"I2",
+"I5",
+"S7",
+"E6"
+]
+}

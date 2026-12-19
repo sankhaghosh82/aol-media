@@ -1,0 +1,312 @@
+{
+"why": "A **collateralised fund obligation (CFO)** puts **LP stakes in many private funds** into a bankruptcy-remote issuer and funds them with **rated notes and equity**. It borrows its tranching from a **CLO** and its collateral logic from a **NAV facility**. Three things make it different: the collateral is **lumpy and illiquid**, cash arrives only when GPs choose to distribute, and the pool can **call for cash** through unfunded commitments. So a CFO is tested by **loan-to-value by tranche**, protected by **cash sweeps** and a **liquidity facility** of about **10–15%** of issuance, and held through an **Asset Holdco** whose shares are pledged, because GPs rarely consent to a pledge of the LP interests. US life insurers buy Class A because a rated note carries a capital charge of about **0.82%** (A2) against up to **30%** for fund equity. That arbitrage is why issuance reached about **USD 30bn** in 2026, and why the NAIC is now testing it.",
+"mem": {
+"pic": "layers",
+"cue": "**“A CLO with lumpy collateral: pledge the holdco, test the LTV, fund the calls.”**",
+"idea": "Tranches like a CLO, collateral like a NAV facility, liquidity for capital calls."
+},
+"flow": {
+"h": "How a CFO is built and run",
+"s": [
+[
+"Sponsor selects the pool",
+"About 25–40 LP interests, diversified by manager, strategy and vintage."
+],
+[
+"GP consents",
+"Each GP must approve the transfer to the Asset Holdco; refusals stay outside."
+],
+[
+"Double SPV",
+"Issuer owns the Asset Holdco; it pledges the holdco shares, the accounts (under control agreements) and its liquidity facility rights to the collateral trustee."
+],
+[
+"Rate and sell",
+"Agencies (KBRA leads) rate Class A, B and C; insurers take Class A; the sponsor usually keeps the equity."
+],
+[
+"Run the waterfall",
+"Distributions pay fees, liquidity interest, then note interest; LTV tests decide whether the rest goes to equity or is swept."
+],
+[
+"Fund the calls",
+"Capital calls are met from cash, the liquidity facility or reserves; a missed call risks default penalties under the underlying LPA."
+],
+[
+"Redeem",
+"Expected repayment in 5–7 years from realisations; legal final maturity 15 years or more."
+]
+]
+},
+"maths": [
+{
+"n": "Tranche LTV and the Class A loss point",
+"tex": "LTV_A=\\frac{A}{NAV},\\qquad \\delta^{*}=1-\\frac{A}{NAV_0}",
+"say": "Class A LTV is the Class A balance over NAV. Class A loses principal only after a markdown larger than δ*, once the junior notes and equity are gone.",
+"vars": [
+[
+"A",
+"Class A notes outstanding"
+],
+[
+"NAV",
+"portfolio net asset value"
+],
+[
+"\\delta^{*}",
+"markdown at which Class A starts to lose"
+]
+],
+"der": [
+[
+"Class A 400 on NAV 1,000.",
+"LTV_A=40\\%"
+],
+[
+"Loss point.",
+"\\delta^{*}=1-400/1000=60\\%"
+],
+[
+"Trigger at 50% LTV trips at.",
+"1-\\tfrac{400}{0.5\\times1000}=20\\%\\text{ markdown}"
+]
+]
+},
+{
+"n": "Cure amount after a shock",
+"tex": "\\text{Cure}=A-\\tau\\,NAV_0(1-\\delta)",
+"say": "Cash that must be swept to Class A to bring its LTV back to the trigger τ.",
+"vars": [
+[
+"\\tau",
+"Class A LTV trigger"
+],
+[
+"\\delta",
+"NAV markdown"
+]
+],
+"der": [
+[
+"NAV −25% gives 750.",
+"LTV_A=400/750=53.3\\%"
+],
+[
+"Required Class A.",
+"0.5\\times750=375"
+],
+[
+"Cure.",
+"400-375=25"
+]
+]
+},
+{
+"n": "Does the sweep actually deleverage?",
+"tex": "LTV_{1}=\\frac{A-sD}{NAV-D}<\\frac{A}{NAV}\\iff s>\\frac{A}{NAV}",
+"say": "Each distribution D both pays down debt (share s swept) and shrinks NAV. LTV falls only if the swept share exceeds the current LTV. Illustrative analysis.",
+"vars": [
+[
+"D",
+"distributions in the year"
+],
+[
+"s",
+"share of D applied to Class A"
+]
+],
+"der": [
+[
+"Distributions 6% of 750.",
+"D=45"
+],
+[
+"Interest on all notes 42.0; sweep 3.",
+"s=3/45=6.7\\%<53.3\\%"
+],
+[
+"Year-end LTV.",
+"\\frac{397}{705}=56.3\\%\\text{ (worse)}"
+],
+[
+"B and C on PIK: sweep 18.2.",
+"\\frac{381.8}{705}=54.2\\%\\text{ (still worse)}"
+]
+]
+},
+{
+"n": "Insurer capital arbitrage",
+"tex": "\\frac{K_{\\text{equity}}}{K_{\\text{note}}}=\\frac{30\\%}{0.82\\%}\\approx 37",
+"say": "The same 100 of exposure needs about 30 of capital held as fund equity, or about 0.82 as an A2 rated note (Moody’s estimates).",
+"der": [
+[
+"Exposure 100 as fund equity.",
+"K=30"
+],
+[
+"As an A2 rated note.",
+"K=0.82"
+],
+[
+"Ratio.",
+"\\approx37\\times"
+]
+]
+}
+],
+"ex": [
+{
+"t": "The 1,000 CFO under a 25% shock",
+"tag": "From the primer",
+"lines": [
+"Pool: 40 fund stakes, NAV **1,000**; SOFR 4.20%.",
+"Class A **400** at 6.70% = 26.8; Class B **100** at 9.20% = 9.2; Class C **50** at 12% = 6.0; total interest **42.0**; equity **450**.",
+"Base case: distributions 12% = **120**, interest cover **2.9×**; liquidity facility 12% × 550 = **66**.",
+"Shock: NAV −25% to **750**; Class A LTV **53.3%** against a 50% trigger; cure needs **25**.",
+"Distributions slow to 6% = **45**; after 42.0 of interest only **3** is swept, and equity gets nothing."
+],
+"r": "The structure survives (Class A is safe until NAV falls 60%), but the sweep cannot cure the test on its own.",
+"src": "Primer ch. IIIE.17, section 17.5"
+},
+{
+"t": "Northgate: a sponsor’s CFO against a secondary sale",
+"tag": "From the primer",
+"lines": [
+"LP commitments **600** across 25 funds; NAV **500**; unfunded **60**; three GPs refuse consent.",
+"Class A **200** (40% LTV) at S+2.50%; Class B **50** (50%) at S+5.00%; equity **250**; liquidity facility **30**.",
+"Coupon about **18.0** a year (13.4 + 4.6); unfunded commitments capped at 15% of NAV.",
+"Alternative: a secondary sale at a 12% discount raises **440** and gives up the upside. The CFO raises **250** of cash and keeps the equity.",
+"After 4 years: NAV **600**, debt **150**, equity **450**. A 25% fall instead gives 200 ÷ 375 = **53.3%**, a breach; the trigger steps down 2.5 points a year after year 3."
+],
+"r": "The CFO is cheaper than a discounted sale if NAV holds; the risk is a slow-distribution, fast-call year.",
+"src": "Primer ch. IIIE.17, case study"
+}
+],
+"table": {
+"t": "Where a CFO is built and who buys it",
+"h": [
+"System",
+"Vehicle and perfection",
+"Investor and regulatory point"
+],
+"r": [
+[
+"United States",
+"Delaware issuer; UCC Article 9 filing; Article 8 opt-in for holdco interests; account control agreements",
+"3(c)(7) exemption; ERISA; blockers for ECI and UBTI; NAIC bond definition and rating oversight"
+],
+[
+"Cayman Islands",
+"Exempted company issuer; share charge over the holdco; GP consent for LP interests",
+"No treaty access; register of mortgages and charges"
+],
+[
+"England",
+"English-law notes and security trust",
+"UK Securitisation Regulations if tranched; PRA matching adjustment for insurers from 2027"
+],
+[
+"Ireland",
+"Section 110 company",
+"Treaty access; EU securitisation rules; Solvency II capital"
+],
+[
+"Luxembourg",
+"2004 Securitisation Law vehicle; SCSp interest pledge needs GP consent",
+"Treaty access; financial collateral law"
+],
+[
+"France",
+"FCT; pledge over a securities account (nantissement de compte-titres)",
+"EU securitisation rules"
+],
+[
+"Germany",
+"Usually a foreign issuer",
+"Investment Ordinance (Anlageverordnung) limits for insurers and pension funds"
+],
+[
+"Netherlands",
+"Notarial deed for share pledges",
+"Solvency II; EU securitisation rules"
+],
+[
+"Hong Kong and Singapore",
+"Limited partnership fund (LPF) or VCC; Astrea is Singapore’s retail PE bond precedent",
+"Professional investors; MAS and SFC rules"
+],
+[
+"Japan and Korea",
+"Domestic buyers of offshore notes",
+"Japan ESR; Korea K-ICS and FX hedging costs"
+],
+[
+"Australia",
+"PPSA registration over holdco shares",
+"APRA capital for insurers"
+],
+[
+"China, India, Indonesia, Malaysia, Thailand",
+"Rare; offshore issuers",
+"Capital controls on outbound fund stakes"
+],
+[
+"Brazil",
+"FIDC or FIP structures under CVM Resolution 175",
+"Local pension and insurer limits"
+],
+[
+"UAE and Saudi Arabia",
+"Sharia-compliant variants (sukuk-style)",
+"Shariah board approval"
+],
+[
+"Turkey",
+"Limited market",
+"Capital market board approvals"
+]
+]
+},
+"desk": [
+"Ask for **look-through comfort** from the GPs: the CFO must not be treated as a defaulting LP because one of its own investors failed to fund.",
+"Size the **liquidity facility to the worst year**, when calls run fast and distributions slow, not the average year.",
+"Check the **bond-definition analysis**: how cash reaches the issuer, how much repayment depends on realisations or refinancing, and how subordination, overcollateralisation and liquidity cover slow distributions. Proposed SSAP 26 paragraph 9.c (non-self-liquidating presumption) and 9.d (embedded ALM in managed CFOs) apply to holdings at 31 December 2027, with no grandfathering; comments are due 12 February 2027.",
+"Test **bankruptcy remoteness**: independent director, separateness covenants, non-petition clauses, and sponsor support that does not invite substantive consolidation.",
+"In an underlying fund’s insolvency the CFO is just an **LP**: it ranks behind the fund’s creditors, including any NAV lender to that fund."
+],
+"wrong": [
+"**Thinking the sweep cures a breach.** Distributions shrink NAV too; unless the swept share of each distribution exceeds the LTV, LTV rises.",
+"**Assuming the LP interests are pledged.** The pledge is over the Asset Holdco shares and accounts; the LP interests stay behind GP consent.",
+"**Treating a CFO as a bond in every regime.** For UK and EU investors a tranched CFO is usually a securitisation, and the NAIC’s presumption may move US holdings to Schedule BA.",
+"**Forgetting the capital calls.** A missed call brings default interest, lost distributions, forced sale or forfeiture under the underlying LPA."
+],
+"recall": [
+[
+"What is pledged in a double-SPV CFO?",
+"The Asset Holdco shares, the accounts and the liquidity facility rights, not the LP interests."
+],
+[
+"Typical liquidity facility size?",
+"About 10–15% of issuance, for 3–5 years."
+],
+[
+"A2 note capital charge against fund equity?",
+"About 0.82% against up to 30%."
+],
+[
+"When does the sweep lower LTV?",
+"Only if the swept share of distributions exceeds the current LTV."
+],
+[
+"When do the proposed NAIC rules bite?",
+"Holdings at 31 December 2027, with no grandfathering."
+]
+],
+"links": [
+"FF8",
+"FF9",
+"FF10",
+"DL5",
+"H10"
+]
+}

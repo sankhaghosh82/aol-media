@@ -1,0 +1,83 @@
+{
+"why": "The rule in **Gibbs (1890)** says that, in English law, a debt governed by English law can only be discharged by a proceeding under English law, or with the creditor’s consent. A foreign insolvency does not wipe out an English-law loan, even if recognised under the Model Law. That is why borrowers with English-law debt use English schemes or plans, and why some lenders choose English law.",
+"mem": {
+"pic": "globe",
+"cue": "**“English debt, English discharge.”**",
+"idea": "Only the governing law releases the debt."
+},
+"flow": {
+"h": "How Gibbs works",
+"s": [
+[
+"English-law loan",
+"Governing law clause: English."
+],
+[
+"Foreign proceeding",
+"Borrower restructures in its home country."
+],
+[
+"Recognition",
+"Model Law may give a stay but not a discharge (Bakhshiyeva v Sberbank, 2018)."
+],
+[
+"Creditor sues in England",
+"Debt still enforceable against English assets."
+],
+[
+"Solution",
+"Parallel English scheme or plan, or creditor consent."
+]
+]
+},
+"table": {
+"t": "Where Gibbs bites",
+"h": [
+"Jurisdiction",
+"Gibbs?",
+"Comment"
+],
+"r": [
+[
+"England",
+"Yes",
+"Upheld by the Court of Appeal in 2018"
+],
+[
+"Hong Kong",
+"Yes",
+"Parallel schemes for PRC groups"
+],
+[
+"Singapore",
+"Model Law plus wider recognition",
+"Courts more open to foreign discharge"
+],
+[
+"US",
+"No equivalent",
+"Chapter 15 can enforce foreign plans"
+]
+]
+},
+"wrong": [
+"**Thinking Model Law recognition discharges English debt.** It gives relief, not a discharge.",
+"**Forgetting the reverse**: an English plan does not automatically bind New York-law debt; Chapter 15 recognition is often sought."
+],
+"recall": [
+[
+"What did Bakhshiyeva v Sberbank (2018) confirm?",
+"The Gibbs rule survives Model Law recognition."
+],
+[
+"How do PRC developers deal with English or HK-law debt?",
+"Parallel schemes in Hong Kong and sometimes elsewhere."
+]
+],
+"links": [
+"X1",
+"E4",
+"CS7",
+"A2"
+]
+}

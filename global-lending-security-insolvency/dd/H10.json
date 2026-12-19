@@ -1,0 +1,109 @@
+{
+"why": "**Liability management exercises (LMEs)** move value between creditors using the document’s own flexibility. A **drop-down** (J.Crew) moves assets to an unrestricted subsidiary that raises new debt against them. An **uptier** (Serta) lets a majority amend the agreement, create a super-priority tranche and exchange into it, priming the minority. A **double-dip** gives new lenders two claims against the same group. LMEs were about **65%** of the trailing default count in November 2026.",
+"mem": {
+"pic": "seesaw",
+"cue": "**“Drop the assets, uptier the friends, dip twice.”**",
+"idea": "Three LME patterns."
+},
+"flow": {
+"h": "An uptier in five steps",
+"s": [
+[
+"Majority forms",
+"Lenders above 50% organise with the sponsor."
+],
+[
+"Amend",
+"Majority vote permits priming debt and subordinates existing loans."
+],
+[
+"New money",
+"Majority lenders fund a super-priority tranche."
+],
+[
+"Exchange",
+"Majority exchange their old loans into the new tranche below par."
+],
+[
+"Minority primed",
+"Excluded lenders now rank behind; recovery falls."
+]
+]
+},
+"maths": [
+{
+"n": "Minority recovery after an uptier",
+"tex": "R_{\\text{min}}=\\frac{\\max(0,\\,EV-S_{\\text{new}}-S_{\\text{exch}})}{D_{\\text{min}}}",
+"say": "Value left after the new money and exchanged tranche, divided by the minority’s debt.",
+"der": [
+[
+"EV 900; new money 200; majority 600 of 1,000 exchanged at 83.",
+"S_{\\text{exch}}=498"
+],
+[
+"Value left.",
+"900-200-498=202"
+],
+[
+"Minority debt 400.",
+"R=50.5\\%"
+],
+[
+"Without the uptier (pro rata).",
+"900/1000=90\\%"
+]
+]
+}
+],
+"table": {
+"t": "The blockers",
+"h": [
+"Blocker",
+"Stops",
+"Named after"
+],
+"r": [
+[
+"J.Crew",
+"Transfer of material IP to unrestricted subsidiaries",
+"J.Crew 2016"
+],
+[
+"Serta",
+"Subordination without each affected lender",
+"Serta 2020"
+],
+[
+"Chewy",
+"Guarantor release when subsidiary becomes non-wholly owned",
+"PetSmart/Chewy"
+],
+[
+"Pro rata sharing as sacred right",
+"Non-pro-rata exchanges",
+"Serta (Fifth Circuit, 2024)"
+]
+]
+},
+"wrong": [
+"**Assuming courts will stop it.** Results depend on wording: Serta lost in the Fifth Circuit (2024) on the open market purchase exception.",
+"**Ignoring cooperation agreements**, which lenders now sign to block LMEs."
+],
+"recall": [
+[
+"What is a double-dip?",
+"A structure giving new lenders two claims (e.g. a guarantee and an intercompany loan) against the same value."
+],
+[
+"Which court reversed Serta in 2024?",
+"The Fifth Circuit."
+]
+],
+"links": [
+"CS2",
+"CS3",
+"DL4",
+"F6",
+"H1"
+]
+}

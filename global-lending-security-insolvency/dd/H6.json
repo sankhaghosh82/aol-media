@@ -1,0 +1,54 @@
+{
+"why": "High yield bonds protect investors in four main ways beyond the debt and payments covenants. **Change of control** gives a put at **101**. **Asset sales** require fair value, mostly cash, and reinvestment or an offer to buy back bonds at **par**. **Optional redemption** sets when and at what price the issuer can refinance: a **make-whole** before the first call date, a declining call schedule after it, and an **equity claw** of 35–40% at par plus the coupon. **Amendments** need a majority, but **sacred rights** need each affected holder.",
+"mem": {
+"pic": "flag",
+"cue": "**“101 on change, par on asset sale, make-whole before the call.”**",
+"idea": "Three key prices in an indenture."
+},
+"maths": [
+{
+"n": "Call schedule",
+"tex": "P_t=100+\\tfrac{c}{2}\\cdot\\text{step}_t",
+"say": "A typical 8-year non-call-3 with coupon c: par + half coupon after year 3, then a quarter, then par.",
+"der": [
+[
+"Coupon 8%.",
+"\\text{Year 3: }104"
+],
+[
+"Year 4.",
+"102"
+],
+[
+"Year 5 onward.",
+"100"
+]
+]
+},
+{
+"n": "Make-whole",
+"tex": "MW=\\max\\Bigl(100,\\;\\sum_t\\frac{CF_t}{(1+y_T+0.5\\%)^t}\\Bigr)",
+"say": "Present value of the first call price and coupons to that date, discounted at Treasuries plus 50 bp."
+}
+],
+"wrong": [
+"**Thinking change of control always triggers.** Many indentures need a ratings decline too (double trigger) or use portability.",
+"**Forgetting the equity claw** limits: usually 35–40% of the issue and within 3 years."
+],
+"recall": [
+[
+"Change of control price?",
+"101."
+],
+[
+"Typical equity claw?",
+"Up to 35–40% at par plus the coupon within 3 years."
+]
+],
+"links": [
+"H4",
+"H5",
+"H7",
+"H10"
+]
+}

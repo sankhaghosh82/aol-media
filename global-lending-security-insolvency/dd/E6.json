@@ -1,0 +1,89 @@
+{
+"why": "**Chapter 11** keeps management in place as debtor-in-possession, freezes creditors with the automatic stay, lets the debtor borrow with super-priority (DIP financing), and confirms a plan that can bind dissenting classes if it is **fair and equitable**. The **absolute priority rule** says no junior class keeps value unless senior dissenting classes are paid in full.",
+"mem": {
+"pic": "stairs",
+"cue": "**“Two-thirds and half; fair and equitable; seniors first.”**",
+"idea": "Class acceptance and cram down under §1126 and §1129(b)."
+},
+"flow": {
+"h": "From petition to confirmation",
+"s": [
+[
+"Petition",
+"Voluntary, no insolvency test; automatic stay (§362)."
+],
+[
+"First day",
+"Cash collateral, DIP financing (§364), critical vendors."
+],
+[
+"Exclusivity",
+"120 days to file a plan, up to 18 months."
+],
+[
+"Disclosure and voting",
+"Class accepts with **two-thirds by amount and more than half by number** of those voting."
+],
+[
+"Confirmation",
+"Best interests (§1129(a)(7)); one impaired accepting class; cram down (§1129(b))."
+],
+[
+"Emergence",
+"Plan effective; debts discharged."
+]
+]
+},
+"maths": [
+{
+"n": "Class acceptance",
+"tex": "\\frac{\\sum_{\\text{yes}}c_i}{\\sum_{\\text{voting}}c_i}\\ge\\tfrac23\\;\\wedge\\;\\frac{n_{\\text{yes}}}{n_{\\text{voting}}}>\\tfrac12",
+"say": "Both tests must be met by those who vote.",
+"der": [
+[
+"Voting claims 900 across 40 holders; 620 and 25 holders vote yes.",
+"620/900=68.9\\%\\ge66.7\\%"
+],
+[
+"Numbers.",
+"25/40=62.5\\%>50\\%\\;\\Rightarrow\\text{accepts}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Apex Global cram down",
+"tag": "Illustrative",
+"lines": [
+"Enterprise value 900; revolver 100, term loan 650, notes 400, swaps 60.",
+"New debt 525 (revolver 100, new money 75, reinstated term loan 350); new equity worth 375.",
+"Term lenders: 350 + 75% × 375 = **631 of 650 (about 97%)**. Noteholders: 20% of equity plus warrants, about **19–21%**.",
+"Giving term lenders 85% would pay them about 669 on 650: more than in full while the notes dissent, which breaks absolute priority."
+],
+"r": "See deal file DL1 for the full side-by-side with an English plan.",
+"src": "Primer ch. IIA.9"
+}
+],
+"wrong": [
+"**Thinking the stay is permanent.** Creditors can seek relief for cause or lack of adequate protection (§362(d)).",
+"**Forgetting the best-interests test** protects each dissenting holder, not just the class."
+],
+"recall": [
+[
+"Chapter 11 class acceptance?",
+"Two-thirds by amount and more than half by number of those voting."
+],
+[
+"DIP super-priority section?",
+"§364."
+]
+],
+"links": [
+"E5",
+"E7",
+"CS4",
+"DL1",
+"I6"
+]
+}
