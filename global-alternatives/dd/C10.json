@@ -1,0 +1,202 @@
+{
+ "why": "Venture debt is a senior secured loan to a company that loses money. It is repaid not from profits but from the next equity round or a sale. When Silicon Valley Bank failed in March 2023, the largest lender to start-ups disappeared over a weekend. Three and a half years later the market is larger than ever: US venture-backed companies raised **$81.7bn** of debt in the first nine months of 2026. The company borrows to avoid dilution, and the lender is paid with interest, fees and a **warrant**. This page prices an illustrative $20m term loan across six outcomes, shows that two of them supply almost 90% of the warrant value, and works out what the warrant is worth in coupon.",
+ "flow": {
+  "h": "A bridge between two equity rounds",
+  "s": [
+   [
+    "Last round",
+    "Company valued at $200m needs $20m: selling shares gives away **10%**."
+   ],
+   [
+    "Borrow",
+    "$20m loan with warrants over 5% coverage: dilution far smaller."
+   ],
+   [
+    "Terms",
+    "48 months, 11.5% fixed, 12 months interest-only, 1.0% upfront, **4.0%** end-of-term fee."
+   ],
+   [
+    "Repay early",
+    "A big round or a sale accelerates fees: Hercules' core yield 12.5%, effective 13.3% (2025)."
+   ],
+   [
+    "Fail",
+    "Recovery from a sale of IP or the business: 20–40% in the example."
+   ],
+   [
+    "Win",
+    "Warrant pays at a sale above the round price or an IPO."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Warrant payoff",
+   "tex": "W=\\frac{cL}{P}\\max(0,\\ S-P)=cL\\,\\max\\!\\left(0,\\ \\frac{S}{P}-1\\right)",
+   "say": "Warrant coverage c on a loan L buys shares worth cL at the round price P. The lender gains only if the exit price S is above P.",
+   "vars": [
+    [
+     "c",
+     "coverage, 5%"
+    ],
+    [
+     "L",
+     "loan, $20.0m"
+    ],
+    [
+     "S/P",
+     "exit multiple of the round price"
+    ]
+   ],
+   "der": [
+    [
+     "Sale at 4× the round price.",
+     "1.0\\times3=\\$3.0\\text{m}"
+    ],
+    [
+     "IPO at 20×.",
+     "\\$19.0\\text{m}"
+    ],
+    [
+     "At or below the round price.",
+     "0"
+    ]
+   ]
+  },
+  {
+   "n": "Portfolio yield with and without warrants",
+   "tex": "\\bar y=\\mathrm{IRR}\\!\\left(\\sum_s p_s\\,CF_s\\right)",
+   "say": "Weight each scenario's cash flows by its probability and find the yield on a pool of identical loans.",
+   "vars": [
+    [
+     "p_s",
+     "scenario probability (13% fail)"
+    ],
+    [
+     "CF_s",
+     "loan and warrant cash flows"
+    ]
+   ],
+   "der": [
+    [
+     "Without warrants.",
+     "10.84\\%"
+    ],
+    [
+     "With warrants.",
+     "12.85\\%\\ (+201\\text{ bps})"
+    ],
+    [
+     "Expected principal loss.",
+     "\\$1.39\\text{m}\\ (6.95\\%)"
+    ],
+    [
+     "Expected warrant value.",
+     "\\$0.93\\text{m}\\ (4.65\\%)"
+    ]
+   ]
+  },
+  {
+   "n": "Coupon equivalent of the warrant",
+   "tex": "c^{*}:\\ \\mathrm{IRR}_{no\\,warrant}(c^{*})=12.85\\%",
+   "say": "Find the coupon that gives the same pool yield without warrants: that is what the warrant is worth to the lender.",
+   "vars": [
+    [
+     "c^*",
+     "equivalent coupon"
+    ]
+   ],
+   "der": [
+    [
+     "From 11.5%.",
+     "c^{*}=13.35\\%\\ (+185\\text{ bps})"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative $20m venture term loan",
+   "tag": "Illustrative",
+   "lines": [
+    "Amortisation after 12 months: $20.0m ÷ 36 = **$0.556m** a month; net outlay $19.8m after the 1.0% fee.",
+    "Refinanced at month 18: **16.9%** without the warrant, because fees arrive early.",
+    "Sale at month 30 at 4× the round: 14.9% on the loan, **21.0%** with the warrant.",
+    "Failure at month 24 with 40% recovery of $13.9m: −12.4%; failure at month 12 with 20%: −62.8%."
+   ],
+   "r": "Of the $0.93m expected warrant value, $0.38m comes from the IPO case (2%) and $0.45m from sales at 4× (15%): two outcomes, 17% probability, almost 90% of the value."
+  }
+ ],
+ "table": {
+  "t": "What the venture lender earns",
+  "h": [
+   "Source",
+   "Example",
+   "Hercules 2025"
+  ],
+  "r": [
+   [
+    "Coupon",
+    "11.5% fixed",
+    "Core yield 12.5%"
+   ],
+   [
+    "Fees",
+    "1.0% upfront, 4.0% end-of-term",
+    "Effective yield 13.3% with accelerated fees"
+   ],
+   [
+    "Warrants",
+    "5% coverage",
+    "Gains offset losses"
+   ],
+   [
+    "Losses",
+    "Expected 6.95% of principal",
+    "Net realised 1.9 bps a year since 2004"
+   ]
+  ],
+  "cap": "After Primer ch. 114, Exhibits 114.3–114.4 (Hercules Capital Form 10-K for 2025)."
+ },
+ "desk": [
+  "Hercules: cumulative net realised loss **$101.5m** from Oct 2004 to Sep 2026, about 41 bps of roughly $24.9bn of commitments, 1.9 bps a year after warrant and equity gains.",
+  "Hercules reported **$811.2m** of early repayments in 2025.",
+  "First Citizens holds a 6.52% loss allowance on its $2.8bn of loans to 'investor-dependent' companies (end-2025).",
+  "By 2022 SVB had $6.7bn of venture loans; LPs committed only $3.8bn to venture funds in 1985 against $104bn in 2000."
+ ],
+ "wrong": [
+  "**Thinking venture debt is repaid from profits.** It is repaid from the next round or a sale; the equity market is the collateral.",
+  "**Valuing warrants as a steady sweetener.** Two rare outcomes supply almost all their value.",
+  "**Ignoring early repayment.** End-of-term and prepayment fees arrive at once and lift the yield."
+ ],
+ "links": [
+  "PE7",
+  "C9",
+  "C2",
+  "F3",
+  "H4"
+ ],
+ "recall": [
+  [
+   "Pool yield with and without warrants?",
+   "12.85% against 10.84%: +201 bps."
+  ],
+  [
+   "What coupon would replace the warrant?",
+   "13.35%, about 185 bps above 11.5%."
+  ],
+  [
+   "Warrant payoff at 4× and at 20×?",
+   "$3.0m and $19.0m on 5% coverage of $20m."
+  ],
+  [
+   "Hercules' long-run net loss rate?",
+   "1.9 bps a year (about 41 bps cumulative)."
+  ]
+ ],
+ "mem": {
+  "cue": "A toll bridge to the next round",
+  "idea": "Venture lenders bridge a loss-making company to its next equity round and charge a toll plus a ticket to the upside.",
+  "pic": "bridge"
+ }
+}

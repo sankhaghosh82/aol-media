@@ -1,0 +1,224 @@
+{
+ "why": "How big is the alternatives industry? The answer depends on what is counted. On Preqin's measure, private capital plus hedge funds came to **$20.4tn** at the end of 2024, up from $4.3tn in 2010: **11.7%** a year. Growth has slowed, to 4.7% a year in 2021–2024 against 12.4% in 2010–2019. This page reconciles five sources onto one basis, shows why a regional fundraising total can be $616bn or $845bn, and gives a rule: quote the figure with its definition and date.",
+ "flow": {
+  "h": "From five numbers to one reconciled figure",
+  "s": [
+   [
+    "Fix the basis",
+    "End-2024, global, nominal USD; NAV + dry powder; hedge funds net."
+   ],
+   [
+    "Preqin",
+    "Private capital $15,451.9bn + hedge funds $4,905.5bn = $20,357.4bn."
+   ],
+   [
+    "Cross-check",
+    "McKinsey implies $14.55–15.71tn; FSB private credit $1.5–2.0tn."
+   ],
+   [
+    "Replace hedge funds",
+    "HFR $4,510bn: −$395.5bn."
+   ],
+   [
+    "Bridge from Form PF",
+    "$16,363bn NAV → $10,260bn private-capital-type."
+   ],
+   [
+    "Rule",
+    "Never average sources; state the definition."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Compound growth",
+   "tex": "g=\\Big(\\frac{A_T}{A_0}\\Big)^{1/T}-1",
+   "say": "Annual growth over a period is the T-th root of the ratio of end to start, minus one.",
+   "vars": [
+    [
+     "A_0",
+     "$4.3tn (2010)"
+    ],
+    [
+     "A_T",
+     "$20.4tn (2024)"
+    ],
+    [
+     "T",
+     "14 years"
+    ]
+   ],
+   "der": [
+    [
+     "Ratio.",
+     "20.4/4.3=4.74"
+    ],
+    [
+     "Growth.",
+     "4.74^{1/14}-1=11.7\\%"
+    ],
+    [
+     "2010–2019 vs 2021–2024.",
+     "12.4\\%\\ \\text{vs}\\ 4.7\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Reconciliation bridge",
+   "tex": "T=\\text{PC}_{\\text{Preqin}}+\\text{HF}_{\\text{HFR}},\\qquad R=\\text{PC}_{\\text{Preqin}}-\\big(\\text{NAV}_{PF}-\\text{liq}-\\text{sec}-\\text{HF}_{PF}\\big)",
+   "say": "Keep one private capital figure, swap in the standard hedge fund measure, and bridge to the regulator's NAV, leaving a residual that is labelled but not split.",
+   "vars": [
+    [
+     "\\text{NAV}_{PF}",
+     "Form PF $16,363bn"
+    ]
+   ],
+   "der": [
+    [
+     "Private capital.",
+     "\\$15{,}451.9\\text{bn}"
+    ],
+    [
+     "Hedge fund swap.",
+     "4{,}905.5\\to4{,}510:\\ -\\$395.5\\text{bn}"
+    ],
+    [
+     "Form PF private capital.",
+     "16{,}363-358-408-5{,}337=\\$10{,}260\\text{bn}"
+    ],
+    [
+     "Residual.",
+     "\\$5{,}191.9\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Regional fundraising without double counts",
+   "tex": "\\text{Total}=\\sum_r F_r-\\text{overlaps}",
+   "say": "Convert each regional body's figure, then remove the funds already counted elsewhere before adding.",
+   "vars": [
+    [
+     "F_r",
+     "regional figures"
+    ]
+   ],
+   "der": [
+    [
+     "Naive sum.",
+     "\\$994.6\\text{bn}"
+    ],
+    [
+     "Less UK, India, Australia.",
+     "\\$888.2\\text{bn}"
+    ],
+    [
+     "Less RMB funds.",
+     "\\$658.9\\text{bn}"
+    ],
+    [
+     "McKinsey closed-end.",
+     "\\$616\\text{bn}\\ (\\$845\\text{bn with RMB})"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Five sources on one basis, end-2024",
+   "tag": "Primer calculation",
+   "lines": [
+    "Preqin private capital: PE $6,742.3bn, VC $3,215.2bn, debt $1,731.0bn, RE $1,963.0bn, infra $1,531.7bn, resources $268.7bn.",
+    "Hedge funds: Preqin $4,905.5bn; HFR **$4,510bn**; Form PF NAV $5,337bn (GAV $12,094bn excluded).",
+    "Form PF residual of **$5,191.9bn** includes dry powder and non-filers."
+   ],
+   "r": "The range of defensible totals is wide; the definition is part of the number."
+  },
+  {
+   "t": "2025 regional private equity fundraising",
+   "tag": "Primer calculation",
+   "lines": [
+    "McKinsey: about **$616bn**; North America $432bn, Europe $118bn, APAC $49bn.",
+    "Invest Europe €147bn = $166.2bn: 41% above McKinsey, and a +16% rise against McKinsey's −41%.",
+    "Zero2IPO RMB 1,648.3bn = **$229.3bn**, excluded by global vendors."
+   ],
+   "r": "Same year, same asset class: $616bn closed-end, $845bn with renminbi funds."
+  }
+ ],
+ "table": {
+  "t": "Headline size measures",
+  "h": [
+   "Measure",
+   "Value",
+   "Date"
+  ],
+  "r": [
+   [
+    "Preqin private capital + hedge funds",
+    "$20.4tn",
+    "end-2024"
+   ],
+   [
+    "SEC Form PF private fund NAV",
+    "$19.2tn",
+    "31 March 2026"
+   ],
+   [
+    "HFR hedge fund capital",
+    "$5.64tn",
+    "30 September 2026"
+   ],
+   [
+    "Preqin growth 2010–2024",
+    "11.7% a year",
+    "—"
+   ],
+   [
+    "Form PF private fund NAV growth",
+    "16.4%",
+    "2025"
+   ]
+  ],
+  "cap": "Primer ch. 162."
+ },
+ "desk": [
+  "A pitch-book line of '$20tn growing 10% a year' is defensible, but so are smaller numbers; ask which basis.",
+  "Fenn, Liang and Prowse (Federal Reserve, 1995) gave the first systematic estimate of US private equity.",
+  "Preqin forecasts of $32tn by 2030 and more than $34tn by 2031 should be tested against past forecast errors.",
+  "Form PF covers only SEC-registered advisers with at least $150m of private fund assets."
+ ],
+ "wrong": [
+  "**Averaging two sources.** They count different things; show a range.",
+  "**Adding regional figures.** UK, India and Australia sit inside larger regional totals.",
+  "**Using GAV.** It is gross of borrowing."
+ ],
+ "links": [
+  "F11",
+  "N2",
+  "N3",
+  "N4",
+  "HF1"
+ ],
+ "recall": [
+  [
+   "Preqin total end-2024?",
+   "$20.4tn."
+  ],
+  [
+   "Growth 2010–2024?",
+   "11.7% a year."
+  ],
+  [
+   "HFR hedge funds end-2024?",
+   "$4,510bn."
+  ],
+  [
+   "2025 PE fundraising, McKinsey?",
+   "About $616bn; $845bn with RMB funds."
+  ]
+ ],
+ "mem": {
+  "cue": "A number without a definition is a rumour",
+  "idea": "Fix the basis, keep one source per line, bridge the rest and label the residual.",
+  "pic": "scale"
+ }
+}

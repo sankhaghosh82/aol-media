@@ -1,0 +1,277 @@
+{
+"why": "Growth equity and venture capital buy minority stakes in companies that are not yet ready for a buyout. Their protection comes from the **terms of the share**, not from control or debt. A preferred share is a bond plus an option: with a **1× non-participating preference** the investor takes the larger of its money back and its share of the sale. Cambridge Associates found venture deals lost money on **32.7%** of capital invested, growth on 13.7% and buyouts on 10–15%. That is why venture depends on a few outliers and growth on avoiding losses. This page prices the preference, a down-round adjustment and a SAFE, follows a company from pre-seed to a $3bn exit, and values the warrant that makes a loan to a loss-making start-up pay.",
+"flow": {
+"h": "Round by round, preference by preference",
+"s": [
+[
+"SAFE",
+"Pre-seed money as a right to future shares at a capped price."
+],
+[
+"Seed to D",
+"Each round sized to the next milestone; option pool topped up in the pre-money."
+],
+[
+"Preference",
+"Senior claim on a sale up to its multiple; converts when its share is worth more."
+],
+[
+"Protection",
+"Anti-dilution resets the price in a down round; redemption is the nearest thing to a maturity."
+],
+[
+"Venture debt",
+"Senior loan repaid from the next round, sweetened with **warrants**."
+],
+[
+"Exit",
+"The earliest money converts first and earns the highest multiple: the power law inside one company."
+]
+]
+},
+"maths": [
+{
+"n": "Non-participating preference",
+"tex": "V=\\max\\!\\big(\\min(E,\\ mP),\\ sE\\big)",
+"say": "The investor takes the larger of its preference (capped at the proceeds) and its as-converted share. It converts above E = mP ÷ s.",
+"vars": [
+[
+"E",
+"exit equity value"
+],
+[
+"P",
+"amount invested"
+],
+[
+"m",
+"preference multiple"
+],
+[
+"s",
+"as-converted ownership"
+]
+],
+"der": [
+[
+"Brackenvale (illustrative): $150m for 25%, 1×.",
+"E^{*}=150\\div0.25=\\$600\\text{m}"
+],
+[
+"At 1.5×.",
+"E^{*}=\\$900\\text{m}"
+],
+[
+"Exit at $300m with 1.5×.",
+"\\$225\\text{m}\\ (8.4\\%\\ \\mathrm{IRR})"
+]
+]
+},
+{
+"n": "Participating preference",
+"tex": "V=\\min(E,mP)+s\\,\\max(0,\\ E-mP)",
+"say": "The investor takes its preference first and then shares in what is left, so it never needs to convert.",
+"vars": [],
+"der": [
+[
+"At $450m.",
+"150+0.25\\times300=\\$225\\text{m}"
+],
+[
+"At $2.4bn.",
+"150+0.25\\times2{,}250=\\$712.5\\text{m}"
+],
+[
+"Capped at 3×: stays $450m from $1,350m to $1,800m.",
+"\\text{then converts}"
+]
+]
+},
+{
+"n": "Weighted-average anti-dilution",
+"tex": "CP_2=CP_1\\times\\frac{A+B}{A+C}",
+"say": "A down round lowers the conversion price in proportion to how much cheaper the new money is and how much of it there is.",
+"vars": [
+[
+"A",
+"shares outstanding before, m"
+],
+[
+"B",
+"shares the new money would buy at the old price"
+],
+[
+"C",
+"shares actually issued"
+]
+],
+"der": [
+[
+"$100m at $4.00 vs $6.00; A = 100m.",
+"B=16.667,\\ C=25"
+],
+[
+"6.00 × 116.667 ÷ 125.",
+"CP_2=\\$5.60"
+]
+]
+},
+{
+"n": "Post-money SAFE",
+"tex": "S=\\sigma\\,(N+S)\\ \\Rightarrow\\ S=\\frac{\\sigma N}{1-\\sigma}",
+"say": "A post-money SAFE fixes the holder's percentage just before the priced round.",
+"vars": [
+[
+"\\sigma",
+"investment ÷ cap"
+],
+[
+"N",
+"shares before conversion"
+]
+],
+"der": [
+[
+"Harbour Robotics: $1.5m on a $15m cap, N = 10m.",
+"S=1{,}111{,}111"
+],
+[
+"Conversion price $15m ÷ 11.11m.",
+"\\$1.35"
+]
+]
+},
+{
+"n": "What the warrant adds",
+"tex": "y_{\\text{with}}-y_{\\text{without}}=\\Delta",
+"say": "Expected warrant value lifts a venture lender's portfolio return and repays part of its expected losses.",
+"vars": [
+[
+"\\Delta",
+"uplift from warrants"
+]
+],
+"der": [
+[
+"$20m loan at 11.5%, 13% of borrowers fail.",
+"10.84\\%\\to12.85\\%"
+],
+[
+"Uplift.",
+"\\Delta=201\\text{ bps}"
+],
+[
+"Expected warrant value $0.93m: 2% × $19.0m + 15% × $3.0m.",
+"\\$0.38\\text{m}+\\$0.45\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Harbour Robotics: two exits",
+"tag": "Illustrative",
+"lines": [
+"Formation: two founders hold 9,000,000 shares; pre-seed SAFE converts into **1,111,111** shares at $1.35.",
+"Seed: $5m at $20m pre-money (20%); Series A: $15m at $60m pre-money, price **$3.78**; rounds to Series D.",
+"**Exit at $400m**, below the preference stack: Series D takes its **$300m**; the other $100m pays juniors 60 cents in the dollar.",
+"**Exit at $3bn**: every class converts, **$80.73** a share; founders $726.5m, option holders $331.5m.",
+"Common receives nothing below **$466.5m**; Series D converts only above about $2bn."
+],
+"r": "A round's headline valuation prices the newest share with its preference, not the company."
+},
+{
+"t": "Two venture market facts",
+"tag": "From the primer",
+"lines": [
+"US venture deal value **$515.8bn** in the first nine months of 2026, **82.7%** to AI.",
+"Net cash flow to US venture LPs since 2022: **−$202bn**; median DPI of 2017-vintage funds **0.37×**.",
+"Growth equity's middle position: median stake **25%** (venture 21%, buyout 65%).",
+"Warburg Pincus put about $292m into Bharti in 1999–2001 for about 19% and sold by 2005 for about **$1.6bn**."
+],
+"r": "Venture is a power-law business with long cash droughts; growth equity trades upside for a lower loss ratio."
+}
+],
+"table": {
+"t": "Venture, growth and buyout",
+"h": [
+"",
+"Venture",
+"Growth equity",
+"Buyout"
+],
+"r": [
+[
+"Stake",
+"Minority (~21%)",
+"Minority or majority (~25%)",
+"Control (~65%)"
+],
+[
+"Company",
+"Pre-profit, product risk",
+"Growing, near profit",
+"Mature cash flows"
+],
+[
+"Protection",
+"Preferences, pro rata",
+"Preferences, redemption, vetoes",
+"Board control, covenants"
+],
+[
+"Debt",
+"Venture debt with warrants",
+"Little",
+"Acquisition debt 4–7×"
+],
+[
+"Loss ratio",
+"32.7%",
+"13.7%",
+"10–15%"
+]
+],
+"cap": "Primer ch. 93 (Cambridge Associates; Lattanzio, Litov, Megginson and Munteanu, 2023)."
+},
+"desk": [
+"Read term sheets for the preference multiple, participation and cap: they move money more than the valuation (Cooley Q2 2026: 166 deals, $85.7bn).",
+"Venture lenders' losses come in clusters: Hercules reports **1.9 bps** a year of net realised loss since 2004 after warrant gains.",
+"SVB's 2023 failure removed the largest venture lender; BDCs and private funds filled the gap.",
+"Founders who took a rich valuation rationally accept modest sales; investors want a veto below their conversion point."
+],
+"wrong": [
+"**Reading the round price as the company's value.** It is the price of the most senior share.",
+"**Treating a preference as debt in every state.** It is senior only below the conversion point.",
+"**Judging venture by its average.** A few 1990s vintages dominate it (PE8)."
+],
+"links": [
+"PE1",
+"PE8",
+"F3",
+"C1"
+],
+"recall": [
+[
+"Above what exit value does a 1× preference on $150m for 25% convert?",
+"$600m (mP ÷ s)."
+],
+[
+"What does participation add at a $450m exit?",
+"$75m: $225m instead of $150m."
+],
+[
+"Compute the anti-dilution price: $6.00, A = 100, B = 16.667, C = 25.",
+"$5.60."
+],
+[
+"How much do warrants add to the illustrative venture loan pool?",
+"About 201 bps: 10.84% to 12.85%."
+]
+],
+"mem": {
+"cue": "Money back or share of the pie, whichever is bigger",
+"idea": "Minority investors are protected by the terms of the share; the earliest money earns the power-law multiple.",
+"pic": "seesaw"
+}
+}

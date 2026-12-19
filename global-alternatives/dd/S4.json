@@ -1,0 +1,231 @@
+{
+"why": "The **limited partnership agreement (LPA)** governs a fund for ten years or more, and most of what an investor can later complain about was settled when it was signed. The terms that matter are **price** (fees, offsets, expenses, carry), **limits** (concentration, borrowing, recycling), **brakes** (key person, removal, LPAC consent) and **sight** (reporting, side letters, MFN). This page annotates Harbourstone VI's term sheet and shows how each clause changes the investor's result.",
+"flow": {
+"h": "Price, limits, brakes, sight",
+"s": [
+[
+"Price",
+"1.50% on commitments for five years = **$450m** (7.5% of commitments); a step-down to 1.25% on invested capital."
+],
+[
+"Limits",
+"15% concentration ($900m), 20% recycling, 5% recall, a subscription line of 15% repaid within 180 days."
+],
+[
+"Brakes",
+"Key-person suspension; no-fault removal at **66–75%** of LPs; LPAC consent for conflicts and extensions."
+],
+[
+"Sight",
+"Quarterly ILPA reporting; side letters with a tiered MFN."
+],
+[
+"Term",
+"Ten years from final close; first extension at GP discretion, second needs LPAC."
+],
+[
+"Pressure points",
+"Rescue follow-ons, continuation vehicles and NAV loans are where clauses get tested."
+]
+]
+},
+"maths": [
+{
+"n": "Fees on commitments",
+"tex": "F_1=f_1\\,C\\,T_1",
+"say": "Fee rate times commitments times years in the investment period.",
+"vars": [
+[
+"T_1",
+"months ÷ 12 of investment period"
+]
+],
+"der": [
+[
+"2019 (9.5 months).",
+"\\$71.25\\text{m}"
+],
+[
+"Four full years.",
+"4\\times1.5\\%\\times6{,}000=\\$360\\text{m}"
+],
+[
+"2024 (2.5 months).",
+"\\$18.75\\text{m}"
+],
+[
+"Total.",
+"\\$450.0\\text{m}=7.5\\%"
+]
+]
+},
+{
+"n": "The step-down",
+"tex": "F_2=f_2\\times\\text{cost of investments held}",
+"say": "After the investment period the fee falls to a lower rate on net invested capital.",
+"vars": [
+[
+"f_2",
+"post-period rate, 1.25%"
+]
+],
+"der": [
+[
+"Cost held at end-2023.",
+"\\$4{,}464.3\\text{m}"
+],
+[
+"Run-rate fee.",
+"1.25\\%\\times4{,}464.3=\\$55.8\\text{m}"
+],
+[
+"Fall from $90.0m.",
+"-38\\%"
+],
+[
+"Lifetime fees.",
+"450.0+238.3=\\$688.3\\text{m}"
+]
+]
+},
+{
+"n": "Concentration test",
+"tex": "\\frac{\\text{Cost}_{\\text{deal}}}{C}\\le15\\%",
+"say": "Tested at cost including follow-ons (on the assumed reading).",
+"vars": [
+[
+"C",
+"commitments"
+]
+],
+"der": [
+[
+"Quillon at entry.",
+"\\frac{900}{6{,}000}=15.0\\%"
+],
+[
+"After a $125m rescue follow-on.",
+"\\frac{1{,}025}{6{,}000}=17.1\\%"
+],
+[
+"So the GP needs LPAC consent.",
+"\\text{above the limit}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Annotating the Harbourstone VI term sheet",
+"tag": "Illustrative",
+"lines": [
+"Fees on commitments: **$450.0m** (7.5%); at 2.00% they would have been $600.0m.",
+"Step-down to 1.25% of $4,464.3m: run-rate $55.8m, 38% lower. Lifetime fees **$688.3m**, 11.5% of commitments; without a step-down, $47.7m more.",
+"Organisational cap $6m (0.10%), above Preqin averages of $3.8m (North America) and $4.5m (EMEA).",
+"Concentration: Quillon $900m, then a $125m follow-on to **17.1%**, so LPAC consent was needed.",
+"Recycling cap $1,200m unused; recall cap $300m; the line variant recalls $18.6m (6.2% of the cap).",
+"Subscription line: net IRR 9.8% vs 9.6%, but TVPI 1.64× vs 1.65×."
+],
+"r": "The headline 1.5% and 20% is only the start; the step-down, caps and limits decide what investors actually pay and what the GP may do.",
+"src": "Primer ch. 38, worked example, p. 736"
+},
+{
+"t": "A tiered MFN",
+"tag": "Illustrative",
+"lines": [
+"Tier 1 ($500m+): sees all side letters; elects fee discount and co-investment priority.",
+"Tier 2 ($200–500m): elects terms given to Tier 2 and below.",
+"Tier 3 (under $200m): elects only Tier 3 terms.",
+"Always excluded: regulatory and tax-specific terms."
+],
+"r": "MFN rewards size; small LPs get the standard deal.",
+"src": "Primer ch. 38, Exhibit 38.6 and module S4"
+}
+],
+"table": {
+"h": [
+"Clause",
+"Harbourstone VI",
+"Who it protects"
+],
+"r": [
+[
+"Management fee",
+"1.50% commitments, then 1.25% NIC",
+"Both (sets price)"
+],
+[
+"Organisational cap",
+"$6m",
+"LPs"
+],
+[
+"Concentration limit",
+"15% of commitments",
+"LPs"
+],
+[
+"Recycling / recall",
+"20% / 5%",
+"GP flexibility"
+],
+[
+"Subscription line",
+"15%, repaid in 180 days",
+"LPs (limits)"
+],
+[
+"Key person",
+"Two co-heads of buyouts",
+"LPs"
+],
+[
+"Extensions",
+"1st GP discretion, 2nd LPAC",
+"LPs"
+]
+],
+"cap": "From Primer ch. 38."
+},
+"desk": [
+"**ILPA Principles 3.0** and the SEC's 2023 private fund rules (vacated 2024) shaped disclosure even after the ruling.",
+"**LPAs now address NAV facilities and GP-led secondaries** after disputes in 2021–24.",
+"**ILPA wants consent** for any fee after the original term.",
+"**A rescue follow-on** is exactly when an LPAC is asked to approve more exposure to a troubled company."
+],
+"wrong": [
+"**Reading only \"2 and 20\".** Offsets, caps, recycling and the waterfall change cost by points of IRR.",
+"**Thinking the LPAC approves deals.** It approves conflicts, valuation policy and extensions.",
+"**Ignoring how a limit is tested.** At cost, at value, with or without follow-ons: the reading matters.",
+"**Assuming MFN gives everyone the best terms.** Tiers limit it by size."
+],
+"links": [
+"S1",
+"S5",
+"S9",
+"F9"
+],
+"recall": [
+[
+"Harbourstone VI fees on commitments?",
+"$450.0m, 7.5% of commitments."
+],
+[
+"Run-rate fee after the step-down?",
+"1.25% × $4,464.3m = $55.8m."
+],
+[
+"Why did Quillon need LPAC consent?",
+"The follow-on took it to 17.1%, above the 15% limit."
+],
+[
+"Typical vote for no-fault removal?",
+"66–75% of LP interests."
+]
+],
+"mem": {
+"cue": "Price, limits, brakes, sight",
+"idea": "Four groups of terms: what it costs, what the GP may do, how LPs stop it, and what they can see.",
+"pic": "anchor"
+}
+}

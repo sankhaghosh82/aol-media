@@ -1,0 +1,230 @@
+{
+"why": "A drawdown fund holds **promises, not money**. When it buys, the GP calls capital at ten business days' notice, often after bridging with a **subscription line**. Each quarter the administrator produces a NAV and a **capital account statement** for every investor; once a year the auditor signs off fair values. The subscription line raises IRR but costs cash, and accrued carry quietly reduces NAV. This page follows Harbourstone VI's 2022 calls and Saltmarsh's capital account for the fourth quarter of 2025.",
+"flow": {
+"h": "Promise, bridge, call, report",
+"s": [
+[
+"Spend",
+"2022 needs $1,123.0m: investments $1,030m, fees $90m, expenses $3m."
+],
+[
+"Bridge",
+"Draw **$515m** on the $900m line at mid-year."
+],
+[
+"Call",
+"Call only $608m now; call $527.1m (principal + interest) on 31 December and repay the line."
+],
+[
+"Net",
+"Calls and distributions in the same quarter are netted, but both flows are recorded."
+],
+[
+"Report",
+"Quarterly NAV, ILPA templates; accrued carry deducted from NAV."
+],
+[
+"Audit",
+"Annual opinion on fair values; independent valuation of large positions is increasingly expected."
+]
+]
+},
+"maths": [
+{
+"n": "IRR with a delayed call",
+"tex": "\\text{IRR}=\\Bigl(\\tfrac{D}{C(1+i)^{d}}\\Bigr)^{\\frac{1}{T-d}}\\!-1",
+"say": "Delay a call C by d years at line interest i; distributions D at year T.",
+"vars": [
+[
+"i",
+"line interest"
+],
+[
+"d",
+"years the call is delayed"
+]
+],
+"der": [
+[
+"No line: 100 in, 160 at year 4.",
+"1.6^{1/4}-1=12.5\\%"
+],
+[
+"One-year line at 6%.",
+"\\left(\\frac{160}{106}\\right)^{1/3}-1=14.7\\%"
+],
+[
+"But the multiple falls.",
+"\\frac{160}{106}=1.51\\times\\ \\text{vs }1.60\\times"
+]
+]
+},
+{
+"n": "Line interest and the LP's cash",
+"tex": "\\text{Cost}=s D_L (r_L-r_c)\\,t",
+"say": "An LP with share s defers its share of the draw D_L, pays line rate r_L and earns r_c on the cash it kept, for time t.",
+"vars": [
+[
+"s",
+"LP share, 5%"
+],
+[
+"r_L",
+"line rate, 4.7%"
+],
+[
+"r_c",
+"cash rate, 2.95% assumed"
+]
+],
+"der": [
+[
+"Interest on the draw.",
+"515\\times4.7\\%\\times0.5=\\$12.1\\text{m}"
+],
+[
+"Saltmarsh's share.",
+"\\$0.61\\text{m}"
+],
+[
+"It earns on $25.75m kept.",
+"25.75\\times2.95\\%\\times0.5=\\$0.38\\text{m}"
+],
+[
+"Net cost.",
+"\\approx\\$0.23\\text{m}"
+]
+]
+},
+{
+"n": "Capital account multiples",
+"tex": "\\text{TVPI}=\\tfrac{\\text{Dist}+\\text{NAV}}{\\text{Paid-in}}",
+"say": "Cash returned and value remaining, each per dollar paid in.",
+"vars": [
+[
+"\\text{NAV}",
+"net of accrued carry"
+]
+],
+"der": [
+[
+"TVPI = DPI + RVPI. Saltmarsh: paid in $287.28m, received $90.00m.",
+"\\text{DPI}=0.31\\times"
+],
+[
+"NAV $300.86m.",
+"\\text{RVPI}=1.05\\times"
+],
+[
+"Total.",
+"\\text{TVPI}=1.36\\times"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Harbourstone VI in 2022: calls, a line draw and repayment",
+"tag": "Illustrative",
+"lines": [
+"Spending $1,123.0m; without a line Saltmarsh (5%) pays **$56.15m** at mid-year.",
+"Line draw $515.0m (57.2% of the facility); mid-year call $608.0m; Saltmarsh $30.40m.",
+"Interest $515.0m × 4.7% × 0.5 = **$12.10m**; 31 December call $527.1m; Saltmarsh $26.36m.",
+"Saltmarsh pays $0.61m more but keeps $25.75m six months longer; net cost about **$0.23m**.",
+"Since-inception IRR 6.4% with the line vs 5.9% without; over life 9.8% vs 9.6%, TVPI 1.64× vs 1.65×.",
+"ILPA limit test: draws of 21.4%, **25.9%** and 28.1% of uncalled capital in 2021–23, above the 25% ceiling later."
+],
+"r": "The line is not free money; it moves cash outflows and costs LPs interest, and as uncalled capital shrinks, the same facility looks larger.",
+"src": "Primer ch. 40, worked example, p. 774"
+},
+{
+"t": "Saltmarsh's capital account, Q4 2025",
+"tag": "Illustrative",
+"lines": [
+"Fund 2025: opening gross NAV $6,150.0m; called $178.4m; realised and distributed $750.0m; closing $6,450.0m: gain **$930.0m**.",
+"Accrued carry rises from $55.9m to $432.8m: net NAV $6,017.2m.",
+"Saltmarsh's account falls from $308.74m to **$300.86m** in the quarter despite an $11.63m gain: $15.00m paid out, carry claim up $4.51m.",
+"DPI 0.31×, RVPI 1.05×, TVPI **1.36×**; net IRR 8.3% vs gross 12.5%.",
+"Lifetime costs: fees $27.48m + expenses $1.30m + accrued carry $21.64m = $50.42m, **17.55 cents** per dollar paid in."
+],
+"r": "NAV can fall in a good quarter because cash goes out and the GP's carry claim grows.",
+"src": "Primer ch. 44, worked example, pp. 840–841"
+}
+],
+"table": {
+"h": [
+"Item",
+"What it is",
+"Effect"
+],
+"r": [
+[
+"Capital call",
+"10 business days' notice",
+"LP pays its share"
+],
+[
+"Subscription line",
+"Bridge, repaid within 180 days",
+"IRR up, TVPI down"
+],
+[
+"Netting",
+"Call and distribution in one wire",
+"Fewer movements; both recorded"
+],
+[
+"Accrued carry",
+"Liquidation-basis carry",
+"Reduces NAV"
+],
+[
+"LP default",
+"Interest + forfeiture up to 50%",
+"Calls behave like debt"
+]
+],
+"cap": "From Primer ch. 40 and ch. 44."
+},
+"desk": [
+"**ILPA templates** standardise fee, expense and carry disclosure; many LPs refuse to invest without them.",
+"**Organisational expenses are capped**; running costs (audit, admin, legal, broken deals) are fund expenses.",
+"**ILPA's 2017 line guidance**: 15–25% of uncalled capital, repaid within 180 days.",
+"**Netting** a $120m call against a $90m distribution means $30m wired, but both flows stay in IRR and DPI."
+],
+"wrong": [
+"**Assuming a call is optional.** Penalties are punitive and banks lend against it.",
+"**Reading line-boosted IRR as performance.** The multiple tells you the line cost money.",
+"**Ignoring accrued carry.** It can take NAV down in a quarter when the portfolio gained.",
+"**Mixing gross and net IRR.** 12.5% gross was 8.3% net to Saltmarsh."
+],
+"links": [
+"S1",
+"S5",
+"F10",
+"X1"
+],
+"recall": [
+[
+"IRR effect of a one-year line at 6% on 100 → 160 in four years?",
+"12.5% → 14.7%, multiple 1.60× → 1.51×."
+],
+[
+"Interest on Harbourstone's 2022 draw?",
+"$515m × 4.7% × 0.5 = $12.1m."
+],
+[
+"Saltmarsh's TVPI at end-2025?",
+"1.36× (DPI 0.31×, RVPI 1.05×)."
+],
+[
+"ILPA line guidance?",
+"15–25% of uncalled capital; repay within 180 days."
+]
+],
+"mem": {
+"cue": "Promise, bridge, call, report",
+"idea": "The fund holds promises, bridges with a line, calls cash, and reports a NAV each quarter.",
+"pic": "pipe"
+}
+}

@@ -1,0 +1,226 @@
+{
+ "why": "Direct lending is the corporate core of private credit: senior secured, floating-rate loans to mid-sized companies, most owned by private equity sponsors. The borrower pays a premium for four things the syndicated market cannot always sell: **certainty** of price, **speed and confidentiality**, **flexibility** such as PIK toggles and delayed draws, and a **small lender group** it can call. This page follows Larkspur's **$720m** recurring-revenue unitranche from term sheet to funding. It prices the yield to different repayment dates, then climbs the instrument ladder from revolver to preferred equity. Finally it runs a hypothetical Quillon default through the waterfall to show which rung recovers what.",
+ "flow": {
+  "h": "From term sheet to agent",
+  "s": [
+   [
+    "Approach",
+    "Sponsor's adviser invites six lenders; loan sized on ARR because EBITDA is **−$12m**."
+   ],
+   [
+    "Term sheet",
+    "$720m unitranche, SOFR (0.75% floor) + **6.50%**, OID 98.0, up to 3.00 points PIK for two years, $60m RCF."
+   ],
+   [
+    "Commit",
+    "Commitment letter signed with the merger agreement on 4 Nov 2021, SunGard-style conditions."
+   ],
+   [
+    "Fund",
+    "15 Dec 2021: lenders wire **$705.6m** for $720m face; $14.4m is OID."
+   ],
+   [
+    "Agent",
+    "Lender A collects and distributes pro rata: 41.7%, 33.3%, 25.0%."
+   ],
+   [
+    "Manage",
+    "Add-ons, amendments and waivers go through the club: the reason the structure was chosen."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Yield to an assumed repayment date",
+   "tex": "98.0=\\sum_{t=1}^{n}\\frac{c/4}{(1+y/4)^t}+\\frac{100}{(1+y/4)^n}",
+   "say": "The discount is an upfront fee; its value as yield depends on how soon the loan is repaid. Early repayment spreads the two points over fewer quarters.",
+   "vars": [
+    [
+     "c",
+     "coupon, 7.25% at opening"
+    ],
+    [
+     "n",
+     "quarters to repayment"
+    ],
+    [
+     "y",
+     "annual yield, quarterly compounding"
+    ]
+   ],
+   "der": [
+    [
+     "Held to six-year maturity, n = 24.",
+     "y=7.67\\%"
+    ],
+    [
+     "Repaid at par after three years, n = 12.",
+     "y=8.01\\%"
+    ],
+    [
+     "Repaid after one year with a 2.00% premium.",
+     "y=11.31\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Recovery of a layer",
+   "tex": "R_k=\\min\\!\\left(1,\\ \\max\\!\\left(0,\\ \\frac{V-S_k}{C_k}\\right)\\right)",
+   "say": "A layer recovers in full if value covers everything senior plus its own claim, nothing if value is below everything senior, and a fraction in between.",
+   "vars": [
+    [
+     "V",
+     "value at default, net of costs"
+    ],
+    [
+     "S_k",
+     "claims ranking ahead of layer k"
+    ],
+    [
+     "C_k",
+     "layer k's own claim"
+    ]
+   ],
+   "der": [
+    [
+     "Quillon first lien: term loan $1,155.2m + revolver $100m.",
+     "C=\\$1{,}255.2\\text{m}"
+    ],
+    [
+     "Value available.",
+     "V=\\$1{,}015\\text{m}"
+    ],
+    [
+     "First-lien recovery.",
+     "1015/1255.2=80.9\\%"
+    ],
+    [
+     "Deficiency.",
+     "\\$240.2\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "First-out / last-out split",
+   "tex": "m=w_{FO}\\,m_{FO}+w_{LO}\\,m_{LO}",
+   "say": "The borrower sees one margin; behind it the lenders split into a cheaper first-out piece and a dearer last-out piece.",
+   "vars": [
+    [
+     "w",
+     "share of the loan"
+    ],
+    [
+     "m",
+     "margin"
+    ]
+   ],
+   "der": [
+    [
+     "$400m unitranche split 50:50, first-out +3.50%, last-out +7.00%.",
+     "0.5(3.50)+0.5(7.00)=5.25\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Larkspur's unitranche and Lender A's first year",
+   "tag": "Illustrative",
+   "lines": [
+    "At closing the loan was **3.00× ARR** ($720m ÷ $240m) and 20.0% of enterprise value; net revenue retention 112%.",
+    "Funding: A $294.0m for a $300m claim, B $235.2m, C $176.4m; OID split $6.0m / $4.8m / $3.6m.",
+    "2022: SOFR rose through the floor and the all-in rate went from 7.25% to **8.65%**. Lender A's income was $26.4m, but only **$16.3m** was cash; $9.1m PIK raised its claim to $309.1m.",
+    "Covenant headroom at closing: ARR could fall only **7.7%** before the debt-to-ARR test failed. ARR rose to $300m by end-2023, but PIK took the loan to $764.35m (2.55×)."
+   ],
+   "r": "Income is not cash: PIK and OID accrue on paper, which matters for a BDC that must distribute taxable income."
+  },
+  {
+   "t": "Quillon hypothetical default, June 2027",
+   "tag": "Illustrative",
+   "lines": [
+    "LTM EBITDA falls to **$150m**, 26.8% below 2025; cash interest about $111.7m a year at SOFR 3.92% + 5.75%.",
+    "Hypothetical junior layers replacing $450m of equity: $200m opco second lien, $150m holdco PIK, $100m preferred.",
+    "Waterfall: first lien takes the whole $1,015m and recovers **80.9%**; every junior layer recovers nothing. The first lien is the fulcrum.",
+    "Thresholds for full repayment: first lien at **8.60×** EBITDA, second lien 9.93×, holdco PIK 11.81×, preferred 13.12×. At 9.0× the second lien recovers 29.9%."
+   ],
+   "r": "Super-senior revolver: revolver 100%, term loan 79.2%. Same value, same total first-lien recovery; the split only moves it between lenders."
+  }
+ ],
+ "table": {
+  "t": "The ladder in mid-2026, large borrowers",
+  "h": [
+   "Rung",
+   "Where it sits",
+   "Typical all-in cost"
+  ],
+  "r": [
+   [
+    "Revolver / first-lien unitranche",
+    "Opco, first lien on all assets",
+    "SOFR + 5–6.5%"
+   ],
+   [
+    "Second lien",
+    "Opco, same collateral, ranked by intercreditor",
+    "Higher margin, thinner recovery"
+   ],
+   [
+    "Mezzanine",
+    "Opco, subordinated, part PIK, often warrants",
+    "Low to mid teens"
+   ],
+   [
+    "Holdco PIK",
+    "Owner of opco, secured on its shares, no opco guarantee",
+    "Mid teens"
+   ],
+   [
+    "Preferred equity",
+    "Ahead of common, behind every lender",
+    "13.0–16.0% (EBITDA > $100m)"
+   ]
+  ],
+  "cap": "After Primer ch. 102, Exhibit 102.2 (Lincoln International, mid-2026); preferred 16–19% for EBITDA $15–40m."
+ },
+ "desk": [
+  "Fitch: US first-lien loan recovery **62%** ten-year average, 43% in 2025; KBRA DLD implied recovery on defaulted direct loans **45%** (2025).",
+  "Proskauer private credit default rate **2.41%**, Q3 2026.",
+  "S&P LossStats: first-lien loans with at least 75% debt cushion beneath recovered 88.5%; with 25% or less, 62.0%.",
+  "Franchise Group filed Chapter 11 in November 2024 with about $1.1bn of first-lien term loans and $125m second lien."
+ ],
+ "wrong": [
+  "**Comparing coupons, not yields.** OID and call premiums change the yield, most when repaid early.",
+  "**Thinking junior layers hurt the senior's recovery at a given value.** If they replace equity they do not; they raise the chance of default.",
+  "**Believing the unitranche removed layering.** First-out/last-out agreements among lenders keep it."
+ ],
+ "links": [
+  "C1",
+  "C3",
+  "C4",
+  "PE5",
+  "C9"
+ ],
+ "recall": [
+  [
+   "What did Larkspur's lenders wire for $720m face?",
+   "$705.6m; the $14.4m difference is the 98.0 OID."
+  ],
+  [
+   "Yield at 98.0 if repaid at par in three years?",
+   "8.01% (7.67% to maturity; 11.31% if repaid after one year with a 2% premium)."
+  ],
+  [
+   "What does Quillon's first lien recover in the hypothetical default?",
+   "80.9%: $1,015m against $1,255.2m of claims."
+  ],
+  [
+   "At what EBITDA multiple is the holdco PIK repaid in full?",
+   "11.81×."
+  ]
+ ],
+ "mem": {
+  "cue": "Queue for the value",
+  "idea": "A loan's price is its place in the queue for an insolvent company's value: the thicker the cushion beneath, the higher the recovery.",
+  "pic": "ladder"
+ }
+}

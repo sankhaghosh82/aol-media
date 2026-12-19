@@ -1,0 +1,221 @@
+{
+"why": "Wealth clients are the industry's growth engine, but they cannot hold a $10m LP interest directly. **Feeders** pool their money; **platforms** run subscriptions, documents, calls and tax forms; **distributors** (wirehouses, private banks, RIAs) choose the shelf; **advisers** place clients. Each link earns a fee, so the client pays more than an institution in the same fund. This page traces $1m through Harbourstone VI's feeder and compares BREIT share classes.",
+"flow": {
+"h": "Pool, plumb, shelf, advise",
+"s": [
+[
+"Manager",
+"Runs the fund; may share its fee with distributors."
+],
+[
+"Feeder",
+"Pools 1,000 clients of $250k into one LP interest."
+],
+[
+"Platform",
+"iCapital-type: documents, KYC, calls, tax reporting: **0.35%** a year in the example."
+],
+[
+"Distributor",
+"Private bank or wirehouse: **1.0%** placement fee; decides the shelf."
+],
+[
+"Adviser",
+"Places the client; paid by commission (Class S) or an advisory fee (Class I)."
+],
+[
+"Client",
+"Ends with **1.58×** against 1.65× for a direct LP."
+]
+]
+},
+"maths": [
+{
+"n": "Client scaling",
+"tex": "x_{\\text{client}}=\\frac{X_{\\text{fund}}}{6{,}000}",
+"say": "$1m of a $6,000m fund: divide every fund total by 6,000.",
+"vars": [
+[
+"X",
+"fund-level total, $m"
+]
+],
+"der": [
+[
+"Capital called $5,977.3m.",
+"\\$996{,}217"
+],
+[
+"Distributions to LPs $9,882.7m.",
+"\\$1{,}647{,}117"
+],
+[
+"Carry $976.3m.",
+"\\$162{,}717"
+]
+]
+},
+{
+"n": "Net multiple through the feeder",
+"tex": "M=\\frac{D}{K+B+A}",
+"say": "Distributions over capital called plus bank fee B plus platform fees A.",
+"vars": [
+[
+"B",
+"placement fee, $10,000"
+],
+[
+"A",
+"platform, 0.35% × 11 years"
+]
+],
+"der": [
+[
+"Paid in.",
+"996{,}217+10{,}000+38{,}500"
+],
+[
+"Total.",
+"\\$1{,}044{,}717"
+],
+[
+"Multiple.",
+"M=\\tfrac{1{,}647{,}117}{1{,}044{,}717}=1.58\\times"
+]
+]
+},
+{
+"n": "Share class gap",
+"tex": "V^{S}=\\tfrac{P}{1+u}(1+r_I-s)^{n}",
+"say": "Class S pays load u up front and servicing fee s each year; Class I pays neither.",
+"vars": [
+[
+"s",
+"servicing fee, 0.85%"
+],
+[
+"r_I",
+"Class I return, 7.0%"
+]
+],
+"der": [
+[
+"Class I after a year.",
+"1{,}000{,}000\\times1.07=\\$1{,}070{,}000"
+],
+[
+"Class S-2 after a year.",
+"966{,}184\\times1.0615=\\$1{,}025{,}604"
+],
+[
+"After five years.",
+"\\$1{,}402{,}552\\ \\text{vs}\\ \\$1{,}302{,}146"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Tracing $1m through Harbourstone VI's wealth feeder",
+"tag": "Illustrative",
+"lines": [
+"Hong Kong private-bank client commits $1m in 2019: 1/250 of the feeder, 1/6,000 of the fund.",
+"Bank placement fee 1.0%: **$10,000**. Platform 0.35% a year for 11 years: **$38,500**.",
+"Fund calls $996,217: $875,000 invested, $114,717 management fees, $6,500 expenses.",
+"Gross profit $934,833; carry share $162,717; net distributions **$1,647,117**.",
+"Paid in $1,044,717; profit $602,400; **1.58×** vs 1.65× direct. Fees $332,433 = 35.6% of gross profit.",
+"IRR **8.7%** vs 9.6%: the two feeder layers cost about 0.9 points a year."
+],
+"r": "$48,500 of feeder fees, 5.2% of gross profit, cut net profit 7.5% from the $650,900 a direct investor would make.",
+"src": "Primer ch. 53, worked example, p. 1016"
+},
+{
+"t": "$1m in BREIT: Class S-2 against Class I",
+"tag": "Illustrative",
+"lines": [
+"Property earns 9.25% before fees. Management 1.25% → 8.0%; performance 12.5% × 8.0% = 1.0%: Class I **7.0%**.",
+"S-2: load 3.5% on top: $966,184 of shares, $33,816 to the broker; servicing 0.85% → **6.15%**.",
+"After a year: $1,070,000 vs $1,025,604 (gap $44,396).",
+"After five years: $1,402,552 vs $1,302,146: gap **$100,406**."
+],
+"r": "Class I investors pay their adviser separately (about 1% a year), so the load is what makes S-2 expensive for short holders.",
+"src": "Primer ch. 53, worked example, p. 1017"
+}
+],
+"table": {
+"h": [
+"Link",
+"What it does",
+"Fee in the example"
+],
+"r": [
+[
+"Selling bank",
+"Chooses shelf; places client",
+"1.0% upfront ($10,000)"
+],
+[
+"Platform / feeder",
+"Pools, documents, calls, tax",
+"0.35% a year ($38,500)"
+],
+[
+"Manager",
+"Runs the fund",
+"Fees $114,717; carry $162,717"
+],
+[
+"Fund",
+"Expenses",
+"$6,500"
+],
+[
+"Total",
+"",
+"$332,433 = 35.6% of gross profit"
+]
+],
+"cap": "$1m in Harbourstone VI's feeder. From Primer ch. 53."
+},
+"desk": [
+"**Alternatives AUM forecast to grow from $21.5tn to $30.6tn by 2030**, with wealth the main source (iCapital, June 2026, Preqin data).",
+"**Wealth and retail supply about 24%** of private credit capital (primer ch. 99).",
+"**Share classes (I, D, S)** separate distribution from management fees; Class S can cost a point a year more.",
+"**Platforms are gatekeepers**: being on the iCapital or wirehouse shelf decides a wealth fundraise."
+],
+"wrong": [
+"**Comparing a wealth client's net return with an institutional benchmark** without adding back the distribution layers.",
+"**Assuming Class I is cheaper overall.** The adviser's separate fee may exceed the servicing fee.",
+"**Ignoring the platform fee.** It is called in addition to capital calls, for the fund's whole life.",
+"**Treating the feeder as free pooling.** It adds about 0.9 points a year in IRR here."
+],
+"links": [
+"E2",
+"S2",
+"S8",
+"P4"
+],
+"recall": [
+[
+"Net multiple for $1m through the feeder?",
+"1.58× vs 1.65× direct."
+],
+[
+"IRR cost of the feeder layers?",
+"About 0.9 points (8.7% vs 9.6%)."
+],
+[
+"Share of gross profit taken by all fees?",
+"35.6%."
+],
+[
+"BREIT S-2 vs I after five years?",
+"$1,302,146 vs $1,402,552."
+]
+],
+"mem": {
+"cue": "Pool, plumb, shelf, advise",
+"idea": "Feeder pools, platform plumbs, distributor shelves, adviser places: each takes a fee.",
+"pic": "rope"
+}
+}

@@ -1,0 +1,67 @@
+{
+"why": "Every later number in this primer, from a smoothed NAV to a 2-and-20 fee, follows from **how an alternative is owned**, not from what it owns. If you can score an investment on five tests, you can predict how it will be valued, how you get your money back, how performance must be measured and how the manager is paid, before you read the fund documents.",
+"flow": {"h": "From ownership form to everything else", "s": [
+ ["Private asset", "The vehicle owns a company, loan, building or royalty that has no exchange price (Test 1)."],
+ ["Value is estimated", "With no trade, value comes from a model or an appraiser (Test 3), so it moves slowly and flatters volatility (F4)."],
+ ["Exit is limited", "A 10-year term, a quarterly date with 60 days' notice or a 5% gate replaces daily dealing (Test 2), so cash moves on the manager's timetable (F5)."],
+ ["Toolkit is extended", "Leverage, shorting, derivatives or control of the business (Test 4) change the risk far more than the asset label does."],
+ ["Manager shares profits", "A performance fee or carry on top of a management fee (Test 5) layers costs (F8) and needs cash-flow maths to judge (F6–F7)."]
+]},
+"maths": [
+ {"n": "The five-test score", "tex": "\\text{Score}=\\sum_{i=1}^{5}\\mathbf{1}[\\text{fails test } i]\\in\\{0,\\dots,5\\}", "say": "Count how many of the five traditional features an instrument breaks. Zero is traditional; five is as alternative as it gets.", "vars": [["\\mathbf{1}[\\cdot]","1 if the condition holds, else 0"]], "der": [
+  ["A listed share passes all five: exchange-traded, priced, sellable daily, long-only, flat fee.", "\\text{Score}_{\\text{listed share}}=0"],
+  ["A listed REIT owns private buildings (Test 1) but trades daily and is priced on the exchange.", "\\text{Score}_{\\text{listed REIT}}=1"],
+  ["A non-traded REIT owns the same buildings, values them by appraisal, gates exits and often adds a performance fee.", "\\text{Score}_{\\text{NT REIT}}=4"],
+  ["A buyout fund fails every test.", "\\text{Score}_{\\text{buyout}}=5"]
+ ]},
+ {"n": "Asset versus wrapper", "tex": "\\text{Risk to the investor}=f(\\underbrace{\\text{asset}}_{\\text{economic risk}},\\ \\underbrace{\\text{wrapper}}_{\\text{who pays when many leave}},\\ \\underbrace{\\text{manager}}_{\\text{toolkit, fees}})", "say": "Tests 1 and 3 are about the asset, Test 2 about the wrapper, Tests 4 and 5 about the manager. Change one input and the category changes.", "der": [
+  ["Hold the asset fixed: one senior loan.", "\\text{loan}"],
+  ["In a bank it is banking; in a BDC it is private credit; in a CLO it is structured credit.", "\\text{bank}\\neq\\text{BDC}\\neq\\text{CLO}"],
+  ["The economic risk is identical; liquidity, valuation and who absorbs losses are not.", ""]
+ ]},
+ {"n": "Assets under management is not invested value", "tex": "\\text{AUM}_{\\text{committed}}\\ \\ge\\ \\text{NAV}+\\text{unfunded}\\quad\\neq\\quad \\text{gross assets}\\quad\\neq\\quad\\text{fee-earning AUM}", "say": "The headline AUM depends on which of four bases the manager uses (F11).", "der": [
+  ["Gross assets add borrowed money to NAV.", "\\text{GA}=\\text{NAV}+\\text{debt}"],
+  ["Fee-earning AUM counts only capital currently charged a management fee.", "\\text{FEAUM}\\le\\text{AUM}"]
+ ]}
+],
+"ex": [
+ {"t": "Scoring four vehicles that own real estate", "tag": "Illustrative", "lines": [
+  "**Listed REIT**: private buildings (fail T1), exchange price (pass T3), daily exit (pass T2), plain toolkit, flat fee. **Score 1**.",
+  "**Non-traded REIT**: private buildings, appraisal NAV, monthly redemptions capped at about 2% a month and 5% a quarter, flat fee plus a performance fee. **Score 4**.",
+  "**Closed-end value-add fund**: private buildings, appraisal NAV, 10-year life, leverage and active repositioning, carried interest. **Score 5**.",
+  "**Real estate long/short hedge fund**: listed REIT shares (pass T1, T3), quarterly redemptions with 60 days' notice, shorting and leverage, 20% performance fee. **Score 3**."
+ ], "r": "Same sector, scores from 1 to 5. The score, not the word 'real estate', tells you how the investment will behave in a sell-off."},
+ {"t": "Why the wrapper decides who pays", "tag": "Illustrative", "lines": [
+  "A listed REIT and a non-traded REIT each own $10bn of identical warehouses.",
+  "Listed markets fall 20%: the listed REIT's shares drop at once; sellers get out at the new price and take the loss themselves.",
+  "The non-traded REIT's appraisal NAV falls perhaps 5% a quarter later. Redemption requests exceed the 5% quarterly cap and are prorated.",
+  "Investors who leave early do so at a stale NAV; those who stay bear the later write-down."
+ ], "r": "The asset set the economic loss; the wrapper decided its timing and who carried it."}
+],
+"table": {"t": "The four families and what defines them", "h": ["Family", "Defined by", "Examples", "Where it overlaps"], "r": [
+ ["Private capital", "The asset is private", "Buyout, growth, venture, secondaries, direct lending, asset-based finance", "A levered credit fund with a performance fee is a 'hedge fund' on Form PF"],
+ ["Real assets", "The asset is physical", "Real estate, infrastructure, timber, farmland, commodities", "Listed REITs and infrastructure shares"],
+ ["Hedge funds", "What the manager does", "Multi-manager, macro, long/short, credit, event, systematic", "Liquid alternatives in UCITS and mutual funds"],
+ ["Specialty assets", "Unusual cash-flow source", "Insurance-linked securities, royalties, litigation finance, sports, collectibles, digital assets", "Often held inside private credit or hedge funds"]
+], "cap": "The families are not defined on the same basis, which is the root of every overlap. From Primer ch. 1, pp. 29–30."},
+"desk": [
+ "**Regulators define by exclusion, permission or list.** In the EU and UK an AIF is any fund that is not a UCITS. On Form PF a private fund is a 'hedge fund' if its documents permit performance fees on unrealised gains, borrowing over half of NAV or gross exposure over twice NAV, or shorting beyond hedging.",
+ "**Documents, not behaviour, drive the label.** A private credit fund whose agreement merely permits leverage can be reported as a hedge fund, a complaint the Investment Adviser Association made in June 2026.",
+ "**'Alternative' is a distribution label too.** The same strategy is sold as 'private credit' to wealth clients and 'direct lending' to pensions.",
+ "**Ask which AUM.** Committed, NAV plus unfunded, gross including leverage, or fee-earning: the four can differ by a factor of two for the same manager."
+],
+"wrong": [
+ "**Treating 'alternative' as a risk level.** A senior unitranche loan and a seed venture stake are both alternatives; their risks have nothing in common. Classify by the tests, then judge the asset.",
+ "**Classifying by asset alone.** A listed REIT and a non-traded REIT own the same buildings but behave completely differently in a sell-off, because the wrapper differs.",
+ "**Assuming evergreen means liquid.** Evergreen describes the wrapper, not the liquidity of the assets inside it.",
+ "**Taking headline AUM as money invested.** It usually includes uncalled commitments and leverage."
+],
+"links": ["F2", "F4", "F11", "E1"],
+"recall": [
+ ["State the five tests.", "Private underlying asset; locked or limited exit; model or appraisal value; extended toolkit (leverage, shorting, derivatives, control); a share of the profits."],
+ ["Which tests are about the asset, the wrapper and the manager?", "Asset: Tests 1 and 3. Wrapper: Test 2. Manager: Tests 4 and 5."],
+ ["What is the EU legal definition of an alternative investment fund?", "Any collective investment undertaking raising capital from several investors under a defined policy that is not a UCITS fund."],
+ ["Why can a private credit fund be reported as a hedge fund in the US?", "Form PF classifies by what the documents permit, such as borrowing over half of NAV or performance fees on unrealised gains."]
+],
+"mem": {"cue": "PILF, then the wrapper", "idea": "Private, Illiquid, Leeway for the manager, Fees on performance. Then ask what wrapper holds it, because the wrapper decides who pays when everyone wants out.", "pic": "layers"}
+}

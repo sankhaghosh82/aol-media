@@ -1,0 +1,243 @@
+{
+ "why": "Asset-based finance lends against pools of loans, leases and receivables, not against a company's earnings. A buyout lender advancing five times EBITDA is betting the company will still be worth more than that. An ABF lender advancing **80%** of a pool of personal loans is betting the pool will pay, whoever owns the originator. Sunnova shows what that separation buys. When the parent filed in 2025, **$2,994m** of solar ABS and **$2,516m** of loan-backed notes sat in non-debtor SPVs, and homeowners kept paying the noteholders. This page builds a warehouse borrowing base, runs 24 aircraft through a stress, and explains why banks now lend to ABF funds instead of holding the loans. It also explains why the market is quoted at anything from **$0.2tn** to **$25tn**.",
+ "flow": {
+  "h": "From loan tape to tranches",
+  "s": [
+   [
+    "Tape",
+    "Originator offers loans with face value **$520.0m** to the SPV."
+   ],
+   [
+    "Eligibility",
+    "Exclude $20.0m: past due, low scores, modified, out of licence → eligible **$500.0m**."
+   ],
+   [
+    "Concentration",
+    "Cap long terms, weak scores and one state; $20.0m excess → adjusted **$480.0m**."
+   ],
+   [
+    "Advance",
+    "Senior 80% × $480m = **$384.0m**; combined 91% = $436.8m, so mezzanine $52.8m."
+   ],
+   [
+    "Equity",
+    "$500.0m − $436.8m = **$63.2m** (12.64%) first loss, retained by the originator."
+   ],
+   [
+    "Triggers",
+    "DSCR or LTV breaches switch cash to rapid amortisation of the senior notes."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Borrowing base",
+   "tex": "BB=a\\times\\left(\\text{eligible}-\\text{excess concentrations}\\right)",
+   "say": "The lender advances a fixed share of the pool that passes the eligibility screens, after cutting anything above the concentration limits.",
+   "vars": [
+    [
+     "a",
+     "advance rate"
+    ],
+    [
+     "\\text{eligible}",
+     "pool after exclusions"
+    ]
+   ],
+   "der": [
+    [
+     "Senior: 80% × $480.0m.",
+     "\\$384.0\\text{m}"
+    ],
+    [
+     "Combined: 91% × $480.0m.",
+     "\\$436.8\\text{m}"
+    ],
+    [
+     "Senior against the whole eligible pool.",
+     "384/500=76.8\\%"
+    ],
+    [
+     "Combined against the eligible pool.",
+     "87.36\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Attachment point",
+   "tex": "A_k=\\frac{\\text{tranches below }k}{\\text{pool}}",
+   "say": "A tranche starts losing money only after every tranche beneath it is gone. Its attachment point is the share of the pool that can be lost first.",
+   "vars": [
+    [
+     "A_k",
+     "first-loss protection of tranche k"
+    ]
+   ],
+   "der": [
+    [
+     "Senior: mezzanine plus equity.",
+     "(52.8+63.2)/500=23.2\\%"
+    ],
+    [
+     "Mezzanine: equity alone.",
+     "63.2/500=12.64\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Debt service coverage",
+   "tex": "\\mathrm{DSCR}=\\frac{\\text{rent}-\\text{expenses}}{\\text{interest}+\\text{scheduled principal}}",
+   "say": "An aircraft ABS pays its notes from lease rents. When the cover ratio or the loan-to-value test fails, cash is diverted from the equity to the senior notes.",
+   "vars": [
+    [
+     "DSCR",
+     "cash available ÷ debt service"
+    ]
+   ],
+   "der": [
+    [
+     "Year 1: (86.4 − 6.0) ÷ (29.2 + 4.7 + 28.8).",
+     "80.4/62.7=1.28\\times"
+    ],
+    [
+     "Year 3 stress: four aircraft off-lease nine months.",
+     "59.1/59.3=1.00\\times"
+    ],
+    [
+     "Series A LTV after a 10% value fall.",
+     "428.4/550.8=77.8\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Why banks sell and lend back",
+   "tex": "K=\\max(\\text{RW}\\times E\\times12\\%,\\ 4\\%\\times E)",
+   "say": "A bank that sells consumer loans to an ABF fund and lends back a senior tranche needs far less capital, because the leverage ratio, not the risk weight, becomes binding.",
+   "vars": [
+    [
+     "RW",
+     "risk weight"
+    ],
+    [
+     "E",
+     "exposure"
+    ]
+   ],
+   "der": [
+    [
+     "Hold $100 of loans at 100% RW.",
+     "\\$12"
+    ],
+    [
+     "Lend $80 senior at a 20% floor.",
+     "\\$1.92"
+    ],
+    [
+     "Leverage ratio: 4% × $80, binding.",
+     "\\$3.20\\ (-73\\%)"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "24 mid-life narrowbody aircraft",
+   "tag": "Illustrative",
+   "lines": [
+    "Appraised **$720m**; Series A $504m (70% LTV) at 5.8%, Series B $72m (80% cumulative) at 6.5%, equity $144m.",
+    "Year 1: rent 1.0% × 12 × $720m = $86.4m; DSCR **1.28×**; $17.7m to equity, a 12.3% cash yield.",
+    "Year 3: two lessees with four aircraft default; DSCR 1.00×; the $0.2m shortfall hits Series B principal; both classes still get full interest.",
+    "Years 4–5: re-leased 20% lower; DSCR 1.22–1.23× but LTV above 75%, so $12.6m and $12.7m go to Series A; distributions resume in year 6 at 72.2% LTV."
+   ],
+   "r": "Aircraft are a few large obligors with a resaleable asset: the risk is lessee concentration and residual value, not statistics."
+  },
+  {
+   "t": "From $25tn to a realistic $6–8tn",
+   "tag": "Observed",
+   "lines": [
+    "PIMCO counts about **$25tn** of US loans and contractual cash flows that could be financed against assets, including about $13tn of residential mortgages and $4.9tn of CRE loans.",
+    "It puts the realistic opportunity at **$6–8tn**; third-party ABF funds held only about $0.2tn.",
+    "Oliver Wyman: US specialty finance $5.5tn in 2024, private credit under 5% of it.",
+    "Ares Pathfinder III raised **$8.5bn** in one close in June 2026 against a $6.5bn target."
+   ],
+   "r": "The estimates answer different questions: perimeter, who holds the asset, and whether bank-held loans count."
+  }
+ ],
+ "table": {
+  "t": "ABF sectors: who pays and where the risk sits",
+  "h": [
+   "Sector",
+   "Obligors",
+   "Main risk"
+  ],
+  "r": [
+   [
+    "Consumer loans",
+    "Many small",
+    "Loss rates, servicer"
+   ],
+   [
+    "Aircraft and railcar leases",
+    "Few large lessees",
+    "Lessee default, residual value"
+   ],
+   [
+    "Solar and home improvement",
+    "Many households",
+    "Servicer and originator failure"
+   ],
+   [
+    "Royalties (drugs, music)",
+    "Few payers",
+    "Concentration, obsolescence"
+   ],
+   [
+    "Compute (GPUs)",
+    "A few hyperscale contracts",
+    "Contract and technology life"
+   ]
+  ],
+  "cap": "After Primer ch. 110, Exhibit 110.2."
+ },
+ "desk": [
+  "KKR puts global private ABF above **$6tn**, rising to about $9tn by 2029 (with Integer Advisors, March 2024).",
+  "Oportun: four personal-loan warehouses, $1,139.1m committed and $204.8m drawn at end-2025; Upstart $575m capacity, $97.3m drawn, with a covenant waiver for December 2025.",
+  "AerCap had 135 aircraft and 14 engines on lease to Russian airlines in 2022, about 5% of its fleet by net book value.",
+  "CoreWeave closed an **$8.5bn** delayed-draw loan secured on compute and a customer contract in March 2026."
+ ],
+ "wrong": [
+  "**Taking the headline advance rate at face value.** 80% of the adjusted balance is 76.8% of the eligible pool.",
+  "**Thinking ABF removes corporate risk.** The originator still services the pool; a failed servicer can stop the cash.",
+  "**Reading banks' retreat as banks leaving.** They moved up the structure, lending senior to non-bank lenders."
+ ],
+ "links": [
+  "C1",
+  "C6",
+  "C8",
+  "K7",
+  "K8"
+ ],
+ "recall": [
+  [
+   "Tidewell's senior and combined borrowing base?",
+   "$384.0m (80%) and $436.8m (91%) of $480.0m."
+  ],
+  [
+   "Senior and mezzanine attachment points?",
+   "23.2% and 12.64% of the $500m pool."
+  ],
+  [
+   "Aircraft DSCR in year 1 and year 3 stress?",
+   "1.28× and 1.00×."
+  ],
+  [
+   "How much capital does the bank save by lending $80 senior?",
+   "73%: from $12 to $3.20 under the leverage ratio."
+  ]
+ ],
+ "mem": {
+  "cue": "Bet on the pool, not the firm",
+  "idea": "Asset-based lenders size against what the collateral pays and ring-fence it, so the pool keeps paying if the company fails.",
+  "pic": "vault"
+ }
+}

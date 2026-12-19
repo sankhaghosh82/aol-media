@@ -1,0 +1,225 @@
+{
+"why": "A **significant risk transfer (SRT)** lets a bank keep a pool of loans, and its clients, while paying investors to absorb the **first losses** through credit-linked notes or a guarantee. Because the bank no longer bears the junior risk, the risk weight on what it keeps falls sharply and it frees **CET1 capital**. For the investor, often a private credit fund, it is a high-coupon exposure to a diversified bank loan book. The question is always whether the protection costs less per unit of capital freed than the bank's cost of equity. This page works Pacific Crown's sale of the first 8% of losses on $2bn of corporate loans.",
+"flow": {
+"h": "Keep the loans, sell the losses, free the capital",
+"s": [
+[
+"Pool",
+"$2bn, 100 loans of $20m; PD 0.72%, LGD 40%; RWAs **$1,227.4m**."
+],
+[
+"Tranche",
+"First 8% of losses ($160m) sold as CLNs at SOFR + 8.50%."
+],
+[
+"Retain",
+"Senior 92% plus 5% risk retention outside the pool."
+],
+[
+"Risk weight",
+"Senior SSFA 9.8%, floored at **15%**: RWAs $276.0m."
+],
+[
+"Capital",
+"Allocated equity falls $159.6m → $80.0m: leverage binds."
+],
+[
+"Test",
+"Cost per unit of capital released vs 11% cost of equity."
+]
+]
+},
+"maths": [
+{
+"n": "SSFA tranche capital",
+"tex": "K=\\frac{e^{au}-e^{al}}{a(u-l)},\\quad a=-\\frac{1}{pK_A}",
+"say": "Exponential decay of capital through the tranche; the parameter p is higher for IRB pools.",
+"vars": [
+[
+"K_A",
+"pool capital, K_IRB = 5.20%"
+],
+[
+"p",
+"supervisory parameter, 0.453 here"
+]
+],
+"der": [
+[
+"Module check: K_A 8%, p 1, 10–100%.",
+"K=6.9\\%,\\ \\text{RW}=87\\%"
+],
+[
+"Pacific Crown senior 8–100%.",
+"\\text{RW}=9.8\\%\\to15\\%"
+]
+]
+},
+{
+"n": "Pool charge",
+"tex": "K_{IRB}=\\frac{8\\%\\cdot\\text{RWA}+\\text{EL}}{\\text{pool}}",
+"say": "Unexpected-loss capital plus expected loss, per dollar of pool.",
+"vars": [
+[
+"\\text{EL}",
+"$5.78m"
+]
+],
+"der": [
+[
+"1,227.4 × 8% ÷ 2,000.",
+"4.91\\%"
+],
+[
+"Plus 5.78 ÷ 2,000.",
+"5.20\\%"
+],
+[
+"Thickness ÷ K_IRB.",
+"8\\%/5.2\\%=1.54"
+]
+]
+},
+{
+"n": "Cost-of-capital test",
+"tex": "V=k_e\\,\\Delta E-(1-t)(c-f-\\text{EL}+r)",
+"say": "Value of the equity freed at the cost of equity, less the after-tax cost of protection.",
+"vars": [
+[
+"c",
+"coupon above SOFR, $13.60m"
+],
+[
+"f",
+"funding saved, $0.56m"
+],
+[
+"r",
+"running costs, $0.50m"
+]
+],
+"der": [
+[
+"Cost before tax.",
+"13.60-0.56-5.78+0.50=7.76"
+],
+[
+"After tax.",
+"\\$6.48\\text{m}"
+],
+[
+"11% × 79.6 − 6.48.",
+"+\\$2.3\\text{m a year}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Pacific Crown sells the first 8% of losses on $2bn of corporate loans",
+"tag": "From the primer",
+"lines": [
+"$160m of funded CLNs, 0–8% of losses, SOFR + **8.50%**; five-year final, three-year call. Thickness 1.54 × K_IRB.",
+"RWAs **$1,227.4m → $276.0m**: −$951.4m (77.5%), within the ECB's 70–85% range.",
+"CET1 ratio 14.21% → 14.25%: **+4.7 bp**.",
+"Equity: max(13% × 276.0, 4% × 2,000) = **$80.0m**; released **$79.6m**, not the $123.7m an RWA-only view shows.",
+"Cost after tax **$6.48m**: **8.1%** of the equity released vs an 11.0% cost of equity. Adds about **$2.3m** a year.",
+"Break-even spread SOFR + 10.2% (13.8% ignoring leverage). Under SEC-SA, no relief at all: the senior weight is 108.7%."
+],
+"r": "The trade pays, but the leverage ratio absorbs more than a third of the relief because nothing leaves the balance sheet. And it does nothing for the output floor.",
+"src": "Primer ch. 81, worked example, p. 1547"
+},
+{
+"t": "What the investor buys",
+"tag": "Illustrative",
+"lines": [
+"$160m note at SOFR + 8.50% on a 100-name investment-grade-heavy corporate pool.",
+"Expected loss $5.78m a year, about 3.6% of the note: a net expected spread near **4.9%** over SOFR before tail risk.",
+"Fully funded: the bank holds the cash, so it has no exposure to the buyer."
+],
+"r": "A high coupon for first loss on a diversified bank book, with the bank's underwriting and servicing behind it.",
+"src": "Module K3; Primer ch. 81"
+}
+],
+"table": {
+"h": [
+"",
+"Before",
+"After"
+],
+"r": [
+[
+"Pool RWAs",
+"$1,227.4m",
+"$276.0m"
+],
+[
+"Average risk weight",
+"61.4%",
+"13.8%"
+],
+[
+"Allocated equity",
+"$159.6m",
+"$80.0m"
+],
+[
+"Binding test",
+"RWAs",
+"Leverage"
+],
+[
+"CET1 ratio",
+"14.21%",
+"14.25%"
+],
+[
+"Annual cost",
+"n/a",
+"$6.48m after tax"
+]
+],
+"cap": "Pacific Crown Bank (illustrative). From Primer ch. 81."
+},
+"desk": [
+"**Record $41bn of global SRT issuance in 2025** (primer ch. 192); **€905bn** of bank loans protected at end-2025 (IACPM).",
+"**BIS: average CET1 gain about 43 bp** for issuing banks, the sum of many deals; ABN AMRO reported €1.6bn of RWA relief on €2bn.",
+"**Regulators approve case by case** (ECB, PRA, Fed 2023 FAQ) and watch **back-financing**: banks lending to the funds that buy their SRTs.",
+"**Terms worsened in 2026** as issuance hit records, but fund demand stayed high (primer ch. 81)."
+],
+"wrong": [
+"**Calling an SRT \"selling loans\".** The bank keeps the loans and the client; only credit risk on a slice moves.",
+"**Counting RWA relief as capital relief.** Leverage-binding banks release less: $79.6m, not $123.7m.",
+"**Forgetting the output floor.** Under SEC-SA the same trade gives no relief.",
+"**Ignoring circularity.** If the bank finances the buyer, the risk comes back."
+],
+"links": [
+"K1",
+"K2",
+"K4",
+"I4"
+],
+"recall": [
+[
+"RWAs before and after Pacific Crown's SRT?",
+"$1,227.4m → $276.0m."
+],
+[
+"Equity released and why not more?",
+"$79.6m: the 4% leverage charge binds."
+],
+[
+"Cost per unit of capital vs cost of equity?",
+"8.1% vs 11.0%: adds about $2.3m a year."
+],
+[
+"Why does an SRT free capital?",
+"The junior tranche absorbs expected and unexpected loss, so the senior slice takes a low weight."
+]
+],
+"mem": {
+"cue": "Keep the loans, sell the losses, free the capital",
+"idea": "Buy first-loss protection when its cost per unit of capital freed is below the cost of equity.",
+"pic": "umbrella"
+}
+}

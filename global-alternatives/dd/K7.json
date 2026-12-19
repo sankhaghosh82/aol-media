@@ -1,0 +1,233 @@
+{
+"why": "While the press called private credit the banks' great rival, US banks' loans to **non-depository financial institutions** rose from $870.6bn to **$1,523.6bn** in two years, the fastest-growing loan category in the system. A bank that no longer holds a $40m loan to a software company may hold a senior slice of a $700m pool of them through a facility to a fund's SPV. The borrower is the same in the end. What changes is the bank's place in the queue, the capital it holds and how fast it can protect itself. This page maps the six products, sizes the chain, runs the IMF's stress test on Pacific Crown, and shows how the Tricolor fraud got past an advance rate.",
+"flow": {
+"h": "Senior to someone else's equity",
+"s": [
+[
+"Investors",
+"Commit capital: the first loss."
+],
+[
+"Fund or lender",
+"Adds equity and origination; borrows from banks."
+],
+[
+"Six products",
+"Sub line, NAV, back-leverage, warehouse, repo, TRS."
+],
+[
+"Cushion",
+"Advance rate sets it: below **60%** means about **40%** loss before the bank."
+],
+[
+"Capital",
+"Securitisation (15% floor) or corporate (100%): a **6×** difference."
+],
+[
+"Weak point",
+"Undrawn lines and collateral that is not really there."
+]
+]
+},
+"maths": [
+{
+"n": "The cushion",
+"tex": "C=1-\\text{AR}=1-\\frac{\\text{drawn}}{\\text{pool}}",
+"say": "The share of the pool that can be lost before the bank loses anything.",
+"vars": [
+[
+"\\text{AR}",
+"advance rate"
+],
+[
+"C",
+"first-loss cushion"
+]
+],
+"der": [
+[
+"Wells Fargo: weighted advance rate below 60%.",
+"C>40\\%"
+],
+[
+"Pacific Crown: $425m drawn on a $710m pool.",
+"\\text{AR}=59.9\\%,\\ C=40.1\\%"
+],
+[
+"Fully drawn $500m.",
+"\\text{AR}=70.4\\%,\\ C=29.6\\%"
+]
+]
+},
+{
+"n": "Leverage on a warehouse",
+"tex": "\\text{bank share}=\\frac{\\lambda}{1+\\lambda}",
+"say": "With equity of 1 and bank debt of λ, the bank funds λ/(1+λ) of the pool and the equity cushion is 1/(1+λ).",
+"vars": [
+[
+"\\lambda",
+"bank debt per unit of first-loss equity"
+]
+],
+"der": [
+[
+"Early ramp, about 4×.",
+"80\\%\\text{ funded},\\ 20\\%\\text{ cushion}"
+],
+[
+"Full ramp, about 8×.",
+"88.9\\%\\text{ funded},\\ 11.1\\%\\text{ cushion}"
+]
+]
+},
+{
+"n": "CET1 sensitivity",
+"tex": "\\Delta=\\frac{\\text{CET1}-\\ell}{\\mathrm{RWA}+\\Delta\\mathrm{RWA}}-\\frac{\\text{CET1}}{\\mathrm{RWA}}",
+"say": "Reclassification raises the denominator; losses cut the numerator.",
+"vars": [
+[
+"\\ell",
+"after-tax loss"
+],
+[
+"\\Delta\\mathrm{RWA}",
+"RWAs added by reclassifying"
+]
+],
+"der": [
+[
+"Start: $41.21bn ÷ $290bn.",
+"14.21\\%"
+],
+[
+"Six facilities: ($455m − $75m) × 6.",
+"\\Delta\\mathrm{RWA}=\\$2.28\\text{bn}\\Rightarrow14.10\\%"
+],
+[
+"10% loss on $2.55bn drawn, after tax.",
+"\\ell=\\$213\\text{m}\\Rightarrow14.02\\%"
+],
+[
+"20% loss.",
+"\\ell=\\$426\\text{m}\\Rightarrow13.95\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "The IMF's stress test, then Pacific Crown's",
+"tag": "From the primer",
+"lines": [
+"IMF (October 2026): US bank loans to non-banks **$1.44tn** in Q1 2026, up 18% since Q2 2025 while total assets grew 5%.",
+"Assume every commitment is drawn, a multi-notch downgrade lifts risk weights from 20% to 100% (US) and 60% to 100% (Europe), and losses of 2.5–20%.",
+"Result: capital ratios fall by up to about **3 points** at a 20% loss; with a full write-off tier 1 falls about 5 points and nearly 30 banks drop below 7%.",
+"Pacific Crown (illustrative): $3bn back-leverage book, $2.55bn drawn; reclassify and lose 20%: CET1 **14.21% → 13.95%**.",
+"Including undrawn lines, US banks' potential exposure reached **134%** of tier 1 capital (ch. 80)."
+],
+"r": "The IMF starts at 20% weights because supervisors assume most of the book sits in the securitisation or low-PD region. The risk is the jump, not the level.",
+"src": "Primer ch. 79, pp. 1511–1512"
+},
+{
+"t": "Tricolor: the warehouse line without collateral",
+"tag": "From the primer",
+"lines": [
+"Tricolor, a Dallas subprime auto lender, funded itself through bank warehouse lines and securitisations; it filed for Chapter 7 in September 2025.",
+"Fifth Third expected a **$170–200m** impairment on a $200m loan; JPMorgan charged off **$170m**; Barclays about **£110m**.",
+"Prosecutors allege about **$2.2bn** of collateral was pledged against about **$1.4bn** of real collateral; two executives pleaded guilty, the rest remain allegations.",
+"A month later Zions disclosed a $50m charge-off on two related loans and its shares fell about 13%."
+],
+"r": "An advance rate protects against a fall in value, not against assets that do not exist or are pledged twice. The defence is operational: tape audits, custodians and independent verification.",
+"src": "Primer ch. 79, case file, p. 1511"
+}
+],
+"table": {
+"h": [
+"Product",
+"Collateral",
+"Bank's protection",
+"Capital route"
+],
+"r": [
+[
+"Subscription line",
+"Uncalled investor commitments",
+"Investors' credit; advance about 64%",
+"Corporate"
+],
+[
+"NAV loan",
+"Fund's portfolio value",
+"Low LTV, diversification",
+"Corporate"
+],
+[
+"Back-leverage",
+"Pool of fund loans in an SPV",
+"Advance below 60%; 3-day cure",
+"Securitisation, 15% floor"
+],
+[
+"Warehouse",
+"Loans awaiting securitisation",
+"First-loss equity; repaid at closing",
+"Securitisation or corporate"
+],
+[
+"Repo",
+"Loans or securities sold and repurchased",
+"Legal title, daily margin",
+"Counterparty"
+],
+[
+"Total return swap",
+"Reference assets the bank holds",
+"Initial and variation margin",
+"SA-CCR plus the assets"
+]
+],
+"cap": "Primer ch. 79, Exhibit 79.3; Wells Fargo Q1 2026 for advance rates."
+},
+"desk": [
+"**Wells Fargo, the fullest disclosure:** $210.2bn to financials except banks at March 2026; corporate debt finance $36.2bn; agent on more than 98%; over 3,100 obligors; software 17%.",
+"**What is in the line (Sept 2025):** business credit $317.3bn, mortgage $315.8bn, PE funds $308.9bn, other $241.4bn, consumer $105.0bn; plus $987bn unused.",
+"**Fragile funding:** 72% of private BDCs' debt is bank-originated, and 11.4% of their revolver funding matures within a year against 1.4% for listed BDCs (Mistopoulou and Steffen).",
+"**Elsewhere:** UK banks £173bn to private markets, 67% of CET1 (BoE); euro area €62.5bn, 0.2% of assets (ECB); global bank loans to private credit lenders $100bn → $268bn, 2013–23 (HKMA).",
+"**The perverse incentive:** Fed Vice Chair Bowman said in May 2026 that banks get better capital treatment lending to private credit funds than lending directly to creditworthy companies."
+],
+"wrong": [
+"**Counting only drawn loans.** Undrawn commitments were 42.9% of the total; 1970 and 2007 both did their damage through lines drawn all at once.",
+"**Assuming a low past-due rate means low risk.** 0.15% against 1.32% for C&I reflects senior structure and a short history, not a tested cycle.",
+"**Trusting the advance rate against fraud.** It covers value falls, not missing collateral.",
+"**Reading the 2024 jump as new lending.** From December 2024 banks reclassified loans out of C&I into the non-depository line."
+],
+"links": [
+"K2",
+"L5",
+"K6",
+"L1"
+],
+"recall": [
+[
+"US bank loans to non-depository lenders, June 2026?",
+"$1,523.6bn, 10.8% of loans, up 22.4% in a year."
+],
+[
+"Name the six products.",
+"Subscription lines, NAV loans, back-leverage, warehouse lines, repo and total return swaps."
+],
+[
+"Cushion at a 60% advance rate?",
+"About 40% of the pool."
+],
+[
+"Pacific Crown's CET1 after reclassifying and a 20% loss?",
+"14.21% → 13.95%."
+]
+],
+"mem": {
+"cue": "Senior to someone else's equity, until the equity isn't there",
+"idea": "Banks moved from lending to companies to lending to their lenders; the risk is thin or fictitious cushions and undrawn lines.",
+"pic": "layers"
+}
+}

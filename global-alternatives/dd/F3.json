@@ -1,0 +1,68 @@
+{
+"why": "A private fund's return is a **bundle**: market exposure, borrowed money, a reward for locking capital away, a reward for difficult work, and sometimes skill. The first three can be bought for a few basis points; only the last two need a specialist, and only skill justifies 2-and-20. Unbundle the return before you pay for it.",
+"flow": {"h": "Building a fund's return, one source at a time", "s": [
+ ["Market exposure (beta)", "Own an ordinary company and you earn what the economy and the market's risk appetite deliver. Cost via an index fund: a few bps."],
+ ["Leverage", "Fund it 40% equity, 60% debt and every 1% move in value becomes about 2.5% on the equity, minus interest. It shows up as a bigger beta."],
+ ["Illiquidity premium", "Lock investors in for ten years with capital calls on demand; they should be paid for giving up the right to sell."],
+ ["Complexity premium", "Bespoke covenants, a building needing a new tenant mix: borrowers pay for capital that can do the work."],
+ ["Skill (alpha)", "Whatever is left after the four exposures: which assets, at what price, what to do with them and when to sell."],
+ ["Subtract fees", "1.5–2% plus 20% carry is charged on the whole bundle, so investors often pay alpha prices for beta."]
+]},
+"maths": [
+ {"n": "The return decomposition", "tex": "r_{\\text{fund}}-r_{\\text{cash}}=\\beta_{\\text{mkt}}(r_{\\text{mkt}}-r_{\\text{cash}})+\\sum_k \\beta_k f_k+\\pi_{\\text{illiq}}+\\pi_{\\text{cplx}}+\\alpha", "say": "Excess return equals market beta times the market premium, plus factor tilts, plus the two premiums, plus what is left. Leverage has no term of its own: it raises β.", "vars": [["\\beta_{\\text{mkt}}","sensitivity to the market, including the fund's leverage"],["f_k","factor returns: size, value, credit spread"],["\\alpha","residual, the statistical measure of skill"]], "der": [
+  ["Start with an unlevered asset with beta to the market.", "r_A-r_c=\\beta_A(r_m-r_c)"],
+  ["Lever it at debt-to-equity D/E; equity beta scales with the leverage (ignoring debt beta).", "\\beta_E=\\beta_A\\left(1+\\tfrac{D}{E}\\right)"],
+  ["With β_A = 1.0 and 60% debt (D/E = 1.5), equity beta is 2.5.", "\\beta_E=1.0\\times2.5=2.5"],
+  ["A positive α is the start of the argument: it may be an illiquidity premium the model missed.", ""]
+ ]},
+ {"n": "Leverage alone", "tex": "r_E=r_A+(r_A-r_D)\\frac{D}{E}", "say": "Debt adds the spread between asset return and borrowing cost, multiplied by the leverage, for good or ill.", "der": [
+  ["8% asset return, 6% debt cost, D/E 1.5.", "r_E=8\\%+(8\\%-6\\%)\\times1.5=11\\%"],
+  ["If the asset returns only 4%, the same leverage hurts.", "r_E=4\\%+(4\\%-6\\%)\\times1.5=1\\%"]
+ ]},
+ {"n": "Splitting a buyout's value gain", "tex": "\\Delta E=\\underbrace{(\\text{EBITDA}_1-\\text{EBITDA}_0)m_0}_{\\text{growth}}+\\underbrace{(m_1-m_0)\\text{EBITDA}_1}_{\\text{multiple}}+\\underbrace{(D_0-D_1)}_{\\text{paydown}}", "say": "Equity gain is earnings growth at the entry multiple, plus the change in multiple on exit earnings, plus debt repaid.", "vars": [["m","EV/EBITDA multiple"],["D","net debt"]], "der": [
+  ["Exit equity = exit EV − remaining debt.", "E_1=m_1\\,\\text{EBITDA}_1-D_1"],
+  ["Entry equity = entry EV − entry debt.", "E_0=m_0\\,\\text{EBITDA}_0-D_0"],
+  ["Subtract and add/subtract m₀·EBITDA₁ to split the multiple and growth effects.", "E_1-E_0=(\\text{EBITDA}_1-\\text{EBITDA}_0)m_0+(m_1-m_0)\\text{EBITDA}_1+(D_0-D_1)"]
+ ]}
+],
+"ex": [
+ {"t": "Splitting a 2.5x buyout into its sources", "tag": "From the primer", "lines": [
+  "Entry: EBITDA **$100m** at **10.0×** = EV $1,000m, funded **$600m debt + $400m equity**.",
+  "Five years on: EBITDA **$140m**, exit at **10.5×** = EV $1,470m; debt repaid to $470m. Exit equity = 1,470 − 470 = **$1,000m**.",
+  "MOIC = 1,000 ÷ 400 = **2.5x**; IRR = 2.5^(1/5) − 1 = **20.1%**. Equity gain $600m.",
+  "Growth: (140 − 100) × 10.0 = **$400m** (EBITDA up 7.0% a year). Multiple: (10.5 − 10.0) × 140 = **$70m**. Paydown: 600 − 470 = **$130m**. Total 400 + 70 + 130 = $600m."
+ ], "r": "Two-thirds of the gain is earnings growth, which a levered public index of similar companies may also have delivered; the multiple expansion is market, not skill.", "src": "Primer ch. 3, pp. 65–67"},
+ {"t": "What a 2-and-20 fee takes from a beta return", "tag": "Illustrative", "lines": [
+  "Gross return 15%: of which beta and leverage deliver 12% (a levered small-value index at a few bps would give the same), skill 3%.",
+  "Management fee 2% plus 20% carry on (15% − 2%) = 2.6% gives total fees of about **4.6 points**.",
+  "Net to the LP about **10.4%**, below the 12% the cheap replica delivered."
+ ], "r": "Fees charged on the whole bundle can exceed the skill component, leaving a negative net alpha."}
+],
+"table": {"t": "Five sources, five prices", "h": ["Source", "What pays it", "Cheapest way to buy it", "Fair price"], "r": [
+ ["Market exposure (beta)", "Owning the asset class", "Index funds, futures, listed REITs", "A few bps a year"],
+ ["Leverage", "Borrowing to scale exposure", "Margin loans, futures, leveraged ETFs", "Cost of borrowing"],
+ ["Illiquidity premium", "Giving up the right to sell", "Hold long-dated assets; buy secondaries", "None in principle"],
+ ["Complexity premium", "Sourcing, structuring, monitoring", "Hard without a specialist", "Moderate"],
+ ["Skill (alpha)", "Return the four do not explain", "Cannot be bought separately", "Full fees and carry"]
+], "cap": "Exhibit 3.2, Primer ch. 3, p. 64."},
+"desk": [
+ "**Benchmark like for like.** Compare a levered, small-company, sector-tilted fund with a levered small-value index, not the S&P 500.",
+ "**The evidence splits.** Phalippou and Stafford find much buyout outperformance replicable with levered small-value indices; Harris, Jenkinson and Kaplan find KS-PMEs above 1 for most vintages (Primer ch. 97).",
+ "**Unsmoothed betas are higher than reported.** Academic estimates of buyout equity beta are about 1.3–1.6 once appraisal lag is removed (F4).",
+ "**Credit is mostly premiums, not alpha.** A 10% unitranche yield is roughly base rate plus default-loss allowance plus illiquidity and complexity premiums."
+],
+"wrong": [
+ "**Calling the gap to the S&P 500 skill.** It is mostly leverage, size and sector exposure.",
+ "**Treating leverage as a separate return source.** It is a multiplier on the others and adds interest cost and downside.",
+ "**Reading measured private-market betas at face value.** Appraisal smoothing makes them too low, so more of the return looks like alpha than really is.",
+ "**Paying full fees for replicable exposure.** Only complexity and skill need a specialist."
+],
+"links": ["F4", "F6", "F7", "PE1"],
+"recall": [
+ ["List the five sources of a private fund's return.", "Market exposure, leverage, illiquidity premium, complexity premium, skill."],
+ ["8% asset return, 6% debt, D/E 1.5: equity return?", "8 + (8 − 6) × 1.5 = 11%."],
+ ["In the 2.5x buyout, how much of the $600m gain came from EBITDA growth?", "$400m: (140 − 100) × 10.0."],
+ ["Why does leverage not appear as its own term in the decomposition?", "It shows up as a larger beta; it multiplies the other sources."]
+],
+"mem": {"cue": "B-L-I-S, then F", "idea": "Beta, Leverage, Illiquidity, Skill; then subtract Fees. Only S is worth a full fee. Think of a moving walkway: most of the distance is the walkway.", "pic": "layers"}
+}

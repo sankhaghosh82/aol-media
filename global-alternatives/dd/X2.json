@@ -1,0 +1,211 @@
+{
+ "why": "A continuation vehicle (CV) lets a manager sell a company from an old fund to a new fund it also manages. Each investor in the old fund chooses to take cash or roll. In the first half of 2026 GP-led deals were **$62bn**, 53% of the secondary market, and CVs were 89% of that (Jefferies). This page prices a single-asset CV for Quillon Health Services, the primer's illustrative company. It covers the price and the fairness opinion, who writes the cheques, sources and uses, the new fee and carry terms, and the returns at three exit multiples. It also shows why sitting on both sides of the trade puts the manager under a conflict.",
+ "flow": {
+  "h": "Who pays whom in a continuation vehicle",
+  "s": [
+   [
+    "Old fund LPs",
+    "Elect to **sell** (cash at the price) or **roll** (CV interest with new terms)."
+   ],
+   [
+    "Lead buyer",
+    "Secondary fund sets price and terms and writes the largest cheque."
+   ],
+   [
+    "Syndicate",
+    "Co-investors take the rest on the lead's terms."
+   ],
+   [
+    "GP",
+    "Earns a new fee and tiered carry; commits its own money (about 5–10%)."
+   ],
+   [
+    "Adviser",
+    "Success fee of about 1.5% of capital raised; fairness opinion at a fixed fee."
+   ],
+   [
+    "Company",
+    "Receives primary capital to pay down debt or fund add-ons."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Ownership after primary capital",
+   "tex": "s_{\\text{CV}}=\\frac{P_{\\text{stake}}+K}{E_{\\text{pre}}+K}",
+   "say": "When new shares are issued at the same price per unit as the stake bought, other shareholders are diluted in percentage but not in value.",
+   "vars": [
+    [
+     "P_{\\text{stake}}",
+     "price of the stake"
+    ],
+    [
+     "K",
+     "primary capital"
+    ],
+    [
+     "E_{\\text{pre}}",
+     "pre-money equity"
+    ]
+   ],
+   "der": [
+    [
+     "(1,054.8 + 269.8) ÷ (1,507.6 + 269.8).",
+     "74.53\\%"
+    ],
+    [
+     "Saltmarsh co-invest: 6.83% → 5.79%.",
+     "\\$102.9\\text{m, unchanged in value}"
+    ]
+   ]
+  },
+  {
+   "n": "Sources and uses",
+   "tex": "R+N=S+R+C+K",
+   "say": "Rolled interests R and new money N fund the sellers S, the rollers' new interests, the costs C and the primary capital K.",
+   "vars": [
+    [
+     "N",
+     "new money, $1,200m"
+    ],
+    [
+     "S",
+     "cash to sellers"
+    ],
+    [
+     "C",
+     "costs, $23.0m"
+    ]
+   ],
+   "der": [
+    [
+     "Raised: 147.7 + 1,200.",
+     "\\$1{,}347.7\\text{m}"
+    ],
+    [
+     "Uses: 907.2 + 147.7 + 23.0 + 269.8.",
+     "\\$1{,}347.7\\text{m}"
+    ],
+    [
+     "Primary as a share of the price.",
+     "25.6\\%\\ (\\text{median }18\\%)"
+    ]
+   ]
+  },
+  {
+   "n": "Tiered carry",
+   "tex": "\\text{carry}=\\begin{cases}10\\% & M\\le1.5\\times\\\\15\\% & 1.5<M\\le2.0\\\\20\\% & M>2.0\\end{cases}",
+   "say": "The carry rate steps up with the multiple, and none is paid until an 8% preferred return is met.",
+   "vars": [
+    [
+     "M",
+     "multiple of total contributions"
+    ]
+   ],
+   "der": [
+    [
+     "Exit at 13.0×: CV gets $1,986.4m.",
+     "1.47\\times,\\ 8.1\\%\\ \\text{gross; no carry}"
+    ],
+    [
+     "Exit at 15.0×: $2,344.6m, carry $132.1m.",
+     "1.56\\times,\\ 9.4\\%\\ \\text{net}"
+    ],
+    [
+     "Exit at 11.0×.",
+     "1.15\\times,\\ 2.9\\%\\ \\text{net}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Quillon continuation vehicle, June 2026",
+   "tag": "Illustrative",
+   "lines": [
+    "EV $2,665m (13.0× EBITDA of $205m); Harbourstone VI stake **$1,054.8m**, 1.029× cost.",
+    "Fairness range 12.5–13.5× gives $984.7m–$1,123.0m: the price sits in the middle.",
+    "Lead $450m, two co-leads $225m each, syndicate $250m, GP $50m new cash; **14%** of LPs roll, 86% sell for $907.2m.",
+    "Primary $269.8m: net debt falls from 5.64× to 4.33× EBITDA."
+   ],
+   "r": "Even the 15.0× exit falls short of the 2.3× gross that buyers say they target for single-asset CVs."
+  }
+ ],
+ "table": {
+  "t": "CV pricing and terms, 2026",
+  "h": [
+   "",
+   "Single-asset",
+   "Multi-asset"
+  ],
+  "r": [
+   [
+    "Share of CV volume",
+    "68%",
+    "32%"
+   ],
+   [
+    "Average discount (Campbell Lutyens)",
+    "2.9%",
+    "10.5%"
+   ],
+   [
+    "Priced at 96–100% of NAV (Lazard, buyout)",
+    "59%",
+    "lower"
+   ],
+   [
+    "Buyer target gross multiple, 4 years (Evercore)",
+    "2.3×",
+    "1.9×"
+   ],
+   [
+    "GP commitment (Jefferies)",
+    "about 10% North America, 5% Europe",
+    "same"
+   ]
+  ],
+  "cap": "Primer ch. 129–130."
+ },
+ "desk": [
+  "Existing LPs rolled on average **14%** of their interests in H1 2026.",
+  "About **27%** of CV processes failed or were paused in H1 2026 (Lazard).",
+  "ILPA's 2023 and 2026 guidance asks for a minimum election period and a standard disclosure template.",
+  "The SEC's private fund adviser rule, which would have required fairness opinions, was struck down in 2024."
+ ],
+ "wrong": [
+  "**Assuming par means low returns.** Buyers underwrite growth, not a discount.",
+  "**Forgetting the conflict.** The GP is seller's agent and buyer's manager at once.",
+  "**Treating rollers as unaffected.** They usually pay new fees and carry."
+ ],
+ "links": [
+  "X1",
+  "X3",
+  "PE6",
+  "PE7",
+  "F9"
+ ],
+ "recall": [
+  [
+   "GP-led share of the secondary market in H1 2026?",
+   "53% ($62bn); CVs 89% of that."
+  ],
+  [
+   "Quillon CV returns at 13.0× exit?",
+   "1.47× gross, 8.1%; 1.40× and 7.2% net; no carry."
+  ],
+  [
+   "CV ownership of Quillon after primary?",
+   "74.53%."
+  ],
+  [
+   "Share of LPs that rolled in the example?",
+   "14%; 86% sold."
+  ]
+ ],
+ "mem": {
+  "cue": "Sell to yourself, with a referee",
+  "idea": "A CV moves an asset from an old fund to a new one run by the same GP; the lead buyer's price and the fairness opinion stand in for an open sale.",
+  "pic": "bridge"
+ }
+}

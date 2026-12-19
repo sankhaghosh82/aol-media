@@ -1,0 +1,301 @@
+{
+ "why": "Some alternatives pay because a storm misses, a lawsuit is won or a team's TV rights reset. Their common feature is that cash depends on an event the investor cannot control, and returns are claimed to have little to do with equity or credit. Cat bonds are the largest market, at **$65.5bn** outstanding at end-September 2026 within $147bn of alternative reinsurance capital. This page prices an illustrative hurricane bond with a **1.75%** expected loss at an 8.0% coupon, simulates a 25-case litigation book (median **1.56×**, 13.2% IRR), values a 10% stake in an NFL-style club (6.7% IRR), and shows that a tokenised money-market fund saves **9.1bp** only because it lets the holder keep a smaller cash buffer.",
+ "flow": {
+  "h": "Four event-driven cash flows",
+  "s": [
+   [
+    "Cat bond",
+    "Attach 2.5%, exhaust 1.2%, EL 1.75%; coupon 4.0% collateral + 4.0% spread."
+   ],
+   [
+    "Litigation",
+    "25 cases, $100m; expected 1.56×; loss chance 2.9%."
+   ],
+   [
+    "Sports",
+    "10% of a $9.5bn club; rights reset after 2029; IRR 6.7%."
+   ],
+   [
+    "Tokenised MMF",
+    "Same yield; smaller buffer saves 9.1bp."
+   ],
+   [
+    "Common risk",
+    "Correlation appears when one event hits many positions."
+   ],
+   [
+    "Reading",
+    "Diversify across events, not just across positions."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Cat bond: expected loss and spread",
+   "tex": "EL=E\\Big[\\min\\Big(1,\\tfrac{(L-A)^+}{X-A}\\Big)\\Big],\\qquad s=M\\cdot EL,\\qquad E[r]=y_c+s-EL",
+   "say": "The investor's loss is its share of the layer between attachment and exhaustion; the spread is a multiple of expected loss, paid on top of the collateral yield.",
+   "vars": [
+    [
+     "A, X",
+     "$4.48bn and $7.05bn"
+    ],
+    [
+     "M",
+     "multiple 2.29"
+    ],
+    [
+     "y_c",
+     "collateral 4.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Expected loss.",
+     "EL=1.75\\%"
+    ],
+    [
+     "Loss given hit.",
+     "1.75/2.51=70\\%"
+    ],
+    [
+     "Spread.",
+     "2.29\\times1.75\\approx4.0\\%"
+    ],
+    [
+     "Expected return.",
+     "4.0+4.0-1.75=6.25\\%"
+    ]
+   ]
+  },
+  {
+   "n": "A storm in September",
+   "tex": "f=\\frac{L-A}{X-A}",
+   "say": "A $6.0bn loss takes 59% of principal; the investor keeps coupons on the full amount up to the event and on the rest after it.",
+   "vars": [
+    [
+     "L",
+     "$6.0bn"
+    ]
+   ],
+   "der": [
+    [
+     "Loss fraction.",
+     "(6.0-4.48)/2.57=59\\%"
+    ],
+    [
+     "Principal lost.",
+     "\\approx\\$147.6\\text{m}"
+    ],
+    [
+     "Year's return.",
+     "-54\\%"
+    ],
+    [
+     "Years of spread to rebuild an average hit.",
+     "\\approx17"
+    ]
+   ]
+  },
+  {
+   "n": "Litigation portfolio multiple",
+   "tex": "E[M]=\\sum_k w_k\\big(p^s_kM^s_k+p^t_kM^t_k\\,c_k\\big)",
+   "say": "Each case type has a settlement chance and multiple, a trial-win chance and multiple, and for treaty awards a collection rate.",
+   "vars": [
+    [
+     "c_k",
+     "collection, 70% for awards"
+    ]
+   ],
+   "der": [
+    [
+     "Commercial.",
+     "0.5(2.0)+0.2(3.0)=1.60\\times"
+    ],
+    [
+     "Patent.",
+     "0.4(2.5)+0.15(4.0)=1.60\\times"
+    ],
+    [
+     "Arbitration.",
+     "0.25(2.0)+0.35(4.0)(0.7)=1.48\\times"
+    ],
+    [
+     "Portfolio.",
+     "156.4/100=1.56\\times,\\ IRR\\ 13.1\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Sports stake: revenue multiple in, revenue multiple out",
+   "tex": "IRR:\\ -950+\\sum_{t=1}^{6}\\frac{D_t}{(1+r)^t}+\\frac{0.1\\times11.8\\,R_{2032}}{(1+r)^6}=0",
+   "say": "Buy at a revenue multiple, collect half the free cash flow, and sell at the same multiple of a larger revenue line.",
+   "vars": [
+    [
+     "R_{2032}",
+     "$1,126.5m"
+    ],
+    [
+     "D_t",
+     "$8.1m rising to $12.9m"
+    ]
+   ],
+   "der": [
+    [
+     "Entry multiple.",
+     "9{,}500/805=11.8\\times"
+    ],
+    [
+     "Exit stake.",
+     "0.1\\times13{,}294=\\$1{,}329.4\\text{m}"
+    ],
+    [
+     "IRR and multiple.",
+     "6.7\\%,\\ 1.47\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Tokenised fund break-even buffer",
+   "tex": "(50-b)(0.29\\%)+0.0262+0.023\\,b=0.2368\\ (\\$\\text{m})",
+   "say": "The tokenised class costs more in fees; it wins only if 24/7 redemption lets the holder keep less idle cash.",
+   "vars": [
+    [
+     "b",
+     "cash buffer"
+    ]
+   ],
+   "der": [
+    [
+     "Conventional.",
+     "\\$236{,}800=47.4\\text{bp}"
+    ],
+    [
+     "Tokenised, $1m buffer.",
+     "\\$191{,}300=38.3\\text{bp}"
+    ],
+    [
+     "Break-even buffer.",
+     "b\\approx\\$3.26\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative per-occurrence hurricane bond",
+   "tag": "Illustrative",
+   "lines": [
+    "$250m, Florida insurer, layer $4.48bn–$7.05bn; 1.5 storms a season.",
+    "EL **1.75%**; spread 4.0%; coupon 8.0%; expected return 6.25%.",
+    "Price dips to 99.5 in late July, rises to about 102.1 by late October with no storm."
+   ],
+   "r": "The investor wins 97.5% of years and earns 8%; in 1.2% it loses all principal."
+  },
+  {
+   "t": "A 25-case litigation portfolio",
+   "tag": "Illustrative, 10,000 simulations",
+   "lines": [
+    "$100m: 10 commercial ($3m), 10 patent ($4m), 5 treaty arbitrations ($6m).",
+    "Mean 1.57×, median **1.56×**; 5th–95th percentile 1.06–2.10×; loss chance 2.9%.",
+    "Five cases instead of 25: loss chance **22.4%**; every case 50% slower: IRR 13.2% → 8.7%."
+   ],
+   "r": "A single case is a coin toss with a good payout, not an investment."
+  },
+  {
+   "t": "10% of the Calderton Foxes",
+   "tag": "Illustrative",
+   "lines": [
+    "EV $9,500m, revenue $805m (national 56.5%); stake $950m.",
+    "Rights reset +20% in 2030; distributions $62.7m over six years.",
+    "Exit at 11.8× revenue: **$1,329.4m**; IRR **6.7%**, 1.47×."
+   ],
+   "r": "The buyer pays for a share of league TV contracts; Arctos valued the Falcons at about $11bn EV in 2026 (Sportico)."
+  }
+ ],
+ "table": {
+  "t": "Specialty assets at a glance",
+  "h": [
+   "Asset",
+   "What pays",
+   "Size or marker",
+   "Main risk"
+  ],
+  "r": [
+   [
+    "Cat bonds",
+    "no qualifying catastrophe",
+    "$65.5bn outstanding, Sep 2026",
+    "one storm, model error"
+   ],
+   [
+    "Alternative reinsurance",
+    "premium for capacity",
+    "$147bn of $688bn reinsurance capital",
+    "trapped collateral"
+   ],
+   [
+    "Litigation finance",
+    "won or settled cases",
+    "1.56× illustrative portfolio",
+    "duration, common legal shocks"
+   ],
+   [
+    "Sports stakes",
+    "media rights, local revenue",
+    "NFL clubs ~$9.34bn average (Sportico 2026)",
+    "rights resets, illiquidity"
+   ],
+   [
+    "Tokenised MMFs",
+    "T-bill yield, faster settlement",
+    "9.1bp saving illustrative",
+    "peg, custody, venue failure"
+   ]
+  ],
+  "cap": "Primer ch. 157–160."
+ },
+ "desk": [
+  "Swiss Re Global Cat Bond Index: **+19.69%** 2023, +17.3% 2024, +11.4% 2025.",
+  "Jamaica's $150m World Bank cat bond paid out in full after Hurricane Melissa (October 2025).",
+  "UCITS funds own about a third of the cat bond market.",
+  "The NFL let approved funds buy up to 10% of clubs from August 2024; minimum hold six years."
+ ],
+ "wrong": [
+  "**Comparing cat bond spread with high-yield spread.** Compare spread with expected loss: here 2.29×.",
+  "**Funding one big case.** Diversification across cases is what turns a coin toss into a portfolio.",
+  "**Assuming tokenisation is cheaper.** Fees are higher; the saving is the smaller buffer."
+ ],
+ "links": [
+  "HF1",
+  "HF6",
+  "F3",
+  "I1"
+ ],
+ "recall": [
+  [
+   "Cat bond EL, spread and coupon?",
+   "1.75%, 4.0%, 8.0%."
+  ],
+  [
+   "A $6.0bn storm takes?",
+   "59% of principal; year −54%."
+  ],
+  [
+   "Litigation book median multiple and IRR?",
+   "1.56×, 13.2%."
+  ],
+  [
+   "Sports stake IRR?",
+   "6.7%, 1.47×."
+  ],
+  [
+   "Tokenised MMF break-even buffer?",
+   "About $3.26m."
+  ]
+ ],
+ "mem": {
+  "cue": "Paid for an event you cannot control",
+  "idea": "Cat bonds, lawsuits, sports rights and tokens all pay on a specific event; size by expected loss and diversify across events.",
+  "pic": "umbrella"
+ }
+}

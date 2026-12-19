@@ -1,0 +1,233 @@
+{
+"why": "Between 2022 and 2026 supervisors on four continents moved from **watching** the private-capital model of life insurance to **changing its rules**. They worry about four things: **private ratings**, **affiliated assets**, **offshore reinsurance** and **liquidity**. Their tools reprice capital or add reserves and disclosure rather than ban the model. Meanwhile **Asian insurers** under new economic solvency rules (Japan ESR, Korea K-ICS) and costly currency hedges became buyers of hedged private credit and partners of US managers. This page runs three US rule changes through Ardmore's capital ratio and rebalances a Japanese mutual under the new ratio.",
+"flow": {
+"h": "Rate it, see it, cap it, stress it",
+"s": [
+[
+"Rate it",
+"NAIC: SVO may challenge private-letter designations from **1 Jan 2026**."
+],
+[
+"See it",
+"Affiliated-asset and IMA disclosure; disclaimer-of-control reviews."
+],
+[
+"Cap it",
+"UK PRA limits on funded reinsurance (2024); BMA prior approval for large blocks."
+],
+[
+"Stress it",
+"AG 53 asset adequacy testing; BMA liquidity stress; IAIS ICS."
+],
+[
+"CLO factors",
+"New NAIC factors from 31 Dec 2026: lower for AAA–A, higher below."
+],
+[
+"Asia",
+"ESR and K-ICS at market value; hedging costs push insurers to private credit."
+]
+]
+},
+"maths": [
+{
+"n": "RBC ratio",
+"tex": "\\text{Ratio}=\\frac{TAC}{\\text{RBC}}",
+"say": "Total adjusted capital over the company action level; rule changes move either side.",
+"vars": [
+[
+"TAC",
+"$4,100m"
+],
+[
+"\\text{RBC}",
+"$1,000.5m"
+]
+],
+"der": [
+[
+"SVO 2.B→3.B: RBC +37 to 1,037.4.",
+"395.2\\%"
+],
+[
+"CLO factors: RBC 994.6.",
+"412.2\\%"
+],
+[
+"AG 53 reserve $141m: TAC 3,959.",
+"395.7\\%"
+],
+[
+"All three: 3,959 ÷ 1,031.5.",
+"383.8\\%"
+]
+]
+},
+{
+"n": "Hedged foreign yield",
+"tex": "y_h\\approx y_f-(r_{\\$}-r_{\\yen})-b",
+"say": "A hedged dollar asset earns its yield less the rate differential and the cross-currency basis.",
+"vars": [
+[
+"y_f",
+"dollar yield"
+],
+[
+"b",
+"basis cost"
+]
+],
+"der": [
+[
+"5.0% asset; rates 4.0% vs 0.5%; basis 0.3%.",
+"5.0-3.5-0.3=1.2\\%"
+],
+[
+"Kaede: private credit hedged.",
+"5.19+1.50-2.674=4.02\\%"
+]
+]
+},
+{
+"n": "Japan ESR ratio",
+"tex": "\\text{ESR}=\\frac{K}{0.63\\sum_i c_iX_i}",
+"say": "Eligible capital over standalone charges times a diversification and tax scalar.",
+"vars": [
+[
+"c_i",
+"charge factor"
+],
+[
+"X_i",
+"exposure"
+]
+],
+"der": [
+[
+"Before.",
+"\\tfrac{12.1}{0.63\\times9.600}=200\\%"
+],
+[
+"After trades.",
+"\\tfrac{12.1}{0.63\\times8.783}=219\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Ardmore Life's RBC ratio under three US changes",
+"tag": "From the primer",
+"lines": [
+"Baseline: TAC $4,100m, RBC $1,000.5m, ratio **409.8%**.",
+"1. **SVO discretion**: $1.5bn of direct lending moved from 2.B to 3.B adds $37.6m post-tax: **395.2%** (at 4.B: 373.2%).",
+"2. **New CLO factors**: AAA–A tranches cheaper, −$6.0m post-tax: **412.2%**.",
+"3. **AG 53**: regulator disallows 50 of the 150 bp excess spread; reserve **$141m**, TAC $3,959m: **395.7%**.",
+"Combined: **383.8%**, down 26 pts (severe case 362.3%). Restoring 409.8% needs about **$268m** of capital or asset sales."
+],
+"r": "For a well-capitalised company the pushback costs tens of points, not hundreds. The reserve channel is as strong as the capital channel and less visible. And it cuts both ways: senior CLO tranches got cheaper.",
+"src": "Primer ch. 73, worked example, pp. 1394–1395"
+},
+{
+"t": "Kaede Mutual Life rebalances under Japan's ESR",
+"tag": "From the primer",
+"lines": [
+"¥30.0tn general account shaped like Nippon Life; eligible capital ¥12.1tn; standalone charges ¥9.600tn; ratio **200%**.",
+"A: sell ¥1.2tn of cross-shareholdings, buy 30-year JGBs at 4.098%: charge −¥0.420tn, income **+¥22.8bn**.",
+"B: hedge ¥1.5tn of Treasuries: charge −¥0.450tn, cost **¥40.1bn** a year at 2.674%.",
+"C: ¥1.0tn from hedged Treasuries into hedged BBB private credit: charge +¥0.053tn, income **+¥13.0bn**; hedged yield 4.02%.",
+"After: ¥8.783tn, ratio **219%**; net income **−¥4.3bn**. Looking through ¥1.0tn of credit funds (49% → 5.3%) lifts it to **230%**."
+],
+"r": "The currency hedge buys capital at a high price; selling equities is the cheapest release; private credit pays for the hedge. Look-through reporting matters as much as the asset.",
+"src": "Primer ch. 75, worked example, pp. 1431–1432"
+}
+],
+"table": {
+"h": [
+"Supervisor",
+"Worry",
+"Tool",
+"Effect"
+],
+"r": [
+[
+"NAIC (US)",
+"Private ratings",
+"SVO discretion from 2026",
+"Notches cost capital"
+],
+[
+"NAIC (US)",
+"Structured assets",
+"CLO factors; AG 53",
+"Reprice; extra reserves"
+],
+[
+"UK PRA",
+"Offshore funded re",
+"Limits and stress (2024)",
+"Caps on PRT reliance"
+],
+[
+"BMA",
+"Asset-intensive re",
+"Liquidity stress; prior approval",
+"Slower large blocks"
+],
+[
+"IAIS",
+"Comparability",
+"ICS",
+"Narrows regime gaps"
+],
+[
+"FSA Japan / FSS Korea",
+"Market risk",
+"ESR, K-ICS",
+"Hedge, shorten, look through"
+]
+],
+"cap": "From Primer ch. 73, ch. 75."
+},
+"desk": [
+"**T&D committed $250m to FCA Re**, a Fortitude Re sidecar, in October 2025 (primer ch. 71).",
+"**Unhedged dollar assets at a 200% ESR** tie up about ¥37.8 of capital per ¥100 (30% × 0.63 × 2): about 3 pts a year at an 8% cost of capital.",
+"**Each 0.10 pt rise in hedge cost** costs Kaede ¥4.2bn a year on ¥4.2tn of hedged dollar assets.",
+"**Korea and Taiwan** shifted demand toward long-duration, capital-efficient assets under K-ICS and Taiwan's ICS-equivalent."
+],
+"wrong": [
+"**Reading the pushback as a ban.** Most changes reprice capital or add disclosure; the model continues with thinner margins.",
+"**Watching only the RBC formula.** A 50 bp AAT judgement costs as much as a three-notch downgrade and never shows in RBC.",
+"**Assuming tougher rules always raise charges.** Senior CLO factors fell.",
+"**Ignoring hedge costs in Asian demand.** A 5% dollar asset can yield 1.2% hedged; private spread restores the margin."
+],
+"links": [
+"I4",
+"I5",
+"I6",
+"I7"
+],
+"recall": [
+[
+"Ardmore's ratio after all three US changes?",
+"383.8%, down 26 points; about $268m to restore."
+],
+[
+"Hedged yield: 5.0%, rates 4.0 vs 0.5, basis 0.3?",
+"1.2%."
+],
+[
+"Kaede's ESR before and after the trades?",
+"200% → 219% (230% with look-through)."
+],
+[
+"Four supervisory worries?",
+"Private ratings, affiliated assets, offshore reinsurance and liquidity."
+]
+],
+"mem": {
+"cue": "Rate it, see it, cap it, stress it",
+"idea": "Supervisors reprice the model through ratings, disclosure, limits and stress tests rather than banning it.",
+"pic": "shield"
+}
+}

@@ -1,0 +1,178 @@
+{
+"why": "A closed-end fund is **sold before it exists**: the product is a track record, a team and terms. The manager writes a PPM, answers a DDQ, opens a data room and secures **anchors** for the first close. Later investors join at interim closes and pay equalisation. In slow markets anchors win discounts and co-investment rights, and the money concentrates in the largest funds. This page follows Harbourstone VI from launch to a $6.0bn hard cap.",
+"flow": {
+"h": "Launch to final close",
+"s": [
+[
+"Prepare",
+"Track record (attributed to named partners), PPM, DDQ, data room, draft LPA."
+],
+[
+"Anchor",
+"Four anchors commit **$1,300m**: 40.6% of the first close."
+],
+[
+"First close",
+"$3.2bn, **64%** of the $5.0bn target, six and a half months after launch."
+],
+[
+"Interim close",
+"$4.9bn in July 2019; second closers pay equalisation and back fees."
+],
+[
+"Final close",
+"$6.0bn hard cap in December 2019, 15.5 months after launch."
+],
+[
+"Re-up",
+"Most capital comes from existing LPs; **DPI** now drives the decision."
+]
+]
+},
+"maths": [
+{
+"n": "Anchor share",
+"tex": "a=\\frac{A}{C_1}",
+"say": "Anchors' commitments as a share of the first close; they buy discounts and priority with it.",
+"vars": [
+[
+"A",
+"anchor commitments"
+],
+[
+"C_1",
+"first close size"
+]
+],
+"der": [
+[
+"$1,300m of $3,200m.",
+"a=40.6\\%"
+],
+[
+"Of the final fund.",
+"\\frac{1{,}300}{6{,}000}=21.7\\%"
+],
+[
+"First close against target.",
+"\\frac{3{,}200}{5{,}000}=64\\%"
+]
+]
+},
+{
+"n": "Fees from the first close",
+"tex": "F_{2019}=C\\times f\\times\\frac{9.5}{12}",
+"say": "Back fees make every investor pay from the first close, whenever it joined.",
+"vars": [
+[
+"C",
+"final commitments"
+]
+],
+"der": [
+[
+"Quarters billed: 14.0 + 7.44 + 18.38 + 8.94 + 22.5.",
+"\\$71.25\\text{m}"
+],
+[
+"Check.",
+"6{,}000\\times1.5\\%\\times\\frac{9.5}{12}=\\$71.25\\text{m}"
+],
+[
+"2019 calls.",
+"700+71.25+8=\\$779.25\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "How Harbourstone VI raised $6.0bn in three closes",
+"tag": "Illustrative",
+"lines": [
+"Launch September 2018: target $5.0bn, hard cap $6.0bn; GP commitment $120m (2%).",
+"Anchors: Saltmarsh $300m, Asian sovereign $400m, Canadian pension $350m, Asian life insurer $250m = **$1,300m**.",
+"Closes: March 2019 $3.2bn; July $4.9bn; December **$6.0bn**.",
+"Equalisation: $106.16m at the second close, $129.43m at the final; interest $0.37m and $1.41m.",
+"Final closers hand over **$139.78m** on the day they join.",
+"15.5 months from launch to final close; 9 months from first to final."
+],
+"r": "The first close is the turning point: fees start, the fund can invest, and momentum carries later investors.",
+"src": "Primer ch. 43, worked example, p. 823"
+}
+],
+"table": {
+"h": [
+"Document or step",
+"Purpose"
+],
+"r": [
+[
+"PPM",
+"Offering memorandum: strategy, team, terms, risks"
+],
+[
+"DDQ",
+"Standard due diligence answers (often ILPA format)"
+],
+[
+"Data room",
+"Track record by deal, attribution, references"
+],
+[
+"Anchor side letters",
+"Fee discount (e.g. 25 bp), co-invest priority"
+],
+[
+"First close",
+"Fees start; investing can begin"
+],
+[
+"Hard cap",
+"Limits fund size; oversubscription signals strength"
+]
+],
+"cap": "Record, team, terms. From Primer ch. 43."
+},
+"desk": [
+"**Funds of $1bn+ took 78.2%** of private capital raised as fundraising fell for a fifth year (Connect Money, connectmoney.com).",
+"**Buyout dry powder is about $1.3tn**: committed, not yet invested (PrivateEquityList, privateequitylist.com).",
+"**\"DPI is the new IRR\"** in 2024–26: LPs re-up with managers who have returned cash.",
+"**Placement agents and wealth feeders** are used more in slow markets; both add cost."
+],
+"wrong": [
+"**Reading a large final close as proof of quality.** Size follows brand and past distributions; it can mean the strategy has outgrown its opportunity set.",
+"**Ignoring attribution.** Check which partners made the past returns and whether they are still there.",
+"**Forgetting back fees.** A late closer pays fees from the first close.",
+"**Assuming anchors get the same deal as everyone.** They usually get discounts and priority."
+],
+"links": [
+"S1",
+"P6",
+"P5",
+"F10"
+],
+"recall": [
+[
+"Harbourstone's anchors as a share of first close?",
+"40.6% ($1,300m of $3,200m)."
+],
+[
+"First close against target?",
+"64%."
+],
+[
+"Months from launch to final close?",
+"15.5."
+],
+[
+"Share of capital raised by $1bn+ funds?",
+"78.2%, in a fifth year of decline."
+]
+],
+"mem": {
+"cue": "Record, team, terms: sold before it exists",
+"idea": "A fund is sold on a track record, a team and terms, before it has made a single investment.",
+"pic": "flag"
+}
+}

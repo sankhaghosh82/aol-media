@@ -1,0 +1,233 @@
+{
+"why": "A large fund is a **family of vehicles** behind one name: a main partnership, **parallel funds** in other domiciles, **feeders** for particular investor groups, **AIVs** for single deals, and **blockers** that convert income for tax. The aim is that each investor pays roughly what it would pay owning the companies directly. The domicile decides who can invest, how the fund is taxed and where it can be marketed. This page scores four domiciles for a Hong Kong manager and traces five routes into one company.",
+"flow": {
+"h": "One deal, many doors",
+"s": [
+[
+"Main fund",
+"Delaware LP for US taxable investors: **53%** of Harbourstone VI."
+],
+[
+"Parallel funds",
+"Cayman (35%) for non-US and US tax-exempt investors; Luxembourg SCSp (12%) for EU marketing under AIFMD."
+],
+[
+"Feeder",
+"A platform feeder pools about 1,000 wealth clients into one LP of $250m."
+],
+[
+"Blocker",
+"A US corporation stops ECI and UBTI reaching non-US and tax-exempt investors, at a cost of **44.7%** total tax."
+],
+[
+"Pro rata investing",
+"Each vehicle takes its share of every deal: $477m, $315m, $108m of a $900m cheque."
+],
+[
+"Domicile choice",
+"Weighted by investor base: Asian LPs favour Hong Kong, US anchors Cayman, EU pensions Luxembourg."
+]
+]
+},
+"maths": [
+{
+"n": "Tax through a blocker",
+"tex": "T=t_c+(1-t_c)\\,w",
+"say": "Corporate tax t_c at the blocker, then withholding w on what is paid out.",
+"vars": [
+[
+"t_c",
+"US corporate rate, 21%"
+],
+[
+"w",
+"dividend withholding, 30%"
+]
+],
+"der": [
+[
+"Corporate tax.",
+"21\\%"
+],
+[
+"Withholding on the remaining 79%.",
+"79\\%\\times30\\%=23.7\\%"
+],
+[
+"Total.",
+"T=44.7\\%"
+]
+]
+},
+{
+"n": "Pro rata allocation",
+"tex": "I_k=\\frac{C_k}{\\sum C}\\times I",
+"say": "Each vehicle k invests in proportion to its commitments.",
+"vars": [
+[
+"C_k",
+"commitments of vehicle k"
+],
+[
+"I",
+"deal size for the fund family"
+]
+],
+"der": [
+[
+"Delaware $3,180m of $6,000m.",
+"53.0\\%\\times900=\\$477\\text{m}"
+],
+[
+"Cayman 35%, Luxembourg 12%.",
+"\\$315\\text{m},\\ \\$108\\text{m}"
+],
+[
+"Feeder's look-through share.",
+"\\frac{250}{6{,}000}\\times900=\\$37.5\\text{m}"
+]
+]
+},
+{
+"n": "Weighted domicile score",
+"tex": "S=\\frac{\\sum_i s_i w_i}{100}",
+"say": "Score each domicile 1–5 on each criterion, weight by what this investor base cares about.",
+"vars": [
+[
+"s_i",
+"score on criterion i"
+],
+[
+"w_i",
+"weight in percentage points"
+]
+],
+"der": [
+[
+"Asian LPs: Hong Kong LPF, points 90+80+50+10+50+50+75.",
+"\\tfrac{405}{100}=4.05"
+],
+[
+"Cayman ELP.",
+"3.90"
+],
+[
+"US anchors (F 40, H 5): Cayman.",
+"4.20\\ \\text{vs HK }3.85"
+],
+[
+"EU pensions (M 30): Luxembourg.",
+"3.60\\ \\text{vs HK }3.55"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Five routes into Quillon Health Services",
+"tag": "Illustrative",
+"lines": [
+"Quillon bought June 2021: EV $2,240m, equity **$1,340m**: Harbourstone VI $900m (its 15% limit), co-investors $400m, management $40m.",
+"Delaware fund holds $477m directly; its taxable LPs (and the feeder's clients) pay tax at their own rates.",
+"Cayman and Luxembourg parallels jointly own a **Delaware blocker** that buys $423m, so no ECI or UBTI reaches their investors.",
+"Asian sovereign's share of the blocker: 400 ÷ 2,820 = 14.2%, below the **50%** section 892 control line.",
+"Ownership: Delaware 35.6%, blocker 31.6%, co-investors 29.9%, management 3.0%."
+],
+"r": "Same deal, same price, different wrappers: structure is about the investor, not the asset.",
+"src": "Primer ch. 36, worked example, p. 690"
+},
+{
+"t": "A Hong Kong manager's first $500m fund: choosing a domicile",
+"tag": "Illustrative",
+"lines": [
+"Criteria: familiarity (F), tax (T), regulation (R), EU marketing (M), speed (S), cost (C), Hong Kong fit (H).",
+"Mostly Asian investors: **Hong Kong LPF 4.05**, Cayman 3.90, Luxembourg 3.20, Singapore VCC 3.10.",
+"US endowment anchors: **Cayman 4.20**, Hong Kong 3.85.",
+"European pension anchors: **Luxembourg 3.60**, Hong Kong 3.55: in practice add an SCSp parallel."
+],
+"r": "The answer depends on who the investors are. That is why Cayman remains the default for Asian funds with American anchors.",
+"src": "Primer ch. 35, worked example, p. 668 (scores are the primer's judgement)"
+}
+],
+"table": {
+"h": [
+"Vehicle",
+"What it is",
+"Why it exists"
+],
+"r": [
+[
+"Main fund",
+"Delaware LP",
+"US taxable investors; transparent"
+],
+[
+"Parallel fund",
+"Cayman ELP, Luxembourg SCSp",
+"Different tax or marketing needs; invests side by side"
+],
+[
+"Feeder",
+"An LP that pools many investors",
+"Minimums, wealth platforms, reporting"
+],
+[
+"AIV",
+"Vehicle for one deal",
+"Legal or tax reasons; same economics"
+],
+[
+"Blocker",
+"US corporation",
+"Stops ECI and UBTI; costs tax"
+],
+[
+"Master-feeder",
+"US feeder + offshore feeder into a Cayman master",
+"Standard hedge fund shape"
+]
+],
+"cap": "Main, mirror, funnel, side door, shield. From Primer ch. 35–36."
+},
+"desk": [
+"**Form D notices** reveal where large US-sponsored funds are domiciled.",
+"**ELTIF 2.0 (2024)** made Luxembourg and Ireland hubs for semi-liquid EU wealth funds.",
+"**Sovereigns watch the 50% line**: control of a blocker can cost the section 892 exemption.",
+"**Parallel beats feeder** when you want to avoid an extra layer and gain marketing rights."
+],
+"wrong": [
+"**Assuming the fund pays tax.** Most vehicles are transparent; tax lands at the investor or the blocker.",
+"**Choosing a domicile on cost alone.** Investor familiarity usually dominates.",
+"**Forgetting the feeder's extra fees.** Feeder investors pay platform and placement fees on top.",
+"**Treating parallels as separate strategies.** They are mirrors that invest pro rata."
+],
+"links": [
+"S3",
+"S1",
+"P6",
+"H5"
+],
+"recall": [
+[
+"Blocker tax at 21% and 30%?",
+"21% + 79% × 30% = 44.7%."
+],
+[
+"Delaware fund's share of a $900m deal?",
+"53% = $477m."
+],
+[
+"Which domicile wins with US endowment anchors?",
+"Cayman ELP, 4.20."
+],
+[
+"What does a blocker block?",
+"ECI for non-US investors and UBTI for US tax-exempt investors."
+]
+],
+"mem": {
+"cue": "Main, mirror, funnel, side door, shield",
+"idea": "Main fund, parallel, feeder, AIV, blocker: one strategy, many wrappers.",
+"pic": "layers"
+}
+}

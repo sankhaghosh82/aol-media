@@ -1,0 +1,216 @@
+{
+"why": "A **semi-liquid fund** holds assets that take months to sell but promises a monthly or quarterly exit. It has **five lines of defence**: new inflows, a liquid sleeve, a credit line, asset sales, and finally **proration** or a **gate**. A cap turns a one-off shock into a queue of predictable length, but if the visible queue itself breeds new requests, the cap only slows a run. Paying fast at a stale NAV makes stayers pay for leavers. This page simulates four queues and replays BREIT's 2022–23 episode.",
+"flow": {
+"h": "Inflows, sleeve, line, sell, gate",
+"s": [
+[
+"New inflows",
+"Subscriptions pay leavers: the first and cheapest defence, gone in stress."
+],
+[
+"Liquid sleeve",
+"Cash, listed credit and CLO debt, 10–20% of NAV."
+],
+[
+"Credit line",
+"A revolver bridges a quarter but adds leverage."
+],
+[
+"Asset sales",
+"Loan sales or secondaries, often below mark."
+],
+[
+"Proration or gate",
+"Pay up to the cap; queue the rest; or suspend."
+],
+[
+"Confidence",
+"The decisive variable: whether holders outside the queue believe they will be paid."
+]
+]
+},
+"maths": [
+{
+"n": "Length of a one-off queue",
+"tex": "n=\\frac{\\ln(1-s)}{\\ln(1-c)}",
+"say": "A 20% wave paid at 5% of a shrinking fund.",
+"vars": [
+[
+"s",
+"shock, share of shares"
+],
+[
+"c",
+"cap per quarter"
+]
+],
+"der": [
+[
+"s = 20%, c = 5%.",
+"n=4.35"
+],
+[
+"Payments: 5.00, 4.75, 4.51, 4.29, 1.45.",
+"\\Sigma=20"
+]
+]
+},
+{
+"n": "Fill ratio with background requests",
+"tex": "\\phi_t=\\min\\Bigl(1,\\tfrac{cN_t}{Q_t+b(N_t-Q_t)}\\Bigr)",
+"say": "Capacity over the queue Q plus new requests b from holders outside it.",
+"vars": [
+[
+"N_t",
+"shares outstanding"
+],
+[
+"Q_t",
+"queue carried forward"
+],
+[
+"b",
+"background request rate, 2%"
+]
+],
+"der": [
+[
+"Quarter 1, 20 queued + 2 new.",
+"\\phi_1=\\tfrac{5}{22}=22.7\\%"
+],
+[
+"Queue now lasts.",
+"8\\text{ quarters}"
+]
+]
+},
+{
+"n": "Cost to stayers of paying fast",
+"tex": "\\ell=1-\\frac{(V-q\\,\\text{NAV})/(N-q)}{V/N}",
+"say": "Paying q shares at a reported NAV above true value V dilutes those who remain.",
+"vars": [
+[
+"V",
+"true value"
+],
+[
+"q",
+"shares paid"
+]
+],
+"der": [
+[
+"True 92, pay 20 at 1.00.",
+"\\tfrac{92-20}{80}=0.900"
+],
+[
+"True per share 0.920.",
+"\\ell=2.17\\%"
+],
+[
+"Mark down after two quarters.",
+"\\ell=0.94\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "A redemption queue under a 5% quarterly cap",
+"tag": "Illustrative",
+"lines": [
+"100 shares at NAV 1.00; holders of **20** ask to leave in quarter 1; unfilled requests carry forward.",
+"A, one-off shock: fills 25.0%, 31.7%, 44.0%, 74.7%, then 100%: **five quarters**; fund ends at 80.",
+"B, plus 2% background requests: fill 22.7%; **eight quarters**; fund shrinks to 67.71.",
+"C, plus pre-emptive requests (0.25 × visible queue): queue **never clears**; 50.64% unmet after 12 quarters; fund 54.04; fill 9.4%.",
+"D, pay the shock (20 shares in quarter 1): fill 90.9%; queue cleared by quarter 3.",
+"Cost of D if loans are worth 8% less: stayers lose **2.17%**."
+],
+"r": "A cap turns a shock into a queue; it does not stop a run that the queue itself feeds. Speed and accurate marks substitute for each other.",
+"src": "Primer ch. 56, worked example, p. 1073"
+},
+{
+"t": "BREIT 2022–23",
+"tag": "From the primer",
+"lines": [
+"Late 2022: rising rates and Asian wealth clients pushed requests above **2% a month**; peak about $5.3bn in January 2023.",
+"Capacity above $1.2bn a month on over $60bn stockholder NAV, but limits still bound: requests prorated.",
+"UC Regents invested **$4.5bn** with a Blackstone return support; later $1bn more.",
+"Requests met in full by early 2024; in the first nine months of 2026 BREIT repurchased $2.9bn and met every request."
+],
+"r": "Limits protect stayers only if NAV is credible. Starwood REIT, with no anchor and little new money, cut its limits to 1% a quarter in 2024 and stopped ordinary repurchases in April 2026.",
+"src": "Primer ch. 50, pp. 955–964"
+}
+],
+"table": {
+"h": [
+"Scenario",
+"Behaviour",
+"Outcome"
+],
+"r": [
+[
+"A",
+"One-off 20% wave",
+"Clears in 5 quarters"
+],
+[
+"B",
+"+2% background",
+"8 quarters; fund −32%"
+],
+[
+"C",
+"+pre-emptive requests",
+"Never clears; fund −46% in 3 years"
+],
+[
+"D",
+"Pay 20% at once",
+"Clears by quarter 3; stayers −2.17% if NAV stale"
+]
+],
+"cap": "From Primer ch. 56, Exhibit 56.4."
+},
+"desk": [
+"**Q2 2026: 13–14% requests** at the ten largest non-traded BDCs against a 5% cap (S&P Global Market Intelligence, Nov 2026).",
+"**An HPS-run private credit fund gated again** in December 2026 (The Asian Banker).",
+"**Early-repurchase fees and soft locks** slow the first wave.",
+"**Secondary platforms for non-traded shares** appeared in 2026 at discounts: a shadow price for NAV."
+],
+"wrong": [
+"**Assuming a fund that pays every request is safe.** At a stale NAV it drains the sleeve and transfers value.",
+"**Sizing the sleeve for normal outflows.** Size it for a full stress quarter.",
+"**Seeing a gate as failure.** It is the documented mechanism working.",
+"**Ignoring visibility.** A published queue can trigger the next wave."
+],
+"links": [
+"E1",
+"E3",
+"E2",
+"S6"
+],
+"recall": [
+[
+"The five lines of defence, in order?",
+"Inflows, sleeve, credit line, asset sales, proration or gate."
+],
+[
+"How long does a one-off 20% queue last at 5%?",
+"Five quarters."
+],
+[
+"What makes a queue never clear?",
+"Pre-emptive requests that grow with the visible queue."
+],
+[
+"Stayers' loss if 20 shares leave at 1.00 when true value is 0.92?",
+"2.17%."
+]
+],
+"mem": {
+"cue": "Inflows, sleeve, line, sell, gate",
+"idea": "Five defences in order; the last is the promise's cap.",
+"pic": "bolt"
+}
+}

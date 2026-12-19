@@ -1,0 +1,255 @@
+{
+"why": "Before you can sell, value or judge an alternatives fund, you need to know who owns it and **what that owner owes to someone else**. Every LP is a middleman: a pension for retirees, an insurer for policyholders, a sovereign fund for a state, an endowment for a university. The timing and certainty of those promises set an **illiquidity budget**, the share of assets that can be locked up without forcing a sale in a crash. This page derives the budget from one stress applied to four balance sheets.",
+"flow": {
+"h": "From liability to allocation",
+"s": [
+[
+"Name the liability",
+"What must be paid, to whom, when, and how certain the timing is: annuities are contractual, a sovereign may owe nothing fixed."
+],
+[
+"Translate it into cash need",
+"Over the next two or three years: net benefits, spending, redemptions, collateral calls, and **capital calls on unfunded commitments**."
+],
+[
+"Stress the balance sheet",
+"Listed assets fall, private marks fall less and later, distributions stop."
+],
+[
+"Test coverage",
+"Liquid assets after the stress ÷ two years of cash need; the primer's target is **2×**."
+],
+[
+"Solve for the budget",
+"The largest private share that still passes: **60%** for a mature DB pension, **27%** for a daily-dealing DC fund."
+],
+[
+"Add the rules",
+"Capital charges (insurers), Basel and Volcker (banks), funding rules (pensions) and eligibility tests (individuals) cap or price the budget."
+]
+]
+},
+"maths": [
+{
+"n": "Two-year cash need",
+"tex": "N=2o+0.5\\times0.4\\,p",
+"say": "Two years of net outflow o, plus half of unfunded commitments (40% of private NAV p) called in the stress. All in % of assets.",
+"vars": [
+[
+"o",
+"annual net outflow, % of assets"
+],
+[
+"p",
+"private share, % of assets"
+]
+],
+"der": [
+[
+"DB pension: o = 1, p = 40.",
+"N=2+0.2\\times40=10"
+],
+[
+"Endowment: o = 4, p = 50.",
+"N=8+10=18"
+],
+[
+"DC fund: o = 10, p = 20.",
+"N=20+4=24"
+]
+]
+},
+{
+"n": "Coverage after the stress",
+"tex": "\\text{Cover}=\\frac{0.7\\,(100-p)}{N}",
+"say": "Liquid assets fall 30%; divide what is left by the two-year need.",
+"vars": [
+[
+"0.7",
+"listed assets after a 30% fall"
+]
+],
+"der": [
+[
+"Pension.",
+"\\frac{0.7\\times60}{10}=4.2\\times"
+],
+[
+"Endowment.",
+"\\frac{0.7\\times50}{18}=1.9\\times"
+],
+[
+"Sovereign: o = 0, p = 50.",
+"\\frac{35}{10}=3.5\\times"
+],
+[
+"DC fund.",
+"\\frac{0.7\\times80}{24}=2.3\\times"
+]
+]
+},
+{
+"n": "The illiquidity budget",
+"tex": "p_{\\max}=\\frac{70-4o}{1.1}",
+"say": "Set coverage equal to 2 and solve for p. Changing an assumption changes the constants, not the logic.",
+"vars": [
+[
+"p_{\\max}",
+"largest private share that keeps 2× coverage"
+]
+],
+"der": [
+[
+"Start from coverage = 2.",
+"0.7(100-p)=2(2o+0.2p)"
+],
+[
+"Expand.",
+"70-0.7p=4o+0.4p"
+],
+[
+"Collect p.",
+"p=\\frac{70-4o}{1.1}"
+],
+[
+"Results.",
+"60.0\\%,\\ 49.1\\%,\\ 63.6\\%,\\ 27.3\\%"
+]
+]
+},
+{
+"n": "Drift: the denominator effect",
+"tex": "p'=\\frac{0.9p}{0.9p+0.7(100-p)}",
+"say": "Private marks fall 10%, listed 30%, so the private share rises without a trade.",
+"vars": [
+[
+"p'",
+"private share after the stress"
+]
+],
+"der": [
+[
+"Pension at 40%.",
+"\\frac{36}{36+42}=46.2\\%"
+],
+[
+"Endowment at 50%.",
+"\\frac{45}{45+35}=56.3\\%"
+],
+[
+"DC fund at 20%.",
+"\\frac{18}{18+56}=24.3\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "One stress, four balance sheets",
+"tag": "Illustrative",
+"lines": [
+"Each owner: $100bn. Listed assets −30%, private marks −10%, distributions stop, half of unfunded commitments (40% of private NAV) called over two years.",
+"Net outflow a year: pension **1%**, endowment **4%** (5% spend less 1% gifts), sovereign **0%**, DC fund **10%** in a crisis.",
+"Two-year need: $10bn, $18bn, $10bn, $24bn. Liquid assets after the stress: $42bn, $35bn, $35bn, $56bn.",
+"Coverage: **4.2×**, **1.9×**, 3.5×, 2.3×. Only the endowment fails the 2× test.",
+"Budgets: pension 60.0%, endowment 49.1%, sovereign 63.6%, DC fund 27.3%."
+],
+"r": "The endowment holds less private than the sovereign fund yet is the only one in trouble, because its 4% net outflow keeps running. Liability, not the asset, decides.",
+"src": "Primer ch. 23, worked example, pp. 427–428"
+}
+],
+"table": {
+"h": [
+"Owner",
+"Liability",
+"Liquidity need",
+"Rule that caps it"
+],
+"r": [
+[
+"DB pension",
+"Salary-linked pensions, decades long",
+"Net benefits, hedge collateral",
+"Funding rules, prudence"
+],
+[
+"Sovereign fund",
+"Often none fixed",
+"Transfers to the state",
+"Mandate set by government"
+],
+[
+"Endowment, foundation",
+"Perpetual; fixed spending rate",
+"About 4–5% a year",
+"Spending policy, donor terms"
+],
+[
+"Life insurer",
+"Contractual annuities and policies",
+"Claims, surrenders",
+"Capital charges (RBC, Solvency II, Bermuda)"
+],
+[
+"Bank",
+"Deposits, wholesale funding",
+"High",
+"Basel, Volcker"
+],
+[
+"Family office",
+"Family's own goals",
+"Varies",
+"Few"
+],
+[
+"Individuals",
+"Personal needs",
+"Redemptions",
+"Eligibility tests, retail fund rules"
+]
+],
+"cap": "Seven owner types and what sets their budget. From Primer ch. 23 (Exhibits 23.4–23.8)."
+},
+"desk": [
+"**Map the budget before the pitch.** Placement agents map each prospect's illiquidity budget and pacing plan, not its return target.",
+"**Institutions are largely full.** Their allocations grow with total assets; wealth clients are the growth source.",
+"**Reclassify before comparing.** \"Alternatives\" in a sovereign report may include listed real estate; in an insurer's, private placements.",
+"**Waves shortened the liability.** From pensions (decades) to individuals (quarters): the primer's reading is why liquidity matters more now."
+],
+"wrong": [
+"**Treating investor appetite as one number.** Pensions move with funded status, insurers with capital rules, wealth with redemption queues.",
+"**Forgetting unfunded commitments.** Capital calls keep coming in a crash while distributions stop.",
+"**Reading drift as a decision.** The private share can jump from 50% to 56% without a single trade.",
+"**Assuming a big private book means risk.** The sovereign at 50% passes easily; the endowment at the same share fails."
+],
+"links": [
+"P2",
+"F10",
+"H4",
+"X1"
+],
+"recall": [
+[
+"What is an illiquidity budget?",
+"The largest share of assets that can be locked up while still covering stressed cash needs, here 2× two years."
+],
+[
+"Budget formula in the primer's stress?",
+"p_max = (70 − 4o) ÷ 1.1."
+],
+[
+"Which owner failed the 2× test, and why?",
+"The endowment: 1.9×, because its 4% net spending continues."
+],
+[
+"Pension at 40% private after the stress?",
+"Drifts to 46.2%."
+]
+],
+"mem": {
+"cue": "Liability first, asset second",
+"idea": "Ask what the owner owes and when; the alternatives share follows from the cash it must keep.",
+"pic": "scale"
+}
+}

@@ -1,0 +1,194 @@
+{
+"why": "A closed-end fund is **built to die**. The LPA fixes a term, usually ten years plus extensions. When the term runs out with assets unsold, the GP can **extend**, let LPs **sell stakes**, move assets into a **continuation vehicle**, sell the whole tail, or **distribute in kind**. At the very end a **final carry test** checks the GP has not taken more than its share. Every route has a conflict, because the GP's fees and carry differ by route. This page values three routes for a fund with four companies left.",
+"flow": {
+"h": "Extend, exit, continue, hand over, true up",
+"s": [
+[
+"Term ends",
+"Ten years plus extensions; many funds actually run **13–15 years**."
+],
+[
+"Extend",
+"Buy time; LPAC consent and reduced fees; but costs continue."
+],
+[
+"Sell the tail",
+"Secondary buyers paid on average **73% of NAV** for funds over ten years old in 2025."
+],
+[
+"Continuation vehicle",
+"LPs choose cash at about NAV or roll; GP-led volume a record **$65bn** in 2025 (AIMA)."
+],
+[
+"Distribute in kind",
+"Hand listed shares to LPs."
+],
+[
+"True up",
+"Final carry = 20% of final profit; any excess clawed back, often net of tax."
+]
+]
+},
+"maths": [
+{
+"n": "Present value of a route",
+"tex": "V=\\sum_t\\frac{E[\\text{CF}_t]-\\text{Cost}_t}{1.12^{t}}",
+"say": "Expected proceeds less holding costs, discounted at the investors' 12% opportunity cost.",
+"vars": [
+[
+"E[\\text{CF}_t]",
+"probability-weighted proceeds in year t"
+]
+],
+"der": [
+[
+"Route 1 (extend 2 years): proceeds.",
+"10+\\tfrac{72}{1.12}+\\tfrac{91}{1.12^2}"
+],
+[
+"Less two years of costs.",
+"-\\tfrac{3.4}{1.12}-\\tfrac{3.4}{1.12^2}"
+],
+[
+"Value.",
+"146.83-5.75=\\$141.1\\text{m}"
+],
+[
+"Route 2 (sell tail at 73%).",
+"0.73\\times180-1.0=\\$130.4\\text{m}"
+],
+[
+"Route 3 (split).",
+"82.0+\\frac{84.4}{1.12}=\\$157.4\\text{m}"
+]
+]
+},
+{
+"n": "Final carry test",
+"tex": "K^{*}=c\\,(D_{LP}+K-\\text{Called})",
+"say": "Carry must equal c of final profit; excess K − K* is returned.",
+"vars": [
+[
+"D_{LP}",
+"total distributions to LPs"
+],
+[
+"K",
+"carry paid"
+]
+],
+"der": [
+[
+"LPs 164, carry 16, called 100.",
+"K^{*}=20\\%\\times80=16"
+],
+[
+"No clawback.",
+"\\max(0,16-16)=0"
+]
+]
+}
+],
+"ex": [
+{
+"t": "An end-of-life decision tree: Fund 2012",
+"tag": "Illustrative",
+"lines": [
+"$1,000m fund, past hurdle and catch-up (already 1.45× returned); every dollar now splits 80/20. Four companies left, NAV **$180m**; holding costs $3.4m a year.",
+"A: sale under way ($80m NAV). B: growing software ($66m forced sale). C: struggling (50% chance of $20m). D: listed stake ($10m).",
+"Route 1, extend two years: PV **$141.1m** ($166.2m undiscounted).",
+"Route 2, sell the tail at 73%: **$130.4m** now.",
+"Route 3, split (D in kind, C sold, B to a CV at 95%, extend one year for A): PV **$157.4m** ($166.4m undiscounted).",
+"LPs get $112.9m / $104.3m / $125.9m; GP carry $28.2m / $26.1m / $31.5m, plus fees of $4.0m in Route 1."
+],
+"r": "Route 3 wins by collecting most cash two years sooner with one year of costs. A whole-tail sale would need about 79% of NAV to match Route 1 and 88% to match Route 3.",
+"src": "Primer ch. 45, worked example, p. 860"
+},
+{
+"t": "Harbourstone VI tail",
+"tag": "Illustrative",
+"lines": [
+"End-2029: three companies, NAV $377m; two growing, one impaired.",
+"Extend one year with LPAC consent and reduced fees; or sell the tail at about 85–90% of NAV.",
+"CV for the two winners: LPs choose cash at about NAV or roll; GP keeps the upside.",
+"Write off the impaired one; run the final carry test."
+],
+"r": "The GP is on both sides of a continuation vehicle, so fairness opinions and LPAC review matter.",
+"src": "Module S9 (illustrative)"
+}
+],
+"table": {
+"h": [
+"Route",
+"Value (PV)",
+"LPs (80%)",
+"GP carry",
+"Fees"
+],
+"r": [
+[
+"1. Extend two years",
+"$141.1m",
+"$112.9m",
+"$28.2m",
+"$4.0m"
+],
+[
+"2. Sell tail at 73%",
+"$130.4m",
+"$104.3m",
+"$26.1m",
+"—"
+],
+[
+"3. Split",
+"$157.4m",
+"$125.9m",
+"$31.5m",
+"$0.7m"
+]
+],
+"cap": "Fund 2012, four companies left. From Primer ch. 45."
+},
+"desk": [
+"**ILPA GP-led guidance (2023)**: fairness opinion, at least 20 business days to elect, status-quo option where possible.",
+"**Zombie funds** (past term, small NAV, still charging fees) are a recognised governance problem.",
+"**A lead secondary buyer sets the CV price**; competition protects selling LPs.",
+"**Discount rate drives the answer**: at higher rates, getting cash sooner matters more."
+],
+"wrong": [
+"**Assuming \"term ends\" means \"assets sold\".** DPI comes late; many funds run 13–15 years.",
+"**Comparing routes undiscounted.** Routes 1 and 3 are equal in cash, not in value.",
+"**Ignoring the GP's fee incentive.** Extensions earn fees; a sale ends them.",
+"**Treating a CV price as fair by default.** The GP sits on both sides."
+],
+"links": [
+"S5",
+"S4",
+"X1",
+"H4"
+],
+"recall": [
+[
+"Best route for Fund 2012, and its PV?",
+"Split, $157.4m."
+],
+[
+"Average secondary price for 10+ year funds in 2025?",
+"73% of NAV."
+],
+[
+"Final carry test: LPs 164, carry 16, called 100?",
+"20% × 80 = 16: no clawback."
+],
+[
+"GP-led secondary volume in 2025?",
+"A record $65bn."
+]
+],
+"mem": {
+"cue": "Extend, exit, continue, hand over, true up",
+"idea": "Five ways to end a fund, and a final carry test at the very end.",
+"pic": "hourglass"
+}
+}

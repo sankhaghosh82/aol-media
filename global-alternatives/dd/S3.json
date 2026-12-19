@@ -1,0 +1,233 @@
+{
+"why": "Fund tax design has one aim: **neutrality**. The fund is transparent, so each investor is taxed as if it owned the companies directly. Tax still lands in three places: inside **operating companies** (now including the 15% Pillar Two minimum), as **withholding** on cross-border payments, and on **carried interest**, whose treatment has been fought over in every major market. This page taxes $1m of carry under five codes and computes a Pillar Two top-up.",
+"flow": {
+"h": "Transparent in the middle, taxed at the edges",
+"s": [
+[
+"Portfolio company",
+"Pays corporate tax; Pillar Two tops up to **15%** in large groups."
+],
+[
+"Cross-border payments",
+"Withholding on dividends and interest unless a treaty or exemption applies."
+],
+[
+"Blocker",
+"Converts income into dividends for non-US and tax-exempt investors: **44.7%**."
+],
+[
+"The fund",
+"Transparent: no tax of its own."
+],
+[
+"The investor",
+"Taxed at its own rate: pension exempt, individual at capital gains rates."
+],
+[
+"The manager",
+"Carry taxed from **0%** (Hong Kong) to **47%** (UK non-qualifying)."
+]
+]
+},
+"maths": [
+{
+"n": "UK carry from April 2026",
+"tex": "\\tau=72.5\\%\\times47\\%",
+"say": "72.5% of qualifying carry is taxed at income tax (45%) plus Class 4 (2%).",
+"vars": [
+[
+"\\tau",
+"effective rate on qualifying carry"
+]
+],
+"der": [
+[
+"Taxable share of £1m.",
+"\\pounds725{,}000"
+],
+[
+"Income tax and contributions.",
+"326{,}250+14{,}500=\\pounds340{,}750"
+],
+[
+"Rate.",
+"\\tau=34.1\\%"
+],
+[
+"If only 40% qualifies.",
+"0.4\\times34.075+0.6\\times47=41.8\\%"
+]
+]
+},
+{
+"n": "Pillar Two top-up",
+"tex": "\\text{Top-up}=(15\\%-\\text{ETR})(G-\\text{SBIE})",
+"say": "Tax up to 15% on profit above a substance-based exclusion.",
+"vars": [
+[
+"\\text{ETR}",
+"effective tax rate in the jurisdiction"
+],
+[
+"G",
+"GloBE income"
+],
+[
+"\\text{SBIE}",
+"substance-based income exclusion"
+]
+],
+"der": [
+[
+"Subsidiary: €100m income, €9m tax.",
+"\\text{ETR}=9\\%"
+],
+[
+"Exclusion €10m.",
+"\\text{excess}=\\text{EUR }90\\text{m}"
+],
+[
+"Top-up a year.",
+"6\\%\\times90=\\text{EUR }5.4\\text{m}"
+],
+[
+"At a 10× exit multiple.",
+"\\approx\\text{EUR }54\\text{m of value}"
+]
+]
+},
+{
+"n": "Same distribution, different investors",
+"tex": "\\text{Keep}=D\\,(1-T_j)",
+"say": "A $10m distribution kept by investor j after its own tax T_j.",
+"vars": [
+[
+"D",
+"distribution"
+],
+[
+"T_j",
+"investor's total tax"
+]
+],
+"der": [
+[
+"US individual, long-term gain 23.8%.",
+"10\\times0.762=\\$7.6\\text{m}"
+],
+[
+"US pension via blocker, 44.7%.",
+"10\\times0.553=\\$5.5\\text{m}"
+],
+[
+"Treaty sovereign under s. 892.",
+"\\approx\\$10\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Tax on about US$1m of carry, five codes",
+"tag": "From the primer",
+"lines": [
+"**United States** 2026: held 3+ years 23.8% ($238,000); 1–3 years recharacterised by §1061 at 40.8% ($408,000).",
+"**United Kingdom** 2026/27: qualifying carry **34.1%** (£340,750); non-qualifying 47%; 2025/26 transitional CGT 32%.",
+"**Hong Kong**: eligible carry **0%**; otherwise 16% (15.4% average if the only income).",
+"**Singapore**: 24% at the top rate under current law; nil if the proposed exemption is enacted.",
+"**Luxembourg**: contractual carry at most 12.85%; participation-linked carry held 6+ months exempt.",
+"Spread for the same reward: **47 percentage points**."
+],
+"r": "Hong Kong, Luxembourg and possibly Singapore compete by taking carry to near zero; the UK sits below its income rates but well above the US long-hold rate.",
+"src": "Primer ch. 37, worked example, p. 708 (IRS Rev. Proc. 2025-32; Finance Act 2026; IRD; IRAS)"
+},
+{
+"t": "Pillar Two on a portfolio company",
+"tag": "Illustrative",
+"lines": [
+"Group revenue €1.2bn, above the €750m threshold.",
+"Subsidiary: GloBE income €100m, covered taxes €9m: ETR **9%**.",
+"Excess profit after €10m exclusion: €90m. Top-up (15% − 9%) × 90 = **€5.4m** a year.",
+"Capitalised at 10×: about **€54m** of lost value."
+],
+"r": "Tax diligence on a target's effective rate by jurisdiction is now part of underwriting.",
+"src": "Primer ch. 37, worked example, p. 714"
+}
+],
+"table": {
+"h": [
+"Regime",
+"Carry rate (top)",
+"Condition"
+],
+"r": [
+[
+"US",
+"23.8% / 40.8%",
+"§1061: 3-year holding"
+],
+[
+"UK (2026/27)",
+"34.1% qualifying; 47% otherwise",
+"Average holding period"
+],
+[
+"Hong Kong",
+"0%",
+"2021 concession conditions"
+],
+[
+"Singapore",
+"24% (nil if exemption enacted)",
+"Qualifying fund"
+],
+[
+"Luxembourg",
+"Up to 12.85%; or exempt",
+"Participation-linked, 6+ months"
+]
+],
+"cap": "About $1m of carry. From Primer ch. 37, Exhibit 37.3."
+},
+"desk": [
+"**§1061** needs a three-year hold for long-term treatment of carry.",
+"**Asia and the Gulf compete on fund exemptions**: Singapore 13O/13U, Hong Kong FIHV, DIFC, ADGM.",
+"**Pillar Two side-by-side package (2026)** exempts groups with US parents from the IIR and UTPR; domestic top-ups still apply.",
+"**Net IRR is net of fees, not tax.** After-tax returns differ by investor inside one fund."
+],
+"wrong": [
+"**Comparing net returns across investors without tax.** A pension and a family office can end far apart.",
+"**Assuming a transparent fund means no tax leakage.** Blockers and withholding can take 45%.",
+"**Ignoring holding periods for carry.** One to three years can nearly double the US rate.",
+"**Leaving Pillar Two out of the model.** €5.4m a year is €54m at exit."
+],
+"links": [
+"S2",
+"F9",
+"P3",
+"S5"
+],
+"recall": [
+[
+"UK rate on qualifying carry from April 2026?",
+"72.5% × 47% = 34.1%."
+],
+[
+"Pillar Two top-up: ETR 9%, excess profit €90m?",
+"€5.4m a year."
+],
+[
+"Spread across five codes for $1m of carry?",
+"47 percentage points."
+],
+[
+"Why are funds tax-transparent?",
+"So pooling adds no extra layer of tax."
+]
+],
+"mem": {
+"cue": "Transparent in the middle, taxed at the edges",
+"idea": "No tax in the fund; tax lands in companies, on cross-border payments and on carry.",
+"pic": "umbrella"
+}
+}

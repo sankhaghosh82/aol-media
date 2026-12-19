@@ -1,0 +1,238 @@
+{
+ "why": "Fundraising has concentrated. In the first half of 2026 the 20 largest private equity closes took **54.8%** of the $312bn raised (With Intelligence), an average of $8.55bn each. Dry powder sounds huge but is less than two to three years of deployment on most measures: private credit lasts 0.69 years, secondaries 1.15, global buyout 2.88. Deal prices rose by about half from 2001 to 2007 (6.4× to 9.8× EBITDA), fell to 7.7× in 2009, peaked at **11.9×** in 2022, and are 10.7× for US buyouts to September 2026.",
+ "flow": {
+  "h": "Money raised, money waiting, money spent",
+  "s": [
+   [
+    "Fundraising",
+    "$312bn in 1H26 from 157 closes; top 20 took $171bn."
+   ],
+   [
+    "Concentration",
+    "24% to 55% depending on numerator and denominator."
+   ],
+   [
+    "Dry powder",
+    "Stock ÷ annual deployment = years of runway."
+   ],
+   [
+    "Runway",
+    "Credit 0.69y, secondaries 1.15y, KKR 1.49y, US PE 1.89y, buyout 2.88y."
+   ],
+   [
+    "Price",
+    "Purchase multiple 6.4× (2001) → 11.9× (2022) → 10.7× (2026)."
+   ],
+   [
+    "Leverage",
+    "3.6× → 6.1× (2000–2007); about 4.7–5.2× recently."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Concentration share",
+   "tex": "s=\\frac{\\sum_{i\\le20}F_i}{\\sum_iF_i}",
+   "say": "The share of the largest funds depends on which funds are in the numerator and which in the denominator.",
+   "vars": [
+    [
+     "F_i",
+     "fund size"
+    ]
+   ],
+   "der": [
+    [
+     "Top 20 share, 1H26.",
+     "171/312=54.8\\%"
+    ],
+    [
+     "Top 20 average.",
+     "\\$8.55\\text{bn}"
+    ],
+    [
+     "Other 137 average.",
+     "141/137=\\$1.03\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Years of dry powder",
+   "tex": "Y=\\frac{DP}{D}",
+   "say": "Dry powder divided by the latest year's deployment gives years of runway at current rates.",
+   "vars": [
+    [
+     "DP",
+     "dry powder"
+    ],
+    [
+     "D",
+     "deployment in the last 12 months"
+    ]
+   ],
+   "der": [
+    [
+     "Private credit, all deployment.",
+     "421/608=0.69"
+    ],
+    [
+     "New lending only (56%).",
+     "421/340=1.24"
+    ],
+    [
+     "Secondaries.",
+     "290/252=1.15"
+    ],
+    [
+     "US PE at 50% equity.",
+     "1{,}100/582=1.89"
+    ],
+    [
+     "Global buyout.",
+     "1{,}300/452=2.88"
+    ]
+   ]
+  },
+  {
+   "n": "Purchase multiple and equity cheque",
+   "tex": "\\frac{EV}{EBITDA}=\\frac{D}{EBITDA}+\\frac{E}{EBITDA}",
+   "say": "The purchase multiple splits into a debt multiple and an equity multiple; when debt does not keep up, sponsors write bigger equity cheques.",
+   "vars": [
+    [
+     "D/EBITDA",
+     "debt multiple"
+    ]
+   ],
+   "der": [
+    [
+     "2007.",
+     "9.8\\times\\ \\text{price},\\ 6.1\\times\\ \\text{debt}"
+    ],
+    [
+     "Equity share 2007.",
+     "(9.8-6.1)/9.8=38\\%"
+    ],
+    [
+     "2024 (AIC).",
+     "11.0\\times\\ \\text{price},\\ 4.9\\times\\ \\text{debt}\\Rightarrow55\\%\\ \\text{equity}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The top 20 funds' share",
+   "tag": "Market data",
+   "lines": [
+    "With Intelligence, 1H26: $312bn from 157 closes; top 20 **$171bn**.",
+    "Bain: top 20 APAC funds took >50% in 2025 vs 41% average 2020–24.",
+    "McKinsey: funds >$5bn took 35% in 2025 vs 28% in 2021; <$500m took 13%."
+   ],
+   "r": "Shares from 24% to 55% are each valid only within their own data set."
+  },
+  {
+   "t": "Years of deployment left",
+   "tag": "Primer calculation",
+   "lines": [
+    "Private credit (ACC): $421bn ÷ $608bn = **0.69 years**; on new lending 1.24.",
+    "MSCI private capital: $1,980bn ÷ $812bn = 2.44 years.",
+    "Global buyout (Bain): $1.3tn ÷ $452bn = **2.88 years**."
+   ],
+   "r": "Dry powder is a flow problem, not a mountain: most of it is less than three years of normal deployment."
+  }
+ ],
+ "table": {
+  "t": "US LBO purchase and debt multiples",
+  "h": [
+   "Year",
+   "Purchase multiple",
+   "Debt multiple",
+   "Source"
+  ],
+  "r": [
+   [
+    "2001",
+    "6.4×",
+    "—",
+    "S&P PMD via Eckbo and Thorburn"
+   ],
+   [
+    "2007",
+    "9.8×",
+    "6.1×",
+    "S&P PMD; LCD"
+   ],
+   [
+    "2009",
+    "7.7×",
+    "—",
+    "AIC (PitchBook)"
+   ],
+   [
+    "2022",
+    "11.9×",
+    "—",
+    "AIC; Pathway (LCD)"
+   ],
+   [
+    "2024",
+    "11.0×",
+    "4.9×",
+    "AIC"
+   ],
+   [
+    "2Q26 (large deals)",
+    "9.6×",
+    "—",
+    "Cambridge Associates (LCD)"
+   ],
+   [
+    "Jan–Sep 2026 (all)",
+    "10.7×",
+    "—",
+    "Cambridge Associates (PitchBook)"
+   ]
+  ],
+  "cap": "Primer ch. 165; equity shares are primer calculations."
+ },
+ "desk": [
+  "Spliced series agree within about 0.1 turn on multiples (2007: 9.8× vs 9.7×).",
+  "NEPC: buyout funds of $1bn or more took about 83% of buyout capital through 3Q26.",
+  "Secondaries overhang is about 1.2× (Jefferies).",
+  "First prints overstate concentration: fund counts roughly double once small funds are found."
+ ],
+ "wrong": [
+  "**Treating dry powder as a wall of money.** Divide by deployment.",
+  "**Comparing quarterly and annual concentration.** A year has four times as many funds.",
+  "**Ignoring the equity cheque.** Lower debt multiples mean more equity at risk at the same price."
+ ],
+ "links": [
+  "N1",
+  "N3",
+  "PE1",
+  "PE3",
+  "C1"
+ ],
+ "recall": [
+  [
+   "Top 20 share, 1H26?",
+   "54.8% ($171bn of $312bn)."
+  ],
+  [
+   "Private credit dry powder runway?",
+   "0.69 years (1.24 on new lending)."
+  ],
+  [
+   "Global buyout runway?",
+   "2.88 years."
+  ],
+  [
+   "Peak purchase multiple?",
+   "11.9× in 2022."
+  ]
+ ],
+ "mem": {
+  "cue": "Raise, wait, pay",
+  "idea": "Concentrated fundraising, a dry-powder runway of under three years and prices near 11× tell the cycle.",
+  "pic": "funnel"
+ }
+}

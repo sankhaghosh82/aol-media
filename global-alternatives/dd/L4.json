@@ -1,0 +1,188 @@
+{
+"why": "Between the sub line and the NAV loan sit **hybrid facilities** that lend against both uncalled commitments and NAV. Above the fund, **GP financing** lends to the manager, secured on fees and carry. **Fund-level preferred equity** buys a senior right to a fund's distributions until it receives a fixed return or multiple: dearer than debt, but with no covenants or margin calls. This page prices the same $600m as a NAV loan and as preferred equity in base, downside and severe cases.",
+"flow": {
+"h": "Both bases, the boss, the front of the queue",
+"s": [
+[
+"Hybrid",
+"Advance on uncalled + advance on NAV, capped: works through the fund's life."
+],
+[
+"GP commitment loan",
+"Funds partners' 1–5% personal commitment."
+],
+[
+"Management-company loan",
+"Secured on fee income; for hiring or buying out partners."
+],
+[
+"Carry advance",
+"Cash now against expected carried interest."
+],
+[
+"Fund-level pref",
+"Senior share of distributions until a hurdle or floor multiple."
+],
+[
+"GP stake",
+"Not financing: a permanent share of fees and carry (see P4)."
+]
+]
+},
+"maths": [
+{
+"n": "Hybrid borrowing base",
+"tex": "B=\\min(a_sU+a_nN,\\ \\text{cap})",
+"say": "Advance a_s on uncalled U plus a_n on NAV N.",
+"vars": [
+[
+"a_s",
+"80%"
+],
+[
+"a_n",
+"20%"
+]
+],
+"der": [
+[
+"Uncalled 200, NAV 500.",
+"0.8\\times200+0.2\\times500=260"
+],
+[
+"Cap 250.",
+"B=250"
+]
+]
+},
+{
+"n": "Preferred equity payoff",
+"tex": "P=\\max\\bigl(K(1+r)^{t},\\ mK\\bigr)",
+"say": "The provider takes a set share of distributions until it has the greater of its compounded pref and a floor multiple.",
+"vars": [
+[
+"r",
+"pref return, 12%"
+],
+[
+"m",
+"floor multiple, 1.15×"
+]
+],
+"der": [
+[
+"Owed at mid-2025.",
+"600\\times1.12^{300/365}=\\$658.6\\text{m}"
+],
+[
+"Paid then.",
+"\\$533.4\\text{m}"
+],
+[
+"Floor requires $690m.",
+"690.0-533.4=\\$156.6\\text{m}"
+],
+[
+"Cost.",
+"\\$90.0\\text{m, IRR }14.4\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "The same $600m as a NAV loan and as preferred equity",
+"tag": "Illustrative",
+"lines": [
+"Loan: SOFR + 5.50%, 10.9% LTV, covenant 20%. Pref: 12% compounded, 1.15× floor, no covenants. Both take 75% of pool distributions.",
+"Base: loan cost **$55.7m** (IRR 10.3%); PIK variant $62.3m; pref **$90.0m** (14.4%).",
+"Downside (NAV −30%): cash loan $105.8m; PIK $114.3m (full sweep); pref $148.5m, but the fund keeps $215.7m in 2026.",
+"Severe (NAV −50%): PIK loan breaches the covenant at **22.2%** LTV: default. Pref costs $170.6m and never defaults.",
+"Upside kicker: 1% of later distributions takes pref to $173.8m (22.4%); 2% to $257.6m."
+],
+"r": "Pref costs more in good outcomes and buys freedom from default in bad ones; the kicker, not the pref rate, is what makes it expensive.",
+"src": "Primer ch. 61, worked example, pp. 1161–1162"
+},
+{
+"t": "Preferred equity on a $1bn fund",
+"tag": "Illustrative",
+"lines": [
+"$150m for 100% of distributions until it receives 1.35× (**$202.5m**), then 10% of the rest.",
+"Years 1–3: $180m all to pref (1.20×).",
+"Year 4: next $22.5m to pref; then LPs 90%, pref 10%."
+],
+"r": "LPs give up early cash and some upside to get $150m today without selling at a discount.",
+"src": "Module L4"
+}
+],
+"table": {
+"h": [
+"Case",
+"Cash loan",
+"PIK loan",
+"Pref equity"
+],
+"r": [
+[
+"Base",
+"$55.7m (10.3%)",
+"$62.3m (10.3%)",
+"$90.0m (14.4%)"
+],
+[
+"Downside −30%",
+"$105.8m",
+"$114.3m",
+"$148.5m (12.0%)"
+],
+[
+"Severe −50%",
+"$105.8m, 100% sweep",
+"Default at 22.2% LTV",
+"$170.6m, no default"
+]
+],
+"cap": "Cost of $600m. From Primer ch. 61, Exhibit 61.4."
+},
+"desk": [
+"**Few hybrids are written**: lenders specialise in either LP credit or portfolio credit.",
+"**Pref equity may sit outside LPA borrowing limits** because it is equity; newer LPAs define it explicitly.",
+"**GP loans are growing** as founders retire and GP commitments rise.",
+"**Published pref pricing**: low-to-mid teens (Global Legal Insights), mid-teens (DC Advisory)."
+],
+"wrong": [
+"**Treating pref as cheaper than a secondary sale.** Its cost is priority: in a weak outcome LPs bear the shortfall.",
+"**Ignoring the floor multiple.** Early repayment can still cost 1.15×.",
+"**Confusing a GP loan with a GP stake.** One is repaid; the other is permanent.",
+"**Assuming PIK is gentler.** Capitalised interest pushed LTV to default in the severe case."
+],
+"links": [
+"L3",
+"L2",
+"P4",
+"S4"
+],
+"recall": [
+[
+"Hybrid base: 80% × 200 + 20% × 500, cap 250?",
+"250."
+],
+[
+"Base-case cost: loan vs pref?",
+"$55.7m vs $90.0m."
+],
+[
+"Which instrument defaults in the severe case?",
+"The PIK loan, at 22.2% LTV."
+],
+[
+"Why choose pref?",
+"No covenants or margin calls, possibly outside borrowing limits."
+]
+],
+"mem": {
+"cue": "Both bases, the boss, the front of the queue",
+"idea": "Hybrid on both bases, a GP loan to the boss, pref at the front of the distribution queue.",
+"pic": "scale"
+}
+}

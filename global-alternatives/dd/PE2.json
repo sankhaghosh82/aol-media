@@ -1,0 +1,279 @@
+{
+"why": "A leveraged buyout is a purchase paid for mostly with somebody else's money. In June 2021 the primer's illustrative fund, Harbourstone Capital Partners VI, bought **Quillon Health Services** for **$2,240m**, 14.0× its $160m of EBITDA, with **$960m** of debt (6×) at SOFR + 5.75%. Then rates rose: SOFR averaged 0.04% in 2021 and **5.01%** in 2023, so the loan's coupon passed 10% and the deal needed an amendment, **$125m** of new equity and interest paid in kind. Five years on, the company is worth $2,665m, but equity is worth only **$1,509.8m** on $1,465m invested: **1.03×**. This page builds the model from sources and uses, shows how leverage raises equity returns only when assets earn more than the debt costs, and runs Quillon's sensitivities.",
+"flow": {
+"h": "Pay, fund, pay down, sell",
+"s": [
+[
+"Price",
+"EV = multiple × EBITDA: 14.0 × $160m = **$2,240m**; fees $60m; uses $2,300m."
+],
+[
+"Fund",
+"Debt 6 × $160m = **$960m** (41.7%); equity **$1,340m**: $900m fund, $400m co-investors, $40m management."
+],
+[
+"Service",
+"Interest about $62m against EBITDA less capex of $138m: cover **2.2×** in year one."
+],
+[
+"Grow",
+"EBITDA $168m (2021) to **$205m** (2025), mostly through two add-ons."
+],
+[
+"Survive",
+"2023 cover fell to **1.26×**; March 2024 amendment: $125m equity, 8 quarters of PIK, $5.55m consent fee."
+],
+[
+"Sell",
+"13.0 × $205m = $2,665m less $1,155.2m debt = **$1,509.8m**: 1.03×, IRR 0.6%."
+]
+]
+},
+"maths": [
+{
+"n": "Sources equal uses",
+"tex": "E_0=m_0\\,\\mathrm{EBITDA}_0+\\text{fees}-D_0",
+"say": "The equity cheque is whatever the price and costs need beyond what lenders will lend.",
+"vars": [
+[
+"m_0",
+"entry multiple"
+],
+[
+"D_0",
+"debt raised at closing"
+]
+],
+"der": [
+[
+"Quillon: 14.0 × 160 + 60 − 960.",
+"E_0=\\$1{,}340\\text{m}"
+],
+[
+"Debt share of sources: 960 ÷ 2,300.",
+"41.7\\%"
+],
+[
+"Card example: price 1,000, costs 30, debt 550.",
+"E_0=480"
+]
+]
+},
+{
+"n": "Why leverage helps, and when it hurts",
+"tex": "r_E=r_A+\\big(r_A-r_D(1-t)\\big)\\frac{D}{E}",
+"say": "Equity earns the asset return plus the spread between the asset return and the after-tax cost of debt, multiplied by leverage. If assets earn less than the debt costs, leverage subtracts.",
+"vars": [
+[
+"r_A",
+"unlevered return on the whole company"
+],
+[
+"r_D",
+"cost of debt"
+],
+[
+"t",
+"tax rate on deductible interest"
+],
+[
+"D/E",
+"debt to equity"
+]
+],
+"der": [
+[
+"Illustrative: r_A 12%, r_D 8%, t 25%, D/E 1.5.",
+"12+(12-6)\\times1.5=21\\%"
+],
+[
+"Same deal at r_A 6%.",
+"6+(6-6)\\times1.5=6\\%"
+],
+[
+"Quillon: unlevered about 3.8%, below the cost of debt.",
+"r_E\\approx0.6\\%"
+]
+]
+},
+{
+"n": "Interest cover",
+"tex": "\\text{ICR}=\\frac{\\mathrm{EBITDA}-\\text{capex}}{\\text{cash interest}}",
+"say": "How many times the cash the business throws off covers the interest bill. Below about 1.5× there is little room for a bad quarter.",
+"vars": [
+[
+"\\text{capex}",
+"maintenance capital expenditure"
+]
+],
+"der": [
+[
+"Year one: 138 ÷ 62.",
+"2.2\\times"
+],
+[
+"2023: SOFR above 5%, coupon about 10.8%.",
+"1.26\\times"
+],
+[
+"RJR Nabisco, 1989 (card figure).",
+"1.17\\times"
+]
+]
+},
+{
+"n": "The tax cap on interest",
+"tex": "I_{\\text{ded}}=\\min\\!\\big(I,\\ 30\\%\\times\\mathrm{ATI}\\big)",
+"say": "US section 163(j) caps deductible net interest at 30% of adjusted taxable income, close to EBITDA. At 6× leverage and a 10% coupon, interest is 60% of EBITDA, twice the cap.",
+"vars": [
+[
+"\\mathrm{ATI}",
+"adjusted taxable income"
+]
+],
+"der": [
+[
+"6 × 10% of EBITDA vs the 30% cap.",
+"60\\%\\ \\text{vs}\\ 30\\%"
+],
+[
+"Quillon 2021–26: deducted of interest paid.",
+"\\$198.6\\text{m of }\\$464.5\\text{m}"
+]
+]
+},
+{
+"n": "Exit equity and multiple",
+"tex": "\\mathrm{MOIC}=\\frac{m_1\\,\\mathrm{EBITDA}_1-D_1}{E_0+E_{\\text{new}}}",
+"say": "Exit value less the debt then outstanding, over everything the equity holders put in.",
+"vars": [
+[
+"D_1",
+"debt at exit, including PIK added"
+],
+[
+"E_{\\text{new}}",
+"follow-on equity"
+]
+],
+"der": [
+[
+"13.0 × 205 − 1,155.2.",
+"\\$1{,}509.8\\text{m}"
+],
+[
+"÷ (1,340 + 125).",
+"1.03\\times,\\ \\mathrm{IRR}\\ 0.6\\%"
+],
+[
+"Each turn of exit multiple.",
+"\\pm\\$205\\text{m}=\\pm0.14\\times"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Quillon from signing to the 2024 amendment",
+"tag": "Illustrative",
+"lines": [
+"Signed April 2021, closed **30 June 2021**: 420 clinics, unitranche $960m at SOFR + 5.75% with a 0.75% floor (**6.50%** at close), issued at 98 ($19.2m OID).",
+"Add-on 1 (July 2022): 60 clinics, $15m EBITDA at **10.0×** = $150m, funded with the delayed-draw loan.",
+"SOFR averages: 0.04% (2021), 1.64% (2022), **5.01%** (2023), 5.15% (2024), 4.24% (2025).",
+"March 2024: covenant (net leverage ≤ 8.0×) near breach. Fund injects **$125m**; HCP VI exposure rises to $1,025m, **17.1%** of commitments against a 15% limit, so the LPAC must approve.",
+"Lenders: consent fee 0.50% × $1,110m = **$5.55m**; PIK for 8 quarters saves about $45m of cash and adds $45.2m to the loan, which reaches **$1,155.2m**.",
+"Add-on 2 (July 2024): 32 clinics at 7.5× = $112.5m plus $4.5m costs, paid from the new equity."
+],
+"r": "The deal survived because the lender group was small and the sponsor paid in; it did not make money."
+},
+{
+"t": "Three famous structures",
+"tag": "From the primer",
+"lines": [
+"**RJR Nabisco 1989**: $109 a share, equity price about $24.88bn; more than $22.5bn borrowed; $1.5bn equity, of which KKR's own about $15m.",
+"**Hilton 2007**: about $26bn with $20.6bn of debt. April 2010 amendment cut debt by about $4bn ($1.8bn bought back, $2.1bn turned into preferred).",
+"**Toshiba 2023**: ¥4,620 a share; a ¥2,155.5bn stack of ¥520bn common, ¥200bn preferred, ¥235.5bn mezzanine and ¥1,200bn senior: debt about two-thirds.",
+"**Electronic Arts 2025–26**: $210 a share (25% premium), EV about $55bn, about $36bn equity (64%) and $20bn of JPMorgan debt."
+],
+"r": "Equity shares rose from about 6% (RJR) to 64% (EA): today's mega-buyouts are equity deals with debt attached."
+}
+],
+"table": {
+"t": "Quillon sensitivities at 30 June 2026",
+"h": [
+"Change",
+"Effect on equity",
+"MOIC"
+],
+"r": [
+[
+"Base (13.0× exit, actual SOFR)",
+"$1,509.8m",
+"1.03×"
+],
+[
+"Exit one turn higher or lower",
+"±$205m",
+"±0.14×"
+],
+[
+"Entry at 12.0× instead of 14.0×",
+"$320m less equity needed",
+"1.32×"
+],
+[
+"SOFR stays at the 0.75% floor",
+"$148m less interest",
+"1.13×"
+],
+[
+"Organic growth on plan",
+"higher EBITDA",
+"1.54×"
+]
+],
+"cap": "Illustrative cast, Primer ch. 87. Management's $40m roll (2.73%) is worth $41.2m in the base case."
+},
+"desk": [
+"Covenant-lite is the norm in syndicated loans: **29%** of leveraged loans in 2007, **85%** in 2018. Unitranche lenders usually keep one maintenance test.",
+"Floors and call protection matter: Quillon's 102/101 protection ran to mid-2023, so refinancing before then cost points.",
+"Regulated holders see a buyout loan and a fund stake differently: NAIC factor **4.537%** for a 3.B loan against **30%** for Schedule BA private equity.",
+"2025 context: deal value $2.6tn (McKinsey); median buyout multiple **11.8×**; **$50bn** of dividend recaps (PitchBook LCD)."
+],
+"wrong": [
+"**Assuming leverage always raises returns.** It amplifies the spread between asset return and cost of debt, and the spread can be negative.",
+"**Ignoring floating rates.** A 6.50% coupon in 2021 became about 10.8% by 2023 on the same loan.",
+"**Counting only the entry equity.** Follow-on equity ($125m at Quillon) is part of the denominator."
+],
+"links": [
+"PE3",
+"PE5",
+"PE6",
+"F6",
+"C1",
+"K6"
+],
+"recall": [
+[
+"Write Quillon's equity cheque from sources and uses.",
+"14.0 × 160 + 60 − 960 = $1,340m."
+],
+[
+"When does leverage lower the equity return?",
+"When the asset return is below the after-tax cost of debt."
+],
+[
+"Why did Quillon need an amendment in 2024?",
+"SOFR above 5% pushed the coupon past 10%; cover fell to 1.26× and the leverage covenant neared breach."
+],
+[
+"What is the exit equity and multiple at 13.0×?",
+"$1,509.8m on $1,465m invested: 1.03×, IRR 0.6%."
+]
+],
+"mem": {
+"cue": "Pay, fund, pay down, sell",
+"idea": "Leverage multiplies the spread between what the company earns and what the debt costs, in both directions.",
+"pic": "lever"
+}
+}

@@ -1,0 +1,217 @@
+{
+"why": "Every episode in eight decades repeats the same forces. **Leverage builds** in good years; a **liquidity promise** meets assets that cannot be sold; **valuations lag**, hiding losses until a sale or public price reveals them; then **a rule follows**. The primer adds two more that run alongside: **fee pressure** and **reinvention**, where the industry keeps the economics and changes the wrapper. Spotting the stage the market is in is the most useful judgement an allocator can make. This page shows the cycle and a striking result: total fees barely changed in forty years; only where they sit changed.",
+"flow": {
+"h": "The cycle that repeats",
+"s": [
+[
+"Lever",
+"Good years lower borrowing costs and raise prices; debt appears in the company, the fund (repo, BDC facilities) and above it (subscription lines, NAV loans)."
+],
+[
+"Promise",
+"A schedule for returning cash (daily dealing, quarterly redemption, 5% repurchases) is cheap to keep while inflows pay leavers."
+],
+[
+"Lag",
+"Appraisal marks move later and less than public prices; losses stay hidden until a sale or a listed price reveals them."
+],
+[
+"Break",
+"Inflows stop; the promise must be met from assets; forced sales or gates follow."
+],
+[
+"Law",
+"Rules are written after the episode that exposed the gap."
+],
+[
+"Reinvent",
+"The wrapper changes, the economics stay: LP → non-traded REIT → NAV REIT; FoHF → multi-strategy; closed-end credit → perpetual BDC."
+]
+]
+},
+"maths": [
+{
+"n": "Compounding net of fees",
+"tex": "V_T=V_0\\,(1-\\text{load})\\,(1+r_{\\text{net}})^{T}",
+"say": "What an investment becomes after a front-end load and annual fees that reduce the gross return to a net rate.",
+"vars": [
+[
+"\\text{load}",
+"fees deducted before investment"
+],
+[
+"r_{\\text{net}}",
+"gross return after annual fees"
+]
+],
+"der": [
+[
+"Benchmark: $100,000 at 8% for five years, no fees.",
+"100{,}000\\times1.08^{5}=\\$146{,}933"
+],
+[
+"1980s real estate LP: 14.96% syndication cost.",
+"85{,}039\\times1.08^{5}=\\$124{,}950"
+],
+[
+"2010s non-traded REIT: 85.8% reaches property, 0.75% annual fee.",
+"85{,}800\\times1.0725^{5}=\\$121{,}751"
+]
+]
+},
+{
+"n": "Layered fees in a fund of hedge funds",
+"tex": "r_{\\text{net}}=(r_1-m_2)(1-p_2)",
+"say": "Two layers of management fee m and performance fee p, each taken in turn. The underlying managers leave $$r_1=(r-m_1)(1-p_1)$$ and the fund of funds then takes its own layer.",
+"vars": [
+[
+"m_1,p_1",
+"underlying managers: 1.5% and 20%"
+],
+[
+"m_2,p_2",
+"fund of funds: 1.0% and 10%"
+]
+],
+"der": [
+[
+"Underlying managers.",
+"(8\\%-1.5\\%)\\times0.8=5.2\\%"
+],
+[
+"Fund of funds layer.",
+"(5.2\\%-1.0\\%)\\times0.9=3.78\\%"
+],
+[
+"Five years.",
+"100{,}000\\times1.0378^{5}=\\$120{,}384"
+]
+]
+},
+{
+"n": "The fee take as a share of the gain",
+"tex": "\\text{Take}=\\frac{V^{\\text{gross}}_T-V^{\\text{net}}_T}{V^{\\text{gross}}_T-V_0}",
+"say": "The share of the gross gain the investor paid away.",
+"vars": [
+[
+"V^{\\text{gross}}_T",
+"value with no fees"
+],
+[
+"V^{\\text{net}}_T",
+"value after fees"
+]
+],
+"der": [
+[
+"Best wave (1980s LP).",
+"\\frac{146{,}933-124{,}950}{46{,}933}=47\\%"
+],
+[
+"Worst wave (fund of hedge funds).",
+"\\frac{146{,}933-120{,}384}{46{,}933}=57\\%"
+],
+[
+"As an annual return on $100,000.",
+"3.8\\%\\text{ to }4.6\\%\\text{ from an 8\\% asset return}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "What $100,000 became in each of four waves",
+"tag": "Illustrative",
+"lines": [
+"Gross asset return **8%** for five years in every case; benchmark **$146,933**.",
+"1980s real estate LP: 14.96% load → **$124,950** (best case; ongoing GP fees excluded).",
+"2000s fund of hedge funds: two fee layers → 3.78% a year → **$120,384**.",
+"2010s non-traded REIT: 85.8% invested, 0.75% fee → **$121,751**.",
+"2020s NAV REIT (Class S): 3.5% commission, 1.25% fee, 12.5% over a 5% hurdle, 0.85% servicing → 5.056% a year → **$123,643**.",
+"Fee take: **$21,983 to $26,549**, 47–57% of the $46,933 gain."
+],
+"r": "The total barely changed in forty years; it moved from the front (invisible, unrecoverable) to annual fees (visible, avoidable by leaving). That is real progress for an investor who may need to exit.",
+"src": "Primer ch. 22, worked example, p. 410 (fee terms from Exhibit 22.3; return illustrative)"
+}
+],
+"table": {
+"h": [
+"Force",
+"1980s–1990s",
+"2008",
+"2022–2026"
+],
+"r": [
+[
+"Lever",
+"LBO debt at 82.5% of capital; LTCM at 26×",
+"Fund and bank leverage",
+"NAV loans, back leverage"
+],
+[
+"Promise",
+"Thrift deposits funding long assets",
+"Monthly hedge fund redemptions",
+"Semi-liquid funds at 2–3× their gates"
+],
+[
+"Lag",
+"Appraised real estate",
+"Private marks vs listed crash",
+"BDC prices about 16% below NAV"
+],
+[
+"Law",
+"FIRREA, RTC (1989)",
+"Dodd-Frank, Basel III",
+"Bermuda, Basel endgame, UK and EU retail wrappers"
+]
+],
+"cap": "The four forces across three eras. From Primer ch. 22 and module H6."
+},
+"desk": [
+"**December 2026 shows all four at once:** NAV loans (lever), semi-liquid funds at 2–3× their gates (promise), BDC prices 16% below NAV (lag), and new rules in Bermuda, Basel and UK/EU retail wrappers (law).",
+"**A public price is the early warning.** When a listed BDC or REIT trades well below NAV, the market is pricing losses before the marks do.",
+"**The referee lags.** The SEC's 2004 hedge fund registration rule was vacated in 2006; registration came only with Dodd-Frank in 2010.",
+"**Layered promises fail together.** Funds of funds gated in 2008 because their underlying managers had gated them."
+],
+"wrong": [
+"**Judging a new wrapper by its novelty.** Ask what economics it kept from the last one; usually the fee and the mismatch.",
+"**Assuming inflows will always pay leavers.** The promise is cheap only until inflows stop.",
+"**Reading lagged marks as low risk.** Smoothing hides volatility; it does not remove it.",
+"**Expecting rules to prevent the next episode.** They shape the next product, often creating one designed to fit just inside them."
+],
+"links": [
+"H1",
+"H4",
+"F4",
+"F10"
+],
+"recall": [
+[
+"Name the four repeating forces.",
+"Lever, Promise, Lag, Law."
+],
+[
+"Which stage does a widening BDC discount signal?",
+"Valuation lag being exposed by a public price."
+],
+[
+"$100,000 at 8% for 5 years: what did the four waves leave?",
+"$120,384 to $124,950, against $146,933 with no fees."
+],
+[
+"What changed about fees in forty years?",
+"Not the total but where it sits: from front-end loads to annual fees."
+],
+[
+"Give one example of reinvention.",
+"LP → non-traded REIT → NAV REIT (or FoHF → multi-strategy; closed-end credit → perpetual BDC)."
+]
+],
+"mem": {
+"cue": "Lever, Promise, Lag, Law",
+"idea": "Leverage builds, a liquidity promise meets illiquid assets, marks lag, a rule follows; then the wrapper is reinvented and the cycle starts again.",
+"pic": "cycle"
+}
+}

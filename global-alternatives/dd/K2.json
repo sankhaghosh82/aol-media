@@ -1,0 +1,222 @@
+{
+"why": "Banks **lend to the lenders**. A direct-lending fund puts its loans in an SPV and borrows against them from a bank (**back-leverage**); a buyout fund borrows against investors' commitments (**sub lines**); originators borrow against new loans (**warehouses**). Because the bank sits senior to the fund's equity, its capital charge can fall to a 15% floor. Since 2023 many banks have gone further and signed **origination partnerships**: the bank finds the borrower and keeps a slice, the partner funds the rest, and the bank earns fees that use no capital. This page computes the capital on a $500m back-leverage line three ways and then works a partnership on both sides.",
+"flow": {
+"h": "Bank finds, partner funds, bank finances the partner",
+"s": [
+[
+"SPV",
+"Fund's loans sit in a vehicle: $700m par, $10m cash."
+],
+[
+"Facility",
+"$500m revolver, $425m drawn, SOFR + 1.75%; advance about 61%."
+],
+[
+"Treatment",
+"Securitisation exposure: SEC-SA, **15% floor**."
+],
+[
+"Equity",
+"Leverage test (4% of $500m) binds: **$20.0m**."
+],
+[
+"Partnership",
+"Bank originates $75–300m loans, keeps **20%**, fund takes 80%."
+],
+[
+"Fees",
+"Arrangement, agency and a share of the management fee: no capital."
+]
+]
+},
+"maths": [
+{
+"n": "Pool capital charge",
+"tex": "K_{SA}=8\\%\\times\\frac{\\sum_iw_iX_i}{\\sum_iX_i}",
+"say": "Standardised risk weights on everything in the pool, cash included, times 8%.",
+"vars": [
+[
+"w_i",
+"100% first lien, 150% second lien, 0% cash"
+]
+],
+"der": [
+[
+"660 × 100% + 40 × 150% + 10 × 0%.",
+"720"
+],
+[
+"Over 710.",
+"K_A=8.11\\%"
+]
+]
+},
+{
+"n": "SEC-SA tranche formula",
+"tex": "K=\\frac{e^{au}-e^{al}}{a(u-l)}",
+"say": "Capital on a tranche from attachment l to detachment u, both measured above the pool charge.",
+"vars": [
+[
+"a",
+"-1/(p K_A), p = 1"
+],
+[
+"u",
+"D - K_A"
+],
+[
+"l",
+"A - K_A"
+]
+],
+"der": [
+[
+"A = 1 − 500 ÷ 710.",
+"29.6\\%"
+],
+[
+"a = −12.33, u = 0.919, l = 0.215.",
+"\\text{RW}=10.2\\%"
+],
+[
+"Floor.",
+"15\\%\\times500=\\$75.0\\text{m}"
+]
+]
+},
+{
+"n": "Delinquency uplift",
+"tex": "K_A=(1-W)K_{SA}+0.5W",
+"say": "Delinquent loans count at half their value in the pool charge.",
+"vars": [
+[
+"W",
+"share of the pool delinquent"
+]
+],
+"der": [
+[
+"Two loans of $20.09m: W = 5.66%.",
+"K_A=10.48\\%"
+],
+[
+"Tranche weight.",
+"30.1\\%,\\ \\text{RWA }\\$150.3\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Pacific Crown's $500m back-leverage line, three capital views",
+"tag": "From the primer",
+"lines": [
+"Income: 1.75% × $425m + 0.35% × $75m = **$7.70m**; less funding $1.49m, cost $0.85m, EL $0.20m: after tax **$4.31m**.",
+"**Securitisation (SEC-SA)**: RWAs $75.0m; equity max(9.75, 20.0) = **$20.0m**: RoAE **21.5%** (US SSFA: RWAs $100.0m).",
+"**Corporate, standardised**: EAD $455m at 100%; equity $59.15m: RoAE **7.3%**. Needs +62 bp to earn 11%.",
+"**Corporate, F-IRB**: PD 0.10% → RW 40.1%, RWAs $182.3m, equity $23.7m: **18.2%**.",
+"Stress: two non-accruals lift RWAs to $150.3m, but equity stays at the $20.0m leverage charge. PD 1%: **13.8%** (F-IRB 4.0%)."
+],
+"r": "The securitisation answer barely moves under stress because the floor and the leverage ratio, not the pool, set the equity. The same line looks good or poor depending only on its regulatory label.",
+"src": "Primer ch. 79, worked example, pp. 1508–1509"
+},
+{
+"t": "The Pacific Crown–Harbourstone partnership at full deployment",
+"tag": "From the primer",
+"lines": [
+"Per $100m loan: $2.0m upfront; bank keeps $0.8m (arrangement $0.5m + 20% of OID): **4.0%** of its $20m hold.",
+"Bank on $600m: margin $34.5m, OID $3.0m, arrangement $5.0m, agency $2.25m, fee share $3.0m: **$47.75m**; $10.25m (21.5%) uses no capital.",
+"Costs: funding $2.1m, operations $2.4m, team $5.0m, EL $7.2m: after tax **$25.93m**.",
+"RWAs $685.0m, equity **$89.1m**: RoAE **29.1%** vs 24.2% for a plain hold; economic profit $16.1m.",
+"Fund: $2.4bn of loans, $1.2bn equity; investors net **8.54%**; Harbourstone keeps $35.2m a year.",
+"Why not hold everything? A $60m single-name limit, and in stress the full hold loses $90m a year against $18m."
+],
+"r": "The fee lines are small next to the margin, but they arrive without capital, and they are what lift the bank's return. The bank keeps the client and the certainty of a $300m ticket while holding $60m.",
+"src": "Primer ch. 80, worked example, pp. 1529–1531"
+}
+],
+"table": {
+"h": [
+"Line",
+"Secured on",
+"Capital route",
+"Typical RW"
+],
+"r": [
+[
+"Sub line",
+"Uncalled commitments",
+"Corporate (fund)",
+"20–40% IRB"
+],
+[
+"Back-leverage",
+"SPV loan pool",
+"Securitisation",
+"15% floor"
+],
+[
+"Warehouse",
+"New loans pre-securitisation",
+"Securitisation",
+"Floor to 30%"
+],
+[
+"NAV facility",
+"Portfolio equity",
+"Corporate or securitisation",
+"Higher"
+],
+[
+"Partnership hold",
+"Direct loans",
+"Corporate",
+"~114% single-B"
+]
+],
+"cap": "From Primer ch. 79, ch. 80."
+},
+"desk": [
+"**Citi–Apollo's $25bn programme (2024)**, Wells Fargo–Centerbridge and Barclays–AGL are templates for origination partnerships (primer ch. 80).",
+"**ACC respondents deployed $608bn** of private credit in 2025 (primer ch. 99).",
+"**Undrawn commitments count in full** in leverage exposure for securitisation lines (LEV30.56): why the leverage ratio binds.",
+"**Design choice**: Pacific Crown takes no equity in the fund and does not lend to it, avoiding Volcker ownership and double exposure."
+],
+"wrong": [
+"**Treating banks and private credit as rivals only.** They are increasingly one supply chain.",
+"**Assuming a 15% risk weight means 15% of the capital story.** The leverage ratio can double the equity.",
+"**Ignoring correlation.** A bank that partners and also lends to the partner's fund is exposed to the same loans twice.",
+"**Reading fee income as small.** $10.25m of fees with no capital moves RoAE by five points."
+],
+"links": [
+"K1",
+"K3",
+"L2",
+"L5",
+"K7",
+"K8"
+],
+"recall": [
+[
+"Pool charge K_A for Pacific Crown's SPV?",
+"8.11%."
+],
+[
+"Back-leverage RoAE as a securitisation vs standardised corporate?",
+"21.5% vs 7.3%."
+],
+[
+"What binds the equity on the $500m line?",
+"The 4% leverage charge: $20.0m."
+],
+[
+"Partnership RoAE vs plain hold?",
+"29.1% vs 24.2%."
+]
+],
+"mem": {
+"cue": "Bank finds, partner funds, bank finances the partner",
+"idea": "Lending to lenders and originating for partners keeps the client and the fees while the capital sits elsewhere.",
+"pic": "chain"
+}
+}

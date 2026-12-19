@@ -1,0 +1,189 @@
+{
+ "why": "The last real asset group covers natural resources, the managers who run real assets and how much a portfolio should hold. A silver **stream** pays a miner upfront for a share of future metal at a fixed fraction of spot. Brookfield shows how a manager earns more from its listed affiliates' fees than from owning them. The allocation question is whether real assets actually protect against inflation. In 2022–23 US core property funds lost **14.1%** after inflation, while unlisted infrastructure gained **22.6%**.",
+ "flow": {
+  "h": "Resources, managers and the portfolio",
+  "s": [
+   [
+    "Stream",
+    "$750m deposit for 25% of payable silver, paying 20% of spot on delivery."
+   ],
+   [
+    "Price risk",
+    "Base 10.0% IRR; low path 4.4%; high path 17.8%."
+   ],
+   [
+    "Manager",
+    "Brookfield earns base fees and incentive distribution rights from BIP."
+   ],
+   [
+    "Inflation",
+    "Rents, tolls and indexed asset bases reset with prices, but with lags."
+   ],
+   [
+    "Correlation",
+    "Unsmoothed, real estate's equity correlation rises."
+   ],
+   [
+    "Allocation",
+    "Size against inflation-linked liabilities and capital rules."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stream cash flow",
+   "tex": "CF_t=q_t\\,S_t\\,(1-f),\\qquad \\mathrm{IRR}:\\ -D+\\sum_t\\frac{CF_t}{(1+r)^t}=0",
+   "say": "The streamer receives delivered ounces q times spot S times its margin, 1 − f, and earns the return that equates them with the deposit D.",
+   "vars": [
+    [
+     "q_t",
+     "ounces delivered"
+    ],
+    [
+     "f",
+     "ongoing payment, 20% of spot"
+    ],
+    [
+     "D",
+     "deposit, $750m"
+    ]
+   ],
+   "der": [
+    [
+     "2.70Moz × $45 × 80%.",
+     "\\$97.2\\text{m a year}"
+    ],
+    [
+     "Base: total $1,597m (2.13×).",
+     "10.0\\%,\\ \\text{payback year }8"
+    ],
+    [
+     "Flat price for a 5% return / zero profit.",
+     "\\$32.02,\\ \\$21.14"
+    ]
+   ]
+  },
+  {
+   "n": "Manager fee take from a listed affiliate",
+   "tex": "\\text{Fees}=b\\times K+\\text{IDR},\\qquad \\text{GP share}=\\frac{\\text{IDR}}{\\text{IDR}+\\text{LP distributions}}",
+   "say": "A base fee b on fee-bearing capital K plus incentive distribution rights that grow with the distribution per unit.",
+   "vars": [
+    [
+     "b",
+     "1.25%"
+    ],
+    [
+     "K",
+     "$34.157bn"
+    ]
+   ],
+   "der": [
+    [
+     "0.0125 × $34,157m.",
+     "\\$427\\text{m}"
+    ],
+    [
+     "IDR $348m on $1,441m to unitholders.",
+     "19.5\\%"
+    ],
+    [
+     "BN's look-through share of $775m.",
+     "\\approx\\$574\\text{m}\\ \\text{vs }\\$371\\text{m as owner}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A silver stream under three price paths",
+   "tag": "Illustrative",
+   "lines": [
+    "Mine delivers 12Moz a year of silver for ten years, then 9Moz; payable 90%.",
+    "Silver $45.72 on 18 November 2026; January 2026 high $121.67.",
+    "Fixed $9 payment instead of 20% of spot: low case 2.8%, high case **19.5%**."
+   ],
+   "r": "Mine costs never appear in the streamer's numbers; price and volume do."
+  },
+  {
+   "t": "What real assets did in 2022–2023",
+   "tag": "Observed",
+   "lines": [
+    "US CPI rose **17.8%** in the three years to December 2023.",
+    "NFI-ODCE lost 5.4% nominal and **14.1%** real; NBIM's unlisted real estate lost 12.4% in 2023.",
+    "Unlisted infrastructure (infra300) gained **22.6%** in local currencies over 2022–23."
+   ],
+   "r": "Inflation protection works through contracts and over long horizons; a rate shock can swamp it."
+  }
+ ],
+ "table": {
+  "t": "Real assets in large portfolios",
+  "h": [
+   "Investor",
+   "Approach"
+  ],
+  "r": [
+   [
+    "CPP Investments",
+    "Large direct real estate and infrastructure platforms"
+   ],
+   [
+    "Ontario Teachers'",
+    "Inflation-sensitive bucket including infrastructure"
+   ],
+   [
+    "NBIM",
+    "Unlisted real estate within a mostly listed portfolio"
+   ],
+   [
+    "ABP",
+    "Real assets via external managers and APG"
+   ],
+   [
+    "Insurers",
+    "Sized by capital rules: Solvency II 25% property shock"
+   ]
+  ],
+  "cap": "Primer ch. 145."
+ },
+ "desk": [
+  "Brookfield's BIP: base fee **$432m** annualised and IDR $348m in Q3 2026.",
+  "Most new streams use a payment linked to spot, sharing price risk with the miner.",
+  "Equity correlation of unsmoothed property rose from about 0.26 to 0.38.",
+  "Infrastructure's 2022–23 outperformance came from indexed contracts and regulated returns."
+ ],
+ "wrong": [
+  "**Assuming all real assets hedge inflation.** Property fell in real terms in 2022–23.",
+  "**Reading smoothed correlations at face value.** Unsmooth first.",
+  "**Forgetting the manager's take.** Fees on listed affiliates can exceed ownership income."
+ ],
+ "links": [
+  "R4",
+  "R5",
+  "F3",
+  "F4",
+  "I2"
+ ],
+ "recall": [
+  [
+   "Silver stream base IRR and multiple?",
+   "10.0% and 2.13×; payback in year 8."
+  ],
+  [
+   "Flat silver price that returns 5%?",
+   "$32.02."
+  ],
+  [
+   "Brookfield's total fee from BIP?",
+   "About $775m a year: $427m base + $348m IDR."
+  ],
+  [
+   "NFI-ODCE real return over 2022–23?",
+   "−14.1%; infra300 +22.6%."
+  ]
+ ],
+ "mem": {
+  "cue": "Metal for money, fees for owners",
+  "idea": "Streams buy future metal at a discount; managers earn from fees; real assets hedge inflation through contracts, slowly.",
+  "pic": "tree"
+ }
+}

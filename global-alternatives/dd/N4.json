@@ -1,0 +1,254 @@
+{
+ "why": "Two questions close the measurement volume: what did investors really earn, and what does the industry earn? Reported private returns are smoothed. De-smoothing an illustrative buyout series turns a reported **−14.92%** in 4Q08 into **−26.9%**, close to the constructed true −27.72%. The industry's revenue pool, built from end-2024 assets and published fee rates, is about **$441bn** a year (range $201bn–$578bn): $255.9bn of fees and $185.2bn of performance revenue. Pre-tax profit is about **$198bn**, a 44.9% margin, and the sixteen listed managers earn only about 18% of the fee revenue.",
+ "flow": {
+  "h": "Returns, then the revenue pool",
+  "s": [
+   [
+    "Smoothing",
+    "Autocorrelation: buyout 0.583, BREIT 0.389, hedge funds 0.126, equities −0.033."
+   ],
+   [
+    "De-smooth",
+    "r = (r* − ρ r*₋₁) ÷ (1 − ρ)."
+   ],
+   [
+    "Assets",
+    "$15,451.9bn private capital + $4,510bn hedge funds."
+   ],
+   [
+    "Fees",
+    "Fee-paying 72.2%; PC 1.60%, HF 1.32%: $238bn."
+   ],
+   [
+    "Performance",
+    "Carry $86.8bn + HF incentive $98.4bn."
+   ],
+   [
+    "Profit",
+    "$441bn revenue − costs = $198bn, 44.9%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "De-smoothing reported returns",
+   "tex": "r_t=\\frac{r^*_t-\\rho\\,r^*_{t-1}}{1-\\rho}",
+   "say": "If reported returns carry part of last quarter's, the true return is recovered by removing that part and scaling up.",
+   "vars": [
+    [
+     "r^*",
+     "reported return"
+    ],
+    [
+     "\\rho",
+     "first-order autocorrelation, 0.583"
+    ]
+   ],
+   "der": [
+    [
+     "4Q08 reported.",
+     "-14.92\\%\\ \\text{after}\\ -6.38\\%"
+    ],
+    [
+     "De-smoothed.",
+     "\\frac{-14.92+0.583\\times6.38}{0.417}=-26.9\\%"
+    ],
+    [
+     "Constructed true.",
+     "-27.72\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Revenue pool",
+   "tex": "R=f_{PC}\\,\\phi A_{PC}+f_{HF}A_{HF}+c\\,(f_{PC}\\phi A_{PC})+\\frac{i}{1-i}G_{HF}+t",
+   "say": "Management fees on fee-paying assets, carry as a ratio to fees, hedge fund incentive fees grossed up from net gains, and transaction fees.",
+   "vars": [
+    [
+     "\\phi",
+     "fee-paying share, 72.2%"
+    ],
+    [
+     "c",
+     "carry ratio, 48.6%"
+    ],
+    [
+     "i",
+     "HF incentive, 15.74%"
+    ],
+    [
+     "G_{HF}",
+     "$527.0bn net gain"
+    ]
+   ],
+   "der": [
+    [
+     "PC management fees.",
+     "\\$178.5\\text{bn}"
+    ],
+    [
+     "HF management fees.",
+     "\\$59.5\\text{bn}"
+    ],
+    [
+     "Carry.",
+     "0.486\\times178.5=\\$86.8\\text{bn}"
+    ],
+    [
+     "HF incentive.",
+     "527/0.8426\\times0.1574=\\$98.4\\text{bn}"
+    ],
+    [
+     "Total.",
+     "\\$441.1\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Profit pool",
+   "tex": "\\Pi=R-F\\,(1-m)-\\kappa\\,P",
+   "say": "Fee-related costs are fee revenue times one minus the FRE margin; performance compensation is the staff payout ratio times performance revenue.",
+   "vars": [
+    [
+     "R",
+     "revenue $441.1bn"
+    ],
+    [
+     "F, P",
+     "fee and performance revenue"
+    ],
+    [
+     "m",
+     "FRE margin 52.4%"
+    ],
+    [
+     "\\kappa",
+     "payout 65.6%"
+    ]
+   ],
+   "der": [
+    [
+     "Fee costs.",
+     "255.9\\times0.476=\\$121.7\\text{bn}"
+    ],
+    [
+     "Performance pay.",
+     "185.2\\times0.656=\\$121.4\\text{bn}"
+    ],
+    [
+     "Profit.",
+     "\\$198.0\\text{bn}=44.9\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Smoothing in real and illustrative series",
+   "tag": "Mixed: PivotalPath, BREIT, French data; illustrative PE",
+   "lines": [
+    "Reported vol: illustrative buyout 10.8%, venture 25.7%.",
+    "Autocorrelation: buyout **0.583**, venture 0.173, hedge funds 0.126, BREIT 0.389, US equities −0.033.",
+    "4Q08 buyout: reported −14.92%, de-smoothed **−26.9%**."
+   ],
+   "r": "Equity returns have no memory; NAV-based returns do."
+  },
+  {
+   "t": "The industry revenue pool, 2025 run-rate",
+   "tag": "Primer calculation",
+   "lines": [
+    "Fee-paying base $11,155.5bn at 72.2% (EQT 52.2%, KKR 81.2%).",
+    "Revenue **$441.1bn**: fees $255.9bn, performance $185.2bn; range $201.2bn–$578.0bn.",
+    "Profit $198.0bn (44.9%); low $66.5bn, high $406.7bn."
+   ],
+   "r": "BCG's $435bn for all asset management (2024) and Bain's $0.9tn for private markets (2022) count different things."
+  }
+ ],
+ "table": {
+  "t": "Revenue pool, central case",
+  "h": [
+   "Line",
+   "$bn",
+   "Basis"
+  ],
+  "r": [
+   [
+    "PC management fees",
+    "178.5",
+    "1.60% on fee-paying base"
+   ],
+   [
+    "HF management fees",
+    "59.5",
+    "1.32% (HFR, 2Q26)"
+   ],
+   [
+    "Transaction and monitoring",
+    "17.9",
+    "10.0% of mgmt fees (median)"
+   ],
+   [
+    "Carry",
+    "86.8",
+    "48.6% of mgmt fees (median)"
+   ],
+   [
+    "HF incentive fees",
+    "98.4",
+    "15.74% of gross gains"
+   ],
+   [
+    "Total",
+    "441.1",
+    "range 201.2–578.0"
+   ],
+   [
+    "Pre-tax profit",
+    "198.0",
+    "44.9% margin"
+   ]
+  ],
+  "cap": "Primer ch. 172 calculation."
+ },
+ "desk": [
+  "Carry-to-fee ratios: Blackstone 61.5%, Carlyle 54.0%, KKR 50.3%, Partners Group 47.0%, Apollo 43.2%, CVC 19.0%.",
+  "Sixteen listed managers: $47.2bn fee-related revenue, $24.1bn FRE.",
+  "Ang, Chen, Goetzmann and Phalippou estimate betas of about 1.25 (buyout) and 1.8 (venture).",
+  "Median FRE margin of fourteen listed managers 52.4%."
+ ],
+ "wrong": [
+  "**Comparing smoothed private volatility with public volatility.** De-smooth first.",
+  "**Quoting one revenue figure.** The range is a factor of nearly three.",
+  "**Assuming listed managers are the industry.** They earn about 18% of fee revenue."
+ ],
+ "links": [
+  "F4",
+  "F8",
+  "HF1",
+  "N1",
+  "X3"
+ ],
+ "recall": [
+  [
+   "Buyout autocorrelation?",
+   "0.583."
+  ],
+  [
+   "4Q08 de-smoothed?",
+   "−26.9%."
+  ],
+  [
+   "Industry revenue central case?",
+   "$441bn."
+  ],
+  [
+   "Pre-tax profit and margin?",
+   "$198bn, 44.9%."
+  ]
+ ],
+ "mem": {
+  "cue": "Unsmooth the return, then count the toll",
+  "idea": "True returns are bumpier than reported; the industry keeps about $441bn a year in fees and carry.",
+  "pic": "lens"
+ }
+}

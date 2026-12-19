@@ -1,0 +1,234 @@
+{
+"why": "Insurers fund their portfolios by selling promises through three doors: **annuities** to savers, **funding agreements** to institutions and **FABNs** to bond investors through a trust. Each is a loan dressed as a policy: a known cost for a known term. What makes the money sticky is the **surrender charge** and the **market value adjustment**; what decides which assets can back it is the shape of the outflows. This page builds Ardmore's $500m five-year MYGA cohort year by year and shows why public bonds alone cannot fund it.",
+"flow": {
+"h": "Three doors to the same balance sheet",
+"s": [
+[
+"Savers",
+"MYGA: fixed rate for 3–10 years. FIA: index share, 0% floor. RILA: buffer, can lose."
+],
+[
+"Stickiness",
+"Surrender charges 7→3% and an **MVA** that passes rate losses to leavers."
+],
+[
+"Institutions",
+"Funding agreements: lump sum, fixed schedule, no put, policyholder priority."
+],
+[
+"Bondholders",
+"Trust issues **FABNs** backed by one matching funding agreement: **$79.5bn** in 2025."
+],
+[
+"FHLB",
+"Secured advances against collateral: a third cheap source."
+],
+[
+"Assets",
+"Shape of outflows decides the assets: a 5-year bullet needs 5-year private credit."
+]
+]
+},
+"maths": [
+{
+"n": "Market value adjustment",
+"tex": "\\text{MVA}=\\Bigl(\\frac{1+i}{1+j}\\Bigr)^{t}-1",
+"say": "If rates have risen since issue, the leaving saver takes the loss the insurer suffers on its bonds.",
+"vars": [
+[
+"i",
+"index rate at issue"
+],
+[
+"j",
+"index rate at surrender"
+],
+[
+"t",
+"years left"
+]
+],
+"der": [
+[
+"Issued at 4%, now 5%, 5 years left.",
+"\\bigl(\\tfrac{1.04}{1.05}\\bigr)^{5}-1"
+],
+[
+"Result.",
+"-4.7\\%"
+]
+]
+},
+{
+"n": "Blended asset spread",
+"tex": "s=\\sum_k w_ky_k-c",
+"say": "Weight each sleeve's yield and subtract the credited rate.",
+"vars": [
+[
+"w_k",
+"portfolio weight"
+],
+[
+"y_k",
+"sleeve yield"
+],
+[
+"c",
+"credited rate, 4.85%"
+]
+],
+"der": [
+[
+"Public IG 25% × 4.68 + private IG 30% × 5.48.",
+"1.170+1.644"
+],
+[
+"ABF 20% × 6.23 + CML 15% × 5.63 + CLO 10% × 5.33.",
+"1.246+0.845+0.533"
+],
+[
+"Blend.",
+"5.44\\%"
+],
+[
+"Less credited.",
+"5.44-4.85=59\\text{ bp}"
+]
+]
+},
+{
+"n": "Account roll-forward",
+"tex": "AV_{t}=AV_{t-1}(1+c)-W_t-S_t",
+"say": "Credit interest, then subtract free withdrawals and surrendered account value.",
+"vars": [
+[
+"W_t",
+"free withdrawals"
+],
+[
+"S_t",
+"surrendered value"
+]
+],
+"der": [
+[
+"Year 1: 500 + 24.25.",
+"524.25"
+],
+[
+"Less free 15.00 and surrenders 10.19.",
+"AV_1=\\$499.06\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Ardmore's $500m five-year MYGA cohort, sold 1 January 2026",
+"tag": "From the primer",
+"lines": [
+"Rate **4.85%**, 112 bp over the 3.73% five-year Treasury. Charges 7, 6, 5, 4, 3% above a 10% free allowance, with an MVA. Issue costs $10.0m.",
+"Year 1: interest $24.25m; free withdrawals $15.0m; surrenders take $10.19m of value, Ardmore keeps $0.64m: account **$499.06m**.",
+"End-2030 account $485.28m: **55%** ($266.91m) leaves in the 30-day window; $218.38m renews.",
+"Liability: about $24.5m a year, $29.6m in year 4, **$514.6m** in year 5. Macaulay duration **4.54** years; 81% of PV in year 5.",
+"Public IG at 4.68% is **17 bp below** the credited rate; the private-tilted mix yields **5.44%** (+59 bp).",
+"Capital 5.74% ($28.7m) + issue cost: $38.7m invested. IRR **3.3%** (public only **−4.9%**). For 12%: assets at 6.20%. Each +25 bp adds about 2.9 pts of IRR."
+],
+"r": "A 4.85% five-year guarantee is a thin product; its economics live on the asset side. That is the convergence in one product.",
+"src": "Primer ch. 66, worked example, pp. 1256–1257"
+},
+{
+"t": "The MVA when rates rise",
+"tag": "Illustrative",
+"lines": [
+"Saver buys at a 4% index rate; two years later the rate is 5% with 5 years left.",
+"MVA = (1.04/1.05)^5 − 1 = **−4.7%** on top of the surrender charge.",
+"Without it, leaving would be free money: sell a low-rate contract back at par and buy a new one."
+],
+"r": "The MVA moves rate risk from the insurer to the person leaving, which is what keeps a rate rise from becoming a run.",
+"src": "Module I2"
+}
+],
+"table": {
+"h": [
+"Product",
+"Who buys",
+"Exit",
+"Funding quality"
+],
+"r": [
+[
+"MYGA",
+"Savers",
+"Surrender charge + MVA",
+"Term, reprices at maturity"
+],
+[
+"FIA",
+"Savers",
+"Charges over 7–10 yrs",
+"Longer; option budget"
+],
+[
+"RILA",
+"Savers (SEC-registered)",
+"Charges; buffer loss",
+"Separate/general account"
+],
+[
+"Funding agreement",
+"Pension plans, MMFs, FHLB",
+"None (no short put)",
+"Fixed schedule"
+],
+[
+"FABN",
+"Bond investors via trust",
+"None",
+"Wholesale; rollover risk"
+]
+],
+"cap": "From Primer ch. 66, Exhibit 66.2."
+},
+"desk": [
+"**US retail annuity sales reached $464.1bn in 2025**: fixed-rate deferred $165.3bn, FIAs a record $127.9bn, RILAs $79.5bn (LIMRA, primer ch. 66).",
+"**Athene in 2025**: $34.1bn of retail fixed annuity sales and $35.4bn of funding-agreement inflows (primer ch. 66).",
+"**4.1 million Americans turn 65 each year**: the demographic engine of annuity demand (LIMRA).",
+"**Watch the cliff**: the years when large MYGA cohorts leave their surrender periods, and FABN maturities if wholesale markets close."
+],
+"wrong": [
+"**Treating annuity money as permanent.** 55% of Ardmore's cohort leaves at year five.",
+"**Assuming funding agreements can be put.** Modern ones cannot; General American's 1999 run came from a short put.",
+"**Thinking FABN investors lend to a trust's credit.** They look to the funding agreement and so to the insurer.",
+"**Ignoring the option budget.** An FIA's index credit is paid for out of yield; less yield means a lower cap."
+],
+"links": [
+"I1",
+"I3",
+"I5",
+"I7"
+],
+"recall": [
+[
+"MVA: issued at 4%, now 5%, 5 years left?",
+"−4.7%."
+],
+[
+"Ardmore's blended private-tilted yield?",
+"5.44%: a 59 bp spread over 4.85%."
+],
+[
+"Why can't public IG fund the MYGA?",
+"It yields 4.68%, 17 bp below the credited rate."
+],
+[
+"Cohort IRR, private mix vs public only?",
+"3.3% vs −4.9%."
+]
+],
+"mem": {
+"cue": "Three doors, one balance sheet",
+"idea": "Savers, institutions and bondholders all lend to the general account at a known cost for a known term.",
+"pic": "key"
+}
+}

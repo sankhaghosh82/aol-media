@@ -1,0 +1,225 @@
+{
+"why": "Private equity looks like one asset class from the outside and like several businesses from the inside. With venture it held about **$10.0tn** at the end of 2024 (Preqin $9,957.5bn), up **5.3×** from $1.9tn in 2010. Those assets are split between buyout funds that pay six times earnings for family companies and flagships of more than $20bn that pay sixteen times for listed groups. The firms that manage the money are businesses too: the five US-listed platforms run **$4,070.9bn**, but only **$1,183.9bn** of it is private equity, and they earn **$16.4bn** of fee-related earnings, about **40 bps** of assets. This page sizes the industry, separates the assets from the firms, shows how size changes risk and return, and gives the three ratios that sort any manager into its business model.",
+"flow": {
+"h": "From a commitment to a firm's earnings",
+"s": [
+[
+"Commit",
+"Investors (LPs) promise capital to a ten-year fund; the manager (GP) calls it over about five years."
+],
+[
+"Count",
+"AUM = NAV of companies owned + **dry powder** (committed, not yet invested): peak $2.3tn in December 2023."
+],
+[
+"Buy",
+"Size sets the price: lower mid-market about **6.7×** EBITDA, mid-market 9–12×, mega-deals **15×+**."
+],
+[
+"Hold",
+"Median holding period **6.6 years**; about **32,000** companies unsold (Bain, 2026)."
+],
+[
+"Earn",
+"Firm revenue: fees on commitments (stable) plus carry on gains (lumpy). Fixed fees were about **two-thirds** of expected revenue (Metrick and Yasuda)."
+],
+[
+"Grow",
+"Flagships get bigger; platforms add credit, real assets and wealth funds, so PE becomes a minority of the firm."
+]
+]
+},
+"maths": [
+{
+"n": "What AUM counts",
+"tex": "\\mathrm{AUM}=\\mathrm{NAV}+\\mathrm{dry\\ powder}",
+"say": "Assets under management add what the funds own at today's marks to what investors have promised but the manager has not yet spent.",
+"vars": [
+[
+"\\mathrm{NAV}",
+"net asset value of the companies held"
+],
+[
+"\\mathrm{dry\\ powder}",
+"uncalled commitments"
+]
+],
+"der": [
+[
+"PE and VC at end-2024 (Preqin).",
+"\\$9{,}957.5\\text{bn}"
+],
+[
+"Of which PE excluding venture.",
+"\\$6{,}742.3\\text{bn}\\ (67.7\\%)"
+],
+[
+"Venture.",
+"\\$3{,}215.2\\text{bn}\\ (32.3\\%)"
+],
+[
+"Growth since 2010: 10.0 ÷ 1.9 over 14 years.",
+"5.3\\times\\Rightarrow\\approx12.6\\%\\text{ a year}"
+]
+]
+},
+{
+"n": "Three ratios that sort a firm",
+"tex": "f=\\frac{\\text{flagship}}{\\mathrm{AUM}},\\quad s=\\frac{\\mathrm{AUM}_{PE}}{\\mathrm{AUM}},\\quad \\mu=\\frac{\\mathrm{FRE}}{\\mathrm{AUM}}",
+"say": "How much rides on one fund, how much of the firm is still private equity, and how much fee profit each dollar of assets earns.",
+"vars": [
+[
+"f",
+"flagship share: concentration risk"
+],
+[
+"s",
+"private equity share of the firm"
+],
+[
+"\\mu",
+"fee-related earnings per dollar of AUM, in bps"
+]
+],
+"der": [
+[
+"Blackstone: $21.8bn flagship ÷ $1,368.3bn.",
+"f=1.6\\%"
+],
+[
+"Thoma Bravo: $24.3bn ÷ $170bn.",
+"f=14.3\\%"
+],
+[
+"KKR: $256.1bn PE ÷ $804.4bn.",
+"s=32\\%"
+],
+[
+"Five US-listed firms: $16.4bn ÷ $4,070.9bn.",
+"\\mu\\approx40\\text{ bps}"
+]
+]
+},
+{
+"n": "The fee engine",
+"tex": "\\text{Fee}_t=\\phi\\times\\text{Commitments}\\ (\\text{then on invested cost})",
+"say": "During the investment period the management fee is a fixed share of what LPs committed, whatever the fund is worth. That is why firms keep raising bigger funds.",
+"vars": [
+[
+"\\phi",
+"fee rate, about 1.5–2.0%"
+]
+],
+"der": [
+[
+"Harbourstone VI (illustrative): $6.0bn at 1.50%.",
+"\\$90\\text{m a year}"
+],
+[
+"Over a five-year investment period.",
+"\\$450\\text{m before any carry}"
+],
+[
+"Carry needs gains above an 8% hurdle first.",
+"20\\%\\times(\\text{profit})"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Medallia: when a specialist's bet breaks",
+"tag": "From the primer",
+"lines": [
+"Thoma Bravo took Medallia private in 2021 for **$6.4bn** with about **$3bn** of debt from private lenders.",
+"Software multiples fell and the debt grew more expensive; about **$5.1bn** of equity, roughly **80%**, was written off.",
+"The August 2026 recapitalisation added **$150m** of new capital and handed ownership to lenders Blackstone, Apollo and FSK.",
+"Thoma Bravo's flagship is **14.3%** of its AUM: one deal matters far more to it than to a platform at 1.6%."
+],
+"r": "Concentration is a business-model choice: specialists win on depth and lose more when a sector turns."
+},
+{
+"t": "Buying small, selling to a bigger sponsor",
+"tag": "From the primer",
+"lines": [
+"Rung 1: a lower mid-market fund buys **$5.0m** of EBITDA at **6.7×**, EV $33.5m, with 3.0× debt ($15.0m) and $1.95m of costs: equity **$20.45m**.",
+"Five years: EBITDA reaches **$12.0m** (19.1% a year); it sells at **8.6×**, EV **$103.2m**.",
+"Gain in EV $69.7m: growth $46.9m, multiple $22.8m (**32.7%**).",
+"Rung 2: the mid-market buyer pays the arbitrage. At its own 8.6× exit it needs $12.3m of EBITDA just to get its equity back."
+],
+"r": "Each rung sells its multiple to the next. The buyer at the top has to earn its return from growth."
+}
+],
+"table": {
+"t": "The firm landscape in three groups",
+"h": [
+"Group",
+"Flagship share of AUM",
+"Typical example",
+"What drives value"
+],
+"r": [
+[
+"US diversified platforms",
+"1.6–4.0%",
+"Blackstone, KKR, Apollo, Carlyle, TPG",
+"Fee-related earnings across credit, real assets and wealth"
+],
+[
+"European listed firms and PAG",
+"6–11%",
+"CVC (10.9%), EQT, PAG",
+"Flagship cycles plus growing adjacent strategies"
+],
+[
+"Private specialists",
+"13–14%",
+"Thoma Bravo (14.3%), Hg (13.1%)",
+"Sector depth; carry from a few large funds"
+]
+],
+"cap": "Ratios from Primer ch. 86 (firm disclosures, 2025–26)."
+},
+"desk": [
+"Separate the **asset** (fund returns) from the **firm** (fee earnings). A listed manager can do well while its oldest funds do badly.",
+"Read fee-related earnings per AUM: **KKR 56 bps**, Blackstone 47, TPG 35, Apollo 28, Carlyle 26. Credit-heavy books earn less per dollar.",
+"Watch fundraising concentration: funds above **$5bn** took 35% of 2025 capital; **304** firms went inactive.",
+"Allocators look at re-ups and GP money: Bain Capital partners put about **$2.2bn** into Fund XIV; Kedaara reports an **85%** re-up rate."
+],
+"wrong": [
+"**Treating AUM as money invested.** Part of it is dry powder, which earns fees but owns nothing yet.",
+"**Reading a listed manager's share price as PE performance.** Most of the firm may be credit, real estate or insurance.",
+"**Assuming big funds are safer and also better.** Larger funds have a narrower spread, not a higher average (PE8)."
+],
+"links": [
+"F1",
+"F5",
+"F8",
+"PE2",
+"PE8",
+"K1"
+],
+"recall": [
+[
+"What two things does AUM add together?",
+"NAV of what the funds own plus dry powder (uncalled commitments)."
+],
+[
+"How big were PE plus VC at end-2024, and what share was venture?",
+"About $10.0tn (Preqin $9,957.5bn); venture about 32%."
+],
+[
+"Name the three ratios that sort a firm.",
+"Flagship share of AUM, PE share of AUM, and FRE per AUM."
+],
+[
+"Why do managers keep raising larger funds?",
+"Fees scale with commitments, and fixed fees are about two-thirds of expected revenue."
+]
+],
+"mem": {
+"cue": "Assets, firms, size: three different questions",
+"idea": "Size the assets, then the firm, then the rung on the size ladder: each answers a different question.",
+"pic": "ladder"
+}
+}

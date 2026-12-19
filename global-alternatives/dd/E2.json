@@ -1,0 +1,244 @@
+{
+"why": "Individuals can now buy private equity, credit, property and infrastructure through more than a dozen **wrappers**: non-traded BDCs, interval and tender-offer funds, non-traded REITs, Europe's **ELTIF 2.0**, the UK's **LTAF**, feeders and listed vehicles. They differ in how often they promise to pay out and in their fee layers. The same $100,000 can cost from about $3,700 to $23,600 over five years. This page sorts the wrappers and prices five real products.",
+"flow": {
+"h": "Daily, quarterly, someday",
+"s": [
+[
+"Daily",
+"Listed BDCs, closed-end funds, ETFs: exit any day at the market price, often at a discount."
+],
+[
+"Quarterly by law",
+"**Interval fund**: must offer 5–25% a quarter; the first 5% is a legal obligation."
+],
+[
+"Quarterly by choice",
+"**Tender-offer funds** and **non-traded BDCs**: the board decides each quarter."
+],
+[
+"Monthly and quarterly caps",
+"**Non-traded REITs**: 2% of NAV a month, 5% a quarter."
+],
+[
+"EU and UK",
+"**ELTIF 2.0** (no €10,000 minimum; redemptions allowed) and **LTAF** (90-day notice)."
+],
+[
+"Someday",
+"Private BDCs and qualified-purchaser funds: cash only when loans repay or the fund ends."
+]
+]
+},
+"maths": [
+{
+"n": "Cost of an upfront load",
+"tex": "V_n=P(1-u)(1+r)^{n}",
+"say": "The load u comes off day one and never compounds again.",
+"vars": [
+[
+"u",
+"upfront load"
+],
+[
+"r",
+"net annual return"
+]
+],
+"der": [
+[
+"$100,000, 7%, 7 years, no load.",
+"100{,}000\\times1.07^{7}=\\$160{,}578"
+],
+[
+"3.5% load.",
+"96{,}500\\times1.07^{7}=\\$154{,}958"
+],
+[
+"10% old-style load.",
+"90{,}000\\times1.07^{7}=\\$144{,}520"
+]
+]
+},
+{
+"n": "Load charged on top of NAV",
+"tex": "\\text{NAV bought}=\\frac{P}{1+u}",
+"say": "US Class S loads are added on the transaction price, so slightly less than u of the payment goes to the broker.",
+"vars": [
+[
+"P",
+"payment"
+]
+],
+"der": [
+[
+"$100,000 with a 3.5% load.",
+"\\tfrac{100{,}000}{1.035}=\\$96{,}618"
+],
+[
+"Paid to the broker.",
+"\\$3{,}382=3.38\\%"
+]
+]
+},
+{
+"n": "REIT repurchase capacity",
+"tex": "Q=\\min\\bigl(2\\%\\,\\text{NAV}_m,\\ 5\\%\\,\\overline{\\text{NAV}}_q\\bigr)",
+"say": "Whichever limit binds first: 2% of monthly NAV or 5% of average quarterly NAV.",
+"vars": [
+[
+"\\overline{\\text{NAV}}_q",
+"average NAV of the prior quarter"
+]
+],
+"der": [
+[
+"BREIT monthly, Nov 2026.",
+"2\\%\\times51{,}819=\\$1{,}036\\text{m}"
+],
+[
+"Quarterly, Q4 2026.",
+"5\\%\\times52{,}019=\\$2{,}601\\text{m}"
+]
+]
+},
+{
+"n": "Cash received in a crowded quarter",
+"tex": "\\text{Cash}=X\\cdot\\frac{c}{R}",
+"say": "Your request X times the fill ratio, if the board makes the offer.",
+"vars": [
+[
+"R",
+"requests as a share of NAV, 15%"
+]
+],
+"der": [
+[
+"Interval fund, 5% (up to 7%).",
+"\\$333\\text{k to }\\$467\\text{k per }\\$1\\text{m}"
+],
+[
+"Tender fund, BDC or REIT.",
+"\\$333\\text{k}"
+],
+[
+"Listed at a 39.7% discount.",
+"\\$603\\text{k now}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "What $100,000 costs over five years in five products",
+"tag": "From the primer",
+"lines": [
+"Benchmark: 8% a year, no fees: $100,000 × 1.08⁵ = **$146,933**.",
+"BCRED Class S: 3.5% load ($3,382), fixed fees 2.29%, 12.5% over 5%: ends **$123,312**, cost $23,621 (4.28% a year).",
+"BXPE Class S: $123,753 (cost $23,180, 4.35%).",
+"Macquarie ELTIF: $128,887 (cost $18,046, 5.21%).",
+"Cliffwater Class I: $136,880 (cost $10,053, 6.48%). PRIV ETF: **$143,229** (cost $3,703, 7.45%)."
+],
+"r": "The cheapest costs about one-sixth of the dearest. The same BCRED portfolio in Class I would end at $132,189: the share class alone is about $8,900. Liquidity is not free: PRIV holds mostly public bonds.",
+"src": "Primer ch. 47, worked example, p. 898 (product documents, Nov 2026)"
+},
+{
+"t": "One $1m request, six US wrappers",
+"tag": "Illustrative",
+"lines": [
+"Fund-wide requests 15% of NAV (close to Partners Group's August 2026 tender of 15.2%).",
+"Interval fund: **$333,000–$467,000**; the first 5% is legally owed.",
+"Tender-offer fund: $333,000 if the board offers (about $327,000 after a 2% early fee); nothing if it skips.",
+"Non-traded BDC or REIT: $333,000 if the offer is made.",
+"Listed fund at a 39.7% discount: **$603,000** today. Private BDC: nothing until loans repay."
+],
+"r": "In a crowded quarter the label that matters is the ratio of requests to the cap, not \"interval\" or \"tender\".",
+"src": "Primer ch. 49, worked example, p. 944"
+}
+],
+"table": {
+"h": [
+"Wrapper",
+"Exit",
+"Rule"
+],
+"r": [
+[
+"Listed BDC / CEF / ETF",
+"Daily, market price",
+"Discount or premium to NAV"
+],
+[
+"Interval fund",
+"5–25% a quarter, compulsory",
+"Rule 23c-3"
+],
+[
+"Tender-offer fund",
+"Board discretion, ~5% a quarter",
+"Rule 13e-4"
+],
+[
+"Non-traded BDC",
+"Quarterly tender, ~5%",
+"1940 Act BDC rules"
+],
+[
+"Non-traded REIT",
+"2% a month, 5% a quarter",
+"Board may lower or suspend"
+],
+[
+"ELTIF 2.0 / LTAF",
+"Semi-liquid features / 90-day notice",
+"EU / UK regimes"
+],
+[
+"Private BDC, QP fund",
+"None",
+"Term-end or secondary"
+]
+],
+"cap": "Daily, quarterly, someday. From Primer ch. 47, 49 and 50."
+},
+"desk": [
+"**Wealth and retail supply about 24%** of private credit capital (ACC 2025 survey, primer ch. 99).",
+"**About 15% of US direct lending** sits in semi-liquid vehicles (IMF, April 2026, primer ch. 99).",
+"**401(k) access** was opened by the 2025 US executive order and DOL guidance; litigation risk still slows it.",
+"**Hong Kong and Singapore** allow accredited-investor access; Japan and Korea are opening slowly."
+],
+"wrong": [
+"**Comparing a non-traded BDC yield with a deposit.** It is a levered loan book with capped exits and 2–3 points of fees.",
+"**Ignoring the share class.** Class S can cost a point a year more than Class I.",
+"**Assuming an interval fund pays everything.** Only the first 5% is a legal promise.",
+"**Treating a listed price as a fair exit.** The discount is the cost of daily liquidity."
+],
+"links": [
+"E3",
+"E1",
+"E5",
+"E6"
+],
+"recall": [
+[
+"$100,000 at 7% for 7 years with a 10% load?",
+"$144,520 vs $160,578."
+],
+[
+"Which wrapper must offer a buyback each quarter?",
+"The interval fund."
+],
+[
+"REIT capacity on $52bn NAV per quarter?",
+"5% = about $2.6bn."
+],
+[
+"Cheapest and dearest of the five products?",
+"PRIV $3,703; BCRED Class S $23,621."
+]
+],
+"mem": {
+"cue": "Daily, quarterly, someday",
+"idea": "Sort every wrapper by how often it promises to pay you out.",
+"pic": "ladder"
+}
+}

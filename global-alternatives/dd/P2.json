@@ -1,0 +1,286 @@
+{
+"why": "Four institutional models built the alternatives industry, and each one solves the illiquidity problem differently. **Canadian pensions** bring investing in-house to buy private exposure cheaply. **Sovereign funds** use their size to co-invest without fees. **Yale** delegates to outside managers in an equity-heavy, illiquid portfolio. **Family offices** commit through feeders. This page works the numbers for each: cost per dollar, the co-investment saving, the spending rule, and a family programme's cash calls.",
+"flow": {
+"h": "Four models, one illiquidity problem",
+"s": [
+[
+"Pension (liability-driven)",
+"Duration 15: a rise in rates from 4% to 5% cuts liabilities **13.4%**. Funded status drives risk appetite."
+],
+[
+"Canadian model",
+"Independent governance, competitive pay, scale, in-house teams: private exposure at about **114 bp** against 159 bp."
+],
+[
+"Sovereign deal partner",
+"About **$15tn** in SWFs; co-investment avoids fee and carry, saving **$130m** on a $500m deal."
+],
+[
+"Yale endowment",
+"Required return 5% + 3% + 0.5% = **8.5%**; 30 years at 12.3% a year against 8.3% for 60/40."
+],
+[
+"Family office",
+"Fastest-growing source; feeders and evergreen funds; plan calls so no forced sale."
+],
+[
+"The common thread",
+"Each model buys illiquidity cheaply or not at all: access, cost and pacing decide the result."
+]
+]
+},
+"maths": [
+{
+"n": "Pension liabilities and rates",
+"tex": "L_1=L_0\\left(\\frac{1+r_0}{1+r_1}\\right)^{D}",
+"say": "Present value of a long liability stream falls when the discount rate rises, by roughly duration × rate change.",
+"vars": [
+[
+"D",
+"liability duration in years"
+],
+[
+"r_0,r_1",
+"discount rate before and after"
+]
+],
+"der": [
+[
+"Rates 4% → 5%, D = 15.",
+"\\left(\\frac{1.04}{1.05}\\right)^{15}=0.866"
+],
+[
+"Liabilities fall.",
+"1-0.866=13.4\\%"
+]
+]
+},
+{
+"n": "The Yale spending rule",
+"tex": "S_t=0.8\\,S_{t-1}(1+\\pi)+0.2\\,s\\,V_{t-2}",
+"say": "80% follows last year's spending grown by inflation; 20% follows the value two years ago. Budgets are known in advance and crashes feed through slowly.",
+"vars": [
+[
+"S_t",
+"spending this year"
+],
+[
+"s",
+"target rate, 5.25%"
+],
+[
+"\\pi",
+"inflation"
+],
+[
+"V_{t-2}",
+"value two years earlier"
+]
+],
+"der": [
+[
+"Last year 50, inflation 3%.",
+"0.8\\times50\\times1.03=41.2"
+],
+[
+"Value two years ago 1,000.",
+"0.2\\times5.25\\%\\times1{,}000=10.5"
+],
+[
+"Spending.",
+"41.2+10.5=51.7"
+]
+]
+},
+{
+"n": "Endowment hurdle and pacing",
+"tex": "r^{*}\\approx s+\\pi+c,\\qquad k=\\frac{wA}{m}",
+"say": "The return that keeps purchasing power; and the yearly commitment k that holds private NAV at target w of assets A, if NAV settles at m times one year's commitment.",
+"vars": [
+[
+"s",
+"spending rate"
+],
+[
+"c",
+"costs"
+],
+[
+"m",
+"NAV ÷ yearly commitment in steady state"
+]
+],
+"der": [
+[
+"Endowment hurdle.",
+"5\\%+3\\%+0.5\\%=8.5\\%"
+],
+[
+"Target 15% of 10,000, m = 3.",
+"k=\\frac{0.15\\times10{,}000}{3}=500"
+]
+]
+},
+{
+"n": "Co-investment versus the fund route",
+"tex": "\\Delta=fCT+c\\,(V-C-fCT)",
+"say": "The saving Δ: fee f on co-investment C over T years, plus carry c on profit after fees (full catch-up, hurdle cleared).",
+"vars": [
+[
+"V",
+"exit value"
+],
+[
+"c",
+"carry rate"
+]
+],
+"der": [
+[
+"$500m, 1.5%, 5 years.",
+"1.5\\%\\times500\\times5=37.5"
+],
+[
+"Exit 2.0×: carry on 1,000 − 537.5.",
+"20\\%\\times462.5=92.5"
+],
+[
+"Total saving.",
+"37.5+92.5=\\$130.0\\text{m}"
+],
+[
+"IRRs: fund route 11.3%, co-invest.",
+"2.0^{1/5}-1=14.9\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Saltmarsh against a Canadian-model fund",
+"tag": "Illustrative",
+"lines": [
+"Both $112.0bn. Saltmarsh: 31% private and hedge funds ($34.72bn), all external. Fund C: 50% ($56.00bn), 55% held directly or in low-fee co-investments.",
+"External fees at CalSTRS rates (148 bp private, 50 bp public): Saltmarsh **$745.7m**, Fund C $415.0m.",
+"In-house cost: Saltmarsh 95 staff ($33.25m) + $20m; Fund C 300 staff ($165.0m) + $80m + $92.4m deal costs.",
+"Totals: Saltmarsh **$798.9m (71.3 bp)**, Fund C **$752.4m (67.2 bp)**, with $21.28bn more in private markets.",
+"Saltmarsh with the Canadian model on its own mix: $527.5m (47.1 bp), saving about **$271m** a year."
+],
+"r": "The Canadian advantage is not a smaller total bill; it is cheaper private exposure, about 114 bp against 159 bp, which lets it hold half its assets in private markets.",
+"src": "Primer ch. 24, worked example, pp. 448–449 (cost rates from CalSTRS cost report, Nov 2026)"
+},
+{
+"t": "A sovereign co-invests $500m beside a buyout fund",
+"tag": "Illustrative",
+"lines": [
+"Fund terms: 1.5% fee, 20% carry over an 8% hurdle with full catch-up; five-year hold; exit at 2.0×.",
+"Fund route: pays $537.5m including fees, receives $907.5m after carry: **1.69×, 11.3% IRR**.",
+"Co-investment: pays $500m, receives $1,000m: **2.00×, 14.9% IRR**.",
+"Saving $130.0m, 26% of gross profit. Break-even: the co-investment needs only **1.74×** to match the fund route's profit."
+],
+"r": "A co-investment can be a noticeably weaker deal and still leave the sovereign better off, which is why sovereigns negotiate hard for co-investment rights.",
+"src": "Primer ch. 25, worked example, pp. 465–466"
+},
+{
+"t": "Yale-style against 60/40, fiscal 1997–2026",
+"tag": "From the primer",
+"lines": [
+"Compounded: Yale **12.3%** a year net of fees; 60/40 **8.3%** gross; US stocks 10.4%; inflation 2.6%.",
+"$1 became $32.1, $10.9 and $19.4.",
+"Same $4,861m start and spending rule: Yale ends at **$40,778m** after spending $24,803m; 60/40 ends at $11,319m after $11,161m.",
+"Fiscal 2009: pool fell from $19,994m to $14,449m, yet spending rose from $659m to $831m because the rule looks back."
+],
+"r": "The model's edge was access to top managers; reported volatility (12.7%) flatters it because private marks are smoothed.",
+"src": "Primer ch. 26, worked example, p. 483 (Yale reports; French data library; FRED)"
+},
+{
+"t": "Lion Rock family office: a $500m programme, 2024–2028",
+"tag": "Illustrative",
+"lines": [
+"$100m a year: $40m evergreen, $40m drawdown funds, $20m co-investments (40/40/20).",
+"Drawdown calls 25/30/25/15/5% by year: $10m, $22m, $32m, $38m, $40m = **$142m**.",
+"Total cash out $442m; unfunded at end-2028 $58m, 2.6% of $2.2bn.",
+"Programme NAV **$539.0m** = 24.5% of assets: the target of about a quarter is reached in 2028.",
+"Stress test: a $60m need in 2029 against funds paying about half of requests yields **$30m** in the first quarter."
+],
+"r": "Plan calls and redemptions from liquid assets; an evergreen fund is a queue, not a cash account.",
+"src": "Primer ch. 27, worked example, pp. 502–503"
+}
+],
+"table": {
+"h": [
+"Model",
+"How it buys illiquidity",
+"Key number",
+"Main risk"
+],
+"r": [
+[
+"Canadian pension",
+"In-house and co-invest",
+"About 114 bp per private dollar",
+"Governance and pay politics"
+],
+[
+"Sovereign",
+"Size: co-invest, direct, manager stakes",
+"$130m saved on a $500m deal",
+"Concentration; politics"
+],
+[
+"Yale endowment",
+"Top outside managers, high equity",
+"12.3% vs 8.3% over 30 years",
+"Access; spending in a crash"
+],
+[
+"Family office",
+"Feeders, evergreen, co-invest",
+"24.5% of assets by year five",
+"Feeder fee layer; queues"
+]
+],
+"cap": "Four models. From Primer ch. 24–27."
+},
+"desk": [
+"**A Canadian fund is judged on cost and value added** over a reference portfolio, not on absolute return.",
+"**Endowment secondary sales in 2025–26** were a liquidity response to spending needs and political pressure, not a loss of faith in the model.",
+"**Feeders cost 0.5–1.5 points a year** on top of the fund's own fees for family offices and individuals.",
+"**Sovereigns are clients and competitors.** They co-invest and lead deals."
+],
+"wrong": [
+"**Copying Yale without Yale's access.** With median managers and full fees the illiquidity premium can disappear.",
+"**Comparing pensions on total cost only.** Look at cost per dollar of private exposure.",
+"**Treating co-investment as free.** It needs staff to underwrite fast, and adverse selection is a risk.",
+"**Assuming an evergreen fund can meet a family's cash need.** At 50% proration, half waits."
+],
+"links": [
+"P1",
+"P6",
+"F9",
+"H5"
+],
+"recall": [
+[
+"Liabilities with duration 15, rates 4% → 5%?",
+"Fall 13.4%."
+],
+[
+"Yale rule: last year 50, inflation 3%, value two years ago 1,000?",
+"41.2 + 10.5 = 51.7."
+],
+[
+"Co-investment saving on $500m at 2.0×?",
+"$37.5m fees + $92.5m carry = $130.0m."
+],
+[
+"Saltmarsh vs Fund C cost?",
+"71.3 bp vs 67.2 bp, with Fund C holding $21.28bn more private."
+]
+],
+"mem": {
+"cue": "Canada builds, Gulf co-invests, Yale delegates, families feed",
+"idea": "Four ways to buy illiquidity: in-house, by size, through top managers, or through feeders.",
+"pic": "compass"
+}
+}

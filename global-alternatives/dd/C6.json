@@ -1,0 +1,225 @@
+{
+ "why": "In September 2025 two US borrowers collapsed within three weeks of each other: the auto-parts group **First Brands** and the subprime auto lender **Tricolor**. Neither began with a fall in asset values. What failed was the link between what lenders were told they owned and what existed. Tricolor allegedly pledged about **$2.2bn** of collateral against about **$1.4bn** that was real. At First Brands, about **$2.5bn** of roughly $3bn of factored invoices could not be matched to real sales, inside **$9.3bn** of debt and financing obligations. A cushion of 85 against 100 is useless if the 100 does not exist. This page names the four fraud methods and the control that catches each, then verifies a $100m receivables borrowing base step by step.",
+ "flow": {
+  "h": "Four ways collateral fails, four controls",
+  "s": [
+   [
+    "Fiction",
+    "Receivables or loans that do not exist. Control: **verify with account debtors** using contacts the borrower did not supply."
+   ],
+   [
+    "Inflation",
+    "Real assets reported at more than they are worth. Control: verification and field examination."
+   ],
+   [
+    "Double-pledge",
+    "The same asset sold or pledged twice. Control: **UCC search** and cross-lender tape matching."
+   ],
+   [
+    "Diversion",
+    "Real asset, but the cash goes to the borrower. Control: **cash dominion** and collections reconciliation."
+   ],
+   [
+    "Cover-up",
+    "New financing repays maturing claims, so books look current until funding stops."
+   ],
+   [
+    "Exposure",
+    "Found when someone examines the asset or the cash, not the borrower's report."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Double-pledging arithmetic",
+   "tex": "\\text{cash raised}=k\\,a\\,V,\\qquad \\text{shortfall}\\ge(k\\,a-1)V",
+   "say": "An asset worth V pledged to k financiers at advance rate a raises k·a·V of cash, more than the asset can ever repay.",
+   "vars": [
+    [
+     "k",
+     "number of financiers"
+    ],
+    [
+     "a",
+     "advance rate"
+    ],
+    [
+     "V",
+     "real collections"
+    ]
+   ],
+   "der": [
+    [
+     "$100 invoice, two factors, 80% each.",
+     "\\$160\\text{ raised}"
+    ],
+    [
+     "Unrecoverable from that invoice.",
+     "\\ge\\$60"
+    ]
+   ]
+  },
+  {
+   "n": "Verified borrowing base",
+   "tex": "BB=a\\,(1-\\delta)\\left(R-\\text{sold}-\\text{dupes}-\\text{ineligible}-\\text{unknown}-\\text{excess}\\right)",
+   "say": "Start from the aged list and strip out everything that fails an independent check before applying the advance rate.",
+   "vars": [
+    [
+     "R",
+     "reported receivables"
+    ],
+    [
+     "\\delta",
+     "dilution reserve"
+    ],
+    [
+     "a",
+     "advance rate, 85%"
+    ]
+   ],
+   "der": [
+    [
+     "$150.0m − $18.0m sold − $4.0m duplicates − $10.0m ineligible.",
+     "\\$118.0\\text{m}"
+    ],
+    [
+     "Unknown to customers, 4.0% of value.",
+     "-\\$4.72\\text{m}"
+    ],
+    [
+     "Largest customer capped at 25%: 0.25 × 77.28 ÷ 0.75.",
+     "\\$25.76\\text{m}\\ (-\\$10.24\\text{m})"
+    ],
+    [
+     "After 3.0% dilution, × 85%.",
+     "0.85\\times99.95=\\$84.96\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Collections reconciliation",
+   "tex": "C^{exp}=R_0+S-R_1-CN",
+   "say": "What customers should have paid must match what reached the lender's controlled account. A gap means timing or diversion.",
+   "vars": [
+    [
+     "S",
+     "credit sales"
+    ],
+    [
+     "CN",
+     "credit notes"
+    ]
+   ],
+   "der": [
+    [
+     "150.0 + 180.0 − 150.0 − 5.4.",
+     "\\$174.6\\text{m expected}"
+    ],
+    [
+     "Received in the controlled account.",
+     "\\$171.0\\text{m}"
+    ],
+    [
+     "Gap.",
+     "\\$3.6\\text{m}=2.1\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Verifying a $100m receivables facility",
+   "tag": "Illustrative",
+   "lines": [
+    "Certificate shows $150.0m of receivables, agreeing with the ledger: proves only that two borrower reports agree.",
+    "UCC search finds a factor: **$18.0m** sold but still in the base. Sorting finds $4.0m of duplicates.",
+    "Confirm 60 invoices ($9.0m) directly: $8.37m confirmed, $0.27m disputed, **$0.36m unknown** (4.0%).",
+    "Verified base **$84.96m** against $95.0m drawn: over-advance $10.04m; 28.6% below the certificate's $119.0m; cash gap moves the facility to full dominion."
+   ],
+   "r": "Ordinary eligibility tests applied to the borrower's own report would have missed every one of these."
+  },
+  {
+   "t": "First Brands and Tricolor",
+   "tag": "Observed",
+   "lines": [
+    "First Brands at filing: about **$6.1bn** funded debt (much in CLOs), off-balance-sheet SPVs $2,346.8m (Onset sale-leaseback $1,880m), supply chain finance $812.4m: total $9,295.4m, plus about $2.3bn of factoring.",
+    "Tricolor: one lender found $365.5m of loans pledged to it and to seven TAST securitisations; a later analysis found 6,850 of 12,486 loans in TAST 2025-2 (**54.9%**) double-pledged.",
+    "The Chapter 7 trustee found 31,408 loans in two or more vehicles and 6,960 fictitious loans.",
+    "Fifth Third expected a $170–200m impairment on an asset-backed loan of about $200m."
+   ],
+   "r": "Each lender held its own tape; duplicates across them went unseen until someone compared them."
+  }
+ ],
+ "table": {
+  "t": "Method, control and where it failed",
+  "h": [
+   "Method",
+   "Control that catches it",
+   "Covered by advance rate?"
+  ],
+  "r": [
+   [
+    "Fictitious collateral",
+    "Direct verification with account debtors",
+    "No"
+   ],
+   [
+    "Inflated values",
+    "Verification, field exam, appraisal",
+    "Partly"
+   ],
+   [
+    "Double-pledging",
+    "UCC search, cross-lender tape match",
+    "No"
+   ],
+   [
+    "Diverted collections",
+    "Cash dominion, collections reconciliation",
+    "No"
+   ]
+  ],
+  "cap": "After Primer ch. 111, Exhibit 111.3."
+ },
+ "desk": [
+  "The salad oil swindle of the early 1960s (Allied Crude) is the classic precedent: warehouse receipts for oil that was not there (Primer ch. 111).",
+  "JPMorgan and Barclays together provided a $777m warehouse commitment to Tricolor, and Fifth Third $250m, according to the noteholders' complaint.",
+  "SEC complaint of 18 August 2026: the finance chief told an employee to put the same 3,225 loans in both TAST 2022-1 and TAST 2025-2.",
+  "Factors often file UCC statements even for true sales, which is exactly what a lender's search should find."
+ ],
+ "wrong": [
+  "**Relying on the advance rate.** An 85% cushion protects against falling values, not against assets that do not exist.",
+  "**Verifying with the borrower's contact list.** Use the customer's own website or registry filings.",
+  "**Treating fraud as a back-office matter.** It is a separate risk from credit risk and needs its own controls."
+ ],
+ "links": [
+  "C5",
+  "K7",
+  "K8",
+  "C3",
+  "C4"
+ ],
+ "recall": [
+  [
+   "Name the four fraud methods.",
+   "Fictitious collateral, inflated values, double-pledging, diverted collections."
+  ],
+  [
+   "What did the verified borrowing base come to?",
+   "$84.96m against $95.0m drawn: a $10.04m over-advance."
+  ],
+  [
+   "What share of TAST 2025-2 was double-pledged?",
+   "6,850 of 12,486 loans, 54.9%."
+  ],
+  [
+   "Which control catches diversion?",
+   "Cash dominion and a collections reconciliation."
+  ]
+ ],
+ "mem": {
+  "cue": "Check the 100 exists",
+  "idea": "A cushion protects against falling values, not against collateral that is fictitious or pledged twice; only independent checks do.",
+  "pic": "lens"
+ }
+}

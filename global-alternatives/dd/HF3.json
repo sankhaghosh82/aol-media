@@ -1,0 +1,270 @@
+{
+ "why": "Fixed-income relative value buys one bond-market instrument, sells a close substitute and earns a tiny gap many times over with borrowed money. Its largest trade, the Treasury cash-futures basis, was about **$830bn** in September 2025 (Federal Reserve staff), roughly double its early-2020 peak, against $3.0tn of hedge fund repo borrowing. This page builds an illustrative $1bn basis trade: it earns just **0.20%** a year on the bonds, which becomes 4.4% on equity at 22× leverage, and one volatile week calls for **$51.8m**, 1.17 times the fund's equity in the trade. The same plumbing sets Kestrel's financing bill: **0.78%** of NAV in cash prime against 1.20% synthetic.",
+ "flow": {
+  "h": "How a few basis points become a fund return, and a fire sale",
+  "s": [
+   [
+    "Buy the bond",
+    "$1bn face, 4.25% coupon, 7 years, price 98.513."
+   ],
+   [
+    "Sell futures",
+    "9,012 contracts at 109.284; implied repo 4.15%."
+   ],
+   [
+    "Fund it",
+    "Repo at 3.95%, 2% haircut; equity $44.3m, leverage 22×."
+   ],
+   [
+    "Earn",
+    "IRR − repo = 0.20% a year: 4.4% on equity, 8.0% at zero haircut."
+   ],
+   [
+    "Stress",
+    "Haircut 5%, IM 3.5%, bond cheapens 0.75 pt: call **$51.8m**."
+   ],
+   [
+    "Hold or sell",
+    "Hold and it converges; sell and the loss is real."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Gross basis, carry and net basis",
+   "tex": "B=P-F\\cdot CF,\\qquad \\text{Carry}=c\\,\\tfrac{t}{365}-P\\,r\\,\\tfrac{t}{360},\\qquad NB=B-\\text{Carry}",
+   "say": "The gross basis is the bond price less the futures price times the conversion factor; subtract the carry from holding the bond on repo and what remains is the price of the delivery options.",
+   "vars": [
+    [
+     "P",
+     "98.513"
+    ],
+    [
+     "F",
+     "109.284"
+    ],
+    [
+     "CF",
+     "0.9012"
+    ],
+    [
+     "r",
+     "repo 3.95%"
+    ]
+   ],
+   "der": [
+    [
+     "Gross basis.",
+     "98.513-109.284\\times0.9012=0.026"
+    ],
+    [
+     "Carry over 90 days.",
+     "1.048-0.973=0.075"
+    ],
+    [
+     "Net basis.",
+     "-0.049\\text{ pt}=-1.6/32"
+    ]
+   ]
+  },
+  {
+   "n": "Return on equity in a levered basis",
+   "tex": "ROE=\\frac{(IRR-r)\\,A}{E},\\qquad E=hA+m\\,N_F+b\\,A",
+   "say": "The spread is earned on the whole position but paid for with a thin slice of equity: the repo haircut, the futures margin and a liquidity buffer.",
+   "vars": [
+    [
+     "A",
+     "bonds $985m"
+    ],
+    [
+     "h",
+     "haircut 2%"
+    ],
+    [
+     "m",
+     "initial margin 2%"
+    ],
+    [
+     "b",
+     "buffer 0.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Equity.",
+     "19.7+19.7+4.9=\\$44.3\\text{m}"
+    ],
+    [
+     "Leverage.",
+     "985/44.3=22\\times"
+    ],
+    [
+     "Profit, 90 days.",
+     "0.20\\%\\times985\\times\\tfrac{90}{360}=\\$0.49\\text{m}"
+    ],
+    [
+     "ROE.",
+     "4.4\\%\\text{ (8.0\\% at zero haircut)}"
+    ]
+   ]
+  },
+  {
+   "n": "The margin call in a stress",
+   "tex": "\\text{Call}=\\Delta h\\,A+\\Delta m\\,N_F+\\text{MTM}",
+   "say": "Three parties set three margins, and they move together: the repo lender, the clearing house and the market.",
+   "vars": [
+    [
+     "\\Delta h",
+     "2% → 5%"
+    ],
+    [
+     "\\Delta m",
+     "2% → 3.5%"
+    ],
+    [
+     "MTM",
+     "bond cheapens 0.75 pt"
+    ]
+   ],
+   "der": [
+    [
+     "Haircut.",
+     "\\$29.6\\text{m}"
+    ],
+    [
+     "Futures IM.",
+     "\\$14.8\\text{m}"
+    ],
+    [
+     "Mark-to-market.",
+     "\\$7.5\\text{m}"
+    ],
+    [
+     "Total vs equity.",
+     "51.8/44.3=1.17\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Financing a long/short book: cash vs synthetic",
+   "tex": "C_{\\text{cash}}=s_dD+f_{GC}S_{GC}+f_{sp}S_{sp}+\\text{stamp},\\qquad C_{\\text{syn}}=s_LL+s_SS_{GC}+(f_{sp}+5\\text{bp})S_{sp}+\\text{IA drag}",
+   "say": "Cash prime charges a spread only on the debit balance; a swap charges on the whole long notional because the bank funds all of its hedge.",
+   "vars": [
+    [
+     "D",
+     "debit $400m at +50bp"
+    ],
+    [
+     "L",
+     "long $2,400m"
+    ],
+    [
+     "S",
+     "short $1,440m GC, $160m specials"
+    ]
+   ],
+   "der": [
+    [
+     "Cash route.",
+     "2.0+4.3+8.0+1.2=\\$15.5\\text{m}=0.78\\%"
+    ],
+    [
+     "Synthetic route.",
+     "9.6+5.0+8.1+1.2=\\$23.9\\text{m}=1.20\\%"
+    ],
+    [
+     "Break-even swap long spread.",
+     "\\approx5\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative $1bn 10-year basis trade",
+   "tag": "Illustrative",
+   "lines": [
+    "Buy $1bn face at 98.513; sell 9,012 futures; repo $965m at 3.95%.",
+    "Equity **$44.3m**, leverage 22×, expected profit $0.49m a quarter.",
+    "Stress call **$51.8m**; the $7.5m mark-to-market loss is fifteen quarters of expected profit."
+   ],
+   "r": "Held to delivery the trade converges; the risk is not being able to hold it."
+  },
+  {
+   "t": "Kestrel's financing bill",
+   "tag": "Illustrative",
+   "lines": [
+    "NAV $2,000m; long $2,400m, short $1,600m (10% specials).",
+    "Reg T needs $2,000m; house margin at 15% of gross $600m; swap IA at 12% $480m.",
+    "Cash prime **$15.5m** (0.78%); synthetic **$23.9m** (1.20%)."
+   ],
+   "r": "A one-point rise in the specials fee costs Kestrel $1.6m in either form."
+  }
+ ],
+ "table": {
+  "t": "Three stresses on the basis",
+  "h": [
+   "Episode",
+   "What happened",
+   "Response"
+  ],
+  "r": [
+   [
+    "September 2019",
+    "SOFR spiked as repo cash ran short",
+    "Fed repo operations"
+   ],
+   [
+    "March 2020",
+    "Treasuries sold for cash; basis funds unwound",
+    "Fed bought >$1tn in four weeks"
+   ],
+   [
+    "2025–2026",
+    "Basis ~$830bn; hedge fund leverage at record (Fed FSR, Nov 2026)",
+    "Central clearing of Treasuries and repo"
+   ]
+  ],
+  "cap": "Primer ch. 150."
+ },
+ "desk": [
+  "The enhanced supplementary leverage ratio (adopted April 2014, binding 2018) pushed the arbitrage out of dealers into hedge funds.",
+  "Haircut halving doubles leverage and the return on equity: the trade lives on funding terms.",
+  "Goldman Sachs equities financing revenue **$3,365m** in 3Q26, up 96%.",
+  "Archegos (March 2021): banks slowest to sell lost more than $10bn between them."
+ ],
+ "wrong": [
+  "**Calling the basis riskless.** It converges at delivery; the risk is being forced out before then.",
+  "**Treating margins as independent.** Repo haircuts, futures margin and prices move together in a stress.",
+  "**Assuming synthetic is always cheaper.** On a low-net book it costs more, because the spread is charged on the whole notional."
+ ],
+ "links": [
+  "HF2",
+  "HF5",
+  "HF1",
+  "F9"
+ ],
+ "recall": [
+  [
+   "Basis trade size, September 2025?",
+   "About $830bn (Fed staff)."
+  ],
+  [
+   "Equity and leverage in the $1bn trade?",
+   "$44.3m; 22×."
+  ],
+  [
+   "Stress call?",
+   "$51.8m, 1.17× equity."
+  ],
+  [
+   "Kestrel cash vs synthetic financing?",
+   "0.78% vs 1.20% of NAV."
+  ]
+ ],
+ "mem": {
+  "cue": "Pennies in front of the margin clerk",
+  "idea": "Relative value earns a tiny spread on huge borrowed positions; the risk sits in funding terms set by others.",
+  "pic": "rope"
+ }
+}

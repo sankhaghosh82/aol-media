@@ -1,0 +1,214 @@
+{
+"why": "A spread insurer borrows from policyholders and lends to everyone else. **Asset–liability management (ALM)** keeps the two sides moving together under three different risks: **rates** (duration), **timing** (cash flows) and **liquidity** (surrenders). The trap is that they arrive together: a rate rise lowers the value of the assets at the moment it makes leaving more attractive to savers. This page measures Ardmore's duration gap, then runs two mass-lapse stresses and counts the cash out, the sources drawn and the losses realised.",
+"flow": {
+"h": "Duration, dollars, days",
+"s": [
+[
+"Duration",
+"Assets 5.8 yrs, liabilities 5.4: MYGA **2.9**, FIA 6.5, PRT 9.8."
+],
+[
+"Dollar gap",
+"$347.7bn-yrs − $290.25bn-yrs = **$57.45bn-yrs**: $5.7m per bp."
+],
+[
+"Cash flows",
+"Coupons + principal $5.0bn less PRT benefits and costs: **$4.0bn** a year."
+],
+[
+"Surrender option",
+"The saver holds a put; it is worth most when rates jump or confidence falls."
+],
+[
+"Liquidity ladder",
+"Cash $0.9bn → Treasuries $3.0bn → FHLB $3.0bn → forced sales."
+],
+[
+"Accounts",
+"Statutory IMR absorbs rate losses; economic surplus does not."
+]
+]
+},
+"maths": [
+{
+"n": "Surplus change",
+"tex": "\\Delta S\\approx-(D_AA-D_LL)\\Delta y",
+"say": "The dollar duration gap times the yield move; add convexity for big moves.",
+"vars": [
+[
+"D_A,D_L",
+"effective durations"
+],
+[
+"A,L",
+"market values"
+]
+],
+"der": [
+[
+"A 105 at 8; L 100 at 10; +1 pt.",
+"-(840-1000)\\times1\\%"
+],
+[
+"Surplus change.",
+"+1.6"
+],
+[
+"Ardmore gap 57.45bn-yrs, +1 bp.",
+"\\approx-\\$5.7\\text{m}"
+]
+]
+},
+{
+"n": "Price with convexity",
+"tex": "\\tfrac{\\Delta P}{P}\\approx-D\\Delta y+\\tfrac12C(\\Delta y)^2",
+"say": "Duration gives the first-order fall; convexity takes a little back.",
+"vars": [
+[
+"D",
+"duration"
+],
+[
+"C",
+"convexity"
+]
+],
+"der": [
+[
+"Treasuries D 6.0, C 42, +200 bp.",
+"-12\\%+0.84\\%=-11.2\\%"
+],
+[
+"Corporates D 7.1, C 63.7.",
+"-14.2\\%+1.27\\%=-12.9\\%"
+]
+]
+},
+{
+"n": "Liquidity coverage",
+"tex": "\\text{LCR}=\\frac{\\text{liquid sources after stress}}{\\text{net stressed outflow}}",
+"say": "Cash, sellable Treasuries and borrowing capacity, after the shock, over what must be paid.",
+"vars": [
+[
+"\\text{LCR}^{*}",
+"target 105% (BMA-style buffer)"
+]
+],
+"der": [
+[
+"Scenario A.",
+"\\tfrac{6.57}{5.66}=1.16\\times"
+],
+[
+"Scenario B.",
+"\\tfrac{5.23}{6.87}=0.76\\times"
+],
+[
+"Buffer shortfall.",
+"6.87\\times1.05-5.23=\\$1.99\\text{bn}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Two mass-lapse stresses on Ardmore Life",
+"tag": "From the primer",
+"lines": [
+"Normal year: surrenders about **$4.49bn** against $4.0bn of portfolio cash flow; it draws $0.5bn of liquidity even with no stress.",
+"**A, rates +200 bp over 12 months**: 80% of the $4.9bn window cohort leaves, 15% of other MYGAs and FIAs: cash out **$9.66bn**, need $5.66bn.",
+"A drawn: cash $0.9bn, Treasuries $2.66bn (loss $0.34bn), FHLB $2.10bn. No corporates sold; cover **1.16×**.",
+"**B, downgrade in a sell-off, 90 days**: rates +100, spreads +100; 95% window lapse, 20% MYGA, 15% FIA; FHLB cut to $1.5bn: need **$6.87bn**.",
+"B drawn: cash, Treasuries $2.83bn, FHLB $1.5bn; then **sells $1.89bn of corporates for $1.65bn**. Cover **0.76×**.",
+"A 105% buffer needs $7.22bn vs $5.23bn: **$1.99bn short**. Holding it in Treasuries costs **$34.8m** a year, nearly twice Harbourstone's $18m fee."
+],
+"r": "Statutory capital barely moves (losses go to the IMR, within the $0.36bn cap); the economic and liquidity picture is what changes. Liquidity, not the manager's skill alone, decides how much private credit a spread insurer can carry.",
+"src": "Primer ch. 67, worked example, p. 1275"
+},
+{
+"t": "Short duration helps, until savers leave",
+"tag": "Illustrative",
+"lines": [
+"Assets 105 at duration 8; liabilities 100 at duration 10.",
+"Yields +1 pt: assets −8.4, liabilities −10.0, surplus **+1.6**.",
+"But savers now surrender to chase new rates: liability duration shortens and the insurer sells bonds that have fallen."
+],
+"r": "Being short duration looks good on paper when rates rise, until dynamic lapse turns a gain into forced sales.",
+"src": "Module I3"
+}
+],
+"table": {
+"h": [
+"Stress",
+"Need",
+"Sources",
+"Cover",
+"Forced sale"
+],
+"r": [
+[
+"Normal year",
+"$0.5bn",
+"Cash flow",
+"n/a",
+"None"
+],
+[
+"A: +200 bp, 12m",
+"$5.66bn",
+"Cash, UST, FHLB",
+"1.16×",
+"None"
+],
+[
+"B: downgrade, 90d",
+"$6.87bn",
+"Cash, UST, FHLB $1.5bn",
+"0.76×",
+"$1.89bn corporates"
+]
+],
+"cap": "Ardmore Life (illustrative). From Primer ch. 67, worked example."
+},
+"desk": [
+"**Dynamic lapse** is the ALM risk regulators stress most for annuity writers (primer ch. 73).",
+"**INT 23-01** lets a negative IMR be admitted up to 10% of adjusted capital; Scenario B comes within $0.04bn of the limit.",
+"**FHLB capacity is pro-cyclical**: haircuts rise after a downgrade, exactly when the insurer needs it.",
+"**Private assets help PRT matching** because they can be structured to amortise on a schedule (primer ch. 67, 72)."
+],
+"wrong": [
+"**Assuming duration matching is enough.** Values can match while the cash arrives at the wrong time.",
+"**Ignoring the liability's option.** An annuity holder holds a put; ALM must price it.",
+"**Reading the RBC ratio as safety.** Ardmore's rises to about 450% in the stress while its liquidity covers only 0.76×.",
+"**Forgetting the MVA basis.** A Treasury-type MVA ignores spread widening, so leavers in Scenario B are underpenalised."
+],
+"links": [
+"I2",
+"I4",
+"I7",
+"I8"
+],
+"recall": [
+[
+"Surplus change: A 105 at 8, L 100 at 10, +1 pt?",
+"+1.6."
+],
+[
+"Ardmore surplus cost per bp?",
+"About $5.7m."
+],
+[
+"Liquidity cover in Scenario B?",
+"0.76×; $1.89bn of corporates sold."
+],
+[
+"Annual cost of the $1.99bn buffer?",
+"About $34.8m, nearly twice the $18m manager fee."
+]
+],
+"mem": {
+"cue": "Duration, dollars, days",
+"idea": "Match rate sensitivity, cash timing and liquidity, because a rate rise hits all three at once.",
+"pic": "seesaw"
+}
+}

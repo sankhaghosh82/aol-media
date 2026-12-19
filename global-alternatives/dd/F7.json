@@ -1,0 +1,72 @@
+{
+"why": "An IRR says how fast money grew, not **whether that was good**. A fund that earned 12% while equities compounded at 14% lost to a cheap index fund. Subtracting the index's calendar return does not fix it, because the fund's money was not invested over the same period. A public market equivalent gives the index the fund's own cash-flow timing, and that is the honest yardstick.",
+"flow": {"h": "Building a public market equivalent", "s": [
+ ["Take the fund's cash flows", "Every call, every distribution and the final NAV, with dates."],
+ ["Shadow them in the index", "Each call buys a dollar of a total-return index in the same currency; each distribution sells one."],
+ ["Grow everything to one date", "Multiply each flow by I_T ÷ I_t, the index growth from its date to the end."],
+ ["Compare", "Distributions plus NAV, grown, divided by calls, grown: the KS-PME. Above 1.0 the fund won."],
+ ["Annualise", "Direct Alpha is the IRR of the index-compounded flows: the yearly excess return."],
+ ["Check the benchmark", "Pick the index in advance and match risk: small-cap value or levered for buyout, loan index for direct lending."]
+]},
+"maths": [
+ {"n": "Kaplan–Schoar PME", "tex": "\\text{KS-PME}=\\frac{\\sum_t D_t\\,\\dfrac{I_T}{I_t}+NAV_T}{\\sum_t C_t\\,\\dfrac{I_T}{I_t}}", "say": "A market-adjusted multiple: what the fund gave back, valued as if reinvested in the index, over what the calls would have grown to in the index.", "vars": [["C_t,D_t","calls and distributions"],["I_t","total-return index level"]], "der": [
+  ["Call 100 when the index is 100.", "C_0\\tfrac{I_5}{I_0}=100\\times1.611=161.1"],
+  ["Return 150 after five years; no NAV left.", "D_5\\tfrac{I_5}{I_5}=150"],
+  ["Divide.", "\\text{KS-PME}=\\frac{150}{161.1}=0.93"]
+ ]},
+ {"n": "Direct Alpha", "tex": "\\sum_t (D_t-C_t)\\frac{I_T}{I_t}(1+\\alpha)^{T-t}+NAV_T=0", "say": "The IRR of the index-compounded net cash flows: the annual rate by which the fund beat or lagged the index.", "der": [
+  ["For a single call and a single distribution the rate solves directly.", "(1+\\alpha)^5=0.931"],
+  ["So the fund lagged the index by about 1.4% a year.", "\\alpha=0.931^{1/5}-1=-1.4\\%"]
+ ]},
+ {"n": "The link between the two", "tex": "\\text{KS-PME}\\approx(1+\\alpha)^{D}", "say": "The ratio is roughly one plus Direct Alpha compounded over the fund's money-weighted duration D.", "der": [
+  ["3.1% alpha over a six-year duration.", "1.031^{6}=1.20"]
+ ]},
+ {"n": "PME+ scaling", "tex": "\\sum_t C_t\\frac{I_T}{I_t}-\\lambda\\sum_t D_t\\frac{I_T}{I_t}=NAV_T", "say": "Long–Nickels can drive the shadow account negative; PME+ scales every distribution by one factor λ so the shadow ends exactly at the fund's NAV.", "der": [
+  ["Solve for λ, then take the IRR of calls, scaled distributions and NAV as the index IRR.", "\\lambda=\\frac{\\sum C\\,I_T/I_t-NAV_T}{\\sum D\\,I_T/I_t}"]
+ ]}
+],
+"ex": [
+ {"t": "A fund that looks good on IRR and loses to the index", "tag": "From the primer", "lines": [
+  "Call **100** when the index is 100; return **150** after five years: IRR = 1.5^(1/5) − 1 = **8.4%**, multiple **1.50×**.",
+  "The index compounded at 10% a year to **161.1**.",
+  "KS-PME = 150 ÷ 161.1 = **0.93**; Direct Alpha = **−1.4%** a year."
+ ], "r": "A 1.5× fund lost to the index: the investor would have been 7% richer in an index fund.", "src": "Primer ch. 212, p. 4028"},
+ {"t": "Why the window changes the verdict", "tag": "From the primer", "lines": [
+  "Cambridge Associates US PE index to June 2026: **7.16%** five-year IRR against **15.01%** ten-year IRR.",
+  "The ten-year window includes the 2016–21 boom in exits; the five-year window the slow 2022–26 period.",
+  "A manager can pick the window that flatters; a PME on the investor's own cash flows against an index chosen in advance cannot be picked."
+ ], "r": "Read every peer quartile with its data source, date and vintage definition.", "src": "Primer ch. 6, p. 120"},
+ {"t": "Two funds, same IRR, different PMEs", "tag": "Illustrative", "lines": [
+  "Both funds earn a **12%** IRR over 2009–21 and 2000–12 respectively.",
+  "World equities compounded well over 10% in 2009–21 and roughly nothing in 2000–12.",
+  "First fund KS-PME about **1.05**; second about **1.6**."
+ ], "r": "Same IRR, very different skill: the second fund created value when the market did not."}
+],
+"table": {"t": "The four main PME methods", "h": ["Method", "Output", "Fixes", "Weakness"], "r": [
+ ["Long–Nickels (1992–96)", "Index IRR to set beside fund IRR", "First like-for-like comparison", "Shadow account can go negative"],
+ ["PME+ (Capital Dynamics, c. 2003)", "Index IRR", "Scales distributions so shadow ends at NAV", "Less intuitive"],
+ ["KS-PME (Kaplan–Schoar 2005)", "Ratio; 1.0 = matched index", "No shadow balance, cannot go negative", "Not a rate; assumes beta of 1"],
+ ["Direct Alpha (Gredil et al. 2014)", "Annual excess return", "Turns KS-PME into a rate", "Inherits KS-PME assumptions"]
+], "cap": "After Exhibit 7.2, Primer ch. 7. Cambridge's mPME sells shadow shares in proportion to the fund's distributions and also cannot go negative."},
+"desk": [
+ "**Match the index to the risk.** Small-cap value or levered indices for buyout, growth/tech for venture, leveraged loans for direct lending, NAREIT for real estate.",
+ "**Persistence has weakened.** Top-quartile buyout managers' next funds land top quartile only about a third of the time since 2000, near what chance would give.",
+ "**Quartiles are easy to bend.** Vintage definitions differ by provider (first call, first close, first investment); choose the one that flatters and a fund can 'move' quartile.",
+ "**The final NAV is a mark.** An unrealised fund's PME is partly a judgement about smoothed valuations (F4)."
+],
+"wrong": [
+ "**Using the S&P 500 for every strategy.** A venture fund needs a growth or tech index; a credit fund a loan index.",
+ "**Subtracting the index's calendar return from the fund's IRR.** The fund's money was not invested over the same period.",
+ "**Using a price index.** It must be total return, dividends reinvested, in the cash flows' currency.",
+ "**Taking KS-PME above 1 as skill.** It assumes a beta of 1; a levered fund can beat the index just by being levered."
+],
+"links": ["F6", "F3", "PE8", "N3"],
+"recall": [
+ ["Write the KS-PME.", "(Σ Dₜ·I_T/Iₜ + NAV_T) ÷ Σ Cₜ·I_T/Iₜ."],
+ ["100 called at index 100, 150 back in year 5 at index 161.1: KS-PME and Direct Alpha?", "0.93 and −1.4% a year."],
+ ["How are KS-PME and Direct Alpha linked?", "KS-PME ≈ (1 + α) to the power of the fund's duration."],
+ ["What does PME+ fix?", "The negative shadow balance in Long–Nickels, by scaling distributions."],
+ ["How often do top-quartile buyout managers repeat since 2000?", "About a third of the time."]
+],
+"mem": {"cue": "Same cash, other road", "idea": "Send every dollar down the index road instead, on the same dates, and see which road ends richer.", "pic": "compass"}
+}

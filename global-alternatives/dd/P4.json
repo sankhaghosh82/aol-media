@@ -1,0 +1,251 @@
+{
+"why": "A listed alternative manager is **an annuity bolted to an option**. Fees on capital locked up for a decade behave like an annuity and are reported as **fee-related earnings (FRE)**; carry is an option on performance. Public markets pay about 20 times for a dollar of FRE and much less for carry, so managers have spent fifteen years growing **permanent capital**. This page rebuilds Blackstone's last twelve months from its filings, then compares three managers with the same margin and very different multiples.",
+"flow": {
+"h": "From fee base to share price",
+"s": [
+[
+"Fee-earning AUM",
+"Only fee-paying capital counts: Blackstone averaged **$942.2bn** over the year."
+],
+[
+"Fee rate",
+"Fees ÷ fee-earning AUM: **83 bp**, blending 1–1.5% in PE with far less on insurance and credit."
+],
+[
+"Fee-related earnings",
+"Fee revenues less fee-related pay and costs: **$6,438.8m**, a 58.4% margin."
+],
+[
+"Add realisations",
+"Net realised carry and principal income: $2,151.1m."
+],
+[
+"Distributable earnings",
+"$7,702.6m after interest and tax."
+],
+[
+"Market multiple",
+"About **20.6×** FRE once net cash, investments and earned carry are stripped out."
+]
+]
+},
+"maths": [
+{
+"n": "FRE margin",
+"tex": "\\text{FRE margin}=\\frac{\\text{FRE}}{\\text{Fee-related revenues}}",
+"say": "The share of recurring fee revenue left after the people and costs that earn it.",
+"vars": [
+[
+"\\text{FRE}",
+"fee-related earnings"
+]
+],
+"der": [
+[
+"Blackstone fee-related revenues.",
+"8{,}604.8+2{,}428.1=11{,}032.8"
+],
+[
+"Less pay $3,070.0m and other costs $1,524.1m.",
+"\\text{FRE}=6{,}438.8"
+],
+[
+"Margin.",
+"\\frac{6{,}438.8}{11{,}032.8}=58.4\\%"
+]
+]
+},
+{
+"n": "Fees over a fund's life",
+"tex": "F\\approx f_1CT_1+f_2\\,\\text{NIC}\\,T_2",
+"say": "Fee on commitments during the investment period, then on net invested capital during harvest.",
+"vars": [
+[
+"C",
+"commitments"
+],
+[
+"\\text{NIC}",
+"net invested capital"
+],
+[
+"T_1,T_2",
+"years in each phase"
+]
+],
+"der": [
+[
+"$10bn fund: years 1–5 at 1.5%.",
+"1.5\\%\\times10\\times5=\\$0.75\\text{bn}"
+],
+[
+"Years 6–10 at 1.25% on about $6bn.",
+"1.25\\%\\times6\\times5\\approx\\$0.38\\text{bn}"
+],
+[
+"Total fees.",
+"\\approx\\$1.1\\text{bn}"
+],
+[
+"Carry at 20% of about $7.9bn profit.",
+"\\approx\\$1.6\\text{bn}"
+]
+]
+},
+{
+"n": "Sum of the parts",
+"tex": "\\text{Price}\\approx m\\cdot\\text{FRE}+\\text{carry}+\\text{net BS}",
+"say": "Strip out the balance sheet and earned carry to see what the market pays for the fee stream.",
+"vars": [
+[
+"m",
+"multiple on FRE per share"
+],
+[
+"\\text{net BS}",
+"cash and investments less debt"
+]
+],
+"der": [
+[
+"Blackstone price $115.71; net cash and investments $18.91 less debt $10.52.",
+"\\$8.39\\ \\text{outside the fee business}"
+],
+[
+"Left for fees and future carry.",
+"115.71-8.39=107.32"
+],
+[
+"On FRE per share of $5.20.",
+"\\frac{107.32}{5.20}=20.6\\times"
+]
+]
+},
+{
+"n": "FRE yield on fee-paying assets",
+"tex": "y=\\frac{\\text{FRE}}{\\text{FPAUM}}",
+"say": "Profit per dollar of fee base; it depends on what sits in the base.",
+"vars": [
+[
+"\\text{FPAUM}",
+"fee-paying AUM"
+]
+],
+"der": [
+[
+"Blackstone.",
+"\\frac{6{,}438.8}{989.7\\text{bn}}=65\\text{ bp}"
+],
+[
+"Apollo (insurance-heavy).",
+"\\frac{3{,}005}{880\\text{bn}}=34\\text{ bp}"
+],
+[
+"Blue Owl (BDCs, net lease).",
+"\\frac{1{,}629.9}{192.2\\text{bn}}=85\\text{ bp}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Blackstone's last twelve months, rebuilt",
+"tag": "From the primer",
+"lines": [
+"Average fee-earning AUM **$942.2bn**; base management fees $7,850.7m: **83 bp**.",
+"Management and advisory fees, net, $8,604.8m; plus $2,428.1m fee-related performance revenues = $11,032.8m (22% performance).",
+"FRE **$6,438.8m**, margin 58.4%. Net realisations $2,151.1m. Distributable earnings **$7,702.6m**.",
+"1,243.4m shares at $115.71 = $143.9bn: 22.3× FRE per share ($5.20), 19.4× DE per share ($5.95); yield 4.4%.",
+"After stripping $8.39 a share of balance sheet and earned carry: **20.6×** FRE."
+],
+"r": "Even after removing cash, investments and earned carry, the market pays over 20 times for the fee annuity.",
+"src": "Primer ch. 29, worked example, pp. 541–542 (Blackstone 8-K, Q3 2026)"
+},
+{
+"t": "Three managers on one page",
+"tag": "From the primer",
+"lines": [
+"FRE margins: Blackstone **58.4%**, Apollo 58.4% (Q3), Blue Owl 59.3%: almost identical.",
+"FRE yields: 65 bp, 34 bp, 85 bp: the fee base differs.",
+"Market value ÷ FRE (18 Nov 2026): Blackstone **20.7×**, Apollo 23.0× (inflated by excluded spread income), Blue Owl **8.8×**.",
+"Blue Owl fell after withdrawals from its non-traded funds, an April 2026 redemption cap on two retail funds, and software-loan exposure."
+],
+"r": "Same margin, very different multiples. A number means something only once you know the fee base behind it and how permanent it is.",
+"src": "Primer ch. 30, worked example, p. 561"
+}
+],
+"table": {
+"h": [
+"Manager",
+"FRE ($m, LTM)",
+"Fee base",
+"FRE yield",
+"Value ÷ FRE"
+],
+"r": [
+[
+"Blackstone",
+"6,438.8",
+"$989.7bn fee-earning",
+"65 bp",
+"20.7×"
+],
+[
+"Apollo",
+"3,005",
+"$880bn fee-generating",
+"34 bp",
+"23.0×"
+],
+[
+"Blue Owl",
+"1,629.9",
+"$192.2bn fee-paying",
+"85 bp",
+"8.8×"
+]
+],
+"cap": "Twelve months to 30 Sep 2026; prices 18 Nov 2026. Company filings via Primer ch. 30."
+},
+"desk": [
+"**Compare like with like.** Distributable earnings, spread-related earnings and operating earnings are not the same measure.",
+"**Permanence explains multiples.** The share of AUM in perpetual or no-redemption vehicles is the single best explanation of valuation.",
+"**Insurance brings spread.** Apollo earns spread income (SRE of $844m in one quarter) outside FRE.",
+"**Mix sets margins.** Credit and insurance platforms run leaner than multi-strategy hedge funds."
+],
+"wrong": [
+"**Valuing a manager on AUM growth.** Uncalled and non-fee-paying money earn nothing; fee-earning AUM and its rate drive revenue.",
+"**Treating \"permanent capital\" as permanent.** Retail vehicles can see withdrawals and caps, as Blue Owl did in 2026.",
+"**Counting accrued carry as fee value.** It is earned performance, valued separately.",
+"**Comparing margins without the fee base.** Equal margins can hide very different fee yields."
+],
+"links": [
+"P3",
+"P5",
+"F11",
+"F9"
+],
+"recall": [
+[
+"Blackstone's FRE margin?",
+"6,438.8 ÷ 11,032.8 = 58.4%."
+],
+[
+"Blended base fee rate?",
+"7,850.7 ÷ 942.2bn = 83 bp."
+],
+[
+"Why is Blue Owl at 8.8× FRE?",
+"The market doubted its fee base was permanent after withdrawals and redemption caps."
+],
+[
+"Fees over the life of a $10bn fund?",
+"About $1.1bn."
+]
+],
+"mem": {
+"cue": "Annuity plus option",
+"idea": "FRE is the annuity, carry is the option, and permanent capital stretches the annuity.",
+"pic": "pie"
+}
+}

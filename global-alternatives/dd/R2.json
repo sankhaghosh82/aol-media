@@ -1,0 +1,177 @@
+{
+ "why": "The same kind of building can have two prices: one set every second on a stock exchange, the other by an appraiser once a quarter. In September 2022 listed US REITs implied a **5.97%** cap rate while private appraisals used **3.82%**. The stock market valued a dollar of rent at $16.75, the appraisers at $26.18. This page measures that gap and shows how most of it closed by private values falling. It unsmooths appraisal returns with the Geltner formula and explains why non-traded REITs such as BREIT limit redemptions when the two prices disagree.",
+ "flow": {
+  "h": "Two prices for one building",
+  "s": [
+   [
+    "Listed REIT",
+    "Daily price; implied cap rate from enterprise value over NOI."
+   ],
+   [
+    "Private fund",
+    "Quarterly appraisal; based on past transactions."
+   ],
+   [
+    "The gap",
+    "Peaked at **215 bps** (NPI) and 243 bps (ODCE) in Q3 2022."
+   ],
+   [
+    "Convergence",
+    "NPI cap rate +93 bps to 4.75%; REIT-implied −85 bps to 5.12% by Q3 2024."
+   ],
+   [
+    "Unsmoothing",
+    "Geltner: true return = (reported − α × last quarter's) ÷ (1 − α)."
+   ],
+   [
+    "Liquidity",
+    "Non-traded REITs cap redemptions at about 2% a month and 5% a quarter."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Value per dollar of rent",
+   "tex": "\\frac{V}{NOI}=\\frac{1}{c},\\qquad \\text{gap}=1-\\frac{c_{\\text{private}}}{c_{\\text{REIT}}}",
+   "say": "A lower cap rate means more value per dollar of income. The gap is how far private values would have to fall to match the listed price.",
+   "vars": [
+    [
+     "c_{\\text{REIT}}",
+     "REIT-implied cap rate"
+    ],
+    [
+     "c_{\\text{private}}",
+     "appraisal cap rate"
+    ]
+   ],
+   "der": [
+    [
+     "1 ÷ 5.97% and 1 ÷ 3.82%.",
+     "\\$16.75,\\ \\$26.18"
+    ],
+    [
+     "Gap at September 2022.",
+     "36\\%"
+    ],
+    [
+     "NPI from 3.82% to 4.75%.",
+     "-19.6\\%\\ (\\text{Green Street }{-20\\%})"
+    ]
+   ]
+  },
+  {
+   "n": "Geltner unsmoothing",
+   "tex": "r_t=\\frac{r^{*}_t-\\alpha\\,r^{*}_{t-1}}{1-\\alpha}",
+   "say": "Appraisals carry part of last quarter's value forward. Removing that memory recovers a return series with realistic volatility and timing.",
+   "vars": [
+    [
+     "r^{*}",
+     "reported appraisal return"
+    ],
+    [
+     "\\alpha",
+     "smoothing weight, often 0.4–0.6"
+    ]
+   ],
+   "der": [
+    [
+     "α = 0.5, reported −2% after +1%.",
+     "r_t=-5\\%"
+    ],
+    [
+     "Unsmoothed volatility multiplier for α = 0.5.",
+     "\\approx1.7\\times"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "How far apart were listed and private values, 2022–2024?",
+   "tag": "Observed",
+   "lines": [
+    "Q3 2022: REIT-implied **5.97%**, NPI 3.82%, 10-year Treasury 3.83%: appraisals at or below the risk-free rate.",
+    "Four quarters to Q3 2022: REITs **−16.3%**, ODCE **+22.1%**, a 38.4-point gap, the widest Nareit has recorded.",
+    "Q4 2024: NPI 4.65% only 7 bps over a 4.58% Treasury; REIT-implied 5.47%, 89 bps over."
+   ],
+   "r": "The REIT market priced the rate shock within three quarters; the appraisals took about two years."
+  }
+ ],
+ "table": {
+  "t": "Listed and private real estate",
+  "h": [
+   "",
+   "Listed REIT",
+   "Non-traded REIT (e.g. BREIT)",
+   "Open-end core fund"
+  ],
+  "r": [
+   [
+    "Price",
+    "Exchange, daily",
+    "Monthly NAV, appraised",
+    "Quarterly NAV, appraised"
+   ],
+   [
+    "Liquidity",
+    "Daily",
+    "Limited: about 2% of NAV a month, 5% a quarter",
+    "Redemption queue"
+   ],
+   [
+    "Leverage",
+    "About 30–40%",
+    "About 45–50%",
+    "27.2% (ODCE)"
+   ],
+   [
+    "Fees",
+    "Internal costs",
+    "Management + performance",
+    "Management fee on NAV"
+   ]
+  ],
+  "cap": "Leverage and liquidity figures are typical ranges (illustrative); ODCE leverage observed. Primer ch. 136, ch. 50."
+ },
+ "desk": [
+  "Blackstone, Brookfield and Starwood bought listed REITs at premiums to share price but, in their view, discounts to building value.",
+  "Redemption limits at BREIT bound from December 2022, when requests exceeded the 2% monthly cap.",
+  "A REIT trading below NAV is the cheaper way into the same buildings, if the NAV is right.",
+  "Allocators use REITs to tilt quickly and private funds for the long-run core."
+ ],
+ "wrong": [
+  "**Treating appraisal volatility as true risk.** It is smoothed; unsmooth before comparing with equities.",
+  "**Assuming the stock market overreacted.** In 2022–24 private values did most of the moving.",
+  "**Expecting non-traded REITs to be liquid.** The gates exist precisely for disagreements like 2022."
+ ],
+ "links": [
+  "R1",
+  "R3",
+  "F4",
+  "S3",
+  "S4"
+ ],
+ "recall": [
+  [
+   "REIT-implied and NPI cap rates, September 2022?",
+   "5.97% and 3.82%: a 215 bp gap."
+  ],
+  [
+   "Value per $1 of NOI at each?",
+   "$16.75 and $26.18: the REIT market valued rent 36% lower."
+  ],
+  [
+   "How much did NPI values fall from 3.82% to 4.75%?",
+   "About 19.6%."
+  ],
+  [
+   "Why do non-traded REITs gate?",
+   "Redemptions above about 2% a month or 5% a quarter would force sales at appraised value."
+  ]
+ ],
+ "mem": {
+  "cue": "Two clocks, one building",
+  "idea": "Listed prices move first and appraisals follow; the gap is smoothing, not a free lunch.",
+  "pic": "seesaw"
+ }
+}

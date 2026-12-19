@@ -1,0 +1,216 @@
+{
+"why": "Almost every private fund is a **limited partnership**, a ten-year contract in which investors promise money, the general partner decides, and an affiliated manager does the work. The fund closes in stages, so later investors must be put in the same position as first-close investors: that is **equalisation**. Get the anatomy right and every later topic (fees, waterfalls, calls, end of life) is a clause in this one contract. This page rebuilds Harbourstone VI's closes, dollar by dollar.",
+"flow": {
+"h": "From launch to a fully equalised fund",
+"s": [
+[
+"The partners",
+"LPs commit and have limited liability; the **GP** controls the fund with unlimited liability (ring-fenced in an SPV); the **manager** earns the fee."
+],
+[
+"Commitment, not cash",
+"Commitment = paid-in + unfunded. The fund holds promises; unfunded is the LP's liability."
+],
+[
+"First close",
+"Harbourstone VI: **$3.2bn** in March 2019, 64% of the $5.0bn target; fees start for the whole fund."
+],
+[
+"Later closes",
+"$4.9bn in July, **$6.0bn** (the hard cap) in December 2019."
+],
+[
+"Equalisation",
+"Late closers pay their share of past calls plus 4% interest, passed to earlier LPs, and back fees to the manager."
+],
+[
+"Term",
+"Ten years from final close plus two one-year extensions: **10 + 1 + 1**."
+]
+]
+},
+"maths": [
+{
+"n": "Equalisation payment",
+"tex": "E=N\\times\\frac{K}{C}",
+"say": "A new investor with commitment N pays its pro rata share of capital K already called from a fund that is now C in size.",
+"vars": [
+[
+"N",
+"new commitments at this close"
+],
+[
+"K",
+"non-fee capital called so far"
+],
+[
+"C",
+"fund size after the close"
+]
+],
+"der": [
+[
+"Second close: K = $306m, C = $4,900m, N = $1,700m.",
+"1{,}700\\times\\frac{306}{4{,}900}=\\$106.16\\text{m}"
+],
+[
+"Everyone then stands at.",
+"\\frac{306}{4{,}900}=6.24\\%"
+],
+[
+"Final close: K = $706m, C = $6,000m, N = $1,100m.",
+"1{,}100\\times\\frac{706}{6{,}000}=\\$129.43\\text{m}"
+],
+[
+"Everyone then stands at.",
+"\\frac{706}{6{,}000}=11.77\\%"
+]
+]
+},
+{
+"n": "Interest on equalisation",
+"tex": "I=\\sum_j E_j\\times i\\times\\frac{d_j}{365}",
+"say": "Each slice of the payment E_j bears simple interest at i for the days d_j since that call was made.",
+"vars": [
+[
+"i",
+"equalisation rate, 4% here"
+],
+[
+"d_j",
+"days since call j"
+]
+],
+"der": [
+[
+"Second close: $2.08m for 138 days, $104.08m for 30 days.",
+"0.03+0.34=\\$0.37\\text{m}"
+],
+[
+"Final close: $1.10m, $55.00m, $73.33m for 276, 168, 45 days.",
+"0.03+1.01+0.36=\\$1.41\\text{m}"
+]
+]
+},
+{
+"n": "Back fees",
+"tex": "B=N\\times f\\times\\frac{m}{12}",
+"say": "Late closers pay the management fee from the first close, so the fee base is the whole fund from day one.",
+"vars": [
+[
+"f",
+"fee rate, 1.50%"
+],
+[
+"m",
+"months already billed"
+]
+],
+"der": [
+[
+"Second close, 3.5 months.",
+"1{,}700\\times1.5\\%\\times\\frac{3.5}{12}=\\$7.44\\text{m}"
+],
+[
+"Final close, 6.5 months.",
+"1{,}100\\times1.5\\%\\times\\frac{6.5}{12}=\\$8.94\\text{m}"
+],
+[
+"Total paid on joining at final close.",
+"129.43+1.41+8.94=\\$139.78\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Harbourstone VI's second and final closes, 2019",
+"tag": "Illustrative",
+"lines": [
+"Calls before July: $6m organisational + $300m first deal = **$306m**, 9.56% of $3.2bn.",
+"Second close (31 July): $1.7bn joins; pays **$106.16m** to first closers + $0.37m interest + $7.44m back fees = $113.97m.",
+"Saltmarsh ($300m first-close LP) had paid $28.69m; receives $9.95m back and stands at $18.73m, the same 6.24%.",
+"Final close (16 December): $1.1bn joins; pays $129.43m + $1.41m + $8.94m = **$139.78m**.",
+"Check: 2019 fees total $71.25m = 6,000 × 1.50% × 9.5 ÷ 12."
+],
+"r": "Everyone ends as if it had committed on day one. The interest is small ($1.41m on $129.43m) because most capital was called only months earlier.",
+"src": "Primer ch. 34, worked example, p. 650; ch. 43, p. 823"
+}
+],
+"table": {
+"h": [
+"Party",
+"Role",
+"Liability",
+"Paid by"
+],
+"r": [
+[
+"Limited partners",
+"Commit capital; no management",
+"Limited to commitment",
+"—"
+],
+[
+"General partner",
+"Controls the fund; decides",
+"Unlimited (in an SPV)",
+"Carry"
+],
+[
+"Manager",
+"Employs the team; advises",
+"Contractual",
+"Management fee"
+],
+[
+"LPAC",
+"Approves conflicts, extensions",
+"None",
+"—"
+]
+],
+"cap": "Promise, pen, people. From Primer ch. 34."
+},
+"desk": [
+"**Terms are benchmarked** against ILPA principles and recent flagship funds.",
+"**Asia's answers to Delaware and Cayman**: Hong Kong's LPF (2020) and Singapore's VCC.",
+"**First close is the prize.** Fees start, the fund can invest, and momentum brings later investors.",
+"**Defaults are rare** because the penalties are punitive and banks lend against the call obligation."
+],
+"wrong": [
+"**Thinking LPs own the companies.** They own a partnership interest; the GP controls the assets.",
+"**Treating unfunded commitments as optional.** They behave like debt.",
+"**Paying equalisation into the fund.** It goes to the earlier LPs; back fees go to the manager.",
+"**Ignoring the GP's own money.** Harbourstone's $120m (2%) is inside the $6.0bn."
+],
+"links": [
+"S8",
+"S4",
+"S6",
+"F9"
+],
+"recall": [
+[
+"Equalisation at Harbourstone's final close?",
+"1,100 × 706 ÷ 6,000 = $129.43m."
+],
+[
+"Total a final closer paid on joining?",
+"$139.78m: equalisation, interest and back fees."
+],
+[
+"Who receives equalisation money?",
+"The earlier LPs, pro rata."
+],
+[
+"Harbourstone VI's term?",
+"Ten years from final close plus two one-year extensions."
+]
+],
+"mem": {
+"cue": "Promise, pen, people",
+"idea": "LPs promise money, the GP holds the pen, the manager provides the people.",
+"pic": "key"
+}
+}

@@ -1,0 +1,238 @@
+{
+"why": "Life insurers are among the largest buyers of private credit, but what they buy is mostly **not** leveraged direct lending. It is investment-grade **private placements**, **asset-based finance** backed by pools of loans and leases, **CLO** senior and mezzanine debt, **commercial and residential mortgage loans** and infrastructure debt. The premium over a public bond of the same rating pays for **illiquidity, complexity and structure**, and it is real only if the liabilities are stable, the rating is honest and the insurer never has to sell in a hurry. This page takes two real balance sheets apart line by line.",
+"flow": {
+"h": "IG, but private",
+"s": [
+[
+"Predictable",
+"Known amounts on known dates: amortising loans beat equities."
+],
+[
+"Premium",
+"Paid for illiquidity, origination work and complexity, not weaker credit."
+],
+[
+"Capital",
+"A low charge: NAIC 1–2 designations; 92% of US private bonds."
+],
+[
+"Accounting",
+"Amortised cost keeps volatility out of earnings and capital."
+],
+[
+"Origination",
+"Manager-owned platforms create the loans: aircraft, consumer, fund finance."
+],
+[
+"Three conditions",
+"Stable liabilities, honest rating, no forced sale."
+]
+]
+},
+"maths": [
+{
+"n": "Private IG spread build",
+"tex": "s_{pr}=s_{pub}+p_{ill}+p_{cx}+p_{str}",
+"say": "Start from a public bond of the same rating and add the premium for each thing the buyer gives up or does.",
+"vars": [
+[
+"p_{ill}",
+"illiquidity"
+],
+[
+"p_{cx}",
+"complexity"
+],
+[
+"p_{str}",
+"structure and covenants"
+]
+],
+"der": [
+[
+"Public BBB 1.20% plus three premia.",
+"1.20+0.30+0.20+0.10"
+],
+[
+"Private IG spread.",
+"1.80\\%"
+]
+]
+},
+{
+"n": "Book yield by sleeve",
+"tex": "y=\\sum_k w_ky_k",
+"say": "Ardmore's 2025 book yield is the weighted sum of its sleeves.",
+"vars": [
+[
+"w_k",
+"sleeve weight"
+],
+[
+"y_k",
+"sleeve book yield"
+]
+],
+"der": [
+[
+"55% public IG × 4.55 + 25% private × 6.05.",
+"2.50+1.51"
+],
+[
+"10% ABS/CLO × 4.85 + 7% CML × 5.70 + 3% govt × 4.00.",
+"0.49+0.40+0.12"
+],
+[
+"Total.",
+"5.02\\%"
+]
+]
+},
+{
+"n": "Value of a switch",
+"tex": "\\Delta I=X\\times\\Delta y",
+"say": "Extra income before tax and defaults from moving X between sleeves.",
+"vars": [
+[
+"X",
+"amount moved"
+],
+[
+"\\Delta y",
+"yield pick-up"
+]
+],
+"der": [
+[
+"$3.0bn public IG → ABF at +1.15%.",
+"\\$34.5\\text{m a year}"
+],
+[
+"Over $60bn.",
+"\\approx5.75\\text{ bp}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "MetLife against Athene by asset class, 31 December 2025",
+"tag": "From the primer",
+"lines": [
+"Bases: Athene net invested assets **$292.4bn**; MetLife comparable base **$480.3bn** (investments + cash − policyholder-directed assets).",
+"Corporate bonds almost the same share: **29.6%** Athene, **30.9%** MetLife.",
+"Government, agency, municipal and cash: **9.6%** vs **23.9%**.",
+"Structured securities (ABS, CLOs, RMBS, CMBS): **27.8%** vs **16.3%**. CLOs alone 8.7% vs 1.5% (93.6% of MetLife's NAIC 1).",
+"Mortgages and alternatives: 30.4% vs 23.8%; residential mortgage loans **14.8%** vs 3.5%.",
+"Athene's net investment earned rate in 2025: **5.25%**."
+],
+"r": "The manager-affiliated insurer does not hold more corporate credit. It holds less government debt and cash, and more structured credit and whole loans, much of it from affiliated platforms. That is where the extra spread comes from.",
+"src": "Primer ch. 69, worked example, pp. 1318–1319"
+},
+{
+"t": "Ardmore moves $3bn into asset-based finance",
+"tag": "Illustrative",
+"lines": [
+"Book yield 5.02%; ABS and CLO sleeve 5.70% (assumed), 1.15 pts over public IG.",
+"Switch $3.0bn (5% of the book): **+$34.5m** a year before tax and defaults, about 5.75 bp on the whole portfolio.",
+"If the notes carry the same NAIC designation, capital barely changes: the gain flows to ROE."
+],
+"r": "Small switches, large money: why rating and designation of ABF are fought over.",
+"src": "Primer ch. 69, step 7"
+}
+],
+"table": {
+"h": [
+"Asset",
+"Premium source",
+"Main risk",
+"US charge"
+],
+"r": [
+[
+"Private placement",
+"Covenants, illiquidity",
+"Single-name credit",
+"NAIC 1–2 factors"
+],
+[
+"Private IG (JV, infra)",
+"Complexity",
+"Structure, valuation",
+"NAIC 1–2"
+],
+[
+"Asset-based finance",
+"Pool structure",
+"Collateral performance",
+"By designation"
+],
+[
+"CLO debt",
+"Structure",
+"Tranche thickness",
+"New CLO factors 2026"
+],
+[
+"Commercial mortgage",
+"Origination",
+"Property values",
+"CM1–CM5"
+],
+[
+"Residential whole loans",
+"Origination",
+"Prepayment, credit",
+"Mortgage factors"
+],
+[
+"Fund interests",
+"Equity return",
+"Valuation",
+"Schedule BA, equity-like"
+]
+],
+"cap": "From Primer ch. 69, ch. 112."
+},
+"desk": [
+"**US life insurers held $1,772bn of private bonds** against $2,109bn of public at end-2024; 92% NAIC 1–2 (ACLI, primer ch. 69).",
+"**Definitions differ widely**: private credit is about 61% of Athene's NIA on its broad definition, about 19% on the industry's narrow one.",
+"**Origination deals**: KKR's €40bn PayPal BNPL agreement (2023); Apollo-led $11bn for 49% of Intel's Fab 34 JV (2024).",
+"**Watch four things**: concentration, surrenderable liabilities, private-rating drift and reclassification such as the principles-based bond definition."
+],
+"wrong": [
+"**Equating insurer private credit with BDC-style direct lending.** Most of it is investment grade and structured for matching.",
+"**Comparing private placement shares across filers.** MetLife's definition includes structured placements; Athene's does not.",
+"**Taking the premium as pure illiquidity.** Some is complexity and structure, and some may be credit risk the rating misses.",
+"**Ignoring accounting.** MetLife carries bonds at fair value, so its bond shares are slightly understated against Athene's amortised cost."
+],
+"links": [
+"I2",
+"I4",
+"I6",
+"I8"
+],
+"recall": [
+[
+"Three components of the private IG premium?",
+"Illiquidity, complexity and structure: 1.20% + 0.30 + 0.20 + 0.10 = 1.80%."
+],
+[
+"Structured securities share, Athene vs MetLife?",
+"27.8% vs 16.3%."
+],
+[
+"Ardmore's 2025 book yield?",
+"5.02%."
+],
+[
+"$3bn switch to ABF at +1.15%?",
+"$34.5m a year."
+]
+],
+"mem": {
+"cue": "IG, but private",
+"idea": "The spread pays for illiquidity, complexity and structure, not weaker credit, if three conditions hold.",
+"pic": "lens"
+}
+}

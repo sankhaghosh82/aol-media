@@ -1,0 +1,238 @@
+{
+ "why": "A private credit fund earns its return the way a bank does. It lends at one rate, borrows at a lower one, pays its staff and keeps what is left after losses. In 2025 Ares Capital, the largest listed BDC, earned **10.27%** on NAV and BCRED, the largest non-traded one, **8.0%**. Most of the difference came from leverage and fees, not from the loans. This page builds a direct loan's price from four parts: base rate with floor, spread, OID and call protection. It turns that price into a fund investor's net return, then rebuilds both funds' 2025 income statements from their 10-Ks. That shows who got what out of each $100 of income, and why the manager's fee barely moves when losses arrive.",
+ "flow": {
+  "h": "From asset yield to investor return, per $100",
+  "s": [
+   [
+    "Asset yield",
+    "SOFR 3.92% + S+518 + 1.11 OID ÷ 3 = **9.47%** on a new loan (Nov 2026)."
+   ],
+   [
+    "Lever",
+    "$0.847 of debt per $1 NAV: $184.7 of loans earn **$17.49**."
+   ],
+   [
+    "Borrow",
+    "$84.7 × 5.71% = $4.84 of interest."
+   ],
+   [
+    "Fees",
+    "Management 1.25% of NAV $1.25; other $0.21; incentive 12.5% × $11.19 = **$1.40**."
+   ],
+   [
+    "Losses",
+    "1.0% on $184.7 = $1.85."
+   ],
+   [
+    "Net",
+    "**7.95%** institutional; 7.10% after a 0.85% servicing fee."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Three-year yield shortcut",
+   "tex": "y\\approx b+s+\\frac{\\mathrm{OID}}{3}",
+   "say": "Lenders convert the upfront discount into yield by spreading it over an assumed three-year life, because loans are rarely held to maturity.",
+   "vars": [
+    [
+     "b",
+     "base rate (or floor)"
+    ],
+    [
+     "s",
+     "credit spread"
+    ]
+   ],
+   "der": [
+    [
+     "Larkspur at closing: 0.75 + 6.50 + 2.00/3.",
+     "7.92\\%\\ (\\text{IRR }8.01\\%)"
+    ],
+    [
+     "New loan, November 2026: 3.92 + 5.18 + 1.11/3.",
+     "9.47\\%"
+    ],
+    [
+     "Floor value at closing (SOFR 0.049%).",
+     "\\approx70\\text{ bps}"
+    ]
+   ]
+  },
+  {
+   "n": "Return on equity of a levered credit fund",
+   "tex": "r_E=y_A\\,\\frac{A}{E}-c_D\\,\\frac{D}{E}-f-\\ell\\,\\frac{A}{E}",
+   "say": "Asset yield times leverage, minus the cost of debt, fees and credit losses, all expressed per dollar of equity.",
+   "vars": [
+    [
+     "A/E",
+     "assets per dollar of equity"
+    ],
+    [
+     "c_D",
+     "all-in cost of debt"
+    ],
+    [
+     "f",
+     "fees and expenses as % of equity"
+    ],
+    [
+     "\\ell",
+     "credit loss rate"
+    ]
+   ],
+   "der": [
+    [
+     "Ares Capital 2025: 2.00 × 11.02%.",
+     "22.06\\%"
+    ],
+    [
+     "BCRED 2025: 1.62 × 10.29%.",
+     "16.69\\%"
+    ],
+    [
+     "Ares Capital debt cost 5.41% on 1.06× equity.",
+     "5.73\\%"
+    ],
+    [
+     "NII on equity: Ares Capital and BCRED.",
+     "10.23\\%,\\ 9.38\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Incentive fee with hurdle and catch-up",
+   "tex": "F=\\begin{cases}0 & q\\le h\\\\ q-h & h<q\\le h/(1-\\alpha)\\\\ \\alpha q & q>h/(1-\\alpha)\\end{cases}",
+   "say": "Below the hurdle the manager gets nothing; through the catch-up it takes all; above it takes its share of the whole. The fee is computed on income before credit losses.",
+   "vars": [
+    [
+     "q",
+     "pre-incentive NII per quarter"
+    ],
+    [
+     "h",
+     "hurdle, 1.25% a quarter"
+    ],
+    [
+     "\\alpha",
+     "12.5% (BCRED); 20% (Ares Capital)"
+    ]
+   ],
+   "der": [
+    [
+     "Catch-up ends at 1.25% ÷ 0.875.",
+     "1.43\\%\\text{ a quarter}"
+    ],
+    [
+     "Pre-incentive NII 2.80% a quarter: 12.5% × $11.19.",
+     "\\$1.40"
+    ],
+    [
+     "If charged after $1.85 of losses.",
+     "\\$1.17"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Ares Capital and BCRED, 2025",
+   "tag": "Observed",
+   "lines": [
+    "Asset yield: Ares Capital $3,052m on $27,685m = **11.02%**; BCRED $7,590m on $73,785m = 10.29%.",
+    "Base fee on equity: Ares Capital **3.07%** (charged on gross assets), BCRED 1.25% (on net assets).",
+    "Of each $100 of gross income: Ares Capital $26.0 lenders, **$24.6 manager**, $46.4 shareholders; BCRED $25.5, $15.7, $56.2.",
+    "Net increase in net assets: 9.39% (Ares Capital) and 7.41% (BCRED, including $165m of FX hedge losses)."
+   ],
+   "r": "Cost of debt is the largest single deduction at both. In 2025 losses were small, so the return was the leverage spread less fees."
+  },
+  {
+   "t": "2026: the asymmetry",
+   "tag": "Observed",
+   "lines": [
+    "Nine months annualised: NII on equity 10.24% at Ares Capital, 8.49% at BCRED.",
+    "Ares Capital unrealised losses **$552m** in nine months; it reversed its whole $82m capital gains fee accrual, cutting the manager's take by 0.77 points.",
+    "The base fee and income fee, calculated before losses, scarcely moved.",
+    "Cliffwater Direct Lending Index: about 23,000 loans, $553bn, **9.46%** a year since 2004, gross, unlevered."
+   ],
+   "r": "In a good year fees rise with income; in a bad year losses come out of NAV and fees barely change."
+  }
+ ],
+ "table": {
+  "t": "Two BDC models, 2025",
+  "h": [
+   "",
+   "Ares Capital (listed)",
+   "BCRED (non-traded)"
+  ],
+  "r": [
+   [
+    "Assets ÷ equity",
+    "2.00×",
+    "1.62×"
+   ],
+   [
+    "Base fee",
+    "1.5% of gross assets (1.0% above 1× D/E)",
+    "1.25% of NAV"
+   ],
+   [
+    "Income incentive",
+    "20% over hurdle",
+    "12.5% over 5% hurdle, catch-up to 5.72%"
+   ],
+   [
+    "Manager's share of income",
+    "24.6%",
+    "15.7%"
+   ],
+   [
+    "Total return on NAV",
+    "10.27%",
+    "8.0%"
+   ]
+  ],
+  "cap": "After Primer ch. 115, Exhibit 115.3 (Form 10-K filings for 2025)."
+ },
+ "desk": [
+  "KBRA DLD average spread on direct loans to buyouts **S+518** in September 2026; Kroll StepStone median OID 111 bps (June 2026).",
+  "Expected loss: 2.0% default × 51% LGD = **1.02%** (KBRA DLD); 1.23% on Proskauer's 2.41%.",
+  "Five large listed BDCs traded at an average **82%** of NAV in November 2026, from 104% at end-2024.",
+  "Unlevered, the same loans and fees return about 6.0% net; leverage adds about 2 points."
+ ],
+ "wrong": [
+  "**Comparing headline yields across funds.** Leverage, fee base and share class explain most of the gap.",
+  "**Assuming the manager shares losses.** Income fees are paid before losses; only the capital gains fee reverses.",
+  "**Ignoring the borrowing spread.** Asset yield minus cost of debt matters as much as the borrower's spread."
+ ],
+ "links": [
+  "C1",
+  "C2",
+  "C4",
+  "F8",
+  "F9"
+ ],
+ "recall": [
+  [
+   "New-loan yield on the three-year convention, November 2026?",
+   "9.47%: 3.92% + 5.18% + 1.11/3."
+  ],
+  [
+   "Net return per $100 in the fund example?",
+   "7.95% institutional; 7.10% after a 0.85% servicing fee."
+  ],
+  [
+   "Manager's share of gross income, Ares Capital and BCRED?",
+   "24.6% and 15.7%."
+  ],
+  [
+   "What part of the fee shared the 2026 losses?",
+   "Only the capital gains fee: Ares Capital reversed $82m."
+  ]
+ ],
+ "mem": {
+  "cue": "A bank without deposits",
+  "idea": "A credit fund lends high, borrows lower and pays its manager first; leverage and fees decide most of the investor's return.",
+  "pic": "lever"
+ }
+}

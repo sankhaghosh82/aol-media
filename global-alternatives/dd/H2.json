@@ -1,0 +1,233 @@
+{
+"why": "The leveraged buyout is the template for modern private equity, and the 1980s showed both halves of the bargain: spectacular gains when the price was sensible, and defaults when it was not. Two numbers carry the lesson. RJR Nabisco's **1.17×** interest cover meant the company earned barely enough to pay its lenders. LTCM's **26×** leverage meant a **3.8%** fall in asset values would wipe out its capital. This page derives both and explains how survivors rebuilt with more equity.",
+"flow": {
+"h": "How a 1980s buyout created value, and how it broke",
+"s": [
+[
+"Buy with mostly debt",
+"RJR: debt **82.5%** of capital, common equity 4.7%. Interest is tax-deductible; dividends are not."
+],
+[
+"Pay a premium",
+"$109 a share against about $55 before the bid: a **98%** premium, pushed up by the Revlon auction duty."
+],
+[
+"Service the debt",
+"$26.2bn at 11.66% costs **$3.05bn** a year against EBITDA of $3.58bn: cover 1.17×."
+],
+[
+"Sell assets, cut costs",
+"About **$5.4bn** of asset sales by November 1989; the company paid about $9m a day in interest."
+],
+[
+"Any stumble breaks it",
+"With cover near 1.0×, nothing is left for tax, capex or repayment. Drexel failed in February 1990 and junk defaults topped 10%."
+],
+[
+"Rebuild with more equity",
+"1990s deals used bigger equity cheques; 2020s buyouts use 45–55% equity."
+]
+]
+},
+"maths": [
+{
+"n": "Interest cover",
+"tex": "\\text{Cover}=\\frac{\\text{EBITDA}}{D\\times r}",
+"say": "How many times operating cash earnings cover the interest bill. Near 1.0 means almost nothing is left after paying lenders.",
+"vars": [
+[
+"D",
+"debt"
+],
+[
+"r",
+"weighted interest rate"
+]
+],
+"der": [
+[
+"RJR's interest bill.",
+"26{,}162\\times11.66\\%\\approx\\$3{,}050\\text{m}"
+],
+[
+"Cover on EBITDA.",
+"\\frac{3{,}578}{3{,}050}\\approx1.17\\times"
+],
+[
+"Cover on EBIT, before adding back $730m of depreciation.",
+"\\frac{2{,}848}{3{,}050}\\approx0.93\\times"
+],
+[
+"Before the buyout: interest of $579m.",
+"\\frac{2{,}848}{579}\\approx4.9\\times"
+]
+]
+},
+{
+"n": "Leverage and the loss that wipes out equity",
+"tex": "\\lambda=\\frac{A}{E},\\qquad \\ell^{*}=\\frac{1}{\\lambda}",
+"say": "With assets A on equity E, a fall of 1/λ in asset values takes equity to zero.",
+"vars": [
+[
+"\\lambda",
+"balance-sheet leverage"
+],
+[
+"\\ell^{*}",
+"asset loss that exhausts capital"
+]
+],
+"der": [
+[
+"LTCM: assets over $125bn on capital of $4.8bn.",
+"\\lambda=\\frac{125}{4.8}\\approx26"
+],
+[
+"The wipe-out loss.",
+"\\ell^{*}=\\frac{4.8}{125}=3.8\\%"
+],
+[
+"The asset return needed for a 40% return on equity.",
+"\\frac{40\\%}{26}\\approx1.5\\%"
+],
+[
+"After August 1998, capital $2.3bn with positions unchanged.",
+"\\frac{125}{2.3}\\approx54\\times"
+]
+]
+},
+{
+"n": "Price as a multiple of EBITDA",
+"tex": "\\text{EV multiple}=\\frac{\\text{Total capital}}{\\text{EBITDA}}",
+"say": "The price paid for each dollar of operating earnings; the higher it is, the more growth or asset sales the plan needs.",
+"vars": [
+[
+"\\text{Total capital}",
+"debt + PIK preferred + common equity"
+]
+],
+"der": [
+[
+"RJR's total capital.",
+"26{,}162+4{,}059+1{,}500=31{,}721"
+],
+[
+"Multiple of 1988 EBITDA.",
+"\\frac{31.7}{3.578}\\approx8.9\\times"
+],
+[
+"Debt share of capital.",
+"\\frac{26{,}162}{31{,}721}=82.5\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "RJR Nabisco, 1989: sources, uses and the interest bill",
+"tag": "From the primer",
+"lines": [
+"Equity purchase: $109 × 227m common + $108 × 1.3m preferred = **$24,883m**.",
+"Premium: $109 ÷ $55 − 1 = **98%**, about $12bn, over six times KKR investors' $1.5bn of common equity.",
+"Sources: debt $26,162m + PIK preferred $4,059m + common $1,500m = **$31,721m**.",
+"Interest at 11.66%: about **$3,050m** a year. EBITDA $3,578m gives cover of **1.17×**; EBIT cover is 0.93×.",
+"Tax shield estimates: up to $682m a year. Asset sales by late 1989: about $5.4bn, including Del Monte ($1.5bn) and European food ($2.5bn)."
+],
+"r": "KKR was relying on asset sales, cost cuts and the tax shield, not existing cash flow. The operating business roughly delivered; the capital structure did not.",
+"src": "Primer ch. 14, worked example, p. 266"
+},
+{
+"t": "LTCM's leverage arithmetic, 1998",
+"tag": "From the primer",
+"lines": [
+"Balance sheet over **$125bn** against capital of $4.8bn: **26×** (\"more than 25-to-1\"); derivatives notional over $1.4tn.",
+"Wipe-out loss: 4.8 ÷ 125 = **3.8%** of asset value.",
+"August 1998: a $1.8bn loss was **44%** of July capital of $4.1bn but only 1.4% of the balance sheet.",
+"Capital fell to $2.3bn; leverage roughly doubled to **54×** because the fund could not sell.",
+"Rescue: 14 firms put in about $3.6bn for 90%, valuing the fund at about $4.0bn and the original owners' 10% at $0.4bn."
+],
+"r": "Leverage turns small reliable spreads into large returns, and small unexpected losses into ruin; and leverage rises exactly when it most needs to fall.",
+"src": "Primer ch. 15, worked example, p. 289 (President's Working Group, April 1999)"
+}
+],
+"table": {
+"h": [
+"Measure",
+"1980s buyout",
+"2020s buyout"
+],
+"r": [
+[
+"Equity share of price",
+"10–20% (RJR common 4.7%)",
+"45–55%"
+],
+[
+"Debt source",
+"Banks + Drexel high-yield bonds",
+"Syndicated loans, private credit unitranche"
+],
+[
+"Purchase multiple",
+"About 8–9× EBITDA (RJR 8.9×)",
+"Higher: mid-market 10.2× in H1 2018 (S&P LCD)"
+],
+[
+"Leverage cap",
+"Market-driven",
+"2013 US guidance flags above 6×; mid-market average 5.4× in 2018"
+],
+[
+"Value creation",
+"Asset sales, cost cuts, tax shield",
+"Operations, add-ons, multiple"
+]
+],
+"cap": "Why the template changed. From Primer ch. 14–15, ch. 18 and module H2."
+},
+"desk": [
+"**Five conditions made the market (1976–1983):** cheap conglomerates, tax-deductible interest, pension money after the 1979 prudence rule, Drexel's high-yield market, and Jensen's free-cash-flow case plus Revlon.",
+"**Tax did much of the work.** JCT staff cited studies in which the tax saving explained 50–90% of the buyout premium.",
+"**Pensions became the anchor investors.** Eleven state funds supplied 53% of KKR's 1987 fund; Oregon put $178m into Fred Meyer in 1981.",
+"**Jensen's LBO association:** debt from about 20% to 85% of capital, managers holding a median 6.4% of equity against 0.25% at public firms."
+],
+"wrong": [
+"**Measuring a buyout by EBIT cover only.** EBITDA cover is the lenders' number; both matter, and RJR was below 1.0× on EBIT.",
+"**Assuming leverage falls in a crisis.** With unsellable positions, losses raise leverage: LTCM went from 26× to 54×.",
+"**Quoting one deal size.** RJR is $24.9bn, $27.1bn, $29.6bn or $30.6bn depending on how much assumed debt is included.",
+"**Thinking the bust ended the model.** Survivors rebuilt with more equity and operational value creation."
+],
+"links": [
+"H1",
+"H3",
+"PE2",
+"PE5"
+],
+"recall": [
+[
+"RJR: EBITDA $3,578m, debt $26,162m at 11.66%. Cover?",
+"3,578 ÷ 3,050 ≈ 1.17×."
+],
+[
+"At 26× leverage, what loss wipes out equity?",
+"1 ÷ 26 ≈ 3.8%."
+],
+[
+"What made 1980s buyouts possible at scale?",
+"Drexel's high-yield bond market for subordinated debt of any size."
+],
+[
+"Why did LTCM's leverage rise to 54×?",
+"Capital fell to $2.3bn while it could not sell its $125bn of positions."
+],
+[
+"What did the 1979 Department of Labor rule change?",
+"Prudence is judged on the portfolio as a whole, letting pensions commit to buyout and venture funds."
+]
+],
+"mem": {
+"cue": "Barbarians at 1.17×",
+"idea": "When EBITDA barely covers interest, any stumble breaks the deal. At 26× leverage, a 3.8% fall breaks the fund.",
+"pic": "lever"
+}
+}

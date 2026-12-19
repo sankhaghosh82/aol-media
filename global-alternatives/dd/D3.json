@@ -1,0 +1,228 @@
+{
+ "why": "A liability management exercise (LME) rewrites a company's debt out of court. A majority of lenders, sometimes with the sponsor, uses loose documents to put new money ahead of the minority. From 2022 most defaults were LMEs rather than missed payments: about 65% of 2025 defaults on Moody's count. This page works one illustrative borrower through two LMEs, a **drop-down** and an **uptier**, and shows exactly how much value moves from the excluded lenders to the majority. It then prices a $300m **rights offering** with a backstop, the other main way a restructuring rewards the group that leads it.",
+ "flow": {
+  "h": "How an LME moves value",
+  "s": [
+   [
+    "Documents",
+    "Baskets, unrestricted subsidiaries and open-market purchase language decide what is possible."
+   ],
+   [
+    "Majority",
+    "Lenders holding more than half the loan can amend most terms; sacred rights need everyone."
+   ],
+   [
+    "Drop-down",
+    "Move assets (here brand IP worth **40%** of EV) out of the lenders' collateral and lend against them."
+   ],
+   [
+    "Uptier",
+    "Amend the loan so new first-out debt and exchanged second-out debt rank ahead of the minority."
+   ],
+   [
+    "Courts",
+    "Serta (2024) and later rulings narrowed open-market purchase uptiers."
+   ],
+   [
+    "Result",
+    "The excluded lenders lose 4–16 cents in the drop-down and 40–45 cents in the uptier."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Excluded lender recovery after an uptier",
+   "tex": "R_{\\text{min}}=\\max\\!\\left(0,\\min\\!\\left(1,\\frac{EV-N-X}{M}\\right)\\right)",
+   "say": "New money N and the majority's exchanged debt X are paid first; the minority M takes what is left.",
+   "vars": [
+    [
+     "N",
+     "new first-out money"
+    ],
+    [
+     "X",
+     "majority debt exchanged into second-out"
+    ],
+    [
+     "M",
+     "minority claim"
+    ]
+   ],
+   "der": [
+    [
+     "EV 600: 600 − 200 − 600 < 0.",
+     "0\\%"
+    ],
+    [
+     "EV 900: (900 − 200 − 600) ÷ 400.",
+     "25\\%"
+    ],
+    [
+     "Pro rata benchmark at EV 600 and 900.",
+     "40\\%,\\ 70\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Drop-down recovery",
+   "tex": "R_{\\text{maj}}=\\frac{(aEV-N)+\\frac{X}{X+M}(1-a)EV}{X}",
+   "say": "The majority gets what the moved assets are worth after new money, plus its share of the parent through a guarantee ranking equally with the minority.",
+   "vars": [
+    [
+     "a",
+     "share of EV moved, 40%"
+    ],
+    [
+     "X",
+     "majority claim, $600m"
+    ],
+    [
+     "M",
+     "minority claim, $400m"
+    ]
+   ],
+   "der": [
+    [
+     "EV 600: (240 − 200) + 0.6 × 360.",
+     "256/600=42.7\\%"
+    ],
+    [
+     "Minority at EV 600: 0.4 × 360 ÷ 400.",
+     "36\\%"
+    ],
+    [
+     "EV 900: (360 − 200) + 0.6 × 540; minority.",
+     "80.7\\%,\\ 54\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Rights offering: who gains from the discount",
+   "tex": "u=\\frac{1}{1-d},\\qquad \\text{gain}=\\text{premium}+d\\,u\\cdot\\text{bought}-\\text{dilution}",
+   "say": "Each dollar subscribed at a discount d buys u units of plan value. The backstop group gains on every discounted share it buys, including the ones others do not take up.",
+   "vars": [
+    [
+     "d",
+     "discount to plan value, 30%"
+    ],
+    [
+     "u",
+     "units per dollar, 1.4286"
+    ]
+   ],
+   "der": [
+    [
+     "Units created by $300m and the $30m premium.",
+     "428.57,\\ 42.86"
+    ],
+    [
+     "Plan units left for claims.",
+     "1{,}000-471.43=528.57"
+    ],
+    [
+     "Backstop group net gain.",
+     "42.86+97.71-68.57=\\$72.0\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "One borrower, two LMEs",
+   "tag": "Illustrative",
+   "lines": [
+    "$1,000m first lien held by ten lenders; six (**$600m**) offer $200m of new money.",
+    "Per majority lender ($100m loan + $33.3m new money): drop-down **$76.0m / $114.0m** at EV 600 / 900; uptier **$100.0m / $133.3m**.",
+    "Per excluded lender: drop-down $36.0m / $54.0m; uptier **$0 / $25.0m**; pro rata benchmark $40m / $70m."
+   ],
+   "r": "The uptier subordinates the minority on every asset, so it moves far more value than a drop-down that moves only 40%."
+  },
+  {
+   "t": "A $300m rights offering with a backstop",
+   "tag": "Illustrative",
+   "lines": [
+    "First lien class $2,000m; plan equity $1,000m post-money; even split would be **35.0%**.",
+    "Backstop group (40%, $800m) pays $228m and recovers **44.0%**; its effective price is a 38.1% discount, not 30%.",
+    "Other subscribers **31.6%**; non-subscribers **26.4%**, whatever others do."
+   ],
+   "r": "The discount and the premium are carved out of the creditors' pie; the group that writes the backstop takes most of it."
+  }
+ ],
+ "table": {
+  "t": "LME types",
+  "h": [
+   "",
+   "How it works",
+   "Minority outcome",
+   "Landmark"
+  ],
+  "r": [
+   [
+    "Drop-down",
+    "Move assets to an unrestricted or non-guarantor subsidiary; lend against them",
+    "Loses the moved collateral",
+    "J.Crew (2017)"
+   ],
+   [
+    "Uptier",
+    "Amend to allow priming debt; majority exchanges into it",
+    "Primed on all assets",
+    "Serta (2020; Fifth Circuit 2024)"
+   ],
+   [
+    "Double dip",
+    "New lender gets two claims on the same group",
+    "Diluted",
+    "At Home, Wheel Pros"
+   ],
+   [
+    "Pro rata exchange",
+    "All lenders offered the same terms",
+    "Shares the loss",
+    "Increasingly common after 2024"
+   ]
+  ],
+  "cap": "Primer ch. 120–121, 123."
+ },
+ "desk": [
+  "Moody's: distressed exchanges were about **63%** of defaults in 2024 and **65%** in 2025, two successive records.",
+  "PitchBook LCD: 21 LMEs in the twelve months to October 2026, **64%** of all loan defaults by count.",
+  "S&P (February 2025): aggressive LMEs cut the most disadvantaged first-lien recoveries to about **35%** of par.",
+  "Lender groups now sign cooperation agreements before any LME is proposed."
+ ],
+ "wrong": [
+  "**Thinking an LME avoids default.** Rating agencies count it as a default.",
+  "**Treating all majorities alike.** Sacred rights (principal, rate, maturity, sometimes pro rata sharing) still need each lender.",
+  "**Ignoring the backstop's value.** A 30% headline discount can be a 38% effective discount for the group."
+ ],
+ "links": [
+  "D1",
+  "D2",
+  "D4",
+  "C3",
+  "C4"
+ ],
+ "recall": [
+  [
+   "Excluded lender recovery in the uptier at EV 900?",
+   "25 cents: (900 − 200 − 600) ÷ 400."
+  ],
+  [
+   "Majority recovery in the drop-down at EV 600?",
+   "42.7 cents on its old loan."
+  ],
+  [
+   "Recovery of the backstop group in the rights offering?",
+   "44.0%, against 35.0% on an even split."
+  ],
+  [
+   "Share of 2025 defaults that were distressed exchanges?",
+   "About 65% (Moody's)."
+  ]
+ ],
+ "mem": {
+  "cue": "Majority up, minority down",
+  "idea": "An LME uses loose documents to rank the majority's new and exchanged debt ahead of the minority; the uptier moves the most value.",
+  "pic": "seesaw"
+ }
+}

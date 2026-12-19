@@ -1,0 +1,232 @@
+{
+"why": "**Who owns the insurer decides who earns what.** A manager can earn **fees** (paid whatever the assets do), **spread** (larger, but first loss) and **performance income**. An owner-manager earns all three and sits on both sides of the investment agreement, which is why control and conflicts are central. **Reinsurance** then moves a block of liabilities, often with its assets and capital, to another balance sheet, increasingly a **Bermuda** affiliate, and **sidecars** let outside investors share the block's equity return. This page compares Apollo's and Blackstone's economics and works a $5bn cession to Bermuda step by step.",
+"flow": {
+"h": "Cede, share, manage",
+"s": [
+[
+"Own",
+"Owner keeps the **spread** and bears first loss: Apollo–Athene."
+],
+[
+"Manage",
+"Fee-only IMA: Blackstone for Corebridge and F&G."
+],
+[
+"Minority",
+"9.9% stake + long IMA: just under the 10% control presumption."
+],
+[
+"Cede",
+"Coinsurance, modco or **funds withheld** to an affiliate reinsurer."
+],
+[
+"Bermuda",
+"Economic balance sheet (BSCR/ECR); reciprocal jurisdiction status."
+],
+[
+"Sidecar",
+"Outside equity takes a quota share: ACRA, Ivy, FCA Re."
+]
+]
+},
+"maths": [
+{
+"n": "Owner's earnings rate",
+"tex": "\\text{SRE}=NII-CoF-\\text{costs}",
+"say": "Spread related earnings: investment income plus sidecar fees, less the cost of the liabilities, costs and financing.",
+"vars": [
+[
+"NII",
+"net investment earnings"
+],
+[
+"CoF",
+"cost of funds"
+]
+],
+"der": [
+[
+"14,320 + 131 − 10,083.",
+"\\$4{,}368\\text{m}"
+],
+[
+"Less 447 opex and 560 financing.",
+"\\$3{,}361\\text{m}"
+],
+[
+"On $272.9bn.",
+"1.23\\%"
+]
+]
+},
+{
+"n": "Group capital freed by a cession",
+"tex": "\\Delta K=R-T\\,E+(S-P)",
+"say": "US capital released, less what the reinsurer must hold, plus the capital the lower economic reserve creates.",
+"vars": [
+[
+"R",
+"US capital released"
+],
+[
+"T",
+"target ratio, 200%"
+],
+[
+"E",
+"Bermuda ECR"
+],
+[
+"S-P",
+"statutory reserve less technical provisions"
+]
+],
+"der": [
+[
+"Release less 2 × ECR.",
+"362.6-387.0"
+],
+[
+"Plus reserve gain.",
+"+56.8=\\$32.4\\text{m}"
+]
+]
+},
+{
+"n": "Bermuda ECR",
+"tex": "\\text{ECR}=1.05\\sqrt{M^2+I^2}",
+"say": "Market modules added, combined with insurance risk at zero correlation, plus 5% operational.",
+"vars": [
+[
+"M",
+"market modules, $178.7m"
+],
+[
+"I",
+"lapse and other, $45m"
+]
+],
+"der": [
+[
+"Combine modules.",
+"\\sqrt{178.7^2+45^2}=184.3"
+],
+[
+"Add 5% operational.",
+"184.3+9.2=\\$193.5\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Apollo owning Athene against Blackstone managing insurers' money, 2025",
+"tag": "From the primer",
+"lines": [
+"Athene average NIA **$272.9bn**, earned rate 5.25%; net investment spread 1.61%.",
+"Spread related earnings **$3,361m** = **123 bp** of NIA: the owner's rate.",
+"Fees to Apollo $1,441m (**53 bp**); at Apollo's 56.6% FRE margin about **$816m** of profit (30 bp).",
+"Apollo's total from Athene about **$4,177m** = **153 bp**, about 18% pre-tax on $22.8bn of equity. Spread is four-fifths.",
+"Blackstone: insurance AUM average $250.3bn at an estimated **42 bp**, about $1,043m; at BXCI's 51.4% margin about **$536m** = **21 bp**.",
+"Per dollar of insurer assets: **about seven to one**. On fees alone 30 bp vs 21 bp; the difference is the spread, with first loss and capital."
+],
+"r": "Fee earnings are stable; spread is larger but falls in a bad credit year. In the year to Sep 2026 Athene's fees to Apollo rose 7.1% while SRE fell 1.7%.",
+"src": "Primer ch. 70, worked example, p. 1334"
+},
+{
+"t": "Ardmore Life cedes $5bn of annuities to Ardmore Re",
+"tag": "From the primer",
+"lines": [
+"100% quota share, funds withheld: $3.0bn MYGAs + $2.0bn FIAs. No ceding commission; assets stay in Iowa.",
+"Ardmore Life: RBC falls **$1,000.5m → $911.6m**; ratio 409.8% → 449.8%; releasable at 410%: **$362.6m** (7.3% of reserves).",
+"Ardmore Re: best estimate **$4,892.9m** (discount +0.50 pt), ECR **$193.5m** (3.9%), risk margin $50.4m.",
+"The block creates **$56.8m** of capital; a 200% target needs **$387.0m**, so the group injects **$330.2m**.",
+"Group frees **$32.4m**, just 0.6% of the block."
+],
+"r": "The US release is real, but Bermuda capital is not trivial. The case rests on the yield the assets earn and the spread the BMA lets the reinsurer recognise: so on private credit.",
+"src": "Primer ch. 71, worked example, pp. 1355–1357"
+}
+],
+"table": {
+"h": [
+"Model",
+"Earns",
+"Bears",
+"Example"
+],
+"r": [
+[
+"Owner-manager",
+"Spread + fees + carry",
+"First loss, capital",
+"Apollo–Athene, KKR–Global Atlantic"
+],
+[
+"Owner (fund)",
+"Spread",
+"First loss",
+"Brookfield, Sixth Street–Talcott"
+],
+[
+"Minority + IMA",
+"Fees, small equity",
+"Mandate risk",
+"Blackstone–Corebridge 9.9%"
+],
+[
+"Fee mandate",
+"Fees",
+"Reputation",
+"Blackstone–F&G"
+],
+[
+"Sidecar investor",
+"Share of block return",
+"Block losses",
+"ACRA, Ivy, FCA Re"
+]
+],
+"cap": "From Primer ch. 70, Exhibit 70.2; ch. 71."
+},
+"desk": [
+"**137 US insurers were PE-owned** at end-2024 with $704.3bn of assets; US life insurers' affiliated investments $321bn (NAIC, primer ch. 70).",
+"**Bermuda long-term insurers hold $1.52tn** of assets (BMA); **$90.7bn** of US life reserves went to sidecars in 2025, from $63.9bn.",
+"**Athene's gross–net gap of $101.2bn** is the ACRA sidecars' share (primer ch. 71).",
+"**BMA tightened** asset-intensive reinsurance (2024–26): liquidity stress tests and prior approval for large blocks."
+],
+"wrong": [
+"**Assuming Bermuda means weak capital.** BSCR is an economic regime; the debate is asset valuation, liquidity and affiliated concentration.",
+"**Treating fees and spread as the same income.** Fees survive a bad year; spread takes first loss.",
+"**Thinking assets leave under funds withheld.** They stay with the cedent as collateral; only the risk moves.",
+"**Reading control from shares alone.** IMAs can confer control below 10%; regulators now review disclaimers."
+],
+"links": [
+"I1",
+"I4",
+"I7",
+"I8"
+],
+"recall": [
+[
+"Apollo's pre-tax earnings per dollar of Athene assets?",
+"About 153 bp, against about 21 bp for Blackstone's fee mandates."
+],
+[
+"Ardmore Life's capital released by the cession?",
+"$362.6m."
+],
+[
+"Group capital freed after Ardmore Re's needs?",
+"$32.4m, 0.6% of the block."
+],
+[
+"What is a sidecar?",
+"A vehicle funded by outside equity that takes a quota share of a block."
+]
+],
+"mem": {
+"cue": "Cede, share, manage",
+"idea": "Cede to Bermuda, share with a sidecar, manage for fees: ownership decides who keeps the spread.",
+"pic": "pipe"
+}
+}

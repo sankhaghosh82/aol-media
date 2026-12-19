@@ -1,0 +1,81 @@
+{
+"why": "Alternatives are sold partly on the promise that investors are **paid for giving up liquidity**. That payment is real only for an investor who can genuinely wait. Everyone else pays the premium back: as a secondary discount in a forced sale, as return given up by holding precautionary cash, or as a policy breach when public markets fall and private marks lag. This page turns each of those costs into a number you can budget.",
+"flow": {"h": "How a fall in listed markets becomes a forced sale", "s": [
+ ["Listed assets fall", "Equities and bonds reprice daily. In 2022 Saltmarsh's other assets fell **16.3%**, from $75.0bn to $62.8bn."],
+ ["Private marks lag", "Appraisal-based NAVs move a quarter or two later and by less; Saltmarsh's private book even rose 6.0% on lagged marks."],
+ ["Weight drifts up", "The private share rises from 25.0% to **29.7%** without a dollar invested: the denominator effect."],
+ ["Distributions slow", "MSCI's distribution rate fell from 28% of NAV in 2021 to 11% in 2023; calls fell far less, from 37% to 28% of dry powder."],
+ ["Policy is breached or threatened", "Headroom to the 32% ceiling shrinks to $2.08bn; governance requires the fund to stop committing or to sell."],
+ ["Sell at a discount, or wait", "A secondary sale at 81% of NAV realises a loss; patience works only if the liquidity budget covers calls and pensions."]
+]},
+"maths": [
+ {"n": "The denominator effect", "tex": "w_{\\text{private}}=\\frac{P}{P+L}", "say": "The private weight depends on the rest of the portfolio as much as on private assets themselves.", "vars": [["P","reported value of private assets"],["L","value of everything else (listed equity, bonds, cash)"]], "der": [
+  ["Start with the weight before the fall.", "w_0=\\frac{25}{25+75}=25.0\\%"],
+  ["Let listed assets fall by a fraction d while P is unchanged.", "w_1=\\frac{P}{P+(1-d)L}"],
+  ["With d = 16.3%, the weight rises without any new investment.", "w_1=\\frac{25}{25+62.8}=28.5\\%"],
+  ["The fall in L needed to hit a ceiling c solves the same equation.", "d^{*}=1-\\frac{P(1-c)}{cL}"]
+ ]},
+ {"n": "The annual cost of selling early", "tex": "k=\\left(\\frac{1}{p}\\right)^{1/T}-1", "say": "Selling at a price p per dollar of NAV, instead of waiting T years to be paid NAV, costs k a year.", "vars": [["p","secondary price as a share of NAV"],["T","years the seller would otherwise wait"],["k","annualised cost of leaving early"]], "der": [
+  ["Waiting T years returns NAV; selling now returns p × NAV. Equate the two with a discount rate k.", "p\\,(1+k)^{T}=1"],
+  ["Solve for k.", "k=p^{-1/T}-1"],
+  ["At 87% of NAV and four years, the cost is modest.", "k=0.87^{-1/4}-1=3.5\\%\\text{ a year}"],
+  ["At crisis pricing of 61%, it is punitive.", "k=0.61^{-1/4}-1=13.2\\%\\text{ a year}"]
+ ]},
+ {"n": "Selling back to target at a discount", "tex": "x=\\frac{P-cA}{1-c\\,(1-p)}", "say": "Selling NAV x at price p cuts private assets by x but cuts total assets only by the discount, so you must sell more than the overweight.", "vars": [["A","total assets"],["c","target weight"],["x","NAV to sell"]], "der": [
+  ["After the sale, private assets are P − x and total assets fall by the discount (1 − p)x.", "\\frac{P-x}{A-(1-p)x}=c"],
+  ["Rearrange for x.", "x=\\frac{P-cA}{1-c(1-p)}"],
+  ["Saltmarsh: overweight $2.389bn, target 27%, price 81%.", "x=\\frac{2.389}{1-0.27\\times0.19}=\\$2.52\\text{bn}"]
+ ]},
+ {"n": "Proration under a gate", "tex": "f=\\min\\!\\left(1,\\ \\frac{g\\cdot \\text{NAV}}{R}\\right)", "say": "When requests R exceed the cap g × NAV, every redeeming investor gets the same fraction f.", "vars": [["g","gate, e.g. 5% of NAV a quarter"],["R","redemption requests"]], "der": [
+  ["Cap 5% of NAV, requests 15% of NAV.", "f=\\frac{0.05}{0.15}=33\\%"],
+  ["Quarters needed to exit a share s at gate g, if your request is cut back every quarter.", "n=\\frac{\\ln(1-s)}{\\ln(1-g)}"]
+ ]}
+],
+"ex": [
+ {"t": "Saltmarsh Pension Fund in 2022: drift, sale or patience", "tag": "From the primer", "lines": [
+  "Start, December 2021: total assets **$100.0bn**; private markets $13.0bn PE + $4.0bn credit + $8.0bn real assets = **$25.0bn (25.0%)** against a 27% target and a 22–32% range.",
+  "December 2022: total assets **$89.3bn**. Private rose to $26.5bn on lagged marks; everything else fell from $75.0bn to $62.8bn (−16.3%). Weight = 26.5 ÷ 89.3 = **29.7%**.",
+  "Pure denominator: had private stayed at $25.0bn, the weight would be 25.0 ÷ 87.8 = 28.5%. So **3.5 of the 4.7 points** of drift came from the listed fall.",
+  "Overweight vs target: 26.5 − 0.27 × 89.3 = **$2.39bn**. Headroom to the 32% ceiling: 0.32 × 89.3 − 26.5 = $2.08bn.",
+  "Sell back to target at 81% of NAV: x = 2.389 ÷ 0.9487 = **$2.52bn** of NAV for $2.04bn of cash, a realised loss of **$0.48bn (0.54% of the fund)**.",
+  "The buyer also takes 2.52 × 9.0 ÷ 26.5 = **$0.86bn** of unfunded commitments, which eases the liquidity budget too."
+ ], "r": "The sale fixes the allocation and the cash budget at once, but crystallises a discount on marks that may themselves be stale. Waiting works only if the budget below covers the gap.", "src": "Primer ch. 10, pp. 194–197"},
+ {"t": "The 2023 liquidity budget, base and stress", "tag": "From the primer", "lines": [
+  "Unfunded commitments at end-2022: **$9.0bn** (34% of private NAV).",
+  "Base case, MSCI 2023 rates: calls 28% × 9.0 = **$2.52bn**; distributions 11% × 26.5 = **$2.92bn**; net pension outflow 3% × 89.3 = **$2.68bn**.",
+  "Net need = 2.68 + 2.52 − 2.92 = **$2.28bn**, met from the liquid pool.",
+  "Coverage ratio = liquid assets ÷ stressed net outflows over one to two years. In stress, distributions dry up while calls and hedge collateral calls continue in the same weeks."
+ ], "r": "Run the budget in two states. Distributions are the swing factor: calls slow a little in a downturn, distributions slow a lot.", "src": "Primer ch. 10, pp. 196–198"},
+ {"t": "How long to get out of a gated fund", "tag": "Illustrative", "lines": [
+  "You want 20% of your holding back; the fund pays 5% of NAV a quarter and requests always exceed the cap.",
+  "n = ln(1 − 0.20) ÷ ln(1 − 0.05) = −0.223 ÷ −0.0513 = **4.35**, so you need **five quarters**.",
+  "If requests are 15% of NAV, each quarter fills only 5 ÷ 15 = **33%** of every request."
+ ], "r": "A quarterly gate turns a sale into a queue; the length of the queue depends on everyone else's requests, not yours."}
+],
+"table": {"h": ["Meaning of liquidity", "What it measures", "A PE fund stake scores", "Where it bites"], "r": [
+ ["Market liquidity", "Spread, depth, price impact of a sale", "Poor: negotiated secondary, weeks of work", "Forced sale in a bad year at 60–80 cents"],
+ ["Funding liquidity", "Cash to meet obligations as they fall due", "Poor: the stake itself creates capital calls", "Calls arrive as distributions stop"],
+ ["Contractual liquidity", "What fund documents allow", "Close to zero for 10+ years", "No exit except a transfer with GP consent"]
+], "cap": "Three distinct ideas; confusing them causes most of the trouble. From Primer ch. 10, p. 191."},
+"desk": [
+ "**Count the unfunded stack as a liability.** CalPERS reported $62.1bn of unfunded commitments against $192.3bn of private NAV at June 2025, about 32%. A fund reporting 25% in private markets may have promised 35% or more.",
+ "**Hedge funds mostly match promise to assets.** On Form PF at March 2026, 61.2% of portfolios could be sold within 30 days but only 20.7% of investor capital could leave. For hedge funds the weak point is usually the lender, not the investor.",
+ "**Price the premium by the wait.** Ang, Papanikolaou and Westerfield's calibration needs about 0.7 points a year for a half-year wait, 2.0 for two years and 6.0 for ten years.",
+ "**The overweight is partly an illusion.** If private marks later catch down to public prices, the weight falls back on its own; selling into it crystallises a discount on a stale value."
+],
+"wrong": [
+ "**Assuming the illiquidity premium is earned automatically.** It is earned only by an investor who can hold through the cycle; a seller at 61% of NAV pays it back at 13% a year.",
+ "**Leaving unfunded commitments off the allocation report.** They are a legal obligation; an LP that misses a call can forfeit much of its stake.",
+ "**Confusing a liquid portfolio with liquid investor terms.** A hedge fund can own liquid assets yet lock investors up; a semi-liquid fund promises quarterly exits on assets that take years to sell.",
+ "**Selling exactly the overweight.** Because the discount also shrinks total assets, you must sell more NAV than the overweight: $2.52bn, not $2.39bn, for Saltmarsh."
+],
+"links": ["F4", "E4", "X1", "TK2"],
+"recall": [
+ ["Name the three costs of illiquidity.", "You cannot rebalance; you may be forced to sell at a discount; lagged marks cause the denominator effect and push private weights above target."],
+ ["Saltmarsh's other assets fall 16.3% with private unchanged. What happens to a 25% weight?", "25 ÷ (25 + 62.8) = 28.5%."],
+ ["What annual cost does selling at 87% of NAV instead of waiting four years imply?", "0.87^(−1/4) − 1 = 3.5% a year."],
+ ["Why did CalPERS describe unfunded commitments as something it has 'little or no ability to influence'?", "The GP decides when to call; the LP must keep public assets ready to sell as calls arrive."],
+ ["In a downturn, which slows more: calls or distributions?", "Distributions. MSCI: distribution rate 28% → 11% (2021–23), contribution rate 37% → 28%."]
+],
+"mem": {"cue": "Wait, Discount or Overweight", "idea": "The three bills illiquidity sends you: the wait you cannot shorten, the discount you take to skip it, and the overweight that appears when everything else falls.", "pic": "hourglass"}
+}

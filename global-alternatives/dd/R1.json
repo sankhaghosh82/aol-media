@@ -1,0 +1,244 @@
+{
+ "why": "A building is a bond whose coupon is rent. The coupon can grow, shrink or stop, and the bond wears out. Its value is rent divided by a **cap rate**, and the cap rate is a required return less expected growth. So property moves with bond yields, but by much less than one for one. This page puts a 1.5-point rise in bond yields through an office building bought with 60% debt, under three pass-through assumptions. It then follows a value-add warehouse from purchase to sale and shows how two promotes take more than six points of an 18.3% deal return. Finally it ranks six sectors against a 5.07% Treasury.",
+ "flow": {
+  "h": "From rent to return",
+  "s": [
+   [
+    "Occupier market",
+    "Demand for space sets rent; supply lags three to five years."
+   ],
+   [
+    "NOI",
+    "Rent less operating costs; capex and obsolescence take more."
+   ],
+   [
+    "Cap rate",
+    "Value = NOI ÷ cap rate; cap rate ≈ required return − growth."
+   ],
+   [
+    "Leverage",
+    "At 60% LTV the equity moves **2.5×** the building."
+   ],
+   [
+    "Styles",
+    "Core, core-plus, value-add, opportunistic: more leverage and more work up the scale."
+   ],
+   [
+    "Exit",
+    "Sell a stabilised asset to a core buyer at a lower cap rate."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "The cap rate as a Gordon growth model",
+   "tex": "V=\\frac{NOI}{k-g},\\qquad c=k-g=y+\\pi-g",
+   "say": "Value is next year's NOI over the required return k less growth g. The required return is the bond yield y plus a risk premium π.",
+   "vars": [
+    [
+     "c",
+     "cap rate"
+    ],
+    [
+     "y",
+     "bond yield"
+    ],
+    [
+     "\\pi",
+     "risk premium"
+    ],
+    [
+     "g",
+     "NOI growth"
+    ]
+   ],
+   "der": [
+    [
+     "4.5% + 3.5% − 2.0%.",
+     "c=6.0\\%"
+    ],
+    [
+     "$10.0m ÷ 6.0%.",
+     "V=\\$166.7\\text{m}"
+    ],
+    [
+     "Full pass-through: cap rate 7.5%.",
+     "V=\\$133.3\\text{m}\\ (-20.0\\%)"
+    ]
+   ]
+  },
+  {
+   "n": "Leveraged equity return and loss",
+   "tex": "r_E=r_A+\\frac{L}{1-L}(r_A-r_D),\\qquad \\frac{\\Delta E}{E}=\\frac{1}{1-L}\\,\\frac{\\Delta V}{V}",
+   "say": "Leverage helps when the asset earns more than the debt costs and hurts when it does not. It multiplies value changes by value over equity.",
+   "vars": [
+    [
+     "L",
+     "loan to value"
+    ],
+    [
+     "r_A",
+     "asset return"
+    ],
+    [
+     "r_D",
+     "cost of debt"
+    ]
+   ],
+   "der": [
+    [
+     "Asset 7.0%, debt 5.5%, 60% LTV.",
+     "9.25\\%"
+    ],
+    [
+     "Debt at 7.5% instead.",
+     "6.25\\%\\ (\\text{negative leverage})"
+    ],
+    [
+     "−20% building at 60% LTV.",
+     "-50\\%\\ \\text{equity}"
+    ]
+   ]
+  },
+  {
+   "n": "Value change under partial pass-through",
+   "tex": "c'=c+\\beta\\,\\Delta y,\\qquad \\frac{\\Delta V}{V}=\\frac{c}{c'}-1",
+   "say": "Cap rates move by a fraction β of the change in bond yields; the lower the starting cap rate, the larger the proportional change.",
+   "vars": [
+    [
+     "\\beta",
+     "pass-through, 0.34–1.0"
+    ],
+    [
+     "\\Delta y",
+     "rise in bond yields"
+    ]
+   ],
+   "der": [
+    [
+     "β = 0.57 (2000–19): cap rate 6.855%.",
+     "-12.5\\%,\\ \\text{equity }-31.2\\%"
+    ],
+    [
+     "β ≈ 0.34 (2022–26): 6.51%.",
+     "-7.8\\%,\\ \\text{equity }-19.6\\%"
+    ],
+    [
+     "NOI rise needed to hold value at 7.5%.",
+     "+25\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An office building when yields rise 1.5 points",
+   "tag": "Illustrative",
+   "lines": [
+    "NOI $10.0m at a 6.0% cap rate: **$166.7m**; 60% loan at 6.5%, ICR 1.54×.",
+    "Full pass-through: value −20.0%, equity **−50.0%**, LTV 75.0%.",
+    "Refinance at 8.0%: ICR 1.25×; a 60% lender would lend only $80.0m, a $20.0m gap."
+   ],
+   "r": "The danger to a leveraged owner comes as much from refinancing as from the valuation."
+  },
+  {
+   "t": "A value-add warehouse, buy to sell",
+   "tag": "Illustrative",
+   "lines": [
+    "Buy 300,000 sq ft for $28.56m at a 4.0% going-in yield; refurbish for $6.0m; re-let 95% at $9.27.",
+    "Total cost $36.06m; stabilised yield on cost **7.1%**; sell at a 5.5% cap rate for $47.5m net.",
+    "Deal: unlevered 12.0%; equity **18.3%** and 1.86×; operating partner 35.4%; fund 15.9%; LPs net **12.1%**."
+   ],
+   "r": "More than six points of the deal's 18.3% go to the operating partner's promote and the fund manager's carry."
+  }
+ ],
+ "table": {
+  "t": "Sectors against a 5.07% Treasury, November 2026",
+  "h": [
+   "Sector",
+   "Spread to Treasury",
+   "Implied return",
+   "Break-even growth"
+  ],
+  "r": [
+   [
+    "Hotels",
+    "+295 bps",
+    "9.1%",
+    "0.05%"
+   ],
+   [
+    "Offices",
+    "+238 bps",
+    "7.8%",
+    "1.1%"
+   ],
+   [
+    "Retail",
+    "+174 bps",
+    "10.5%",
+    "1.3%"
+   ],
+   [
+    "Industrial",
+    "+96 bps",
+    "10.7%",
+    "1.5%"
+   ],
+   [
+    "Self-storage",
+    "+63 bps",
+    "7.3%",
+    "1.9%"
+   ],
+   [
+    "Multifamily",
+    "+38 bps",
+    "5.8%",
+    "2.4%"
+   ]
+  ],
+  "cap": "Hurdle 7.07% (Treasury + 2 points). Primer ch. 135."
+ },
+ "desk": [
+  "NFI-ODCE: 24 funds, **$278.8bn** of gross assets, leverage 27.2% (September 2026).",
+  "Solvency II standard formula: insurers hold capital against an instantaneous **25%** fall in property values.",
+  "Self-storage, industrial and multifamily cap rates were below average loan coupons: negative leverage.",
+  "US NOI rose about 15% between mid-2022 and mid-2026, which is why values fell 19% rather than more."
+ ],
+ "wrong": [
+  "**Assuming cap rates move one for one with yields.** History says a quarter to two-thirds.",
+  "**Ignoring capex.** A 1.5% reserve halves the office spread advantage.",
+  "**Comparing deal IRRs to LP net returns.** Promotes and carry can take six points."
+ ],
+ "links": [
+  "R2",
+  "R3",
+  "F3",
+  "F4",
+  "PE3"
+ ],
+ "recall": [
+  [
+   "Value of $10m NOI at a 6.0% cap rate?",
+   "$166.7m."
+  ],
+  [
+   "Equity loss from a 20% value fall at 60% LTV?",
+   "50%: value over equity is 2.5×."
+  ],
+  [
+   "Warehouse stabilised yield on cost?",
+   "7.1% on $36.06m."
+  ],
+  [
+   "Which sector's growth fell short of break-even in 2026?",
+   "Multifamily: 1.1% against 2.4%."
+  ]
+ ],
+ "mem": {
+  "cue": "A bond whose coupon is rent",
+  "idea": "Value is NOI over a cap rate; the cap rate is required return less growth, and leverage multiplies every change.",
+  "pic": "layers"
+ }
+}

@@ -1,0 +1,265 @@
+{
+"why": "An **evergreen fund** has no end date. Investors buy and sell units at **NAV**, so money is fully invested from day one and there are no capital calls. In return the fund keeps a cash sleeve, charges fees on NAV, and limits buybacks, usually to **5% of NAV a quarter**. If more investors ask to leave, everyone is **prorated**. Because NAV is now the price people deal at, a stale mark moves wealth between leavers and stayers. This page runs the gate, the stale-NAV transfer, the fee and Lion Rock's five years in evergreen against drawdown.",
+"flow": {
+"h": "Subscribe, invest, mark, redeem, prorate",
+"s": [
+[
+"Subscribe monthly",
+"Fully paid in at the latest NAV per unit: no commitment, no calls."
+],
+[
+"Invest",
+"Private assets (about 85%) plus a **liquidity sleeve** of 10–20% and a credit line."
+],
+[
+"Mark",
+"NAV is a **transaction price**, not just a report, so valuation frequency matters."
+],
+[
+"Redeem quarterly",
+"Fund buys back up to **5%** of NAV (BXPE 3%); early exits pay a 2–5% charge."
+],
+[
+"Prorate",
+"Requests above the cap are filled pro rata; the rest wait for the next window."
+],
+[
+"Grow forever",
+"Realisations are reinvested; the manager earns fees on perpetual capital."
+]
+]
+},
+"maths": [
+{
+"n": "Fill rate",
+"tex": "\\phi=\\min\\Bigl(1,\\tfrac{c\\cdot\\text{NAV}}{R}\\Bigr)",
+"say": "Cap c times NAV divided by requests R, capped at 100%.",
+"vars": [
+[
+"c",
+"quarterly cap, 5%"
+],
+[
+"R",
+"redemption requests"
+]
+],
+"der": [
+[
+"NAV $10bn, requests $1.5bn.",
+"\\phi=\\tfrac{500}{1{,}500}=33.3\\%"
+],
+[
+"Requests 9.8% of NAV.",
+"\\phi=\\tfrac{5}{9.8}=51\\%"
+],
+[
+"An investor asking $3m.",
+"3\\times0.333=\\$1.0\\text{m now}"
+]
+]
+},
+{
+"n": "Quarters to clear a queue",
+"tex": "n=\\frac{\\ln(1-s)}{\\ln(1-c)}",
+"say": "A one-off request s of NAV, paid at c of the shrinking fund each quarter.",
+"vars": [
+[
+"s",
+"one-off request, share of NAV"
+]
+],
+"der": [
+[
+"s = 20%, c = 5%.",
+"n=\\tfrac{\\ln0.80}{\\ln0.95}"
+],
+[
+"Value.",
+"n=\\tfrac{-0.223}{-0.0513}=4.35"
+],
+[
+"So.",
+"5\\text{ quarters}"
+]
+]
+},
+{
+"n": "Performance fee with a full catch-up",
+"tex": "\\text{Fee}=\\begin{cases}0&R\\le h\\\\R-h&h<R\\le\\frac{h}{1-p}\\\\pR&R>\\frac{h}{1-p}\\end{cases}",
+"say": "No fee up to hurdle h; all of the excess in the catch-up; share p of the whole return above it.",
+"vars": [
+[
+"h",
+"hurdle, 5%"
+],
+[
+"p",
+"fee share, 12.5%"
+],
+[
+"R",
+"return after management fee"
+]
+],
+"der": [
+[
+"End of catch-up.",
+"\\tfrac{5\\%}{0.875}=5.71\\%"
+],
+[
+"R = 10%.",
+"12.5\\%\\times10\\%=1.25\\text{ pts}"
+],
+[
+"R = 5.5%.",
+"5.5-5.0=0.5\\text{ pts}"
+]
+]
+},
+{
+"n": "Who pays for a stale NAV",
+"tex": "\\Delta=q\\,(\\text{NAV}_{rep}-\\text{NAV}_{true})",
+"say": "Leavers q paid at the reported NAV take the gap from stayers.",
+"vars": [
+[
+"q",
+"units redeemed"
+]
+],
+"der": [
+[
+"5m units, $10.00 reported, $9.00 true.",
+"\\Delta=5\\times1.00=\\$5\\text{m}"
+],
+[
+"Stayers' value per unit.",
+"\\tfrac{900-50}{95}=\\$8.947"
+],
+[
+"Loss to stayers.",
+"\\tfrac{5}{855}\\approx0.58\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Who pays when redemptions are struck at a stale NAV",
+"tag": "Illustrative",
+"lines": [
+"100m units; reported NAV $1,000m ($10.00); true value **$900m** ($9.00).",
+"5% redeem at $10.00: $50m paid against $45m true. Stayers lose **$5m**, 0.58%.",
+"No cap, 15% redeem: $150m paid vs $135m true; stayers' unit $8.824; loss $15m, 1.96%.",
+"Rising market: true $1,100m, newcomer buys $50m at $10.00 and gains **$4.8m** at stayers' expense."
+],
+"r": "The cap limits the transfer as well as the cash. Managers also mark monthly, charge early exits (BXPE 5% under two years) and, in the UK LTAF, require 90 days' notice.",
+"src": "Primer ch. 46, worked example, p. 879"
+},
+{
+"t": "Lion Rock's $100m: evergreen against drawdown, 2024–2028",
+"tag": "Illustrative",
+"lines": [
+"Private assets earn 12%, cash 4%. Evergreen: 85% private, 15% sleeve; 1.25% on NAV; 12.5% over 5% with catch-up.",
+"Evergreen year 1: gross 0.85 × 12 + 0.15 × 4 = **10.80%**; fee 1.25; performance 1.19; net **8.36%**.",
+"Five years: $100m × 1.0836⁵ = **$149.4m**; fees $14.4m.",
+"Drawdown: calls 25, 25, 20, 15, 5; 1.75% on commitment; carry 20% over 8%. NAV net of carry $114.5m + T-bill reserve $23.4m = **$137.9m**; fees and carry $14.5m.",
+"Evergreen ahead by **$11.4m** with nearly identical fees."
+],
+"r": "The difference is invested time: average private exposure $108.8m against $81.6m.",
+"src": "Primer ch. 46, worked example, pp. 880–881"
+},
+{
+"t": "A gate in numbers",
+"tag": "Illustrative",
+"lines": [
+"NAV $10bn, cap 5%, requests $1.5bn (15%).",
+"Capacity $500m; fill 33%; a $3m request gets $1.0m.",
+"$2.0m is resubmitted next quarter: the queue."
+],
+"r": "The fund did not fail; it did what its documents say.",
+"src": "Module E1"
+}
+],
+"table": {
+"h": [
+"Design choice",
+"Typical setting",
+"Why"
+],
+"r": [
+[
+"Dealing",
+"Monthly subscriptions, quarterly redemptions",
+"Time to value and raise cash"
+],
+[
+"Cap",
+"5% of NAV a quarter (BXPE 3%)",
+"Limits outflow and stale-NAV transfer"
+],
+[
+"Proration",
+"Pro rata; carried forward or not",
+"Turns a run into a queue"
+],
+[
+"Early-exit charge",
+"2–5% within 1–2 years",
+"Kept by the fund for stayers"
+],
+[
+"Sleeve and line",
+"10–20% liquid plus a revolver",
+"Meets requests without selling companies"
+],
+[
+"Fees",
+"~1.25% on NAV; 12.5% over 5%",
+"Charged from day one"
+]
+],
+"cap": "From Primer ch. 46."
+},
+"desk": [
+"**Evergreen assets exceed $650bn** (Morningstar, Q3 2026).",
+"**Perpetual capital is valued highly by markets**: Apollo reported about 60% of AUM in perpetual vehicles in Q3 2026 (primer ch. 46).",
+"**Inflows fund outflows**: when subscriptions slow, the cap binds even without losses.",
+"**Investors over-request when the cap binds**, which lowers the fill rate further."
+],
+"wrong": [
+"**Calling an evergreen fund \"liquid\".** It is liquid only while requests stay under the cap.",
+"**Treating NAV as a report.** In an evergreen fund it is the dealing price.",
+"**Ignoring the sleeve drag.** 15% in cash at 4% costs about 1.2 points against 12% private returns.",
+"**Comparing evergreen and drawdown on IRR only.** Compare money at the end, including the reserve."
+],
+"links": [
+"E4",
+"E2",
+"E3",
+"P4"
+],
+"recall": [
+[
+"Fill rate at a 5% cap with 15% requested?",
+"33.3%."
+],
+[
+"Quarters to clear a one-off 20% request?",
+"ln 0.8 ÷ ln 0.95 = 4.35, so 5."
+],
+[
+"Where does a 12.5% fee over 5% finish catching up?",
+"5.71%."
+],
+[
+"Lion Rock after five years: evergreen vs drawdown?",
+"$149.4m vs $137.9m."
+]
+],
+"mem": {
+"cue": "In any day, out by the quarter, five at a time",
+"idea": "Buy in monthly at NAV, leave quarterly, at most 5% of the fund at a time.",
+"pic": "clock"
+}
+}

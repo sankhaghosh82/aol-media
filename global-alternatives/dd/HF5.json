@@ -1,0 +1,283 @@
+{
+ "why": "The largest hedge fund firms are machines, not stock pickers. A multi-manager platform splits investors' money among dozens or hundreds of pods, stops out any pod that loses more than a few percent, and charges the whole cost of the machine to the fund. In an illustrative $10bn platform's good year, traders make **15.6%** gross and investors keep **8.0%**: about 51 cents of each gross dollar. In a weak year the traders still make money (+1.3% gross) and investors lose 1.8%. Quant managers replace people with rules. A textbook four-factor book earned a Sharpe ratio of **1.21** before 2000 and **0.15** from 2008, because published factors get competed away.",
+ "flow": {
+  "h": "From pod P&L to investors' net return",
+  "s": [
+   [
+    "Pods",
+    "50 pods of $200m: stars +50%, middle +12%, tail +2%; seven losers."
+   ],
+   [
+    "Gross",
+    "$1,528m − $69m + $100m centre book = **$1,559m** (15.6%)."
+   ],
+   [
+    "Pass-through",
+    "Fixed 2.5% = $250m; PM payouts 20% of winners = $305.6m."
+   ],
+   [
+    "Performance fee",
+    "20% of $1,003.4m = $200.7m."
+   ],
+   [
+    "Net",
+    "**$802.7m**, 8.0%: investors 51¢, PMs 20¢, platform 16¢, firm 13¢."
+   ],
+   [
+    "Weak year",
+    "Gross +1.3%, investors −1.8%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "The pass-through waterfall",
+   "tex": "\\text{Net}=(1-p)\\Big[\\underbrace{\\textstyle\\sum_i\\pi_i}_{\\text{gross}}-cK-q\\sum_i\\max(\\pi_i,0)\\Big]",
+   "say": "PMs are paid on their own profits, winners only; fixed costs are charged on capital; the firm then takes its performance fee on what remains.",
+   "vars": [
+    [
+     "\\pi_i",
+     "pod P&L"
+    ],
+    [
+     "c",
+     "fixed pass-through 2.5%"
+    ],
+    [
+     "K",
+     "capital $10bn"
+    ],
+    [
+     "q, p",
+     "20% PM payout; 20% fee"
+    ]
+   ],
+   "der": [
+    [
+     "Gross.",
+     "\\$1{,}559\\text{m}"
+    ],
+    [
+     "Fixed costs.",
+     "\\$250\\text{m}"
+    ],
+    [
+     "PM payouts.",
+     "0.2\\times1{,}528=\\$305.6\\text{m}"
+    ],
+    [
+     "Fee.",
+     "0.2\\times1{,}003.4=\\$200.7\\text{m}"
+    ],
+    [
+     "Net.",
+     "\\$802.7\\text{m}=8.0\\%"
+    ]
+   ]
+  },
+  {
+   "n": "The netting cost",
+   "tex": "NC=q\\Big[\\sum_i\\max(\\pi_i,0)-\\max\\big(\\textstyle\\sum_i\\pi_i,0\\big)\\Big]",
+   "say": "Because winning PMs are paid whatever losing PMs do, investors pay for the losers' losses twice.",
+   "vars": [
+    [
+     "q",
+     "20%"
+    ]
+   ],
+   "der": [
+    [
+     "Good year.",
+     "305.6-291.8=\\$13.8\\text{m}"
+    ],
+    [
+     "Weak year, winners $280m.",
+     "\\$56\\text{m paid, }\\$30.6\\text{m netting}"
+    ],
+    [
+     "Weak-year investors.",
+     "-\\$179\\text{m}=-1.8\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Combining factors",
+   "tex": "\\sigma_p^2=w^\\top\\Sigma w,\\qquad SR_p=\\frac{w^\\top\\mu}{\\sigma_p},\\qquad k=\\frac{\\sigma^*}{\\sigma_p}",
+   "say": "Equal weights in four factors with low or negative correlations give a higher Sharpe ratio than any one; leverage scales the book to the target volatility.",
+   "vars": [
+    [
+     "\\rho",
+     "value–momentum −0.19"
+    ],
+    [
+     "\\sigma^*",
+     "10%"
+    ]
+   ],
+   "der": [
+    [
+     "Momentum Sharpe.",
+     "0.50"
+    ],
+    [
+     "Book volatility.",
+     "5.6\\%"
+    ],
+    [
+     "Book Sharpe.",
+     "0.74"
+    ],
+    [
+     "Leverage.",
+     "10/5.6=1.78\\times\\Rightarrow357\\%\\text{ gross}"
+    ]
+   ]
+  },
+  {
+   "n": "Multiple testing: the 3.0 hurdle",
+   "tex": "t=SR\\sqrt{T}\\ \\ge\\ 3.0",
+   "say": "With hundreds of factors tried, a t-statistic of 2 is not enough; Harvey, Liu and Zhu argued a new factor should clear 3.0.",
+   "vars": [
+    [
+     "SR",
+     "annual Sharpe ratio"
+    ],
+    [
+     "T",
+     "years of data"
+    ]
+   ],
+   "der": [
+    [
+     "SR 0.5 needs",
+     "T\\ge36\\text{ years}"
+    ],
+    [
+     "SR 1.0 needs",
+     "T\\ge9\\text{ years}"
+    ],
+    [
+     "Factors counted.",
+     "316"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative $10bn platform's year",
+   "tag": "Illustrative",
+   "lines": [
+    "Ten star pods earn **$1,000m**; ten pods (a fifth) give two-thirds of the winners' P&L.",
+    "Total pass-through **$555.6m**, 5.6% of capital.",
+    "Investors keep 51¢ per gross dollar, between BNP Paribas's 41¢ and 54¢."
+   ],
+   "r": "A stopped-out pod at −7.5% saved another $15m; stop-outs cut losses and recoveries alike."
+  },
+  {
+   "t": "The same platform in a weak year",
+   "tag": "Illustrative",
+   "lines": [
+    "Winners +$280m, losers −$153m: gross **$127m** (1.3%).",
+    "Fixed costs $250m and PM payouts $56m still due.",
+    "Investors lose **$179m** (−1.8%); under 2 and 20 they would have lost 0.7%."
+   ],
+   "r": "Pass-through shifts the cost of a bad year to investors and the gain of a good year to PMs."
+  },
+  {
+   "t": "A textbook four-factor book, 1963–2026",
+   "tag": "Illustrative, Kenneth French data",
+   "lines": [
+    "Gross 11.9% a year, net **8.3%**, bills 4.5% (1964–2025).",
+    "1964–1999: 15.9% gross, 11.5% net. 2008–2025: 2.0% gross, **0.3%** net, bills 1.3%.",
+    "Value fell 57.8% from December 2006 to September 2020; book −19.7% net in 2020, +42.7% in 2022."
+   ],
+   "r": "McLean and Pontiff found published predictors' returns fall about 58% after publication."
+  }
+ ],
+ "table": {
+  "t": "Platform machinery",
+  "h": [
+   "Part",
+   "What it does",
+   "Typical setting in the example"
+  ],
+  "r": [
+   [
+    "Pod",
+    "small team with its own book",
+    "$200m each, 50 pods"
+   ],
+   [
+    "Drawdown limits",
+    "cut at a first loss, stop at a second",
+    "cut at −5%, stop at −7.5%"
+   ],
+   [
+    "Centre book",
+    "hedges residual risk, trades crowded factor exposure out",
+    "+$100m"
+   ],
+   [
+    "PM payout",
+    "share of own P&L, winners only",
+    "20%"
+   ],
+   [
+    "Pass-through",
+    "firm costs charged to fund",
+    "2.5% fixed + payouts"
+   ],
+   [
+    "Investor terms",
+    "long lock-ups and gates",
+    "4–5 years to exit fully"
+   ]
+  ],
+  "cap": "Primer ch. 153, illustrative platform."
+ },
+ "desk": [
+  "Jane Street's 2025 trading revenue **$39.6bn** (Bloomberg).",
+  "Goldman's tracked systematic managers lost 3.6% from 22 June to 9 July 2026, mostly on the short side.",
+  "About 20% of PMs make 80% of the returns (Bobby Jain, reported by Rupak Ghose).",
+  "Platforms are the biggest users of prime-broker balance sheet, so they matter to bank financing desks."
+ ],
+ "wrong": [
+  "**Comparing a platform's gross return with a 2-and-20 fund's net.** Compare what the investor keeps.",
+  "**Assuming netting.** Winning PMs are paid even when the fund loses.",
+  "**Trusting a backtest Sharpe.** Published factors decayed; demand t ≥ 3.0."
+ ],
+ "links": [
+  "HF1",
+  "HF2",
+  "HF6",
+  "F9"
+ ],
+ "recall": [
+  [
+   "Platform gross and net in the good year?",
+   "15.6% and 8.0%."
+  ],
+  [
+   "Investors' share of gross?",
+   "About 51¢."
+  ],
+  [
+   "Netting cost, good year?",
+   "$13.8m."
+  ],
+  [
+   "Weak year outcome?",
+   "Gross +1.3%, investors −1.8%."
+  ],
+  [
+   "Four-factor book Sharpe before 2000 and since 2008?",
+   "1.21 and 0.15."
+  ]
+ ],
+ "mem": {
+  "cue": "Many pods, one bill",
+  "idea": "Platforms pay winners and charge everyone; quant books decay once their factors are public.",
+  "pic": "funnel"
+ }
+}

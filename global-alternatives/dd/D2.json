@@ -1,0 +1,264 @@
+{
+ "why": "Chapter 11 does not create value; it divides it under rules that bend. The absolute priority rule sets the starting order, but a negotiated case is decided by the valuation, by who funds the debtor-in-possession (DIP) loan and by what each class can threaten. This page runs a recovery waterfall for an illustrative $860m debtor: strict priority, a consensual plan with gifts, a blocked vote, a cramdown and the interest-rate test. It then checks the arithmetic against WW International's 2025 prepack and compares the English restructuring plan and an Asian offshore scheme, Sunac's, worked to what a bondholder received.",
+ "flow": {
+  "h": "A Chapter 11 case in six steps",
+  "s": [
+   [
+    "File",
+    "Automatic stay stops collection; the company keeps running as debtor in possession."
+   ],
+   [
+    "Fund",
+    "DIP loan with super-priority, often with a **roll-up** of old debt."
+   ],
+   [
+    "Value",
+    "Enterprise value sets what each class can receive."
+   ],
+   [
+    "Classify",
+    "Similar claims vote together."
+   ],
+   [
+    "Vote",
+    "Each class accepts by **two-thirds in amount** and **more than half in number**."
+   ],
+   [
+    "Confirm or cram",
+    "A rejecting class can be bound if the plan is fair and equitable and pays it at least liquidation value."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Class acceptance",
+   "tex": "\\frac{\\$_{\\text{yes}}}{\\$_{\\text{voted}}}\\ge\\tfrac23\\quad\\text{and}\\quad\\frac{n_{\\text{yes}}}{n_{\\text{voted}}}>\\tfrac12",
+   "say": "Both tests count only those who vote. One large holder can block a class on amount even when most holders vote yes.",
+   "vars": [
+    [
+     "\\$",
+     "claims by amount"
+    ],
+    [
+     "n",
+     "holders by number"
+    ]
+   ],
+   "der": [
+    [
+     "Second lien: $170m of $270m voted accept.",
+     "63.0\\%<66.7\\%"
+    ],
+    [
+     "15 of 22 holders accept.",
+     "68.2\\%>50\\%"
+    ],
+    [
+     "One fund with $100m of the $270m voted.",
+     "37.0\\%\\ \\text{blocks}"
+    ]
+   ]
+  },
+  {
+   "n": "Recovery of the fulcrum class",
+   "tex": "R=\\frac{D_{\\text{takeback}}+s\\,E+\\text{cash}}{C}",
+   "say": "The fulcrum class receives new debt, its share s of plan equity E and any leftover cash, divided by its claim C.",
+   "vars": [
+    [
+     "E",
+     "plan equity = EV − exit debt"
+    ],
+    [
+     "s",
+     "share of equity kept"
+    ],
+    [
+     "C",
+     "class claim"
+    ]
+   ],
+   "der": [
+    [
+     "Strict priority: (230 + 450 + 10) ÷ 770.",
+     "89.6\\%"
+    ],
+    [
+     "Gifts: first lien keeps 90% of equity.",
+     "(230+405)/770=82.5\\%"
+    ],
+    [
+     "Cramdown: gifts to second lien and equity withdrawn.",
+     "680/770=88.3\\%"
+    ]
+   ]
+  },
+  {
+   "n": "The Till rate test for a cramdown note",
+   "tex": "PV=\\sum_{t=1}^{5}\\frac{cF}{(1+k)^t}+\\frac{F}{(1+k)^5}\\ \\ge F",
+   "say": "A crammed-down secured class must get a note worth its claim, discounted at a market rate k (prime plus a risk premium under Till).",
+   "vars": [
+    [
+     "c",
+     "note coupon"
+    ],
+    [
+     "k",
+     "Till rate, 7.00% + 2%"
+    ],
+    [
+     "F",
+     "face, $690m"
+    ]
+   ],
+   "der": [
+    [
+     "8% coupon, discounted at 9%.",
+     "\\$663.2\\text{m}=96.1\\%\\ \\text{fails}"
+    ],
+    [
+     "9% coupon.",
+     "\\$690.0\\text{m}\\ \\text{passes}"
+    ]
+   ]
+  },
+  {
+   "n": "Value of a mandatory convertible package (Sunac)",
+   "tex": "V=\\sum_j B_j\\,\\frac{S}{K_j}",
+   "say": "With a fixed exchange rate, a dollar of convertible bond is worth the share price over its conversion price.",
+   "vars": [
+    [
+     "B_j",
+     "bond amount of series j"
+    ],
+    [
+     "S",
+     "share price, HK$1.60"
+    ],
+    [
+     "K_j",
+     "conversion price"
+    ]
+   ],
+   "der": [
+    [
+     "57.75 × 1.60/6.80 + 19.25 × 1.60/3.85.",
+     "13.59+8.00=\\$21.59"
+    ],
+    [
+     "Share price that makes the creditor whole.",
+     "100/13.49=\\text{HK}\\$7.41"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Illustrative debtor: EV $800m + $60m cash",
+   "tag": "Illustrative",
+   "lines": [
+    "Claims: DIP $120m (incl. $80m roll-up), admin $35m, priority $15m, first lien **$770m**, second lien $300m, unsecured $180m.",
+    "Exit debt $350m (DIP-to-exit $120m + takeback $230m): plan equity **$450m**.",
+    "Strict priority: first lien 89.6%; everything junior gets zero.",
+    "Gifts total $55m: second lien 10.5%, unsecured 5.6%, old equity $13.5m; first lien 82.5%."
+   ],
+   "r": "Gifts buy votes; a blocked class and a cramdown take them back, and the rate test can fail a plan that looks generous."
+  },
+  {
+   "t": "WW International prepack, 2025",
+   "tag": "Observed",
+   "lines": [
+    "PJT EV range **$500–900m** (midpoint $700m); takeback debt $465m; excess cash $68m.",
+    "First lien recovery **34.5–57.0%** of a $1.62bn claim; 45.7% at the midpoint.",
+    "Unsecured creditors ($38m) paid in full; old equity kept 9% (about $27m) as a gift."
+   ],
+   "r": "Cash collateral replaced a DIP, and lenders waived a deficiency claim of about $0.9bn to keep the case fast."
+  },
+  {
+   "t": "Sunac scheme, December 2025",
+   "tag": "Observed and assumed split",
+   "lines": [
+    "Of each $100 of claim, **$23** goes to the chairman as restricted securities; the creditor keeps $77.",
+    "Assumed split 75/25 into MCB 1 (HK$6.80) and MCB 2 (HK$3.85).",
+    "At HK$1.60 the package is worth **21.6%** of the claim, inside AlixPartners' 14.41–24.67% and about 5.5× the liquidation midpoint."
+   ],
+   "r": "The chairman's shares vest at HK$7.40, almost exactly the price that makes creditors whole."
+  }
+ ],
+ "table": {
+  "t": "Three ways to bind dissenters",
+  "h": [
+   "",
+   "US Chapter 11",
+   "English Part 26A plan",
+   "Scheme (UK, HK, Singapore)"
+  ],
+  "r": [
+   [
+    "Vote per class",
+    "2/3 amount and > 1/2 number",
+    "75% in value",
+    "75% value and majority in number"
+   ],
+   [
+    "Cross-class cramdown",
+    "Yes: fair and equitable",
+    "Yes: no worse off than the relevant alternative",
+    "No (Singapore: yes)"
+   ],
+   [
+    "Moratorium",
+    "Automatic stay",
+    "Separate tools",
+    "Court-ordered where available"
+   ],
+   [
+    "Key case",
+    "Purdue (2024): no non-consensual third-party releases",
+    "Thames Water (2025): £3bn super-senior",
+    "Sunac (2025)"
+   ]
+  ],
+  "cap": "Primer ch. 118–119."
+ },
+ "desk": [
+  "Thames Water's interim facility: up to **£3bn** at a 9.75% coupon and 3% OID, sanctioned February 2025.",
+  "Basel standardised: defaulted unsecured exposure **150%** risk weight when provisions are below 20%.",
+  "US life insurers: a defaulted bond becomes NAIC 6, a **30%** pre-tax capital factor; this is why insurers and CLOs sell.",
+  "The 1978 Bankruptcy Reform Act created modern Chapter 11; bankruptcy judges serve 14-year terms."
+ ],
+ "wrong": [
+  "**Thinking the absolute priority rule fixes recoveries.** Valuation and the DIP decide most of the result.",
+  "**Counting votes by holders only.** Amount and number are separate tests.",
+  "**Assuming gifts are always allowed.** A gift that skips a rejecting class fails."
+ ],
+ "links": [
+  "D1",
+  "D3",
+  "D4",
+  "C3",
+  "L1"
+ ],
+ "recall": [
+  [
+   "Voting test for a Chapter 11 class?",
+   "Two-thirds in amount and more than half in number of those voting."
+  ],
+  [
+   "First lien recovery under strict priority in the worked example?",
+   "89.6%: (230 + 450 + 10) ÷ 770."
+  ],
+  [
+   "Value of a 5-year 8% note for $690m at a 9% Till rate?",
+   "$663.2m, 96.1% of face: fails."
+  ],
+  [
+   "Sunac bondholder package at HK$1.60?",
+   "About 21.6% of the claim."
+  ]
+ ],
+ "mem": {
+  "cue": "Stay, fund, classify, vote, cram",
+  "idea": "Chapter 11 reallocates value under rules that bend; the vote, the DIP and the valuation decide who gets what.",
+  "pic": "scale"
+ }
+}

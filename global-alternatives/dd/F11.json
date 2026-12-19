@@ -1,0 +1,297 @@
+{
+"why": "Every size number you read about alternatives, whether **$21.5tn** of AUM, **$1.3tn** of dry powder or private credit at **$1.5tn or $4.1tn**, depends on a counting rule. AUM has **no accounting definition**: each manager defines it in its own filings. One fund can honestly be $0.7bn, $1.0bn or $1.3bn depending on the measure. If you compare, add or grow numbers built on different rules, you will be wrong before you start. This page shows the four bases, how the same dollar gets counted twice, and how to reconcile published estimates.",
+"flow": {
+"h": "From one fund to a headline number",
+"s": [
+[
+"Investors commit",
+"LPs promise **$1,000m**; nothing has moved yet, but most AUM figures already count it."
+],
+[
+"Capital is called and invested",
+"$700m is called and lent; the loans are now valued at **$720m**. This is NAV."
+],
+[
+"The fund borrows",
+"A $280m facility takes loans held to **$1,000m**. This is gross asset value."
+],
+[
+"Uncalled money is added back",
+"Add the $300m of dry powder: AUM on the industry convention is **about $1,020m** or more."
+],
+[
+"Regulators count gross",
+"Form ADV RAUM includes uncalled commitments and does not net debt: **about $1,300m**."
+],
+[
+"Layers stack up",
+"Funds of funds, feeders, advisers and insurers can count the same dollar again."
+]
+]
+},
+"maths": [
+{
+"n": "The four bases for one fund",
+"tex": "\\text{AUM}\\approx\\text{NAV}+\\text{DP}",
+"say": "Industry AUM is invested value plus dry powder (DP); some managers also add undrawn leverage capacity. Each measure adds or removes a layer.",
+"vars": [
+[
+"\\text{NAV}",
+"investors' equity at fair value"
+],
+[
+"\\text{GAV}",
+"gross assets, including those bought with borrowed money"
+],
+[
+"\\text{DP}",
+"dry powder: committed but uncalled capital"
+]
+],
+"der": [
+[
+"NAV: called capital at fair value.",
+"\\text{NAV}=\\$720\\text{m}"
+],
+[
+"GAV: NAV plus fund borrowing.",
+"\\text{GAV}=720+280=\\$1{,}000\\text{m}"
+],
+[
+"Industry AUM: NAV plus dry powder.",
+"\\text{AUM}=720+300=\\$1{,}020\\text{m}"
+],
+[
+"Regulatory AUM: gross assets plus uncalled commitments.",
+"\\text{RAUM}=1{,}000+300=\\$1{,}300\\text{m}"
+]
+]
+},
+{
+"n": "Fee-earning share and pipeline",
+"tex": "\\phi=\\frac{\\text{FEAUM}}{\\text{AUM}}",
+"say": "The share of AUM that pays fees. The pipeline of future fees is the AUM not yet paying, times the expected fee rate.",
+"vars": [
+[
+"\\phi",
+"fee-earning share of total AUM"
+],
+[
+"f",
+"expected fee rate on the pipeline"
+]
+],
+"der": [
+[
+"Ares, 30 September 2026.",
+"\\phi=\\frac{416.4}{690.6}=60.3\\%"
+],
+[
+"Apollo.",
+"\\phi=\\frac{880}{1{,}074}=81.9\\%"
+],
+[
+"KKR's $75bn not yet paying, at about 90 bp.",
+"75\\times0.90\\%\\approx\\$675\\text{m a year}"
+]
+]
+},
+{
+"n": "Growth rate needed",
+"tex": "g=\\left(\\frac{V_T}{V_0}\\right)^{1/n}-1",
+"say": "The compound annual growth that takes a base V0 to a forecast VT in n years. It is only as good as the base.",
+"vars": [
+[
+"V_0",
+"starting size"
+],
+[
+"V_T",
+"forecast size"
+],
+[
+"n",
+"years"
+]
+],
+"der": [
+[
+"$19.96tn to $34tn in 7 years.",
+"g=\\left(\\frac{34}{19.96}\\right)^{1/7}-1"
+],
+[
+"Take logs.",
+"\\tfrac{1}{7}\\ln 1.703=0.0761"
+],
+[
+"Result.",
+"g=e^{0.0761}-1=7.9\\%\\text{ a year}"
+]
+]
+},
+{
+"n": "Scaling a survey to a total",
+"tex": "X_{\\text{total}}=T\\times\\frac{x_{\\text{survey}}}{T_{\\text{survey}}}",
+"say": "Apply the surveyed managers' mix to the published total; this is the primer's assumption, not the source's.",
+"vars": [
+[
+"T",
+"published total ($4.1tn ACC)"
+],
+[
+"x/T_{\\text{survey}}",
+"share of the survey's total capital in a given layer"
+]
+],
+"der": [
+[
+"Gross deployed share in the survey.",
+"\\frac{1{,}998}{2{,}414}=82.8\\%"
+],
+[
+"Net deployed share.",
+"\\frac{1{,}599}{2{,}414}=66.2\\%"
+],
+[
+"Scaled gross deployed capital.",
+"4{,}100\\times0.828\\approx\\$3{,}390\\text{bn}"
+],
+[
+"Scaled net deployed capital.",
+"4{,}100\\times0.662\\approx\\$2{,}720\\text{bn}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Reconciling three estimates of private credit",
+"tag": "From the primer",
+"lines": [
+"Published: FSB **$1.5–2.0tn** (end-2024), Federal Reserve **$2,661bn** of vehicle assets and $1,628bn of loans (end-2025), ACC **$4.1tn** (end-2025).",
+"ACC survey of 41 managers: total capital 2,414, gross AUM 1,998, net AUM 1,599. Leverage = 1,998 − 1,599 = **399** (25% of net). Dry powder = 2,020 − 1,599 = **421**.",
+"Scaled to $4.1tn on the survey mix: gross deployed ≈ **3,390**, net ≈ 2,720; about **715** dry powder and **680** leverage facilities.",
+"Against the Fed: 3,390 − 2,661 ≈ **730**. The gap is plausible because the Fed omits SMAs and managers outside the US reporting perimeter.",
+"Fed vehicle assets to loans: 1,628 ÷ 2,661 = **61%**; loans to US borrowers 1,458 (90%).",
+"Narrow direct lending (FSB): about **$1tn** in the US, $1.5–2.0tn globally. Preqin's $1,731bn sits close for a different reason: broader in strategy, narrower in vehicle."
+],
+"r": "These are nested layers of one market: a core of $1.5–2.0tn, about $2.7tn of vehicle assets, then about $0.7tn of dry powder and $0.7tn of leverage, which take the envelope to $4.1tn. All are correct for their own definition.",
+"src": "Primer ch. 11, §11.4 worked example, pp. 211–212 (scaling is the primer's illustration)",
+"ch": 11
+},
+{
+"t": "Three size measures at five listed managers, 30 September 2026",
+"tag": "From the primer",
+"lines": [
+"Blackstone: AUM **$1,368.3bn**, fee-earning $989.7bn (**72%**), perpetual $562.3bn (41%).",
+"Apollo: $1,074bn, fee-generating $880bn (**82%**), perpetual $643bn (**60%**, of which Athene $427bn).",
+"KKR: $804bn, fee-paying $648bn (81%), perpetual $344bn (43%, Global Atlantic); $75bn not yet paying.",
+"Ares: $690.6bn, fee-paying $416.4bn (**60%**), perpetual $233.9bn (34%).",
+"Carlyle: $479bn, fee-earning $329.6bn (69%), perpetual $115.8bn (24%).",
+"Brookfield leads with fee-bearing capital, **$682bn**; a 2026 redefinition alone added about **4%** to the recast history."
+],
+"r": "Ranking by headline AUM is not ranking by revenue base, and perpetual share mostly reflects affiliated insurers.",
+"src": "Primer ch. 11, §11.4, p. 209 (company Q3 2026 releases; ratios are primer calculations)",
+"ch": 11
+},
+{
+"t": "Hedge funds: one industry, four sizes",
+"tag": "From the primer",
+"lines": [
+"End-2024: HFR industry capital **$4.51tn** (1.00×); Preqin AUM $4.91tn (1.09×); SEC Form PF NAV $5.34tn (1.18×); Form PF gross assets **$12.09tn (2.68×)**.",
+"Form PF Q1 2026: hedge fund NAV $6,118bn against GAV $14,659bn, a ratio of **2.4 to 1** from borrowing and derivatives."
+],
+"r": "Even a monthly-marked asset class has a 2.7× spread between measures; always say which one you are using.",
+"src": "Primer ch. 11, §11.4–11.5, pp. 210, 215",
+"ch": 11
+}
+],
+"table": {
+"h": [
+"Layer",
+"What it measures",
+"Typical source",
+"Latest figure"
+],
+"r": [
+[
+"L1 Core",
+"Bilateral direct loans to mid-sized, mostly sponsor-owned firms",
+"FSB",
+"$1.5–2.0tn (end-2024)"
+],
+[
+"L2 Loans",
+"All privately negotiated business loans held by non-bank funds",
+"Federal Reserve Z.1",
+"$1.63tn (end-2025)"
+],
+[
+"L3 Vehicle assets",
+"Gross financial assets of funds, BDCs, interval funds, mid-market CLOs",
+"Federal Reserve; Form PF",
+"$2.66tn (end-2025)"
+],
+[
+"L4 Fund AUM",
+"Unrealised value plus dry powder in vendor databases",
+"Preqin, PitchBook",
+"$1.73tn (end-2024)"
+],
+[
+"L5 Manager capital",
+"Committed capital plus leverage facilities, including mandates",
+"ACC and AIMA",
+"$4.1tn (end-2025)"
+]
+],
+"cap": "The private credit definitions crosswalk. Compare figures only within one layer. From Primer ch. 11, Exhibit 11.5."
+},
+"desk": [
+"**Regulators eliminate double counting by rule; commercial sources mostly do not.** The SFC, MAS and AMAC net out overlaps; vendor totals that include dry powder should not be added to them.",
+"**Advisers are not managers.** Hamilton Lane reports about $1.1tn under management and supervision, but only $150.8bn, about **14%**, is discretionary.",
+"**Revisions move history.** Preqin's end-2023 private debt AUM appears as $1.50tn in one report and $1.65tn later the same year as coverage grew.",
+"**Managed from versus invested in.** UK-headquartered firms managed $252.6bn of private debt at end-2024, but only $8.1bn (about 3%) was in UK-focused funds.",
+"**Consultancy totals are not independent.** Bain's $1.3tn of dry powder cites Preqin, so the two are not two observations."
+],
+"wrong": [
+"**Adding numbers from different sources.** A Preqin AUM plus an HFR capital figure can double-count funds of funds and feeders.",
+"**Computing growth across a change of definition.** Grow a series only within one source's own consistent series.",
+"**Reading market share off two published totals.** The five largest managers' $4.4tn is 22% of Preqin's $20.4tn only on paper: different dates, different scope.",
+"**Treating AUM as invested money.** It usually includes dry powder and sometimes leverage capacity and advised assets.",
+"**Assuming AUM can be audited.** It is a supplemental non-GAAP metric; Blackstone warns its AUM \"may not be comparable\" with peers."
+],
+"links": [
+"F1",
+"C1",
+"F10",
+"HF1"
+],
+"recall": [
+[
+"Name the four questions to ask of any size number.",
+"Committed or invested? Levered or net? Fee-earning or not? Funds only, or balance sheets too?"
+],
+[
+"A fund has $720m NAV, $280m of borrowing and $300m uncalled. Give NAV, GAV, AUM and RAUM.",
+"$720m, $1,000m, about $1,020m, about $1,300m."
+],
+[
+"Why can private credit be both $1.5tn and $4.1tn?",
+"Narrow core direct lending versus the manager-capital envelope including dry powder, leverage and mandates."
+],
+[
+"Ares fee-paying $416.4bn of $690.6bn AUM: what share?",
+"60.3%."
+],
+[
+"What growth takes $19.96tn to $34tn in 7 years?",
+"(34 ÷ 19.96)^(1/7) − 1 = 7.9% a year."
+]
+],
+"mem": {
+"cue": "Committed, Invested, Levered, Earning",
+"idea": "Before using any size figure, ask which of the four it is: what was promised, what is invested, what is held with borrowed money, or what pays fees.",
+"pic": "layers"
+}
+}

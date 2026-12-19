@@ -1,0 +1,338 @@
+{
+ "why": "Institutions buy hedge funds on three promises: diversification, alpha and protection in a crisis. This page tests each with numbers. Over 2000–2025 the PivotalPath Composite compounded at **9.24%** with 7.5% volatility, against 7.99% and 17.8% for the S&P 500, but almost all of its lead was built in 2000–2008. Reported returns flatter the record: survivorship adds about 3.0 points, backfill 1.4, and smoothing makes a 10% volatility fund look like 6.8%. An illustrative pension book of **$4.48bn** shows where the risk really sits, and two fee models show how much of the gross return the investor keeps.",
+ "flow": {
+  "h": "From a reported return to what the allocator gets",
+  "s": [
+   [
+    "Reported index",
+    "9.24% a year 2000–2025, net of fees (PivotalPath)."
+   ],
+   [
+    "Biases",
+    "Survivorship ~3.0 pts, backfill ~1.4 pts, smoothing hides volatility."
+   ],
+   [
+    "Investor timing",
+    "Dollar-weighted returns 3–7 pts lower (Dichev and Yu)."
+   ],
+   [
+    "Fees",
+    "Kestrel investor keeps **68%** of gross; platform investor **52.8%**."
+   ],
+   [
+    "Portfolio role",
+    "$4.48bn book: beta 0.14, but equity explains 33.6% of its variance."
+   ],
+   [
+    "Growth",
+    "Capital $5.64tn; ΔA = flows + performance."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Smoothed returns understate volatility",
+   "tex": "R^o_t=\\theta_0R_t+\\theta_1R_{t-1}+\\theta_2R_{t-2},\\qquad \\frac{\\sigma^o}{\\sigma}=\\sqrt{\\theta_0^2+\\theta_1^2+\\theta_2^2}",
+   "say": "If a fund reports a weighted average of this month's true return and earlier ones, the reported series looks calmer than reality and the Sharpe ratio looks better.",
+   "vars": [
+    [
+     "R^o_t",
+     "reported return"
+    ],
+    [
+     "R_t",
+     "true economic return"
+    ],
+    [
+     "\\theta",
+     "weights summing to 1"
+    ]
+   ],
+   "der": [
+    [
+     "Weights 0.6, 0.3, 0.1.",
+     "\\sqrt{0.36+0.09+0.01}=0.68"
+    ],
+    [
+     "True volatility 10%.",
+     "\\sigma^o=6.8\\%"
+    ],
+    [
+     "Sharpe flattered by",
+     "1/0.68\\approx1.5\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Alpha after beta",
+   "tex": "\\alpha=r-r_f-\\beta\\,(r_m-r_f)",
+   "say": "Alpha is the part of the return not explained by market exposure the investor could buy cheaply.",
+   "vars": [
+    [
+     "r",
+     "fund return, 9%"
+    ],
+    [
+     "r_f",
+     "cash, 4%"
+    ],
+    [
+     "\\beta",
+     "0.4"
+    ],
+    [
+     "r_m-r_f",
+     "equity premium, 5%"
+    ]
+   ],
+   "der": [
+    [
+     "Excess return.",
+     "9-4=5"
+    ],
+    [
+     "Beta part.",
+     "0.4\\times5=2"
+    ],
+    [
+     "Alpha.",
+     "3\\text{ points}"
+    ]
+   ]
+  },
+  {
+   "n": "Fees: what the investor keeps",
+   "tex": "\\text{Net}=G-mN_0-p\\,(G-mN_0)",
+   "say": "Management fee on opening NAV, then the performance fee on the gain after it (no hurdle, at the high-water mark).",
+   "vars": [
+    [
+     "G",
+     "gross gain"
+    ],
+    [
+     "m",
+     "1.5%"
+    ],
+    [
+     "p",
+     "20%"
+    ]
+   ],
+   "der": [
+    [
+     "Kestrel, 10% gross on $100m.",
+     "1.5+1.7=\\$3.2\\text{m fees}"
+    ],
+    [
+     "Investor keeps.",
+     "6.8/10=68\\%"
+    ],
+    [
+     "Platform: 6.8% costs, 20% gross.",
+     "6.8+2.64=\\$9.44\\text{m}"
+    ],
+    [
+     "Break-even gross for platform.",
+     "0.8(g-6.8)=6.8\\Rightarrow g=15.3\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Risk contribution in a book",
+   "tex": "\\sigma_p=\\sqrt{w^\\top\\Sigma w},\\qquad RC_i=w_i\\frac{(\\Sigma w)_i}{\\sigma_p},\\quad \\sum_i RC_i=\\sigma_p",
+   "say": "Each sleeve's contribution to risk is its weight times its marginal contribution; the pieces add up to the book's volatility.",
+   "vars": [
+    [
+     "w",
+     "sleeve weights"
+    ],
+    [
+     "\\Sigma",
+     "covariance matrix"
+    ]
+   ],
+   "der": [
+    [
+     "Kestrel volatility.",
+     "\\sqrt{0.4^2\\cdot16^2+7^2}=9.48\\%"
+    ],
+    [
+     "Book volatility.",
+     "3.78\\%"
+    ],
+    [
+     "Diversification ratio.",
+     "6.35/3.78=1.68"
+    ],
+    [
+     "Equity sleeves: 15.2% of capital,",
+     "27.2\\%\\text{ of risk}"
+    ]
+   ]
+  },
+  {
+   "n": "Growth identity",
+   "tex": "\\Delta A_t=A_t-A_{t-1}=F_t+P_t,\\qquad P_t=\\Delta A_t-F_t",
+   "say": "Capital changes only through net flows and performance; performance is the residual, so it also absorbs revisions and coverage changes.",
+   "vars": [
+    [
+     "A_t",
+     "industry capital"
+    ],
+    [
+     "F_t",
+     "net flows"
+    ],
+    [
+     "P_t",
+     "performance and other"
+    ]
+   ],
+   "der": [
+    [
+     "Q3 2026 inflows.",
+     "+\\$34.5\\text{bn}"
+    ],
+    [
+     "Q3 2026 performance.",
+     "-\\$27.4\\text{bn}"
+    ],
+    [
+     "Change in capital.",
+     "+\\$7.1\\text{bn}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Saltmarsh Pension Fund's $4.48bn hedge fund book",
+   "tag": "Illustrative",
+   "lines": [
+    "Target 4% of $112.0bn; six sleeves; cash 4.0%, equity premium 5.0%, equity volatility 16%.",
+    "Expected return **6.84%**, volatility 3.78%, beta 0.14, correlation with equities 0.58, Sharpe 0.75.",
+    "Beta 0.137 on $4.48bn = **$613m** of equities; a 20% equity fall costs the book 2.74%, or $123m."
+   ],
+   "r": "Equity exposure explains 33.6% of the book's variance even though only the equity sleeves look equity-like on their own."
+  },
+  {
+   "t": "Same skill, two fee models",
+   "tag": "Illustrative",
+   "lines": [
+    "Kestrel: 1.5% and 20%, earns 10.0% gross: fees $3.2m, investor keeps **$6.8m**.",
+    "Platform: 6.8% pass-through costs, 20% of the rest, earns 20.0% gross: fees $9.44m, investor keeps **$10.56m** (52.8%).",
+    "Break-even: the platform must earn **15.3%** gross to match Kestrel's net."
+   ],
+   "r": "Net Interest put the share investors keep in pass-through funds at around 40 cents of each dollar at low double-digit returns."
+  },
+  {
+   "t": "Three stress years",
+   "tag": "Market data",
+   "lines": [
+    "2008: PivotalPath Composite −10.5% vs S&P 500 −36.6%; 60/40 −13.9%; record $152bn Q4 redemptions.",
+    "2020: HFR Fund Weighted Composite −11.6% in Q1, +11.6% for the year.",
+    "2022: 60/40 −18%; HFR Asset Weighted +0.97%, Macro +9.3%; top decile +39.1%, bottom −33.0%."
+   ],
+   "r": "The 72-point gap between top and bottom deciles in 2022 is a reminder that the allocator does not buy the index."
+  }
+ ],
+ "table": {
+  "t": "Hedge funds against the alternatives, 2000–2025",
+  "h": [
+   "Series",
+   "Return a year",
+   "Volatility",
+   "Worst year"
+  ],
+  "r": [
+   [
+    "PivotalPath Composite",
+    "9.24%",
+    "7.5%",
+    "−10.5% (2008)"
+   ],
+   [
+    "S&P 500",
+    "7.99%",
+    "17.8%",
+    "−36.6% (2008)"
+   ],
+   [
+    "60/40",
+    "6.94%",
+    "9.9%",
+    "−18% (2022)"
+   ],
+   [
+    "Treasury bills",
+    "1.93%",
+    "—",
+    "—"
+   ],
+   [
+    "Composite 2000–2008",
+    "10.9%",
+    "—",
+    "S&P −3.6% a year"
+   ],
+   [
+    "Composite 2009–2021",
+    "8.7%",
+    "—",
+    "S&P 15.8%, 60/40 10.8%"
+   ],
+   [
+    "Composite 2022–2025",
+    "7.2%",
+    "—",
+    "S&P 11.0%, 60/40 5.7%"
+   ]
+  ],
+  "cap": "Primer ch. 146, from PivotalPath public data and Damodaran's series; pre-2013 PivotalPath history is reconstructed."
+ },
+ "desk": [
+  "CalPERS exited its ~$4bn programme in September 2014: 7.1% return in the year to June 2014, $135m of fees.",
+  "Composite correlation with the S&P 500 on annual data 0.55, beta 0.23; treat these as lower bounds because of smoothing.",
+  "Form PF hedge fund GAV **$14,659bn** is 2.40× NAV of $6,118bn (Q1 2026).",
+  "HFR's 2008 Fund Weighted Composite was first reported at −18.3% and later revised to −19.0%."
+ ],
+ "wrong": [
+  "**Comparing with the S&P 500 alone.** An allocator already owns equities; compare what the book adds to the whole portfolio.",
+  "**Trusting reported Sharpe ratios.** Smoothing can flatter them by 1.5× or more.",
+  "**Reading record capital as record inflows.** Since 2005, only 11.5% of growth came from net inflows."
+ ],
+ "links": [
+  "F3",
+  "F4",
+  "F8",
+  "F9",
+  "HF6"
+ ],
+ "recall": [
+  [
+   "PivotalPath Composite 2000–2025?",
+   "9.24% a year, 7.5% volatility."
+  ],
+  [
+   "Survivorship and backfill biases?",
+   "About 3.0 and 1.4 points a year (Fung and Hsieh)."
+  ],
+  [
+   "Reported vol with weights 0.6/0.3/0.1 and true vol 10%?",
+   "6.8%."
+  ],
+  [
+   "Platform break-even gross return?",
+   "15.3%."
+  ],
+  [
+   "Beta-equivalent equities in the $4.48bn book?",
+   "$613m."
+  ]
+ ],
+ "mem": {
+  "cue": "Three promises, three discounts",
+  "idea": "Diversification, alpha and crisis protection each shrink once biases, investor timing and fees are taken out.",
+  "pic": "lens"
+ }
+}

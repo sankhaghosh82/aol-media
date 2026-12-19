@@ -1,0 +1,226 @@
+{
+ "why": "An investor in a private fund cannot redeem, but it can sell its stake. The secondary market did **$240bn** in 2025 and $118bn in the first half of 2026 (Jefferies). Distributions ran at about 10% of NAV a year against a 25% average since 2001, so selling became a substitute for exits. This page prices an illustrative $500m LP portfolio at 87% of NAV and shows why the headline price overstates what the buyer pays. It shows how a deferred payment raises the buyer's IRR without changing the multiple, and what a $1bn sale does to a pension fund's allocation.",
+ "flow": {
+  "h": "An LP portfolio sale, step by step",
+  "s": [
+   [
+    "Reference date",
+    "Price is struck as a % of NAV at a past date (here June 2026)."
+   ],
+   [
+    "Interim flows",
+    "Distributions and calls until closing belong to the buyer and adjust the cash."
+   ],
+   [
+    "Closing",
+    "$435.0m headline becomes **$411.8m** of cash: 83.0% of NAV at closing."
+   ],
+   [
+    "Unfunded",
+    "The buyer takes over the remaining commitments."
+   ],
+   [
+    "Deferral",
+    "Paying half a year later lifts the IRR from 13.5% to **15.8%**."
+   ],
+   [
+    "Seller",
+    "Books the discount as a realised loss; the buyer books it as a day-one gain."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Cash at closing",
+   "tex": "C_0=pN_{\\text{ref}}-D_{\\text{int}}+K_{\\text{int}}",
+   "say": "The headline price p × reference NAV, less distributions received since the reference date, plus calls the seller paid in the meantime.",
+   "vars": [
+    [
+     "p",
+     "price, % of NAV"
+    ],
+    [
+     "D_{\\text{int}}",
+     "interim distributions"
+    ],
+    [
+     "K_{\\text{int}}",
+     "interim calls"
+    ]
+   ],
+   "der": [
+    [
+     "87% × $500m − $31.2m + $8.0m.",
+     "\\$411.8\\text{m}"
+    ],
+    [
+     "Against NAV at closing of $496.4m.",
+     "83.0\\%"
+    ],
+    [
+     "Saltmarsh: 855.5 + 40 − 60.",
+     "\\$835.5\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Value of a deferred price to the seller",
+   "tex": "PV=(1-\\delta)P+\\frac{\\delta P}{(1+k)^{t}}",
+   "say": "A fraction δ of the price paid t years later without interest is worth less to the seller and costs the buyer less in IRR terms.",
+   "vars": [
+    [
+     "\\delta",
+     "deferred share, 50%"
+    ],
+    [
+     "k",
+     "seller's discount rate, 8%"
+    ],
+    [
+     "t",
+     "years, 1"
+    ]
+   ],
+   "der": [
+    [
+     "217.5 + 217.5 ÷ 1.08.",
+     "\\$418.9\\text{m}=83.8\\%"
+    ],
+    [
+     "Equivalent all-cash price for a 15.8% IRR.",
+     "81.1\\%"
+    ]
+   ]
+  },
+  {
+   "n": "The seller's annual cost of selling",
+   "tex": "c=\\left(\\frac{1}{p}\\right)^{1/T}-1",
+   "say": "Selling at p instead of waiting T years for NAV is like paying c a year for liquidity.",
+   "vars": [
+    [
+     "p",
+     "price as a share of NAV"
+    ],
+    [
+     "T",
+     "years the seller would otherwise wait"
+    ]
+   ],
+   "der": [
+    [
+     "87% over four years.",
+     "3.5\\%\\text{ a year}"
+    ],
+    [
+     "Saltmarsh: 85.6% over four years.",
+     "4.0\\%\\text{ a year}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Bidding 87% for a $500m LP portfolio",
+   "tag": "Illustrative",
+   "lines": [
+    "About twenty buyout and growth funds, average vintage 2018; $50m unfunded, $33m called.",
+    "Buyer pays $436.8m in total and receives **$698.3m**: IRR 13.5%, 1.60×.",
+    "Defer half the price by a year: IRR **15.8%**, same 1.60×."
+   ],
+   "r": "Below Evercore's 1.7× target for diversified portfolios, so an 87% bid would be competitive rather than generous."
+  },
+  {
+   "t": "Saltmarsh sells $1bn of NAV in 2023",
+   "tag": "Illustrative",
+   "lines": [
+    "Priced by group: mid-vintage buyout 90%, recent buyout 91%, venture 69%, tail-end 73%.",
+    "Price **$855.5m** (85.6%), a $144.5m discount; Jefferies' average was 84%.",
+    "Private equity weight falls from 15.23% to 14.13%, still 2.1 points above target."
+   ],
+   "r": "Selling old, mostly called funds leaves the younger, hungrier commitments behind: unfunded rises from 33.96% to 34.71% of private NAV."
+  }
+ ],
+ "table": {
+  "t": "Who sells and the largest buyers",
+  "h": [
+   "Sellers, H1 2026 (Jefferies)",
+   "Share",
+   "Largest funds since 2020",
+   "Size"
+  ],
+  "r": [
+   [
+    "Pensions and sovereign funds",
+    "48%",
+    "Ardian ASF IX",
+    "$30bn"
+   ],
+   [
+    "Funds of funds, secondary funds",
+    "27%",
+    "Lexington CP X (with vehicles)",
+    "$22.7bn"
+   ],
+   [
+    "Endowments and foundations",
+    "16%",
+    "Strategic Partners IX",
+    "$22.2bn"
+   ],
+   [
+    "Family offices",
+    "5%",
+    "Dover Street XI",
+    "$15.1bn"
+   ],
+   [
+    "Financial institutions",
+    "4%",
+    "AlpInvest programme VIII",
+    "$15bn"
+   ]
+  ],
+  "cap": "Primer ch. 126–127."
+ },
+ "desk": [
+  "Evercore buyer targets over four years: **1.7×** diversified LP portfolios, 1.8× single interests, 1.9× multi-asset CVs, 2.3× single-asset CVs.",
+  "Houlihan Lokey (March 2026): 96% of buyers expected 2026 pricing to be the same or higher.",
+  "Sovereign funds rose from 12% of LP-led sell volume in 2025 to **21%** in H1 2026 (Evercore).",
+  "Bank of America sold $1.9bn of fund interests to AXA PE in 2010 at a pretax loss of about $160m, ahead of the Volcker rule."
+ ],
+ "wrong": [
+  "**Reading the headline as the price.** Interim flows and deferral change what is actually paid.",
+  "**Thinking a discount means a bad asset.** It is mostly the price of liquidity and capital relief.",
+  "**Ignoring unfunded commitments.** The buyer takes them over; they are part of the cost."
+ ],
+ "links": [
+  "X2",
+  "X3",
+  "F5",
+  "F10",
+  "P3"
+ ],
+ "recall": [
+  [
+   "Cash at closing on the 87% bid?",
+   "$411.8m: 435.0 − 31.2 + 8.0; 83.0% of NAV at closing."
+  ],
+  [
+   "Buyer's return on the 87% bid?",
+   "13.5% IRR and 1.60×; 15.8% with half deferred."
+  ],
+  [
+   "Secondary volume in 2025?",
+   "$240bn (Jefferies)."
+  ],
+  [
+   "Saltmarsh's price as a % of NAV?",
+   "85.6%, a $144.5m discount."
+  ]
+ ],
+ "mem": {
+  "cue": "Sell the stake, not the fund",
+  "idea": "An LP sells fund interests at a discount to NAV; interim flows and deferral decide the real price.",
+  "pic": "funnel"
+ }
+}

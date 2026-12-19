@@ -1,0 +1,262 @@
+{
+"why": "Private credit is often described as lending that **left the banks**. Much of it has not gone far. Banks **compete** for the same borrowers, **lend to** the funds, **partner** on origination, **sell** them credit risk, **invest** in their funds and **provide services** and distribution. The reason the mix moved is **capital**: a bank must hold equity against every risk-weighted dollar, and a single-B loan carries a risk weight above 100%. This page prices one $100m buyout loan held by a bank and by a fund, then adds up every relationship between Pacific Crown Bank and Harbourstone Capital (both illustrative) to show where the bank earns its return and where its risk sits.",
+"flow": {
+"h": "Rival, lender, partner, seller, owner, shop",
+"s": [
+[
+"Competitor",
+"Holds loans itself: a single-B loan at **114.2%** risk weight."
+],
+[
+"Lender",
+"Sub lines and back-leverage: senior to fund equity, 15–40% risk weights."
+],
+[
+"Partner",
+"Originates, keeps 20%, earns fees on the 80% it does not hold."
+],
+[
+"Seller of risk",
+"SRTs and loan sales: keeps the client, frees capital."
+],
+[
+"Investor",
+"Commits to funds under look-through capital and the Volcker rule."
+],
+[
+"Service and shop",
+"FX hedges, custody, and distribution to wealth clients."
+]
+]
+},
+"maths": [
+{
+"n": "Basel IRB capital per dollar",
+"tex": "K=\\bigl[L\\,N(z)-pL\\bigr]\\times\\text{MA}",
+"say": "The 99.9% one-year loss on the loan, less the expected loss already priced, scaled for maturity. Risk weight is 12.5 × K.",
+"vars": [
+[
+"p",
+"one-year probability of default"
+],
+[
+"L",
+"loss given default"
+],
+[
+"R",
+"asset correlation, 0.12–0.24"
+],
+[
+"\\text{MA}",
+"maturity adjustment"
+]
+],
+"der": [
+[
+"The stressed default rate: shift the borrower's threshold to the 99.9% bad year.",
+"z=\tfrac{G(p)+\\sqrt{R}\\,G(0.999)}{\\sqrt{1-R}}"
+],
+[
+"PD 1%, LGD 45%, M 2.5.",
+"K=7.39\\%,\\ \\text{RW}=92.3\\%"
+],
+[
+"Same at M 1.",
+"\\text{RW}=73.3\\%"
+],
+[
+"PD 3%, LGD 40%, M 2.5.",
+"\\text{RW}=114.2\\%"
+],
+[
+"PD 10%.",
+"\\text{RW}=171.6\\%"
+]
+]
+},
+{
+"n": "Return on allocated equity",
+"tex": "\\text{RoAE}=\\frac{(1-t)(m-f-c-\\text{EL})}{\\text{Eq}}",
+"say": "After-tax margin net of funding, cost and expected loss, over the higher of the risk-based and leverage-based equity.",
+"vars": [
+[
+"\\text{Eq}",
+"allocated equity: the higher of 13% of RWAs and 4% of leverage exposure"
+],
+[
+"m,f,c",
+"margin, funding spread, operating cost"
+],
+[
+"t",
+"tax, 16.5%"
+]
+],
+"der": [
+[
+"$100m loan: 5.50 − 0.35 − 0.40 − 1.20.",
+"3.55\\%"
+],
+[
+"After tax.",
+"\\$2.96\\text{m}"
+],
+[
+"Equity 13% × 114.2.",
+"\\$14.84\\text{m}"
+],
+[
+"RoAE.",
+"20.0\\%"
+]
+]
+},
+{
+"n": "Break-even margin",
+"tex": "m^*=f+c+\\text{EL}+\\frac{k_e\\cdot\\text{Eq}}{1-t}",
+"say": "The margin at which the loan earns exactly the cost of equity.",
+"vars": [
+[
+"k_e",
+"cost of equity, 11%"
+],
+[
+"\\text{Eq}",
+"allocated equity per dollar"
+]
+],
+"der": [
+[
+"0.35 + 0.40 + 1.20 + 11% × 14.84% ÷ 0.835.",
+"\\text{SOFR}+3.41\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "One $100m buyout loan, held by a bank and by a fund",
+"tag": "From the primer",
+"lines": [
+"Loan pays SOFR + 5.00% plus 0.50% a year of OID: **9.42%** at SOFR 3.92%.",
+"Bank: PD 3%, LGD 40% → RW **114.2%**; equity **$14.84m**; after-tax $2.96m: RoAE **20.0%**. Break-even SOFR + 3.41%.",
+"Fund: $50m equity, $50m back-leverage at SOFR + 1.75%; BCRED-style fees. Investors net **7.8%**; the manager earns $1.35m.",
+"Bank's $50m back-leverage slice: SEC-SA floor 15%, leverage binds at $2.0m equity: RoAE **24.1%**.",
+"Stresses on the held loan: syndicated terms (SOFR + 3.50%) **10.1%**; PD 10% **2.8%**; +2 pts of capital **17.3%**."
+],
+"r": "Lending to the fund earns more on equity than holding the loan, and sits behind $50m of investors' equity instead of at the front of the loss.",
+"src": "Primer ch. 78, worked example, pp. 1488–1490"
+},
+{
+"t": "Pacific Crown's six relationships with Harbourstone",
+"tag": "From the primer",
+"lines": [
+"Sub line: $400m share, EAD $349.3m, RW 40.1%, equity $18.2m: RoAE **16.7%**.",
+"Back-leverage: $500m, RWAs $75.0m, equity $20.0m (leverage binds): **21.5%**.",
+"Partnership: $600m held (20%), equity $89.1m: **29.1%**, using 58% of the equity for 72% of the profit.",
+"SRT on $2bn of other loans: releases **$79.6m** of equity at $6.5m a year after tax (8.1%).",
+"Fund stake: $101.2m at a 199.3% look-through weight, equity $26.2m: **7.1%**, the only line below the 11% cost of equity.",
+"Excluding the SRT: exposure **$1,567.3m**, equity $154.8m, profit $36.1m: RoAE **23.3%**."
+],
+"r": "Back-leverage earns about what holding the loans would (21.5% vs 21.4%) with a third of the equity ($20.0m vs $63.1m). That, not appetite, is why banks moved from holding to financing.",
+"src": "Primer ch. 77, worked example, pp. 1470–1472"
+}
+],
+"table": {
+"h": [
+"Role",
+"Instrument",
+"Risk weight",
+"RoAE"
+],
+"r": [
+[
+"Competitor",
+"$425m held loans",
+"114.2%",
+"21.4%"
+],
+[
+"Lender (a)",
+"Sub line",
+"40.1%",
+"16.7%"
+],
+[
+"Lender (b)",
+"Back-leverage",
+"15% floor",
+"21.5%"
+],
+[
+"Partner",
+"20% of each loan",
+"114.2%",
+"29.1%"
+],
+[
+"Seller",
+"SRT on $2bn",
+"15% senior",
+"8.1% cost"
+],
+[
+"Investor",
+"$100m fund stake",
+"199.3%",
+"7.1%"
+],
+[
+"Service",
+"$300m FX forwards",
+"40.1% on EAD",
+"$1.0m profit"
+]
+],
+"cap": "Pacific Crown Bank and Harbourstone (illustrative). From Primer ch. 77, Exhibit 77.5."
+},
+"desk": [
+"**US leveraged lending guidance (2013)** discouraged bank loans above 6× leverage; the OCC and FDIC withdrew it in 2025, but the primer notes the Federal Reserve had not (ch. 80).",
+"**Bank lending to non-bank financial institutions** is the fastest-growing US loan category (primer ch. 79).",
+"**Banks run their own alternatives arms**: Goldman's alternatives fees were 63 bp on $376bn in 2025 against Blackstone's 91.5 bp; segment ROE 12.5% vs 41.4% (ch. 84).",
+"**Goldman held $26.9bn** of alternative investments on balance sheet at end-2025, 11.4 times its annual alternatives fees (ch. 84)."
+],
+"wrong": [
+"**Concluding banks are out of the risk.** They are senior lenders to the private-credit system; the exposure is concentrated and correlated.",
+"**Blaming appetite.** Capital explains the shift: the bank keeps the senior slice and lets funds hold the junior risk.",
+"**Ignoring the leverage ratio.** On low-risk-weight lines the 4% leverage charge, not RWAs, often sets the equity.",
+"**Using one-year-maturity risk weights.** At 2.5 years a 1% PD loan is 92%, not 73%."
+],
+"links": [
+"K2",
+"K3",
+"K5",
+"L5",
+"K6",
+"K10"
+],
+"recall": [
+[
+"Six bank–private markets roles?",
+"Competitor, lender, partner, seller of risk, investor, service provider and distributor."
+],
+[
+"RW for PD 3%, LGD 40%, M 2.5?",
+"114.2%."
+],
+[
+"Bank RoAE on the $100m held loan?",
+"20.0%; break-even SOFR + 3.41%."
+],
+[
+"Which Pacific Crown relationship earns below its cost of equity?",
+"The fund stake: 7.1% at a 199.3% weight."
+]
+],
+"mem": {
+"cue": "Rival, lender, partner, seller, owner, shop",
+"idea": "Banks did not leave private credit; capital pushed them from holding loans to financing, partnering and selling risk.",
+"pic": "compass"
+}
+}

@@ -1,0 +1,255 @@
+{
+"why": "The commingled fund is one door. Big investors also invest **beside** it (co-investment), hire the manager **alone** (SMA or fund of one), commit across strategies **together** (strategic partnership), or reach it **through** a fund of funds. Each changes the fee, the control and the work. This page prices a $2bn fund of one for an Asian insurer, blends a fund with co-investment, and asks how much better a fund of funds must pick to pay for its second fee layer.",
+"flow": {
+"h": "Beside, alone, together, through",
+"s": [
+[
+"Co-investment",
+"Directly into one deal beside the fund, often **no fee, no carry**; must answer in about two weeks."
+],
+[
+"SMA / fund of one",
+"Custom terms, mandate and reporting for one investor: **1.68%** all-in against 2.64% commingled."
+],
+[
+"Strategic partnership",
+"Commitments across strategies for a discount and co-investment rights."
+],
+[
+"Fund of funds",
+"Selection and diversification for a second layer: about 0.5–1% fee and 5–10% carry."
+],
+[
+"The trade-off",
+"Lower cost needs internal staff, fast decisions and governance the LPAC would otherwise do."
+],
+[
+"The risk",
+"Adverse selection: are co-invests the deals the GP did not want to hold?"
+]
+]
+},
+"maths": [
+{
+"n": "Co-investment saving",
+"tex": "\\Delta=fCT+c\\max(0,P-fCT)",
+"say": "Fees f on C for T years, plus carry c on profit P after fees, avoided.",
+"vars": [
+[
+"P",
+"profit on the co-investment"
+]
+],
+"der": [
+[
+"100 for 5 years at 1.5%.",
+"1.5\\%\\times100\\times5=7.5"
+],
+[
+"Carry on 60 − 7.5.",
+"20\\%\\times52.5=10.5"
+],
+[
+"Total.",
+"\\Delta=18.0"
+]
+]
+},
+{
+"n": "Blended fee rate",
+"tex": "\\bar f=\\frac{f\\,w_F}{w_F+w_C}",
+"say": "Fund commitment w_F at fee f plus no-fee co-investment w_C.",
+"vars": [
+[
+"w_F",
+"fund commitment"
+],
+[
+"w_C",
+"co-investment"
+]
+],
+"der": [
+[
+"$200m fund at 1.5%, $100m co-invest.",
+"\\bar f=\\frac{3.0}{300}=1.0\\%"
+],
+[
+"A 1:1 ratio halves the rate.",
+"\\bar f=0.75\\%"
+]
+]
+},
+{
+"n": "Fund of one versus commingled",
+"tex": "\\text{Cost}=fK+\\iota\\,(y-f)K",
+"say": "Fee f on invested capital-years K plus incentive ι on yield y after fee (hurdle cleared).",
+"vars": [
+[
+"K",
+"capital-years, $9,900m"
+],
+[
+"y",
+"loan yield after losses, 10.5%"
+]
+],
+"der": [
+[
+"Fund of one: 0.70% and 10%.",
+"69.30+97.02=\\$166.32\\text{m}"
+],
+[
+"Commingled: 1.25% and 15%.",
+"123.75+137.36=\\$261.11\\text{m}"
+],
+[
+"Saving.",
+"\\$94.79\\text{m}\\approx96\\text{ bp a year}"
+]
+]
+},
+{
+"n": "What a fund of funds must earn",
+"tex": "g^{*}=\\frac{1}{1-p_1}\\left(\\frac{r+e}{1-p_2}+m_2\\right)+m_1",
+"say": "Gross return the underlying funds need so a fund-of-funds investor matches a direct programme's r.",
+"vars": [
+[
+"m_1,p_1",
+"underlying fee and carry: 1.5%, 20%"
+],
+[
+"m_2,p_2,e",
+"FoF fee 0.75%, carry 5%, expenses 0.15%"
+]
+],
+"der": [
+[
+"Direct programme net.",
+"(16-1.5)\\times0.8-0.25=11.35\\%"
+],
+[
+"Required underlying net n.",
+"n=\\frac{11.50}{0.95}+0.75=12.86\\%"
+],
+[
+"Required gross.",
+"g^{*}=\\frac{12.86}{0.8}+1.5=17.57\\%"
+],
+[
+"Premium over 16%.",
+"1.57\\text{ points a year}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "A $2bn fund of one for an Asian life insurer",
+"tag": "Illustrative",
+"lines": [
+"Hong Kong LPF, Harbourstone Credit as manager; senior direct lending; 3-year investment period, 8-year life; no borrower above 3% ($60m).",
+"Average invested capital: 400, 1,150, 1,700, 1,900, 1,900, 1,600, 950, 300 = **$9,900m-years**.",
+"Fund of one: 0.70% + 10% over 6%: **$166.32m** (1.68% a year).",
+"Commingled: 1.25% + 15% over 6%: **$261.11m** (2.64% a year).",
+"Saving $94.79m (net yield 8.82% vs 7.86%); less $12m extra vehicle costs: **$82.79m**."
+],
+"r": "The manager still earns $166m from one client with no fundraising cost, which is why it accepts the discount.",
+"src": "Primer ch. 41, worked example, p. 793"
+},
+{
+"t": "How much better must a fund of funds pick?",
+"tag": "Illustrative",
+"lines": [
+"Underlying funds: 16.0% gross, 1.5% and 20%: **11.60%** to investors.",
+"Direct programme at 0.25% internal cost: 11.35%.",
+"Fund of funds (0.75%, 5%, 0.15%): (11.60 − 0.75) × 0.95 − 0.15 = **10.16%**, 1.19 points less.",
+"To match, underlying funds must earn **17.57%** gross: 1.57 points more; with a 10% fee discount, 1.42 points."
+],
+"r": "Selection skill is taxed twice before it reaches the investor. For a small investor the fair comparison is a concentrated two-fund portfolio, or no private equity at all.",
+"src": "Primer ch. 42, worked example, p. 807"
+}
+],
+"table": {
+"h": [
+"Route",
+"Fee",
+"Control",
+"Work for the investor"
+],
+"r": [
+[
+"Commingled fund",
+"Full (e.g. 1.5% / 20%)",
+"LPAC only",
+"Low"
+],
+[
+"Co-investment",
+"Often none",
+"Deal-level",
+"High, fast"
+],
+[
+"SMA / fund of one",
+"Discounted (0.70% / 10%)",
+"Full mandate",
+"Governance of the vehicle"
+],
+[
+"Strategic partnership",
+"Discounted across funds",
+"Medium",
+"Medium"
+],
+[
+"Fund of funds",
+"Second layer",
+"Low",
+"Lowest"
+]
+],
+"cap": "Beside, alone, together, through. From Primer ch. 41–42."
+},
+"desk": [
+"**Evidence on co-investment returns is mixed**: fee savings are real, but co-invested deals are often larger and more levered.",
+"**Funds of funds now mostly survive** as secondaries, co-investment and emerging-manager specialists.",
+"**A fund of one needs allocation rules**, termination rights and loan-level data.",
+"**Small investors with 0.50% internal costs** need a much smaller premium to justify a cheap fund of funds."
+],
+"wrong": [
+"**Treating co-investment as free.** It costs staff, legal work and concentration, and speed can weaken diligence.",
+"**Ignoring allocation conflicts** between a fund of one, the commingled fund and other accounts.",
+"**Comparing a fund of funds with an efficient pension team.** For small investors that is the wrong benchmark.",
+"**Forgetting the double carry on selection skill.**"
+],
+"links": [
+"P2",
+"S2",
+"P6",
+"F9"
+],
+"recall": [
+[
+"Co-invest saving on 100 for 5 years with profit 60?",
+"7.5 + 10.5 = 18.0."
+],
+[
+"Blended fee: $200m fund at 1.5% plus $100m co-invest?",
+"1.0%."
+],
+[
+"Fund of one vs commingled all-in?",
+"1.68% vs 2.64% a year."
+],
+[
+"Gross premium a fund of funds needs in the primer's case?",
+"1.57 points a year."
+]
+],
+"mem": {
+"cue": "Beside, alone, together, through",
+"idea": "Co-invest beside, SMA alone, partnership together, fund of funds through.",
+"pic": "chain"
+}
+}

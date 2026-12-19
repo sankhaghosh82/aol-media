@@ -1,0 +1,304 @@
+{
+ "why": "Equity long/short and global macro are the two oldest hedge fund styles, and each can be taken apart with a few lines of arithmetic. A long/short fund is described by **gross, net and beta-adjusted** exposure; its return splits into cash, market, style factors and stock picking. In the illustrative Kestrel fund's 2025, stock picking was only **4.63 points** of a 14.55% gross return, and fees took **89%** of it. A trend follower is a rule: the sign of the past twelve months sets the direction, and volatility sets the size. Run on the US 10-year Treasury through 2022, the rule returned **34.05%** while the long bond lost 16.36%.",
+ "flow": {
+  "h": "From exposure to what the investor keeps",
+  "s": [
+   [
+    "Exposure",
+    "Kestrel 120% long, 80% short: gross 200%, net 40%, beta-adjusted 48%."
+   ],
+   [
+    "Return split",
+    "Cash 4.17 + market 6.16 + factors −0.93 + stock-specific 4.63."
+   ],
+   [
+    "Fees",
+    "$4.11m on $100m; investor keeps 71.8% of gross."
+   ],
+   [
+    "Replication",
+    "Bills + 0.48 beta futures: 10.67%, more than Kestrel's net."
+   ],
+   [
+    "Trend rule",
+    "Sign of 12-month excess return; size = 10% ÷ realised vol."
+   ],
+   [
+    "2022",
+    "Short Treasuries all year: +34.05% vs bond −16.36%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Gross, net and beta-adjusted exposure",
+   "tex": "G=L+S,\\qquad N=L-S,\\qquad N_\\beta=L\\beta_L-S\\beta_S",
+   "say": "Gross is how much stock the fund controls; net is its directional bet; beta-adjusted net weights each book by its sensitivity to the market.",
+   "vars": [
+    [
+     "L, S",
+     "long and short books, % of NAV"
+    ],
+    [
+     "\\beta_L,\\beta_S",
+     "1.10 and 1.05"
+    ]
+   ],
+   "der": [
+    [
+     "Gross.",
+     "120+80=200\\%"
+    ],
+    [
+     "Net.",
+     "120-80=40\\%"
+    ],
+    [
+     "Beta-adjusted.",
+     "120(1.10)-80(1.05)=48\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Factor model of a long/short return",
+   "tex": "r_t-r_{f,t}=\\alpha+\\beta_m\\,MKT_t+s\\,SMB_t+h\\,HML_t+u\\,UMD_t+\\varepsilon_t",
+   "say": "Regress monthly excess returns on market, size, value and momentum; what is left is alpha plus noise.",
+   "vars": [
+    [
+     "\\beta_m",
+     "0.48"
+    ],
+    [
+     "s, h, u",
+     "−0.09, −0.19, 0.17"
+    ],
+    [
+     "\\alpha",
+     "0.36% a month, t = 1.73"
+    ]
+   ],
+   "der": [
+    [
+     "Cash.",
+     "4.17\\text{ pts}"
+    ],
+    [
+     "Market.",
+     "6.16\\text{ pts}"
+    ],
+    [
+     "Factors.",
+     "-0.93\\text{ pts}"
+    ],
+    [
+     "Stock-specific.",
+     "4.63\\text{ pts}"
+    ],
+    [
+     "Compounding.",
+     "0.52\\Rightarrow14.55\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Fees against the stock-specific gain",
+   "tex": "\\frac{\\text{fees}}{\\text{stock-specific gain}}=\\frac{mN_0+p(G-mN_0)}{\\alpha\\text{-part}}",
+   "say": "The performance fee is charged on every dollar of gain, including the cash and market parts the investor could have bought for almost nothing.",
+   "vars": [
+    [
+     "m, p",
+     "1.5% and 20%"
+    ],
+    [
+     "G",
+     "$14.55m"
+    ]
+   ],
+   "der": [
+    [
+     "Management fee.",
+     "\\$1.50\\text{m}"
+    ],
+    [
+     "Performance fee.",
+     "0.2\\times13.05=\\$2.61\\text{m}"
+    ],
+    [
+     "Fees ÷ stock-specific gain.",
+     "4.11/4.63=89\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Trend signal and volatility target",
+   "tex": "w_t=\\operatorname{sign}\\!\\Big(\\prod_{k=0}^{11}(1+x_{t-k})-1\\Big)\\cdot\\min\\!\\Big(\\frac{\\sigma^*}{\\hat\\sigma_t},3\\Big)",
+   "say": "Long if the market's own twelve-month excess return is positive, short if negative; size the bet so its volatility equals the target, capped at three times capital.",
+   "vars": [
+    [
+     "x",
+     "monthly excess return"
+    ],
+    [
+     "\\sigma^*",
+     "10% target"
+    ],
+    [
+     "\\hat\\sigma_t",
+     "36-month realised vol, 6.14%"
+    ]
+   ],
+   "der": [
+    [
+     "12-month return to Dec 2021.",
+     "-3.71\\%\\Rightarrow\\text{short}"
+    ],
+    [
+     "Size.",
+     "10/6.14=1.63\\times"
+    ],
+    [
+     "DV01 on $100m.",
+     "163\\text{m}\\times8.5\\times0.0001=\\$138{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "One month of the trade",
+   "tex": "r^{\\text{bond}}\\approx\\frac{y_{t-1}}{12}-D\\,\\Delta y,\\qquad r^{\\text{strat}}=-w\\,(r^{\\text{bond}}-r_f)+r_f",
+   "say": "The bond earns carry and loses duration times the yield change; the short position earns the opposite of the excess return, and the collateral earns cash.",
+   "vars": [
+    [
+     "D",
+     "modified duration 8.5"
+    ],
+    [
+     "\\Delta y",
+     "+68bp in Sept 2022"
+    ]
+   ],
+   "der": [
+    [
+     "Bond excess return.",
+     "-5.76\\%"
+    ],
+    [
+     "Short 1.45×.",
+     "1.45\\times5.76=8.36\\%"
+    ],
+    [
+     "Plus interest.",
+     "8.61\\%\\text{ in the month}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Splitting Kestrel's 2025 return",
+   "tag": "Illustrative",
+   "lines": [
+    "$100m at the high-water mark; gross gain **$14.55m**.",
+    "Fees: $1.50m management + $2.61m performance = **$4.11m**; net $10.44m.",
+    "About $2.07m of the performance fee was charged on cash and market returns."
+   ],
+   "r": "A mix of bills and 0.48-beta index futures would have returned 10.67%, about $0.20m more than Kestrel's net."
+  },
+  {
+   "t": "A 12-month trend on the 10-year Treasury, 2022",
+   "tag": "Illustrative, FRED data",
+   "lines": [
+    "Signal short all year; position 1.25–1.63× capital, shrinking as volatility rose.",
+    "Strategy **+34.05%**; long bond −16.36%; cash 1.86%.",
+    "After a hypothetical 2 and 20: (34.05 − 2) × 0.8 ≈ **25.6%**."
+   ],
+   "r": "July and November 2022 lost 3.9% and 4.3% on rate-cut hopes: reversals are the price of staying in the trend."
+  }
+ ],
+ "table": {
+  "t": "Two families compared",
+  "h": [
+   "",
+   "Equity long/short",
+   "Discretionary macro",
+   "Trend follower (CTA)"
+  ],
+  "r": [
+   [
+    "Decision",
+    "stock analysis",
+    "view on policy and positioning",
+    "price rule"
+   ],
+   [
+    "Instruments",
+    "shares, swaps, borrow",
+    "bond futures, swaps, FX, options",
+    "futures across 50–100+ markets"
+   ],
+   [
+    "Key risk",
+    "crowding, short squeezes",
+    "being wrong with size",
+    "trend reversals, flat years"
+   ],
+   [
+    "Capital",
+    "$1.72tn equity hedge (HFR, 3Q26)",
+    "—",
+    "—"
+   ],
+   [
+    "2022",
+    "HFRI Equity Hedge weak",
+    "HFR Macro +9.3%",
+    "10-year trend +34.05% (illustrative)"
+   ]
+  ],
+  "cap": "Primer ch. 146, 148, 149."
+ },
+ "desk": [
+  "Goldman Sachs's US fundamental long/short clients ran **208% gross, 43% net** (week to 6 November 2026).",
+  "Lone Pine was reported up about 44% in 1H26, lost about 25% in July and was down about 7% by end-October.",
+  "US three-month yields of 4.33% (November 2026) make collateral interest a large part of a CTA's return.",
+  "Short sale: the prime broker borrows from an agent lender; the fund earns a rebate on cash collateral, negative for scarce names."
+ ],
+ "wrong": [
+  "**Reading net exposure as market risk.** Long high-beta, short low-beta: 40% net is 48% beta-adjusted.",
+  "**Paying 20% on beta.** Cash and market returns can be bought for a few basis points.",
+  "**Expecting crisis alpha every year.** Trend followers had long flat stretches in 2012–2018 and 2023–2025."
+ ],
+ "links": [
+  "HF1",
+  "HF5",
+  "HF6",
+  "F3",
+  "F9"
+ ],
+ "recall": [
+  [
+   "Kestrel beta-adjusted net?",
+   "48% (120 × 1.10 − 80 × 1.05)."
+  ],
+  [
+   "Kestrel's 2025 stock-specific gain?",
+   "4.63 points of 14.55%."
+  ],
+  [
+   "Fees as a share of it?",
+   "89% ($4.11m of $4.63m)."
+  ],
+  [
+   "Trend position size at end-2021?",
+   "1.63× capital (10% ÷ 6.14%)."
+  ],
+  [
+   "2022 trend return vs long bond?",
+   "+34.05% vs −16.36%."
+  ]
+ ],
+ "mem": {
+  "cue": "Count the books, then follow the trend",
+  "idea": "Long/short is two books and a beta; trend following is a sign and a size.",
+  "pic": "seesaw"
+ }
+}

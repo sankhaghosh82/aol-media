@@ -1,0 +1,181 @@
+{
+"why": "Asia-Pacific and the Gulf did not copy the American LBO. Private capital there needs the same three things (patient investors, assets that can be bought and improved, and laws that allow control and exit), but **each came from the state or had to be released by it**: crisis clean-ups, sovereign surpluses, and statutes that created new vehicles. That history explains why the region's deals are often bank recapitalisations, carve-outs and family successions, and why its largest LPs are sovereign. This page works through the LTCB–Shinsei deal.",
+"flow": {
+"h": "Three roots of Asian private markets",
+"s": [
+[
+"Crisis",
+"After 1997, Korea, Thailand, Indonesia and later Japan held failed banks and NPL portfolios; selling them to foreign investors recapitalised the system."
+],
+[
+"State",
+"Gulf oil exporters and Singapore created sovereign funds such as GIC and Temasek, which became some of the world's largest LPs and later direct investors."
+],
+[
+"Statute",
+"Laws created the vehicles: India's AIFs, Singapore's VCC, Hong Kong's LPF; Australia legislated compulsory retirement saving in 1992."
+],
+[
+"First deals",
+"Bank recapitalisations and loan-portfolio purchases, not buyouts of healthy firms."
+],
+[
+"Control arrives later",
+"Family succession and corporate carve-outs in Japan and Korea created control buyouts."
+],
+[
+"Sovereigns as owners",
+"Sovereign investors now sit behind much of the global industry, including stakes in managers."
+]
+]
+},
+"maths": [
+{
+"n": "Multiple and annual return on a bank rescue",
+"tex": "\\text{IRR}=\\left(\\frac{V}{C}\\right)^{1/T}-1",
+"say": "Value V on cost C over T years, as a compound annual rate.",
+"vars": [
+[
+"V",
+"value of the holding"
+],
+[
+"C",
+"cost"
+],
+[
+"T",
+"years from entry"
+]
+],
+"der": [
+[
+"Shinsei's whole holding at the IPO price.",
+"1{,}358\\text{m}\\times¥525=¥713.0\\text{bn}"
+],
+[
+"Multiple on the consortium's ¥121bn.",
+"\\frac{713.0}{121}=5.89\\times"
+],
+[
+"Over 3.97 years.",
+"5.891^{1/3.97}-1\\approx56\\%\\text{ a year}"
+],
+[
+"At the first-day close of ¥827.",
+"\\frac{1{,}358\\times827}{121{,}000}\\approx9.3\\times"
+]
+]
+},
+{
+"n": "The public side of the bargain",
+"tex": "\\text{Public ratio}=\\frac{G+I}{C}",
+"say": "State support per yen of private equity: grants G plus capital injections I, against the investors' cost C.",
+"vars": [
+[
+"G",
+"deposit-insurance grant"
+],
+[
+"I",
+"preferred-share injection"
+]
+],
+"der": [
+[
+"DICJ grant plus preferred shares.",
+"3{,}235.0+240=¥3{,}475\\text{bn}"
+],
+[
+"Against ¥121bn of private equity.",
+"\\frac{3{,}475}{121}=28.7\\times"
+]
+]
+}
+],
+"ex": [
+{
+"t": "LTCB to Shinsei Bank, 2000–2005",
+"tag": "From the primer",
+"lines": [
+"Entry, March 2000: New LTCB Partners pays ¥120bn for new shares + ¥1bn for existing shares = **¥121bn**.",
+"IPO, February 2004: 476.3m shares at ¥525 raise **¥250.1bn**; the whole 1,358m-share holding is worth ¥713.0bn.",
+"Multiple **5.89×** (\"about six times\"); about **56% a year** over 3.97 years; 9.3× at the first-day close.",
+"Cash by 2005: ¥250.1bn + ¥305bn secondary = **¥555.1bn**, 4.6× cost, with a stake retained.",
+"The state: grant ¥3,235bn + preferred ¥240bn = **¥3,475bn**, 28.7× the consortium's equity; plus a defect warranty that bought back loans at about 71% of face."
+],
+"r": "The investors earned a buyout-style return on a bank rescue because the state took the tail risk. That bargain is the template for crisis deals across the region.",
+"src": "Primer ch. 21, worked example, pp. 389–390"
+}
+],
+"table": {
+"h": [
+"Root",
+"Source of capital",
+"Typical first deal",
+"Example"
+],
+"r": [
+[
+"Crisis",
+"Governments selling failed banks and NPLs",
+"Bank recapitalisation, loan pools",
+"LTCB → Shinsei (Japan)"
+],
+[
+"State",
+"Sovereign surpluses",
+"LP commitments, then direct and co-investment",
+"GIC, Temasek, Gulf funds"
+],
+[
+"Statute",
+"Compulsory saving and new fund laws",
+"Domestic funds in new vehicles",
+"Australia super (1992), India AIF, Singapore VCC, Hong Kong LPF"
+]
+],
+"cap": "Crisis, State, Statute. From Primer ch. 21, ch. 174 and ch. 182."
+},
+"desk": [
+"**Exit rules decide returns.** Where law makes control and sale hard, deals are minority growth stakes; where it allows them, buyouts follow.",
+"**Sovereign LPs negotiate as owners.** Large sovereigns take co-investment, fee discounts and sometimes stakes in the managers themselves.",
+"**Crisis deals carry political risk.** Large foreign profits on rescued banks have repeatedly drawn tax and regulatory scrutiny.",
+"**Japan and Korea are the control markets.** Family succession and conglomerate carve-outs supply most control buyouts."
+],
+"wrong": [
+"**Applying the US LBO template unchanged.** Capital, assets and laws arrived through the state, so deal types differ.",
+"**Reading a 56% IRR as pure skill.** Much of it came from state guarantees that capped the downside.",
+"**Assuming sovereign size figures are disclosed.** Some, such as ADIA, do not publish total assets; widely quoted totals are estimates.",
+"**Treating \"Asia\" as one market.** Legal systems, exit routes and vehicles differ by country."
+],
+"links": [
+"H1",
+"H6",
+"F11",
+"G1"
+],
+"recall": [
+[
+"Name the three roots of Asian private markets.",
+"Crisis, State, Statute."
+],
+[
+"LTCB: ¥121bn in, holding worth ¥713.0bn at IPO. Multiple?",
+"5.89×."
+],
+[
+"How much state support stood behind the consortium's equity?",
+"¥3,475bn, 28.7× its ¥121bn."
+],
+[
+"What created most control buyouts in Japan and Korea?",
+"Family succession and corporate carve-outs."
+]
+],
+"mem": {
+"cue": "Crisis, State, Statute",
+"idea": "The three roots of Asian private markets: crisis clean-ups, sovereign surpluses, and laws that created vehicles.",
+"pic": "globe"
+}
+}

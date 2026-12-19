@@ -1,0 +1,208 @@
+{
+"why": "A **collateralised fund obligation (CFO)** turns a portfolio of private-fund interests into rated notes and equity; a **rated note feeder** does the same for one fund. Insurers buy the notes because a rated bond attracts a far lower capital charge than fund equity: the **capital arbitrage** regulators now scrutinise. The wider **fund finance market** (sub lines, NAV loans, hybrids, CFOs) is mostly bank-funded, and its stress points are liquidity events first. This page prices capital on $100m and runs one downside through the Harbourstone stack.",
+"flow": {
+"h": "Same funds, new label, lower charge",
+"s": [
+[
+"Pool",
+"Fund interests, NAV $1,200m."
+],
+[
+"Tranche",
+"Class A, B, C notes and equity; notes $500m, LTV **40%**."
+],
+[
+"Rate",
+"Private-letter ratings; NAIC designations."
+],
+[
+"Capital",
+"Bond factor 0.8–4.5% against **30%** for fund equity."
+],
+[
+"Scrutiny",
+"NAIC SVO can challenge ratings from 2026; residual tranches charged 45%."
+],
+[
+"Stress",
+"LP liquidity, NAV falls, lender concentration, rating cliffs."
+]
+]
+},
+"maths": [
+{
+"n": "CFO loan-to-value",
+"tex": "\\text{LTV}=\\frac{N-R}{\\text{NAV}},\\quad\\text{cover}=\\frac{1}{\\text{LTV}}",
+"say": "Notes less cash reserves over NAV.",
+"vars": [
+[
+"N",
+"notes"
+],
+[
+"R",
+"cash reserve"
+]
+],
+"der": [
+[
+"Notes 500, reserve 20, NAV 1,200.",
+"\\tfrac{480}{1{,}200}=40\\%"
+],
+[
+"Coverage.",
+"2.5\\times"
+]
+]
+},
+{
+"n": "Capital on a vertical strip",
+"tex": "K=\\sum_j w_j f_j",
+"say": "Each tranche held times its capital factor.",
+"vars": [
+[
+"f_j",
+"pre-tax RBC factor"
+]
+],
+"der": [
+[
+"Notes: 50 × 0.816% + 15 × 1.523% + 10 × 4.537%.",
+"\\$1.09\\text{m}"
+],
+[
+"Equity 25 × 45%.",
+"\\$11.25\\text{m}"
+],
+[
+"Total vs $30m direct.",
+"\\$12.34\\text{m}=41\\%"
+],
+[
+"Class A only.",
+"\\$0.82\\text{m}=2.7\\%"
+]
+]
+},
+{
+"n": "Cure a NAV-loan sweep",
+"tex": "X=L-k\\,V",
+"say": "Prepay enough to bring LTV back to the trigger k.",
+"vars": [
+[
+"V",
+"stressed pool"
+]
+],
+"der": [
+[
+"Stressed pool $4,319.9m.",
+"\\text{LTV}=13.9\\%"
+],
+[
+"Prepay.",
+"600-12.5\\%\\times4{,}319.9=\\$60.0\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Capital on $100m: fund interests against CFO tranches",
+"tag": "Illustrative",
+"lines": [
+"Direct LP interests: 30% pre-tax = **$30.0m**.",
+"Vertical strip (50 A, 15 B, 10 C, 25 equity): $1.09m on notes + $11.25m on equity = **$12.34m** (41%).",
+"Class A only: **$0.82m** (2.7%). After an SVO three-notch challenge: $1.52m.",
+"Notes fail the bond test and are unrated: $75m × 30% + $25m × 45% = $33.75m: more than direct.",
+"After tax: direct 23.7%; strip $9.79m; Class A $0.68m."
+],
+"r": "The structure moves the first 25% of losses to an equity holder; the rating and bond classification decide the rest.",
+"src": "Primer ch. 63, worked example, pp. 1198–1199 (NAIC Life RBC 2026)"
+},
+{
+"t": "One downside through every layer of the Harbourstone stack",
+"tag": "Illustrative",
+"lines": [
+"Quillon EBITDA −10% to $184.5m, multiple 13× → 12×: EV −16.9% to $2,214m; equity **−29.8%**; leverage 6.23× (covenant 8.5×).",
+"Fund gross NAV $6,450m → $4,530.6m; NAV pool $4,319.9m.",
+"NAV loan LTV 9.8% → **13.9%**: half sweep; a further 7.4% fall means full sweep.",
+"Exits halve to $650m: $325m to the lender; LTV falls to 7.5%.",
+"Or GP cures by calling **$60.0m**; the sub line base ($199.5m) covers it 3.3 times."
+],
+"r": "Each stress point is a liquidity event first and a credit event only later.",
+"src": "Primer ch. 64, worked example, p. 1216"
+}
+],
+"table": {
+"h": [
+"Stress point",
+"Mechanism",
+"First effect"
+],
+"r": [
+[
+"LP liquidity squeeze",
+"Denominator effect; calls funded late",
+"Sub-line drawdowns"
+],
+[
+"NAV fall 30%+",
+"LTV breach; sweeps",
+"Distributions diverted, sales"
+],
+[
+"Lender concentration",
+"A few banks hold most sub lines",
+"Pull-back, repricing"
+],
+[
+"Rating cliff",
+"CFO downgrades raise capital",
+"Insurers sell notes"
+]
+],
+"cap": "From Primer ch. 64."
+},
+"desk": [
+"**NAIC gave the SVO discretion** to challenge private-letter ratings from 2026 and treats equity-like CFO notes as residuals.",
+"**Bank of England's 2025 FSR** split UK bank exposure into sub lines, NAV loans and leveraged lending.",
+"**Solvency II pushes the other way**: non-look-through funds face a 49% type 2 equity stress.",
+"**Sub-line commitments of at least $1.1tn** (FFA survey, primer ch. 64)."
+],
+"wrong": [
+"**Assuming a rating changes the risk.** It changes the capital charge; the underlying is still PE NAV.",
+"**Holding only senior notes and calling it diversified.** The sponsor often keeps the equity.",
+"**Ignoring the bond-definition test.** Failing it can make the strip dearer than direct.",
+"**Treating fund finance stress as a credit event.** It starts as liquidity."
+],
+"links": [
+"L3",
+"L2",
+"L1",
+"X1"
+],
+"recall": [
+[
+"CFO LTV: notes 500, reserve 20, NAV 1,200?",
+"40%; coverage 2.5×."
+],
+[
+"Capital on $100m direct vs Class A only?",
+"$30.0m vs $0.82m."
+],
+[
+"NAV loan LTV in the downside?",
+"13.9%: half sweep."
+],
+[
+"GP cure to switch off the sweep?",
+"$60.0m."
+]
+],
+"mem": {
+"cue": "Same funds, new label, lower charge",
+"idea": "A CFO repackages fund interests into rated notes with bond-like capital charges.",
+"pic": "umbrella"
+}
+}

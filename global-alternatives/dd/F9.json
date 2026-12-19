@@ -1,0 +1,326 @@
+{
+"why": "Fees are the one part of an alternative investment's return that is **certain**. Gross returns are a forecast; the fee is a contract. Across a whole buyout fund the manager took fees and carry worth **30% of the gross profit** in the primer's worked example, and in a hedge fund drawdown the fixed fee kept running while the investor lost money. The headline \"2 and 20\" tells you almost nothing. You need the **base** (what the percentage is charged on), the **timing** (when profit is measured) and the **protections** (hurdle, catch-up, high-water mark, clawback). This page works through each one with numbers.",
+"flow": {
+"h": "How a dollar of gross profit is shared in a buyout fund",
+"s": [
+[
+"Fees are charged from day one",
+"1.50% of **commitments** in the investment period: Saltmarsh pays **$4.5m a year** on its $300m before the fund has bought much."
+],
+[
+"Capital is returned first",
+"Every distribution first repays the LP's paid-in capital: **$298.9m** of Saltmarsh's $543.0m of proceeds."
+],
+[
+"The preferred return is paid",
+"Next, 8% a year compounded on paid-in capital: **$170.9m**. The GP receives nothing until this tier is full."
+],
+[
+"The GP catches up",
+"The GP then takes 100% of distributions until it holds 20% of all profit so far: **$42.7m**."
+],
+[
+"The remainder splits 80:20",
+"The last **$30.5m** goes $24.4m to Saltmarsh and $6.1m to the GP."
+],
+[
+"Clawback at the end",
+"If later deals lose money, the GP must return carry above 20% of **whole-fund** profit."
+]
+]
+},
+"maths": [
+{
+"n": "Hedge fund performance fee above a high-water mark",
+"tex": "\\text{Fee}=p\\cdot\\max\\bigl(0,\\ \\text{NAV}_{\\text{pre}}-\\text{HWM}\\bigr)",
+"say": "The manager is paid a share p of the gain only above the highest level at which a fee was last charged.",
+"vars": [
+[
+"p",
+"performance fee rate, typically 15–20%"
+],
+[
+"\\text{NAV}_{\\text{pre}}",
+"NAV per unit at the crystallisation date, after the management fee but before the performance fee"
+],
+[
+"\\text{HWM}",
+"high-water mark: the NAV after the last performance fee was charged"
+]
+],
+"der": [
+[
+"Primer example: HWM 110, NAV 121, fee rate 20%.",
+"\\text{Fee}=0.20\\times(121-110)=2.2"
+],
+[
+"After a loss, NAV is below the mark, so the max() term is zero.",
+"\\text{NAV}_{\\text{pre}}<\\text{HWM}\\Rightarrow \\text{Fee}=0"
+],
+[
+"After the fee, the mark resets to the new NAV.",
+"\\text{HWM}'=\\text{NAV}_{\\text{pre}}-\\text{Fee}"
+],
+[
+"Kestrel year 4: NAV 112.02 against a mark of 111.60.",
+"0.20\\times(112.02-111.60)=0.08"
+]
+]
+},
+{
+"n": "Hurdle with a full catch-up",
+"tex": "\\text{Fee}(R)=\\begin{cases}0 & R\\le h\\\\ R-h & h<R\\le \\dfrac{h}{1-p}\\\\ pR & R>\\dfrac{h}{1-p}\\end{cases}",
+"say": "Below the hurdle the manager gets nothing; in the catch-up band it takes every extra point; above the band it holds exactly p of the whole return.",
+"vars": [
+[
+"R",
+"return for the period, before the incentive fee"
+],
+[
+"h",
+"hurdle (preferred return)"
+],
+[
+"p",
+"profit share"
+]
+],
+"der": [
+[
+"The catch-up ends where the manager's take R − h equals its full share pR.",
+"R-h=pR"
+],
+[
+"Solve for the end of the band.",
+"R^{*}=\\frac{h}{1-p}"
+],
+[
+"Evergreen fund, hurdle 5%, share 12.5%.",
+"R^{*}=\\frac{5\\%}{0.875}=5.71\\%"
+],
+[
+"At R = 8% the manager has fully caught up and takes 12.5% of all of it: a 1.0% fee, and the investor keeps 7.0%.",
+"0.125\\times 8\\%=1.0\\%"
+],
+[
+"A hard hurdle has no catch-up: the fee is charged only on the excess.",
+"\\text{Fee}_{\\text{hard}}=p\\cdot\\max(0,R-h)"
+]
+]
+},
+{
+"n": "BDC income incentive fee",
+"tex": "\\text{Fee}=\\begin{cases}0 & i\\le h\\\\ (i-h)N & h<i\\le \\dfrac{h}{1-s}\\\\ s\\,i\\,N & i>\\dfrac{h}{1-s}\\end{cases}",
+"say": "A BDC pays an income fee each quarter on net investment income, not total return, so the fee can be due in a quarter when NAV falls.",
+"vars": [
+[
+"i",
+"quarterly net investment income as a share of NAV"
+],
+[
+"h",
+"quarterly hurdle, e.g. 1.75% (7% a year)"
+],
+[
+"s",
+"incentive share, e.g. 17.5%"
+],
+[
+"N",
+"net assets"
+]
+],
+"der": [
+[
+"End of the catch-up band.",
+"\\frac{1.75\\%}{1-0.175}=2.12\\%"
+],
+[
+"Income of 2.5% on NAV of 100 is above the band.",
+"0.175\\times2.5\\%\\times100=0.44"
+],
+[
+"Income of 2.0% sits inside the band, so the manager takes all of the excess.",
+"(2.0\\%-1.75\\%)\\times100=0.25"
+],
+[
+"Credit losses reduce NAV, not income, so they do not reduce this fee.",
+"\\Delta\\text{NAV}<0\\ \\not\\Rightarrow\\ \\text{Fee}=0"
+]
+]
+},
+{
+"n": "Management fee on a shrinking base",
+"tex": "F_t=r_t\\times B_t",
+"say": "The fee is a rate times a base. In the investment period the base B is the commitment C, even before the money is called; afterwards it is the net invested cost of deals still held.",
+"vars": [
+[
+"B_t",
+"fee base: commitment C to the end of the investment period, then net invested cost"
+],
+[
+"r_t",
+"fee rate: 1.50%, stepping down to 1.25%"
+]
+],
+"der": [
+[
+"Saltmarsh's full year in the investment period.",
+"1.50\\%\\times\\$300\\text{m}=\\$4.5\\text{m}"
+],
+[
+"2019 covers 9.5 months.",
+"4.5\\times\\tfrac{9.5}{12}=\\$3.56\\text{m}"
+],
+[
+"Life-of-fund fees as a share of commitment.",
+"\\frac{34.4}{300}=11.5\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Saltmarsh's $300m in Harbourstone VI: the full waterfall",
+"tag": "From the primer",
+"lines": [
+"Commitment **$300m** (5% of a $6.0bn 2019 buyout fund). Terms: 1.50% on commitments to March 2024, then 1.25% on net invested cost; 8% compounded preferred return; 100% catch-up; 20% carry.",
+"Management fees over the life: **$34.4m** (11.5% of commitment), 63% of it paid in the first five years. Expenses: $1.95m.",
+"Paid in: $262.5m invested + $34.4m fees + $1.95m expenses = **$298.9m**.",
+"Gross proceeds: **$543.0m**, a gross multiple of 2.07× on $262.5m invested.",
+"Waterfall: capital $298.9m → preferred return $170.9m → GP catch-up $42.7m → remaining $30.5m split $24.4m / $6.1m.",
+"Carry = 42.7 + 6.1 = **$48.8m** = 20% × (543.0 − 298.9) = 20% × 244.1. Check: catch-up = 0.25 × 170.9 = 42.7.",
+"Net: $494.1m back on $298.9m in, **TVPI 1.65×**, net IRR **9.6%** against a gross IRR of 13.2%. Saltmarsh keeps $195.3m, or **69.6%**, of the $280.5m gross profit."
+],
+"r": "Fees cost more than carry here (2.1 of the 3.6 points of gross-to-net gap) because a low-teens gross return leaves much of the profit inside the 8% preferred return.",
+"src": "Primer ch. 9, §9.5, pp. 173–175 (illustrative fund, real-term benchmarks from New Jersey DOI memoranda)",
+"ch": 9
+},
+{
+"t": "Kestrel through a drawdown: the high-water mark at work",
+"tag": "Illustrative",
+"lines": [
+"Saltmarsh invests **$100m**. Terms: 1.5% on NAV, 20% performance fee, high-water mark, annual crystallisation, no hurdle.",
+"Year 1, +16%: fee 1.5; NAV 114.5; performance fee 20% × 14.5 = **2.9**; NAV **111.6** = new mark.",
+"Year 2, −14%: loss 15.62; management fee still **1.67**; NAV **94.3** (−15.5% net). No performance fee.",
+"Year 3, +9%: NAV 101.37, still under the 111.6 mark, so no performance fee despite a 7.5% net gain.",
+"Year 4, +12%: NAV 112.02 before fee; only the 0.42 above the mark is charged: fee **0.08**; NAV 111.94.",
+"Year 5, +7%: NAV 118.09; fee 20% × 6.15 = **1.23**; NAV **116.86**.",
+"Totals: management fees **7.79**, performance fees **4.22**. Gross $100m would have grown to 130.31, so Saltmarsh keeps **55.6%** of the 30.31 gross gain."
+],
+"r": "The mark stopped the manager being paid twice for the recovery, but the fixed fee was almost twice the performance fee. In a low-return world, negotiate the fixed fee first.",
+"src": "Primer ch. 9, §9.6, p. 177 (illustrative return path)",
+"ch": 9
+},
+{
+"t": "Cash hurdle and the 2024 allocators' letter",
+"tag": "From the primer",
+"lines": [
+"On Kestrel's path, a hard hurdle at the cash rate (2.0%, 1.5%, 4.5%, 5.0%, 4.0%) saves Saltmarsh **$1.4m** of performance fees over five years.",
+"Year 5: a 4% cash rate absorbs most of a 7% gross return; the fee falls from **$1.23m to $0.34m**.",
+"The May 2024 open letter led by Texas TRS: a $1bn market-neutral fund earning **5.25%** on cash in 2023 would have paid **$10.5m** at 20% \"for taking zero risk\"."
+],
+"r": "When cash yields 5%, a fee with no hurdle pays the manager for the risk-free rate.",
+"src": "Primer ch. 9, §9.6, p. 178",
+"ch": 9
+}
+],
+"table": {
+"h": [
+"Feature",
+"Private equity carry",
+"Hedge fund performance fee",
+"BDC / evergreen incentive fee"
+],
+"r": [
+[
+"Paid on",
+"Realised cash profit",
+"Marked NAV gain",
+"Quarterly net investment income (plus a capital-gains fee)"
+],
+[
+"Measured over",
+"Whole fund life (European) or deal by deal (American)",
+"Each year, from the high-water mark",
+"Each quarter, against a hurdle"
+],
+[
+"Management fee base",
+"Commitments, then invested cost",
+"NAV",
+"Gross or net assets"
+],
+[
+"Hurdle",
+"8% preferred return, usually with catch-up",
+"Often none; cash hurdles growing",
+"About 1.5–1.75% a quarter"
+],
+[
+"Protection",
+"Clawback, escrow",
+"High-water mark, crystallisation rules",
+"Total-return lookback (some funds)"
+],
+[
+"Memory cue",
+"Cash",
+"Mark",
+"Coupon"
+]
+],
+"cap": "The three fee models side by side. From Primer ch. 9 (Exhibit 9.2), ch. 46 and ch. 48."
+},
+"desk": [
+"**Industry averages have drifted down.** HFR reported an average 1.32% management fee and 15.74% incentive fee in Q2 2026; new launches charged 1.26% and 17.5%. On $5.64tn of capital, each basis point is worth about **$560m a year**.",
+"**\"2 and 20\" describes a period, not a law.** The primer dates it roughly from 1995 to 2008. Since then cost has moved off the headline line into portfolio-company fees and pass-through expenses.",
+"**Pass-through platforms cost more than they look.** Multi-manager funds charge staff pay to the fund directly; total cost can reach **6–9% of NAV a year** (see HF5).",
+"**Crystallisation frequency matters.** Quarterly crystallisation pays the manager more than annual in a volatile year, because gains are locked in before later losses.",
+"**Run every structure through the same path.** A founders' class at 1% and 15% left Saltmarsh within $0.4m of the \"1-or-30\" design (NAV $120.41m vs $120.76m)."
+],
+"wrong": [
+"**Assuming a high-water mark survives a fund closing.** A manager who shuts a fund and launches a new one starts a new mark at the new NAV.",
+"**Comparing headline rates instead of the share of gross return kept.** Saltmarsh kept 69.6% of buyout profit and 55.6% of hedge fund profit; those are the numbers to compare.",
+"**Ignoring that BDC income fees ignore credit losses.** Fees are paid on accrued income, including PIK interest that may never arrive in cash, while defaults reduce NAV.",
+"**Treating the catch-up as a bonus on top of 20%.** It is how the GP gets to exactly 20% of all profit, not more; the clawback enforces that at the end.",
+"**Forgetting the fee on uncalled money.** In the investment period the buyout fee is on commitments, so early-year fees are a large share of the money actually invested."
+],
+"links": [
+"F5",
+"HF6",
+"HF5",
+"F10"
+],
+"recall": [
+[
+"HWM 110, NAV 121, fee rate 20%. What is the fee?",
+"20% × (121 − 110) = 2.2."
+],
+[
+"Hurdle 5%, profit share 12.5%, full catch-up. Where does the catch-up end?",
+"5% ÷ 0.875 = 5.71%."
+],
+[
+"Why can a BDC pay an incentive fee in a year its NAV falls?",
+"The fee is charged on quarterly net investment income, not total return; credit losses hit NAV, not income."
+],
+[
+"In Harbourstone VI, how much of the profit went to the preferred return before the GP got anything?",
+"$3,417.1m, or 70% of the fund's $4,881.7m of net profit."
+],
+[
+"What is a clawback?",
+"The GP's promise to return carry received above its share of whole-fund profit at the end of the fund's life."
+],
+[
+"Over Kestrel's five years, which was larger: management or performance fees?",
+"Management fees, $7.79m against $4.22m."
+]
+],
+"mem": {
+"cue": "Cash, Mark, Coupon",
+"idea": "PE is paid on realised cash, hedge funds on marked gains above the high-water mark, BDCs on the coupon income each quarter. Ask which one before you ask the rate.",
+"pic": "waterfall"
+}
+}

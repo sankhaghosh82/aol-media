@@ -1,0 +1,206 @@
+{
+ "why": "A collateralised loan obligation buys a few hundred leveraged loans and pays for them by selling bonds in slices, from AAA down to an unrated equity piece. CLOs own roughly **two-thirds** of US syndicated leveraged loans. The Fed counted **$1,412bn** of institutional leveraged loans in 2026 Q2, and US CLO issuance hit a record **$209bn** in 2025. A CLO is not a fund that sells in a crisis; it is locked-in, match-funded financing. Stress shows up as cash diverted from the equity to the AAA notes when an overcollateralisation test fails. This page builds an illustrative $500m CLO and runs a six-quarter default wave through it, showing how the CCC haircut trips the junior test and what it costs the equity.",
+ "flow": {
+  "h": "Five stages of a CLO",
+  "s": [
+   [
+    "Warehouse",
+    "Arranger lends 80–90% of a growing portfolio; equity funds the rest and bears price risk."
+   ],
+   [
+    "Pricing",
+    "Notes sold, warehouse repaid: AAA **62%** of $500m, equity 10%."
+   ],
+   [
+    "Ramp-up",
+    "A few months to complete the target portfolio."
+   ],
+   [
+    "Reinvest",
+    "About five years: manager trades and reinvests within quality and concentration tests."
+   ],
+   [
+    "Test",
+    "Each quarter, OC and IC tests; a breach diverts interest from junior notes and equity to repay AAA."
+   ],
+   [
+    "Amortise",
+    "After reinvestment, principal repays notes in order; equity can refinance or reset after non-call."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Overcollateralisation test",
+   "tex": "\\mathrm{OC}_k=\\frac{\\text{adjusted collateral par}}{\\text{par of class }k\\text{ and all senior classes}}",
+   "say": "Compare the haircut value of the loans with all the notes down to a given class. If it falls below the trigger, cash is redirected until the ratio is cured.",
+   "vars": [
+    [
+     "adjusted par",
+     "performing par + cash, with haircuts for defaults, deep discounts and CCC excess"
+    ]
+   ],
+   "der": [
+    [
+     "Closing cushion, bottom of the structure.",
+     "111.11\\%-106.6\\%=4.51\\text{ pts}"
+    ],
+    [
+     "Quarter 12 on par alone: 482.0 ÷ 450.0.",
+     "107.1\\%\\ \\text{(passes)}"
+    ],
+    [
+     "CCC excess 4.5% × 482.0 carried at 70.",
+     "-\\$6.5\\text{m}"
+    ],
+    [
+     "Adjusted: 475.5 ÷ 450.0.",
+     "105.7\\%<106.6\\%\\ \\text{(fails)}"
+    ]
+   ]
+  },
+  {
+   "n": "Cure amount",
+   "tex": "\\text{cure}=P_{k}-\\frac{A}{T_k}",
+   "say": "The senior notes that must be repaid to bring the ratio back to its trigger.",
+   "vars": [
+    [
+     "P_k",
+     "notes through class k"
+    ],
+    [
+     "A",
+     "adjusted collateral"
+    ],
+    [
+     "T_k",
+     "trigger"
+    ]
+   ],
+   "der": [
+    [
+     "450.0 − 475.5 ÷ 1.066.",
+     "\\$3.9\\text{m}"
+    ],
+    [
+     "Cash available, all diverted.",
+     "\\$1.74\\text{m}"
+    ],
+    [
+     "Diverted over four quarters.",
+     "\\$6.89\\text{m};\\ \\text{AAA }310.0\\to303.1"
+    ]
+   ]
+  },
+  {
+   "n": "Equity cash yield",
+   "tex": "\\text{equity}=\\text{interest}-\\text{note coupons}-\\text{fees}",
+   "say": "The equity owns the excess spread: what the loans pay minus what the notes and fees cost.",
+   "vars": [
+    [
+     "loans",
+     "SOFR 4.00% + 300 bps = 7.00%"
+    ]
+   ],
+   "der": [
+    [
+     "Q1: 8.73 − 6.46 − 0.21 − 0.31.",
+     "\\$1.75\\text{m}"
+    ],
+    [
+     "Annualised on $50m.",
+     "14.0\\%"
+    ],
+    [
+     "AAA coupon: $310m × 5.30% ÷ 4.",
+     "\\$4.11\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative $500m CLO through a default wave",
+   "tag": "Illustrative",
+   "lines": [
+    "Defaults 2.0% a year, then **7.0%** for quarters 9–14, then 2.5%; recovery 65 cents, reinvested.",
+    "Wave: $52.4m of defaults, par lost $18.4m; portfolio par $482.0m by quarter 12.",
+    "CCC share 12% against a 7.5% limit trips the Class E test; the equity gets nothing for four quarters.",
+    "Cure in quarter 16 at 106.71%; senior OC bottomed at **130.18%** against 127.0%; senior IC never below 167%."
+   ],
+   "r": "Over the reinvestment period the equity received $23.9m with the wave against $32.3m without it (−26%); the AAA was never close to a loss."
+  }
+ ],
+ "table": {
+  "t": "What protects which holder",
+  "h": [
+   "Holder",
+   "Protection",
+   "When it bites"
+  ],
+  "r": [
+   [
+    "AAA",
+    "35–40% credit support beneath; senior OC and IC tests",
+    "Rarely: 2008–09 losses landed where documents said"
+   ],
+   [
+    "Mezzanine (AA–BB)",
+    "Subordination, class OC tests",
+    "In long default waves"
+   ],
+   [
+    "Equity",
+    "Excess spread; refinancing and reset options",
+    "First: diverted cash, lost distributions"
+   ],
+   [
+    "Manager",
+    "Senior and subordinated fees",
+    "Subordinated fee is cut off with the equity"
+   ]
+  ],
+  "cap": "After Primer ch. 113, Exhibits 113.2–113.3 (Norinchukin on AAA support)."
+ },
+ "desk": [
+  "Median US CLO portfolio spread about **298 bps** at end-September 2026 (Primer ch. 113).",
+  "US CLO issuance: $187.5bn (2021), $129.0bn (2022), $115.8bn (2023), $202bn (2024), about $209bn (2025) (LCD via S&P).",
+  "Eagle Point counted $232bn of resets and $105bn of refinancings in 2025.",
+  "US CLO ETF assets passed **$50bn** by July 2026."
+ ],
+ "wrong": [
+  "**Treating CLOs as forced sellers.** They are locked-in financing; stress diverts cash rather than forcing sales.",
+  "**Ignoring the CCC basket.** Downgrades arrive before defaults, so the CCC haircut usually trips the test first.",
+  "**Expecting AAA notes to rise well above par.** The equity's refinancing option caps them."
+ ],
+ "links": [
+  "C1",
+  "PE5",
+  "K6",
+  "K7",
+  "C9"
+ ],
+ "recall": [
+  [
+   "What share of US syndicated loans do CLOs own?",
+   "About two-thirds."
+  ],
+  [
+   "Why did the Class E test fail in quarter 12?",
+   "The CCC excess carried at 70 cut adjusted par to $475.5m: 105.7% against 106.6%."
+  ],
+  [
+   "What did the wave cost the equity?",
+   "26%: $23.9m against $32.3m over the reinvestment period."
+  ],
+  [
+   "Equity cash yield in normal times?",
+   "14.0% a year ($1.75m a quarter on $50m)."
+  ]
+ ],
+ "mem": {
+  "cue": "Tests divert, never sell",
+  "idea": "A CLO absorbs stress by switching cash from the equity to the AAA notes, not by selling loans.",
+  "pic": "waterfall"
+ }
+}

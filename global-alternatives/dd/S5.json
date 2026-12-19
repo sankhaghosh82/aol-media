@@ -1,0 +1,228 @@
+{
+"why": "A **waterfall** fixes, dollar by dollar, who is paid when an asset is sold: capital back, a **preferred return**, a **catch-up**, then an 80/20 split. With a full catch-up the GP ends with **20% of all profit**, including the first 8%. A European waterfall applies this to the whole fund; an American one, deal by deal, pays carry earlier and needs a **clawback**. This page sizes catch-ups, runs Fund A through a European waterfall, and compares three waterfalls on Harbourstone VI.",
+"flow": {
+"h": "Back, pref, catch, split",
+"s": [
+[
+"Capital back",
+"LPs first recover everything paid in: investments, fees and expenses."
+],
+[
+"Preferred return",
+"Usually **8%** compound on paid-in capital from each call date."
+],
+[
+"Catch-up",
+"Most or all cash to the GP until it has 20% of profit to date."
+],
+[
+"Split",
+"Every further dollar 80/20."
+],
+[
+"European vs American",
+"Whole fund vs deal by deal: Harbourstone's GP is paid **$429.4m in 2027**, two years earlier, under a modified American waterfall."
+],
+[
+"Clawback",
+"End-of-life test: carry paid above 20% of final profit is returned."
+]
+]
+},
+"maths": [
+{
+"n": "Size of the catch-up",
+"tex": "x=\\frac{cP}{s-c}",
+"say": "After a pref P, the GP takes share s of the catch-up tier until s·x = c(P + x).",
+"vars": [
+[
+"c",
+"carry rate, 20%"
+],
+[
+"s",
+"GP share in the catch-up tier"
+],
+[
+"P",
+"preferred return paid"
+]
+],
+"der": [
+[
+"Start from s·x = c(P + x).",
+"sx-cx=cP"
+],
+[
+"P = 46.9, s = 100%.",
+"x=\\frac{0.2\\times46.9}{0.8}=11.7"
+],
+[
+"s = 80%.",
+"x=\\frac{9.38}{0.6}=15.6"
+]
+]
+},
+{
+"n": "Carry once the catch-up is complete",
+"tex": "\\text{Carry}=c\\,(D-K)",
+"say": "With a full catch-up and the hurdle cleared, carry is simply 20% of all profit.",
+"vars": [
+[
+"D",
+"distributions before carry"
+],
+[
+"K",
+"paid-in capital"
+]
+],
+"der": [
+[
+"100 in, 180 out.",
+"0.2\\times80=16"
+],
+[
+"LPs receive.",
+"180-16=164"
+],
+[
+"Harbourstone VI: profit $4,881.7m.",
+"20\\%\\times4{,}881.7=\\$976.3\\text{m}"
+]
+]
+},
+{
+"n": "Clawback",
+"tex": "\\text{Claw}=\\max\\bigl(0,\\ \\text{paid}-c\\,P_{\\text{final}}\\bigr)",
+"say": "End-of-life test on an American waterfall: carry paid on early winners may exceed 20% of final profit.",
+"vars": [
+[
+"P_{\\text{final}}",
+"fund's final cumulative profit"
+]
+],
+"der": [
+[
+"Paid 16, final profit 80.",
+"\\max(0,16-16)=0"
+],
+[
+"Often net of tax paid by partners.",
+"\\times(1-\\text{tax})"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Fund A: a European waterfall",
+"tag": "From the primer",
+"lines": [
+"Calls 40, 35, 25 (years 0–2); distributions 30, 45, then 80 at year 5 (incl. NAV 30). Pref 8%, full catch-up, 20% carry.",
+"LP entitlement compounds: 40 → 78.2 → 109.5 → 88.2 → 50.3 → **54.3** due at year 5.",
+"Year-5 cash: 54.3 to LPs; LP profit so far 30 + 45 + 54.3 − 100 = 29.3.",
+"Catch-up 0.2 × 29.3 ÷ 0.8 = **7.3**; remaining 18.4 split 14.7 / 3.7.",
+"Carry 7.3 + 3.7 = **11.0** = 20% × 55. LPs net 30, 45, 69: TVPI 1.44×, net IRR 11.2% vs 13.5% gross."
+],
+"r": "With a full catch-up, carry is 20% of all profit once returns clear the hurdle with room to spare.",
+"src": "Primer module S5 and ch. 39"
+},
+{
+"t": "Harbourstone VI: how the catch-up rate matters",
+"tag": "Illustrative",
+"lines": [
+"Profit after the pref: $4,881.7m − $3,417.1m = **$1,464.6m**.",
+"Full catch-up: GP needs 0.25 × 3,417.1 = $854.3m, then $122.1m of the split: **$976.3m**.",
+"80% catch-up: $1,139.0m tier (GP $911.2m) + $65.1m: still $976.3m.",
+"50% catch-up: would need $2,278.1m; GP gets half of what there is, **$732.3m** (15.0% of profit).",
+"No catch-up: GP $292.9m; LP net IRR rises from 9.57% to 10.58%."
+],
+"r": "The catch-up rate matters only near the hurdle. At 9.6% net, halving it costs the GP a quarter of its carry; at 20% it costs nothing.",
+"src": "Primer ch. 39, worked example, p. 751"
+},
+{
+"t": "Three waterfalls on one fund",
+"tag": "Illustrative",
+"lines": [
+"Modified American (ILPA deal-by-deal model): 2026 test fails by $65.6m despite $1,000m of profit on two exits (netting).",
+"2027: cumulative profit $2,147.0m on $3,053.0m applicable capital; GP receives **$429.4m**.",
+"Later carry $194.9m, $206.7m, $145.4m; total again **$976.3m**, paid earlier.",
+"Pure deal by deal: $1,035.6m, **$59.3m more**; Quillon at 1.30× pays nothing."
+],
+"r": "The waterfall type changes timing more than total; with no netting, it changes the total too.",
+"src": "Primer ch. 39, pp. 753–754"
+}
+],
+"table": {
+"h": [
+"Catch-up",
+"GP carry on Harbourstone VI",
+"Share of profit"
+],
+"r": [
+[
+"100%",
+"$976.3m",
+"20.0%"
+],
+[
+"80%",
+"$976.3m",
+"20.0%"
+],
+[
+"50%",
+"$732.3m",
+"15.0%"
+],
+[
+"None (hard hurdle)",
+"$292.9m",
+"6.0%"
+]
+],
+"cap": "Profit $4,881.7m; pref $3,417.1m. From Primer ch. 39."
+},
+"desk": [
+"**A hard hurdle** (no catch-up) is worth about 2–3 points of carry to LPs.",
+"**Accrued carry** is calculated on a liquidation basis each quarter and reduces reported NAV.",
+"**Credit funds** often use a 6–7% pref and 10–15% carry, sometimes on income only.",
+"**ILPA's model LPA** has whole-of-fund and deal-by-deal versions (2019, 2020)."
+],
+"wrong": [
+"**Thinking the 8% pref is the LPs' alone.** With a full catch-up the GP ends with 20% of all profit.",
+"**Assuming American waterfalls cost more in total.** With netting, mostly they change timing.",
+"**Forgetting fees in capital back.** LPs recover fees and expenses before the pref.",
+"**Ignoring clawback credit risk.** Carry paid early may be hard to recover if partners have spent or been taxed on it."
+],
+"links": [
+"F9",
+"S4",
+"S9",
+"S6"
+],
+"recall": [
+[
+"Catch-up size with P = 46.9, full catch-up?",
+"0.2 × 46.9 ÷ 0.8 = 11.7."
+],
+[
+"100 in, 180 out, full catch-up: carry?",
+"16."
+],
+[
+"Harbourstone VI carry at a 50% catch-up?",
+"$732.3m, 15% of profit."
+],
+[
+"Why does an American waterfall need a clawback?",
+"Early carry may exceed 20% of final profit if later deals lose."
+]
+],
+"mem": {
+"cue": "Back, pref, catch, split",
+"idea": "Capital back, preferred return, catch-up, then 80/20. With a full catch-up, carry is 20% of all profit.",
+"pic": "waterfall"
+}
+}

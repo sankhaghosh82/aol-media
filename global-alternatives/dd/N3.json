@@ -1,0 +1,236 @@
+{
+ "why": "The industry's problem since 2022 is cash back, not value on paper. Private equity distributions fell to **11%** of NAV in 2025 against a 2017–2021 average of 21.4%; the shortfall from January 2022 to June 2026 is about **$2.0tn** on MSCI's history, and $1.4tn to $2.6tn depending on the benchmark. Secondary buyers have absorbed some of it at a price: buyout portfolios averaged 93.5% of NAV over 2015–2025 and real estate 80.2%. This page also checks the private credit dashboard (defaults 2.41% or 6.2% by definition) and infrastructure's 2025 surge, where power and digital supplied 89.8% of the growth.",
+ "flow": {
+  "h": "From NAV to cash in the LP's account",
+  "s": [
+   [
+    "Rate",
+    "Distributions ÷ opening NAV: 11% in 2025 vs 21.4% benchmark."
+   ],
+   [
+    "Shortfall",
+    "$951bn expected − $489bn actual = $462bn in 2025."
+   ],
+   [
+    "Total",
+    "About $2.0tn, January 2022 to June 2026."
+   ],
+   [
+    "Secondaries",
+    "Buyout 93.5%, RE 80.2%, venture 77.1% of NAV (2015–2025)."
+   ],
+   [
+    "Credit",
+    "Defaults 2.41% or 6.2%; bank lending to non-banks +20.1%."
+   ],
+   [
+    "Infrastructure",
+    "$1,557bn in 2025; power + digital 89.8% of growth."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Implied NAV and the distribution shortfall",
+   "tex": "NAV=\\frac{D}{d},\\qquad S=\\bar d\\,NAV-D",
+   "say": "Back out opening NAV from distributions and the distribution rate, then compare with a normal rate.",
+   "vars": [
+    [
+     "D",
+     "distributions, $489bn (2025)"
+    ],
+    [
+     "d",
+     "rate, 11%"
+    ],
+    [
+     "\\bar d",
+     "benchmark, 21.4%"
+    ]
+   ],
+   "der": [
+    [
+     "Implied NAV.",
+     "489/0.11=\\$4{,}445\\text{bn}"
+    ],
+    [
+     "Expected.",
+     "0.214\\times4{,}445=\\$951\\text{bn}"
+    ],
+    [
+     "Shortfall 2025.",
+     "\\$462\\text{bn}"
+    ],
+    [
+     "2022–1H26.",
+     "\\approx\\$1{,}991\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Secondary price as a share of NAV",
+   "tex": "P=\\pi\\cdot NAV,\\qquad \\text{discount}=1-\\pi",
+   "say": "An LP selling a portfolio receives the price percentage times NAV.",
+   "vars": [
+    [
+     "\\pi",
+     "price % of NAV"
+    ]
+   ],
+   "der": [
+    [
+     "Buyout $1,000m, 2017.",
+     "\\$990\\text{m}"
+    ],
+    [
+     "Buyout 2022.",
+     "\\$870\\text{m}"
+    ],
+    [
+     "Real estate 1H26.",
+     "\\$680\\text{m}"
+    ],
+    [
+     "Buyout–RE spread.",
+     "4\\to23\\text{ pts}"
+    ]
+   ]
+  },
+  {
+   "n": "Year-on-year growth on the source's own basis",
+   "tex": "g=\\frac{X_t}{X_{t-12}}-1",
+   "say": "Always compute change on the same series, same seasonal adjustment and same definition.",
+   "vars": [
+    [
+     "X",
+     "H.8 bank loans to non-banks"
+    ]
+   ],
+   "der": [
+    [
+     "H.8, Oct 2026.",
+     "2{,}112.8/1{,}759.7-1=20.1\\%"
+    ],
+    [
+     "Fed US private credit loans.",
+     "13.8\\%"
+    ],
+    [
+     "Infrastructure 2025 on chart base.",
+     "30.2\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The distribution shortfall",
+   "tag": "Primer calculation, MSCI data",
+   "lines": [
+    "MSCI PE distribution rates 2017–2021: 24, 21, 18, 17, 27% → **21.4%**.",
+    "Shortfalls: $380bn (2022), $446bn (2023), $411bn (2024), $462bn (2025), $291bn (1H26).",
+    "Benchmarks: Hamilton Lane 18% → $1.4tn; StepStone 21% → $1.9tn; Jefferies 25% → $2.6tn."
+   ],
+   "r": "About $2.0tn less cash than a normal rate would have delivered, central estimate."
+  },
+  {
+   "t": "Infrastructure by sector, 2025",
+   "tag": "Market data",
+   "lines": [
+    "Infralogic: power $618.0bn, digital $367.3bn, energy $270.9bn, transport $200.6bn, social $100.2bn = **$1,557bn**.",
+    "Power +$201bn, digital +$123.3bn: 89.8% of the $361bn increase.",
+    "Data centres about 15–24% of deal value in 2025."
+   ],
+   "r": "US real estate volume in 2025 was 67.4% of 2021 on matched MSCI prints."
+  }
+ ],
+ "table": {
+  "t": "LP portfolio pricing by strategy (% of NAV)",
+  "h": [
+   "Strategy",
+   "Average",
+   "High",
+   "Low"
+  ],
+  "r": [
+   [
+    "Buyout",
+    "93.5% (2015–25)",
+    "99% (2017)",
+    "87% (2022)"
+   ],
+   [
+    "Venture",
+    "77.1%",
+    "88% (2021)",
+    "68% (2022–23)"
+   ],
+   [
+    "Real estate",
+    "80.2%",
+    "93% (2017)",
+    "68% (1H26)"
+   ],
+   [
+    "Infrastructure",
+    "87.5% (2020–25)",
+    "—",
+    "—"
+   ],
+   [
+    "Credit",
+    "82.0% (2020–25)",
+    "—",
+    "72% (2022)"
+   ],
+   [
+    "All strategies",
+    "88.4%",
+    "—",
+    "87% (1H26)"
+   ]
+  ],
+  "cap": "Primer ch. 168, Greenhill and Jefferies data."
+ },
+ "desk": [
+  "Campbell Lutyens' 1H26 average discount 13.3% implies 86.7%; Setter: 89.1% fund sales, 94.8% GP-led.",
+  "Non-listed BDC fundraising $8.6bn has fallen by three-quarters while institutional fundraising is near a record.",
+  "Fitch's US private credit default rate 6.2% includes distressed exchanges and PIK amendments.",
+  "Saltmarsh's PE NAV at a 12% target is $13.44bn of $112.0bn."
+ ],
+ "wrong": [
+  "**Reading NAV as cash.** DPI is what pays pensions.",
+  "**Applying one provider's benchmark to another's NAV as a reconciliation.** It is a sensitivity test.",
+  "**Treating data-centre deal totals from different vendors as shares.** Definitions differ."
+ ],
+ "links": [
+  "N2",
+  "F6",
+  "X1",
+  "C4",
+  "R5"
+ ],
+ "recall": [
+  [
+   "PE distribution rate 2025 vs benchmark?",
+   "11% vs 21.4%."
+  ],
+  [
+   "Shortfall 2022–1H26?",
+   "About $2.0tn."
+  ],
+  [
+   "Buyout secondary average 2015–2025?",
+   "93.5% of NAV."
+  ],
+  [
+   "Infrastructure deal value 2025?",
+   "$1,557bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Paper in, cash out",
+  "idea": "Measure the cycle by distributions; secondaries turn NAV into cash at a discount.",
+  "pic": "hourglass"
+ }
+}

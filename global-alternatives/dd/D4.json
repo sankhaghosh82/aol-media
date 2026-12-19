@@ -1,0 +1,244 @@
+{
+ "why": "When a private credit loan fails there is no market to sell it into: the lender owns the problem. Rescue finance, private workouts and the sale of bad loans are three ways to turn a broken claim into a price. This page prices an illustrative $200m rescue loan in its four currencies (cash interest, PIK, fees and warrants) and shows why call protection, not the coupon, makes the return. It follows Larkspur's lenders as they swap $700m of claims for $450m of new debt and equity, and why the lender with the highest mark is the likeliest holdout. It then prices a €1,000m bad-loan portfolio from its collection curves.",
+ "flow": {
+  "h": "From a broken loan to a price",
+  "s": [
+   [
+    "Rescue",
+    "New money at 12% (8% cash, 4% PIK), 3 points of OID, a 2% exit fee and penny warrants."
+   ],
+   [
+    "Amend and extend",
+    "Waive covenants, add PIK, push maturity; buys time but not value."
+   ],
+   [
+    "Workout",
+    "Lenders exchange the loan for take-back debt and equity; a consensual Chapter 11 in private."
+   ],
+   [
+    "Mark",
+    "Fair value moves to the recovery; differences between lenders' marks create holdouts."
+   ],
+   [
+    "Sell",
+    "Banks sell non-performing loans to funds that price the collections."
+   ],
+   [
+    "Service",
+    "A servicer collects for a fee of 8–12% of collections."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "All-in IRR of a rescue loan",
+   "tex": "-P(1-\\mathrm{OID})+\\sum_{t=1}^{T}\\frac{c\\,B_{t-1}}{(1+y)^t}+\\frac{B_T(1+f)+W}{(1+y)^T}=0",
+   "say": "The lender funds less than par, collects cash interest on a balance that grows with PIK, then receives the balance, an exit fee and the warrants.",
+   "vars": [
+    [
+     "B_t",
+     "balance, grows 4% a year"
+    ],
+    [
+     "c",
+     "cash rate, 8%"
+    ],
+    [
+     "f",
+     "exit fee, 2%"
+    ],
+    [
+     "W",
+     "warrant value"
+    ]
+   ],
+   "der": [
+    [
+     "Funded $194.0m; balance 200 → 208.0 → 216.3 → 225.0.",
+     "\\text{cash } 16.0,\\ 16.6,\\ 17.3"
+    ],
+    [
+     "Year 3: 17.3 + 225.0 + 4.5.",
+     "\\$246.8\\text{m}"
+    ],
+    [
+     "Coupon only; with OID; with exit fee.",
+     "12.0\\%,\\ 13.2\\%,\\ 13.9\\%"
+    ],
+    [
+     "Warrants worth $10m and $40m.",
+     "15.3\\%,\\ 19.3\\%"
+    ],
+    [
+     "Default after year 2, 60% recovery a year later.",
+     "-9.7\\%\\ (0.75\\times)"
+    ]
+   ]
+  },
+  {
+   "n": "Workout recovery",
+   "tex": "R=\\frac{D_{\\text{tb}}+E}{C}",
+   "say": "Take-back debt plus the equity received, over the claim given up. Expressed against principal it looks better, because capitalised PIK is the first thing lost.",
+   "vars": [
+    [
+     "D_{\\text{tb}}",
+     "take-back debt"
+    ],
+    [
+     "E",
+     "equity value"
+    ],
+    [
+     "C",
+     "claim incl. PIK"
+    ]
+   ],
+   "der": [
+    [
+     "Larkspur: (350 + 100) ÷ 700.",
+     "64.3\\%"
+    ],
+    [
+     "Against principal of $620m.",
+     "72.6\\%"
+    ],
+    [
+     "Lender C's mark gap: 148.16 − 112.50.",
+     "\\$35.66\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Price of a bad-loan portfolio",
+   "tex": "P=\\sum_{t=1}^{7}\\frac{NC_t}{(1+r)^{t-0.5}}",
+   "say": "Discount net collections at mid-year at the buyer's target return. Net collections are gross collections less servicer fees and the buyer's own costs.",
+   "vars": [
+    [
+     "NC_t",
+     "net collections in year t"
+    ],
+    [
+     "r",
+     "target return, 12–15%"
+    ]
+   ],
+   "der": [
+    [
+     "Gross collections: secured 45.0%, unsecured 15.7%.",
+     "\\text{EUR }332.8\\text{m}=33.3\\%"
+    ],
+    [
+     "Less servicing €29.1m and costs €6.7m.",
+     "\\text{EUR }297.0\\text{m}"
+    ],
+    [
+     "Price at 12%, 13.5%, 15%.",
+     "21.4\\%,\\ 20.6\\%,\\ 19.9\\%\\ \\text{of GBV}"
+    ],
+    [
+     "Equity IRR with 50% senior at 7%, full cash sweep.",
+     "15.6\\%\\ (1.79\\times)"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative $200m rescue loan",
+   "tag": "Illustrative",
+   "lines": [
+    "Terms: 3 years, 12% (8% cash + 4% PIK), 3 points OID, 2% exit fee, warrants over **5%** of equity.",
+    "IRR **13.9%** before warrants (1.44×); **19.3%** if the equity is worth $800m.",
+    "Default case **−9.7%**; break-even needs a recovery of about 82% ($178m)."
+   ],
+   "r": "Without an exit fee or make-whole, a rescue that works quickly earns little more than the coupon."
+  },
+  {
+   "t": "Larkspur lenders take control",
+   "tag": "Illustrative",
+   "lines": [
+    "Claim **$700.0m**; take-back debt $350m and equity $100m: $450m, 7.5× 2025 EBITDA of $60m.",
+    "Lender A 41.67%, B 33.33%, C 25.00%: A and B hold 75%, enough to bind a Chapter 11 class.",
+    "Marks at end-2025: A 64.1, B 69.9, C **84.7**; C's mark sat $35.66m above its recovery."
+   ],
+   "r": "The lender with the most optimistic mark has the most to lose by signing, so it is the likeliest holdout."
+  },
+  {
+   "t": "Pricing a €1,000m bad-loan portfolio",
+   "tag": "Illustrative",
+   "lines": [
+    "€600m secured and €400m unsecured; collections peak in years 3–4 as court auctions conclude.",
+    "Price **€206.0m** at 13.5%: secured 27.7% and unsecured 10.0% of GBV.",
+    "Expected 1.44× and payback in year 4; leverage raises the equity IRR to 15.6%."
+   ],
+   "r": "The bank's loss is its net book value minus the price; the buyer's risk is the speed of collections."
+  }
+ ],
+ "table": {
+  "t": "Rescue capital in practice",
+  "h": [
+   "",
+   "Instrument",
+   "Outcome"
+  ],
+  "r": [
+   [
+    "Airbnb, April 2020",
+    "$2bn first and second lien with warrants",
+    "Repaid March 2021 with about $215m of prepayment premiums; warrants valued at $116.6m"
+   ],
+   [
+    "Expedia, May 2020",
+    "$1.2bn 9.5% preferred with warrants (Apollo, Silver Lake)",
+    "Redeemed 2021 for $640m + $635m"
+   ],
+   [
+    "Lufthansa, 2020",
+    "Up to €9bn of state silent participations",
+    "Repaid by November 2021; the state's shares raised €1.07bn"
+   ]
+  ],
+  "cap": "Primer ch. 122."
+ },
+ "desk": [
+  "Banks supply the senior, asset-backed slice (ABL, FILO) and leave the junior rescue slice to special situations funds.",
+  "The EBA asks banks with a gross NPL ratio above **5%** for a formal reduction strategy.",
+  "Servicer fees run **8–12%** of collections; Directive (EU) 2021/2167 requires collectors to be authorised.",
+  "Singapore added super priority for rescue financing in 2017."
+ ],
+ "wrong": [
+  "**Judging a rescue loan by its coupon.** Fees, PIK, call protection and warrants make the return.",
+  "**Quoting recovery on principal only.** Capitalised PIK is lost first, so recovery on the full claim is lower.",
+  "**Assuming leverage raises the IRR a lot.** A full cash sweep raises the multiple more than the annual return."
+ ],
+ "links": [
+  "D1",
+  "D3",
+  "C4",
+  "C5",
+  "C9"
+ ],
+ "recall": [
+  [
+   "IRR of the rescue loan before warrants?",
+   "13.9% (1.44×); 12% coupon, OID and exit fee."
+  ],
+  [
+   "Larkspur's recovery on the claim and on principal?",
+   "64.3% and 72.6%."
+  ],
+  [
+   "Price of the bad-loan portfolio at 13.5%?",
+   "€206.0m, 20.6% of GBV."
+  ],
+  [
+   "Why is the highest-mark lender the likely holdout?",
+   "Signing crystallises the gap between its mark and its recovery."
+  ]
+ ],
+ "mem": {
+  "cue": "Fix it, own it or sell it",
+  "idea": "A broken private loan is rescued with new money and call protection, swapped into ownership, or sold at the value of its collections.",
+  "pic": "rope"
+ }
+}

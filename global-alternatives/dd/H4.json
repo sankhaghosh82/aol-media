@@ -1,0 +1,219 @@
+{
+"why": "Between 2020 and 2022 the industry went through a full cycle in under three years. Then came four years in which it kept raising and investing while **cash back to investors dried up**: distributions fell to about **13% of NAV**. That period built today's liquidity toolkit and tested the two new growth channels, wealthy individuals and insurers. Its key mechanism is the **repurchase limit**: when requests exceed it, investors queue. This page reconstructs the BREIT and BCRED queues from the filings.",
+"flow": {
+"h": "From boom to queue",
+"s": [
+[
+"Rescue (2020)",
+"The Fed cut to 0–¼%; private capital lent to firms whose revenue had stopped (Carnival paid **11.5%** secured)."
+],
+[
+"Boom (2021)",
+"Near-zero rates fed record buyouts, venture and SPACs."
+],
+[
+"Shock (2022)",
+"The fastest rate rises in four decades: 4¼ points in one year; the 10-year Treasury went from 1.52% to 3.88%."
+],
+[
+"Marks lag, weights drift",
+"Private marks moved later and less, creating the denominator effect and a public–private valuation gap."
+],
+[
+"Promises are tested",
+"BREIT requests exceeded its 2% monthly and 5% quarterly limits from November 2022; payments were prorated."
+],
+[
+"Raise, hold, wait (2023–2026)",
+"Exits slowed; the toolkit of continuation vehicles, NAV loans, LP-led secondaries and dividend recaps grew."
+]
+]
+},
+"maths": [
+{
+"n": "Proration under a repurchase limit",
+"tex": "f=\\min\\!\\left(1,\\ \\frac{\\text{cap}}{R}\\right)",
+"say": "When requests R exceed the cap, every request is filled at the same fraction f.",
+"vars": [
+[
+"\\text{cap}",
+"monthly or quarterly limit in dollars"
+],
+[
+"R",
+"repurchase requests"
+]
+],
+"der": [
+[
+"BREIT November 2022: monthly limit 2% of October NAV.",
+"2\\%\\times67{,}159=\\$1{,}343\\text{m}"
+],
+[
+"Implied requests about $3.1bn.",
+"f=\\frac{1{,}343}{3{,}100}\\approx43\\%"
+],
+[
+"BCRED Q3 2026: 90.4m of 181.3m shares accepted.",
+"f=\\frac{90.4}{181.3}=49.9\\%"
+]
+]
+},
+{
+"n": "How long the queue takes",
+"tex": "\\text{Returned after }n=1-(1-f)^{n}",
+"say": "If you resubmit the unfilled balance each period at the same fill rate f, the share returned after n periods.",
+"vars": [
+[
+"f",
+"fill rate each period"
+],
+[
+"n",
+"number of periods"
+]
+],
+"der": [
+[
+"At about 50% a quarter, two quarters.",
+"1-0.5^{2}=75\\%"
+],
+[
+"Three quarters.",
+"1-0.5^{3}=87.5\\%"
+],
+[
+"A fund paying 5% a quarter against 10% of requests does not lock investors in.",
+"\\text{it makes them queue}"
+]
+]
+},
+{
+"n": "The quarterly budget",
+"tex": "\\text{Cap}_Q=5\\%\\times\\overline{\\text{NAV}}",
+"say": "BREIT's quarterly limit is 5% of average NAV over the prior three month-ends; the monthly limit is 2% of the prior month's NAV.",
+"vars": [
+[
+"\\overline{\\text{NAV}}",
+"average of the three prior month-end NAVs"
+]
+],
+"der": [
+[
+"July, August, September 2022 NAV.",
+"\\frac{66{,}528+67{,}594+68{,}183}{3}=67{,}435"
+],
+[
+"Quarterly limit.",
+"5\\%\\times67{,}435=\\$3{,}372\\text{m}"
+],
+[
+"October paid in full at $1,811m, above the 2% monthly limit of $1,364m.",
+"3{,}372-1{,}811=\\$1{,}561\\text{m left}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "BREIT's repurchases, October–November 2022",
+"tag": "From the primer",
+"lines": [
+"Q4 budget: 5% × average NAV of $67,435m = **$3,372m**.",
+"October: monthly limit 2% × $68,183m = $1,364m; requests about $1.8bn (2.7% of NAV) were paid in full: 120.2m shares at $15.07 = **$1,811m**.",
+"Budget left: 3,372 − 1,811 = $1,561m.",
+"November: monthly limit 2% × $67,159m = **$1,343m** binds; implied requests about $3.1bn; fill **43%** (89.1m shares at $15.02 = $1,338m)."
+],
+"r": "The limits worked as written: no forced sales, but investors learned that \"quarterly liquidity\" means \"up to 5% a quarter for everyone\".",
+"src": "Primer ch. 19, worked example, pp. 352–353 (BREIT 10-K, 10-Q and NAV supplements)"
+},
+{
+"t": "BCRED's 5% tender, Q3 2026",
+"tag": "From the primer",
+"lines": [
+"Tendered **181.3m** shares at $23.51 = $4,262m; accepted 90.4m: proration **49.9%**, paid $2,125m.",
+"Check: 5% × NAV of about $42.8bn = $2.14bn.",
+"An investor tendering 10,000 shares had **4,986** bought for $117,221 and kept 5,014.",
+"Q1 2026: requests a record 7.9%; the limit was raised to 7% and Blackstone and staff bought about $400m. Q2: requests about 10%, held at 5%, leaving $2.3bn unmet."
+],
+"r": "Two quarters at about 50% return about 75% of what was asked. Semi-liquid means queued, not locked.",
+"src": "Primer ch. 20, worked example, pp. 370–371 (BCRED filings; AltsWire)"
+}
+],
+"table": {
+"h": [
+"Tool",
+"What it does",
+"Who gets cash"
+],
+"r": [
+[
+"Continuation vehicle",
+"GP sells assets from an old fund to a new vehicle it manages",
+"Old fund's LPs who choose to sell"
+],
+[
+"LP-led secondary",
+"An LP sells its fund stakes to a secondary buyer",
+"The selling LP, at a discount"
+],
+[
+"NAV loan",
+"Fund borrows against its portfolio",
+"LPs via a distribution; fund takes leverage"
+],
+[
+"Dividend recap",
+"Portfolio company borrows to pay a dividend",
+"The fund, then LPs"
+],
+[
+"Minority sale / partial exit",
+"Sell part of a company",
+"The fund, keeping upside"
+]
+],
+"cap": "The 2023–2026 liquidity toolkit. From Primer ch. 20 and ch. 184."
+},
+"desk": [
+"**DPI became the first question.** With distributions near 13% of NAV in 2025 (MSCI), LPs judge managers on cash returned, not marks.",
+"**Exits recovered in 2025 but fundraising did not.** Bain put buyout exit value at $717bn (+47%); PitchBook reported a fifth annual decline in fundraising in 2026.",
+"**Fundraising concentrated.** Funds of $1bn+ took 78.2% of commitments in H1 2026 against 59.1% in 2021 (PitchBook).",
+"**Private debt was the only strategy still growing in fundraising.**"
+],
+"wrong": [
+"**Calling proration a default.** It is the fund doing what its documents say; the risk is the queue length, not a loss.",
+"**Assuming a NAV loan is free liquidity.** It adds fund-level leverage and interest, and the cash comes from borrowing, not exits.",
+"**Treating a continuation vehicle as an exit.** For the GP it is a sale to itself; LPs must judge the price.",
+"**Reading high 2022 private marks as outperformance.** They lagged public prices; the denominator effect followed."
+],
+"links": [
+"H3",
+"F10",
+"X1",
+"H6"
+],
+"recall": [
+[
+"BREIT November 2022: cap $1,343m, requests $3.1bn. Fill?",
+"About 43%."
+],
+[
+"At 50% proration a quarter, how much is returned after two quarters?",
+"1 − 0.5² = 75%."
+],
+[
+"Name four tools of the 2023–26 liquidity toolkit.",
+"Continuation vehicles, LP-led secondaries, NAV loans, dividend recaps."
+],
+[
+"How far did the Fed raise rates in 2022?",
+"4¼ percentage points, to 4¼–4½%."
+]
+],
+"mem": {
+"cue": "Raise, Hold, Wait",
+"idea": "The 2023–2026 rhythm: managers kept raising and holding, investors waited for cash. DPI became the number every LP asks for first.",
+"pic": "queue"
+}
+}

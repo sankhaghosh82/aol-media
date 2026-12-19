@@ -1,0 +1,220 @@
+{
+ "why": "Data centres are the fastest-growing infrastructure asset, and project finance is the tool that pays for them. A hyperscale campus is built with construction debt and then refinanced with asset-backed securities sized on its appraised value, not its cost. A wind farm's debt is **sculpted** so that each year's repayment matches its cash flow. This page follows an illustrative 100MW campus from construction to sale, earning a 19.1% equity IRR with more than half of it from the exit. It then sculpts a wind farm's loan to 1.30× coverage and shows why that lends 42% more than level repayment.",
+ "flow": {
+  "h": "From construction to take-out",
+  "s": [
+   [
+    "Build",
+    "$12m per MW: $1,200m, 35% equity first, 65% construction loan at 7.0%."
+   ],
+   [
+    "Lease",
+    "15-year triple-net to a hyperscaler: $90 per kW a month, +2.5% a year."
+   ],
+   [
+    "Take-out",
+    "Appraised at a 6.5% cap rate: **$1,611.7m**; ABS at 65% returns $220.2m to equity."
+   ],
+   [
+    "Hold",
+    "Equity gets NOI less interest: $41.9m rising to $68.0m."
+   ],
+   [
+    "Sell",
+    "Year 12 at 6.75%: $909.3m to equity."
+   ],
+   [
+    "Project finance",
+    "Non-recourse; debt sized on CFADS and coverage ratios."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Sculpted debt capacity",
+   "tex": "D=\\sum_{t=1}^{n}\\frac{CFADS_t/\\mathrm{DSCR}}{(1+i)^t}",
+   "say": "Each year's debt service is that year's cash flow divided by the target coverage; the loan is the present value of that schedule.",
+   "vars": [
+    [
+     "DSCR",
+     "1.30×"
+    ],
+    [
+     "i",
+     "6.0% fixed after swaps"
+    ],
+    [
+     "n",
+     "18 years"
+    ]
+   ],
+   "der": [
+    [
+     "Wind farm: PV of CFADS ÷ 1.30.",
+     "\\$356.6\\text{m}=72.0\\%"
+    ],
+    [
+     "Level debt, binding overhaul year: 30.0 ÷ 1.30.",
+     "\\$250.1\\text{m}=50.5\\%"
+    ],
+    [
+     "Equity saved.",
+     "\\$106.5\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Loan and project life coverage",
+   "tex": "\\mathrm{LLCR}=\\frac{PV(CFADS_{1..n})}{D},\\qquad \\mathrm{PLCR}=\\frac{PV(CFADS_{1..T})}{D}",
+   "say": "The LLCR counts cash over the loan's life; the PLCR adds the tail years after the loan, including merchant years.",
+   "vars": [
+    [
+     "n",
+     "loan tenor"
+    ],
+    [
+     "T",
+     "project life, 30 years"
+    ]
+   ],
+   "der": [
+    [
+     "Sculpted loan.",
+     "\\mathrm{LLCR}=1.30\\times,\\ \\mathrm{PLCR}=1.57\\times"
+    ],
+    [
+     "Weighted average life.",
+     "11.8\\text{ years}"
+    ]
+   ]
+  },
+  {
+   "n": "Securitisation take-out",
+   "tex": "\\text{ABS}=a\\times\\frac{NOI_1}{c}",
+   "say": "The bond is sized on appraised value created by the lease, so it can exceed most of the cost.",
+   "vars": [
+    [
+     "a",
+     "advance rate, 65%"
+    ],
+    [
+     "c",
+     "appraisal cap rate, 6.5%"
+    ]
+   ],
+   "der": [
+    [
+     "NOI $104.8m ÷ 6.5%.",
+     "\\$1{,}611.7\\text{m}"
+    ],
+    [
+     "65% of value.",
+     "\\$1{,}047.6\\text{m}=87\\%\\ \\text{of cost}"
+    ],
+    [
+     "DSCR and debt yield.",
+     "1.67\\times,\\ 10.0\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A 100MW hyperscale campus",
+   "tag": "Illustrative",
+   "lines": [
+    "Cost $1,200m; construction loan $811.6m at completion with capitalised interest.",
+    "Yield on cost **8.73%** against a 6.5% appraisal cap rate.",
+    "Equity IRR **19.1%** and 3.99×; unlevered 10.8%; 54% of distributions from the sale."
+   ],
+   "r": "The lease creates the value; the ABS lends against it before a dollar of rent is collected."
+  },
+  {
+   "t": "Sculpting a 300MW wind farm",
+   "tag": "Illustrative",
+   "lines": [
+    "$495m; 919,800MWh a year; PPA at $58/MWh +2%; CFADS $38.3m in year one.",
+    "Unlevered project IRR **7.26%**; sculpted equity IRR 8.91% vs 8.01% level.",
+    "Level loan over-protects lenders: 1.90× average coverage."
+   ],
+   "r": "Leverage helps equity only by the margin between the project return and the 6.0% debt cost."
+  }
+ ],
+ "table": {
+  "t": "Project finance terms",
+  "h": [
+   "",
+   "Contracted renewable",
+   "Data centre (leased)",
+   "Merchant"
+  ],
+  "r": [
+   [
+    "DSCR",
+    "1.25–1.35×",
+    "1.5–1.7× (ABS)",
+    "1.75×+"
+   ],
+   [
+    "Tenor",
+    "15–18 years inside PPA",
+    "ARD 5–7 years",
+    "Up to 12 years"
+   ],
+   [
+    "Gearing",
+    "70–75%",
+    "about 65% of value",
+    "40–55%"
+   ],
+   [
+    "Repayment",
+    "Sculpted",
+    "Interest only",
+    "Cash sweep"
+   ]
+  ],
+  "cap": "Terms are typical ranges (illustrative). Primer ch. 141–142."
+ },
+ "desk": [
+  "Pari Passu's range for hyperscale build cost: **$10–16m** per MW.",
+  "Data centre ABS typically has an anticipated repayment date (ARD) after which the coupon steps up.",
+  "Power availability, not land, is the binding constraint on new campuses.",
+  "Banks arrange construction loans and distribute; insurers buy the take-out ABS."
+ ],
+ "wrong": [
+  "**Sizing data centre debt on cost.** The take-out is sized on appraised value.",
+  "**Assuming level repayment is safer.** It lends less and over-protects lenders.",
+  "**Ignoring the tail.** PLCR shows the value left after the loan."
+ ],
+ "links": [
+  "R4",
+  "R6",
+  "C5",
+  "C8",
+  "I1"
+ ],
+ "recall": [
+  [
+   "Hyperscale campus equity IRR?",
+   "19.1% and 3.99×; unlevered 10.8%."
+  ],
+  [
+   "ABS as a share of build cost?",
+   "87%: $1,047.6m on $1,200m."
+  ],
+  [
+   "Sculpted vs level debt for the wind farm?",
+   "$356.6m (72.0%) against $250.1m (50.5%)."
+  ],
+  [
+   "LLCR and PLCR of the sculpted loan?",
+   "1.30× and 1.57×."
+  ]
+ ],
+ "mem": {
+  "cue": "Lend against the lease, sculpt to the cash",
+  "idea": "Project finance sizes debt on cash flow and coverage; a lease turns a building into a bond-like asset that ABS can refinance.",
+  "pic": "pipe"
+ }
+}

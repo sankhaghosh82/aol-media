@@ -1,0 +1,199 @@
+{
+"why": "A **subscription line** is a bank revolver to a fund, secured not on investments but on investors' **uncalled commitments**. It lets the fund close deals fast and call capital less often. Because investors pay in later, the **IRR rises** while the **multiple falls** by the interest. It is the safest loan banks make to the industry, until the uncalled base shrinks or an investor cannot pay. This page builds Pacific Crown Bank's borrowing base for Harbourstone VI and shows when it binds.",
+"flow": {
+"h": "Borrow on the promise, repay with the call",
+"s": [
+[
+"Collateral",
+"The GP's right to call capital, pledged to the bank."
+],
+[
+"Borrowing base",
+"Advance rates by investor quality: **90%** included, **65%** designated, 0% excluded."
+],
+[
+"Draw",
+"At mid-year: Harbourstone drew **$710m** in 2021."
+],
+[
+"Repay",
+"From a capital call that also covers interest, within 180 days."
+],
+[
+"Shrink",
+"Uncalled commitments fall as the fund invests: the base binds by 2023."
+],
+[
+"Report",
+"ILPA asks for IRR with and without the line."
+]
+]
+},
+"maths": [
+{
+"n": "Availability",
+"tex": "A=\\min\\Bigl(F,\\ \\sum_i a_iU_i\\Bigr)",
+"say": "Facility size F, or the sum of advance rates times uncalled commitments, whichever is lower.",
+"vars": [
+[
+"a_i",
+"advance rate for tier i"
+],
+[
+"U_i",
+"uncalled commitment of tier i"
+]
+],
+"der": [
+[
+"Included 400 at 90%.",
+"360"
+],
+[
+"Designated 200 at 65%.",
+"130"
+],
+[
+"Base 490; facility 300.",
+"A=300"
+]
+]
+},
+{
+"n": "Base as the fund is called",
+"tex": "B_t=\\frac{U_t}{C}\\times B_0",
+"say": "Investors pay pro rata, so the full-commitment base shrinks with the uncalled fraction.",
+"vars": [
+[
+"B_0",
+"base on full commitments, $4,705m"
+],
+[
+"C",
+"commitments, $6,000m"
+]
+],
+"der": [
+[
+"Mid-2021: 3,313 uncalled.",
+"55.2\\%\\times4{,}705=\\$2{,}597.9\\text{m}"
+],
+[
+"Mid-2023: 1,068.2 uncalled.",
+"17.8\\%\\times4{,}705=\\$837.6\\text{m}"
+],
+[
+"Below the $900m facility.",
+"\\text{base binds}"
+]
+]
+},
+{
+"n": "IRR and multiple with a line",
+"tex": "\\text{IRR}_L=\\Bigl(\\tfrac{D}{C(1+i)}\\Bigr)^{\\frac{1}{T-1}}\\!-1",
+"say": "Delay a call by a year at interest i.",
+"vars": [
+[
+"i",
+"line rate"
+]
+],
+"der": [
+[
+"No line: 100 → 160 in 4 years.",
+"12.5\\%"
+],
+[
+"One-year line at 6%.",
+"(160/106)^{1/3}-1=14.7\\%"
+],
+[
+"Multiple.",
+"1.60\\times\\to1.51\\times"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Pacific Crown Bank's borrowing base for Harbourstone VI",
+"tag": "Illustrative",
+"lines": [
+"Facility **$900m** from three banks; Pacific Crown holds $400m (4/9). Base on full commitments $4,705m.",
+"Mid-2021: $1,884.0m called before plus $803.0m: uncalled **$3,313.0m** (55.2%). Base $2,597.9m.",
+"Draw $710.0m: 78.9% of the facility, 27.3% of the base, 21.4% of uncalled. Pacific Crown funds $315.6m.",
+"Mid-2023: uncalled $1,068.2m (17.8%): base **$837.6m**, below the facility for the first time. Draw $300m = 28.1% of uncalled.",
+"Stress: exclude the $400m sovereign: −90% × 17.8% × 400 = −$64.1m; availability **$773.6m**.",
+"Banks earned $41.2m of interest; margin about $20.9m. Life IRR 9.6% → 9.8%; TVPI 1.65× → 1.64×."
+],
+"r": "Headroom is huge early and disappears late: a line sized at launch becomes constrained by the base just when the fund is most invested.",
+"src": "Primer ch. 59, worked example, p. 1123"
+}
+],
+"table": {
+"h": [
+"Investor tier",
+"Example",
+"Advance rate"
+],
+"r": [
+[
+"Included",
+"Rated pensions, insurers, sovereigns with clean side letters",
+"90%"
+],
+[
+"Designated",
+"Unrated institutions, wealth feeders",
+"65%"
+],
+[
+"Excluded",
+"Immunity issues, defective side letters, concentration",
+"0%"
+]
+],
+"cap": "From Primer ch. 59 and formula sheet F."
+},
+"desk": [
+"**ILPA (2020)** asks for IRR with and without the line, and limits such as 25% of uncalled and 180-day clean-down.",
+"**Losses have been close to zero** historically; the risk is concentration in a few banks and LP liquidity in a denominator crunch.",
+"**Low risk weights** keep sub lines a bank product even as other lending moved to private credit.",
+"**Commitments are $1.1–1.5tn** (FFA survey, June 2026, primer ch. 64)."
+],
+"wrong": [
+"**Comparing IRRs without asking about line use.** A long-dated line can add points of IRR without adding a dollar.",
+"**Thinking the line is free.** Harbourstone's investors paid $41.2m of interest.",
+"**Measuring usage against the facility.** Measure it against uncalled capital: 28.1% by 2023.",
+"**Forgetting excluded investors.** One defective side letter can cut the base by tens of millions."
+],
+"links": [
+"S6",
+"L1",
+"L3",
+"L6"
+],
+"recall": [
+[
+"Base with 400 at 90% and 200 at 65%, facility 300?",
+"min(300, 490) = 300."
+],
+[
+"When did Harbourstone's base first bind?",
+"Mid-2023: $837.6m against a $900m facility."
+],
+[
+"Why does IRR rise but TVPI fall?",
+"Money is out for less time, but interest is a cost."
+],
+[
+"What is the collateral?",
+"The right to call capital from LPs."
+]
+],
+"mem": {
+"cue": "Borrow on the promise, repay with the call",
+"idea": "Lend on uncalled commitments; the IRR clock starts later, the multiple pays the interest.",
+"pic": "bridge"
+}
+}

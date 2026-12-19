@@ -1,0 +1,203 @@
+{
+"why": "Goldman Sachs earned **$2.37bn** of alternatives fees in 2025; Blackstone earned **$8.0bn** of management fees. Goldman's Asset & Wealth Management segment returned **12.5%** on equity; Blackstone about **41.4%**. Why would a bank run a business that earns a third of the specialist's return? Because a bank owns three things a stand-alone manager lacks: a balance sheet that can co-invest, seed and lend; an origination machine; and a wealth franchise. Each brings fees and each costs capital, conflicts or regulation. This page decomposes the return gap, sorts fifteen bank groups into three models, and shows what each one owns.",
+"flow": {
+"h": "Fees light, balance sheet heavy",
+"s": [
+[
+"Manager",
+"Runs the funds: fee income, little credit capital."
+],
+[
+"Principal",
+"Co-invests and seeds: equity at 250–1,250%."
+],
+[
+"Lender",
+"Sub lines and back-leverage: corporate or securitisation weights."
+],
+[
+"Originator",
+"Finds deals for partners (K8)."
+],
+[
+"Distributor",
+"Sells funds to wealth clients: fees, conduct risk."
+],
+[
+"Service",
+"Custody, administration, hedging, prime brokerage."
+]
+]
+},
+"maths": [
+{
+"n": "The return gap, decomposed",
+"tex": "\\mathrm{ROE}=\\frac{\\text{net income}}{\\text{revenue}}\\times\\frac{\\text{revenue}}{\\text{equity}}",
+"say": "Margin times capital turnover. A fee business lifts the first; running down balance-sheet investments lifts the second.",
+"vars": [
+[
+"\\text{net income}/\\text{revenue}",
+"net margin"
+],
+[
+"\\text{revenue}/\\text{equity}",
+"capital turnover"
+]
+],
+"der": [
+[
+"Goldman AWM: $3,093m ÷ $16,679m; $16,679m ÷ $24,666m.",
+"18.5\\%\\times0.68=12.5\\%"
+],
+[
+"Blackstone: $5,340.5m ÷ $14,450.3m; ÷ $12,907.6m.",
+"37.0\\%\\times1.12=41.4\\%"
+]
+]
+},
+{
+"n": "Fee rate",
+"tex": "\\text{fee rate}=\\frac{\\text{management fees}}{\\text{average fee-paying assets}}",
+"say": "Goldman's measure excludes incentive fees; Blackstone's is net management and advisory fees.",
+"vars": [
+[
+"\\text{assets}",
+"AUS for Goldman, fee-earning AUM for Blackstone"
+]
+],
+"der": [
+[
+"Goldman: $2,370m ÷ $376bn.",
+"63\\text{ bp}"
+],
+[
+"Blackstone: $8,016m ÷ $876.2bn.",
+"91.5\\text{ bp}"
+]
+]
+},
+{
+"n": "Required growth",
+"tex": "g=\\left(\\frac{A_T}{A_0}\\right)^{1/n}-1",
+"say": "The compound rate needed to reach a target.",
+"vars": [
+[
+"A_0,A_T",
+"assets today and at the target date"
+],
+[
+"n",
+"years"
+]
+],
+"der": [
+[
+"Goldman: $750bn by end-2030 from $420bn at end-2025.",
+"g=12.3\\%"
+],
+[
+"2025 actual: assets +20%, fees +8.2% ($2.19bn → $2.37bn).",
+"\\text{fees lag assets}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Goldman Sachs against Blackstone, 2025",
+"tag": "From the primer",
+"lines": [
+"Fee rate **63 bp** on $376bn against **91.5 bp** on $876.2bn; Blackstone's fees are 3.4 times Goldman's on 2.3 times the assets.",
+"Blackstone's fee-related earnings margin **58.3%**; Goldman's segment pre-tax margin **24.7%**. At those margins Goldman's alternatives fees yield **$586m–$1,382m** pre-tax.",
+"Goldman holds **$26.9bn** of balance-sheet alternatives, 11.4 times its fees: $18.2bn co-investment, $2.7bn initiatives, $6.0bn historical investments carrying $2.8bn of equity.",
+"ROE **12.5% vs 41.4%** (55.1% on Blackstone's distributable earnings)."
+],
+"r": "The drag is principal investing, not lending: JPMorgan's segment holds about $266bn of loans and still earns 40%. Blackstone's book equity also flatters a fee business.",
+"src": "Primer ch. 84, worked example, p. 1602"
+},
+{
+"t": "A bank that only invests: Pacific Crown",
+"tag": "Illustrative",
+"lines": [
+"$100m commitment to an illustrative senior credit fund: exposure **$101.2m** under CRE60.",
+"Look-through weight **199.3%**: $201.7m of RWAs and **$26.2m** of equity.",
+"Return **7.1%** at the snapshot, **11.8%** once fully drawn, against an 11% cost of equity.",
+"Without look-through: mandate-based $67.1m of equity; fall-back $164.5m."
+],
+"r": "This is the third group's position: no manager, a balance-sheet stake that barely earns its cost, and fees only if it lends or distributes as well.",
+"src": "Primer ch. 84, step 7, p. 1602; ch. 83"
+}
+],
+"table": {
+"h": [
+"Group",
+"Model",
+"Examples",
+"Capital it carries"
+],
+"r": [
+[
+"Core manager",
+"Alternatives as a core business",
+"Goldman ($491bn AUS); Macquarie (A$421.9bn private markets)",
+"Principal investments"
+],
+[
+"Big asset manager",
+"Alternatives one product line",
+"JPMorgan ($230bn); UBS ($274bn); BNP Paribas (about €300bn); DWS; HSBC; Morgan Stanley",
+"Mostly seed capital"
+],
+[
+"No manager",
+"Lend, originate, distribute, take stakes",
+"Barclays; Standard Chartered; DBS; MUFG; SMFG; Mizuho",
+"Loans and strategic stakes"
+]
+],
+"cap": "Primer ch. 84, section 84.5 and Exhibit 84.6; figures at the dates the primer gives."
+},
+"desk": [
+"**JPMorgan** runs alternatives inside a $4,791bn manager: AWM pre-tax margin 36%, ROE 40%; separately the investment bank set aside $50bn for direct lending.",
+"**Morgan Stanley's edge is distribution:** $8.4tn of wealth client assets; $524bn of its $703bn alternatives and solutions is Parametric.",
+"**BNP Paribas bought scale:** AXA IM for €5.1bn (closed July 2025), about 25 bp of CET1, return on invested capital above 18% from year three.",
+"**Barclays sold Barclays Global Investors** to BlackRock in 2009 for about $6.65bn plus a 19.8% stake, and now rents a manager (AGL).",
+"**Distributors:** Standard Chartered wealth income $3,086m in 2025; DBS wealth S$5.7bn on S$488bn; Blackstone's private wealth channel reached $330bn.",
+"**Stakes, not managers:** MUFG owns 23.91% of Morgan Stanley; SMBC up to 20% of Jefferies for about ¥135bn, 13 bp of CET1."
+],
+"wrong": [
+"**Comparing segment ROE with a manager's ROE as like for like.** Segment equity carries co-investment and legacy stakes a stand-alone manager leaves to its LPs.",
+"**Assuming more alternatives means higher margins.** Scale in traditional asset management (JPMorgan 35.9%, DWS 42.5%) matters as much.",
+"**Expecting fees to track assets.** Goldman's assets rose 20% in 2025, fees 8.2%: fees on invested rather than committed capital, and cheaper credit and wealth products.",
+"**Treating the choice as permanent.** Barclays sold BGI, JPMorgan spun out CCMP (2006), Nomura and Macquarie swapped businesses (2025)."
+],
+"links": [
+"K1",
+"K9",
+"K8",
+"P4"
+],
+"recall": [
+[
+"A bank's six roles in alternatives?",
+"Manager, principal investor, lender, originator, distributor, service provider."
+],
+[
+"Goldman AWM vs Blackstone ROE, decomposed?",
+"18.5% × 0.68 = 12.5% against 37.0% × 1.12 = 41.4%."
+],
+[
+"Growth Goldman needs to reach $750bn by 2030?",
+"About 12.3% a year from $420bn."
+],
+[
+"The three ownership groups?",
+"Core manager, big asset manager with an alternatives line, no manager."
+]
+],
+"mem": {
+"cue": "Fees light, balance sheet heavy: keep the heavy part small",
+"idea": "Banks earn the best alternatives returns by managing and distributing, and keeping principal investing small.",
+"pic": "tree"
+}
+}

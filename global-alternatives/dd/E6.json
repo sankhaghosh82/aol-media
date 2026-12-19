@@ -1,0 +1,221 @@
+{
+"why": "A **listed investment company** holds private assets but trades its own shares, so investors can exit without the fund selling anything. The price of that liquidity is a **discount (or premium) to NAV**, set by doubts about marks, fees and sentiment. Newer wrappers push further: **private-credit ETFs** that trade every second against loans that do not, and **tokenised funds** that change settlement but not what is inside. This page reads HVPE's 27% discount, its tender, and PRIV's stressed week.",
+"flow": {
+"h": "Liquid wrapper, illiquid core",
+"s": [
+[
+"Listed trust",
+"Shares trade daily; the portfolio never has to be sold for an exit."
+],
+[
+"Discount",
+"Price below NAV: **27%** at HVPE (Sep 2026); 43% at ARD in 1954."
+],
+[
+"Close the gap",
+"Buybacks, tenders, fee cuts and cash returns."
+],
+[
+"Private-credit ETF",
+"PRIV: 22% Apollo-originated loans with a bank-style firm bid."
+],
+[
+"Tokenised fund",
+"Units on a blockchain: lower minimums, faster settlement, collateral use."
+],
+[
+"Limit",
+"A wrapper is only as liquid as what an arbitrageur will hold."
+]
+]
+},
+"maths": [
+{
+"n": "Discount",
+"tex": "d=1-\\frac{P}{\\text{NAV}}",
+"say": "How far price sits below NAV per share.",
+"vars": [
+[
+"P",
+"share price"
+]
+],
+"der": [
+[
+"ARD 1954: price 16, NAV 28.",
+"d=43\\%"
+],
+[
+"HVPE: £33.15 vs £45.41.",
+"d=27.0\\%"
+]
+]
+},
+{
+"n": "Buyback accretion",
+"tex": "\\frac{\\Delta\\text{NAV}}{\\text{NAV}}=\\frac{s\\,d}{1-s}",
+"say": "Buy back share s of the company at discount d.",
+"vars": [
+[
+"s",
+"share of shares bought"
+]
+],
+"der": [
+[
+"5% at 27%.",
+"\\tfrac{0.05\\times0.27}{0.95}=1.42\\%"
+],
+[
+"HVPE tender: 10.7% at 10% discount.",
+"\\tfrac{0.107\\times0.10}{0.893}=1.2\\%"
+]
+]
+},
+{
+"n": "Return to a buyer at a discount",
+"tex": "R=(1+g)\\frac{1-d_1}{1-d_0}-1",
+"say": "NAV growth g plus any change in the discount from d₀ to d₁.",
+"vars": [
+[
+"g",
+"change in NAV"
+],
+[
+"d_0,d_1",
+"discount now and later"
+]
+],
+"der": [
+[
+"NAV flat, discount 27% → 10%.",
+"\\tfrac{0.90}{0.73}-1=23.3\\%"
+],
+[
+"NAV −10%, discount unchanged.",
+"-10\\%"
+]
+]
+},
+{
+"n": "Wrapper drag",
+"tex": "\\text{drag}=1-(1-k)^{T}",
+"say": "Extra annual cost k over holding period T.",
+"vars": [
+[
+"k",
+"extra cost, 1.5%"
+],
+[
+"T",
+"10 years"
+]
+],
+"der": [
+[
+"Ten years at 1.5%.",
+"1-0.985^{10}=14\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "HVPE's discount and what it implies",
+"tag": "From the primer",
+"lines": [
+"30 Sep 2026: NAV $60.24 (£45.41); price £33.15; discount **27.0%**.",
+"Portfolio $4,375m vs NAV $4,176m (credit line $480m, cash $107m). Shares worth about $3,049m; implied portfolio **$3,248m**, 74% of reported.",
+"Secondary buyers paid about 87% of NAV in H1 2026: about **half** the discount is the assets, half the wrapper.",
+"Wrapper cost: 1.5% a year over ten years ≈ **14%** of NAV.",
+"Tender: $400m at NAV less 10% (~$54.22) buys 7.38m shares (10.7%); NAV per share up 1.2% to about $60.96."
+],
+"r": "A buyer at a wide discount is protected against a write-down; fee cuts and cash returns narrow the gap by shortening the wrapper drag.",
+"src": "Primer ch. 55, worked example, p. 1052 (HVPE reports and circular)"
+},
+{
+"t": "PRIV's daily liquidity in a stressed week",
+"tag": "Illustrative",
+"lines": [
+"Net assets $800m; Apollo-sourced (AOS) sleeve 22% = **$176.0m**; public sleeve $624.0m.",
+"Apollo's firm bid: 25% of the sleeve a day, 50% a week: $44.0m, $33.0m, $11.0m = **$88.0m**.",
+"30% redeemed over five days ($240m), sold pro rata: AOS sales $52.8m, $10.56m a day, inside limits.",
+"Sell only public bonds instead: AOS share rises to 176 ÷ 560 = **31.4%**.",
+"Bid at 1% below mark on $17.6m: cost $0.176m, 2.4 bp."
+],
+"r": "The real limit is capacity, not cost, and the liquidity sits with one firm that also originated the loans.",
+"src": "Primer ch. 57, worked example, p. 1092 (State Street fund data)"
+}
+],
+"table": {
+"h": [
+"Wrapper",
+"Daily exit?",
+"What sets the gap"
+],
+"r": [
+[
+"Listed PE trust (3i, HVPE, Pantheon)",
+"Yes, market",
+"Marks, fees, sentiment: 20–40% discounts"
+],
+[
+"Listed BDC",
+"Yes, market",
+"Expected losses, fees, leverage"
+],
+[
+"Private-credit ETF",
+"Yes, creations/redemptions",
+"Arbitrageur capacity; firm bid"
+],
+[
+"Tokenised fund",
+"Transfers, if a buyer exists",
+"Unchanged underlying liquidity"
+]
+],
+"cap": "From Primer ch. 55 and 57."
+},
+"desk": [
+"**UK and European listed PE trusts** have traded at 20–40% discounts; buybacks and wind-down votes followed.",
+"**Permanent capital is what listed managers prize most** (see P4).",
+"**PRIV traded at a 0.34% premium** with NAV $24.13 in November 2026 (primer ch. 57).",
+"**Tokenisation helps settlement, minimums and collateral**; it does not create a buyer for an illiquid loan."
+],
+"wrong": [
+"**Assuming a listed price validates NAV.** A discount may mean disagreement with marks, or hurried sellers.",
+"**Buying a discount without a catalyst.** It can persist for years.",
+"**Selling the liquid sleeve first.** It favours leavers and leaves stayers less liquid.",
+"**Calling a tokenised fund liquid.** The asset inside is unchanged."
+],
+"links": [
+"E3",
+"E1",
+"P4",
+"X1"
+],
+"recall": [
+[
+"HVPE discount at Sep 2026?",
+"1 − 33.15 ÷ 45.41 = 27.0%."
+],
+[
+"NAV gain from buying back 5% at 27%?",
+"1.42%."
+],
+[
+"How much of HVPE's discount do the assets explain?",
+"About half."
+],
+[
+"PRIV firm bid over three days?",
+"$44m + $33m + $11m = $88m."
+]
+],
+"mem": {
+"cue": "Liquid wrapper, illiquid core",
+"idea": "The gap between daily trading and illiquid assets shows up as a discount.",
+"pic": "seesaw"
+}
+}

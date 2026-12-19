@@ -1,0 +1,185 @@
+{
+ "why": "Real estate credit lends against buildings: banks, debt funds and mortgage REITs make senior, mezzanine and bridge loans. The lender earns a spread and is protected by the equity beneath it. The tests are loan to value (LTV), debt yield (NOI ÷ loan) and debt service coverage (DSCR). This page takes an illustrative $70m bridge loan on an apartment building through a 20% fall in value. It shows how the covenants respond, why a cash sweep collects little, and what the borrower must pay in to extend. It also shows what the lender recovers if the borrower walks away.",
+ "flow": {
+  "h": "A bridge loan under stress",
+  "s": [
+   [
+    "Originate",
+    "$70.0m at SOFR + 3.00% (6.92%) on a $100.0m building: LTV 70%, debt yield 8.57%."
+   ],
+   [
+    "Shock",
+    "NOI −10% and cap rate 6.75%: value **$80.0m**."
+   ],
+   [
+    "Covenants",
+    "LTV 87.5%; debt yield 7.71%, just above the 7.50% sweep trigger."
+   ],
+   [
+    "Sweep",
+    "Spare cash only $0.36m a year: it protects, it does not repay."
+   ],
+   [
+    "Extension test",
+    "Tighter of 70% LTV ($56.0m) and 8.0% debt yield ($67.5m)."
+   ],
+   [
+    "Choice",
+    "Pay in **$14.0m**, negotiate, or hand back the keys."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "The three loan tests",
+   "tex": "\\text{LTV}=\\frac{L}{V},\\qquad DY=\\frac{NOI}{L},\\qquad DSCR=\\frac{NOI}{\\text{debt service}}",
+   "say": "LTV depends on an appraisal; debt yield depends only on income and the loan, which is why lenders prefer it when values are uncertain.",
+   "vars": [
+    [
+     "L",
+     "loan"
+    ],
+    [
+     "V",
+     "value"
+    ],
+    [
+     "NOI",
+     "net operating income"
+    ]
+   ],
+   "der": [
+    [
+     "At origination: 70/100, 6.0/70, 6.0/4.84.",
+     "70\\%,\\ 8.57\\%,\\ 1.24\\times"
+    ],
+    [
+     "After the shock: NOI 5.40, value 80.",
+     "87.5\\%,\\ 7.71\\%,\\ 1.11\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Maximum loan at extension",
+   "tex": "L_{\\max}=\\min\\!\\left(\\ell V,\\ \\frac{NOI}{DY_{\\min}}\\right)",
+   "say": "The loan must pass both tests; the tighter one sets the paydown.",
+   "vars": [
+    [
+     "\\ell",
+     "LTV limit, 70%"
+    ],
+    [
+     "DY_{\\min}",
+     "debt yield floor, 8.0%"
+    ]
+   ],
+   "der": [
+    [
+     "70% × 80.0.",
+     "\\$56.0\\text{m}"
+    ],
+    [
+     "5.40 ÷ 8.0%.",
+     "\\$67.5\\text{m}"
+    ],
+    [
+     "Paydown required.",
+     "70.0-56.0=\\$14.0\\text{m}"
+    ],
+    [
+     "DSCR on $56.0m.",
+     "1.39\\times"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "An illustrative bridge loan through a 20% fall",
+   "tag": "Illustrative",
+   "lines": [
+    "Margin close to TPG RE Finance Trust's **3.02%** on loans made in Q3 2026 at a 70.2% as-is LTV.",
+    "Income could fall 19.3% before it stopped covering interest.",
+    "Borrower equity falls from $30.0m to **$10.0m**; the lender is still covered by $10.0m of value."
+   ],
+   "r": "The extension test, not the payment default, is where a stressed bridge loan is decided."
+  }
+ ],
+ "table": {
+  "t": "Who lends against property",
+  "h": [
+   "Lender",
+   "Typical position",
+   "Funding"
+  ],
+  "r": [
+   [
+    "Banks",
+    "Senior, 50–65% LTV",
+    "Deposits"
+   ],
+   [
+    "Life insurers",
+    "Senior, core assets",
+    "Policy reserves"
+   ],
+   [
+    "Debt funds",
+    "Bridge and mezzanine, 65–80%",
+    "Closed-end funds, repo, CLOs"
+   ],
+   [
+    "Mortgage REITs",
+    "Bridge loans",
+    "Repo lines, CRE CLOs, equity"
+   ],
+   [
+    "CMBS",
+    "Conduit and single-asset",
+    "Securitisation"
+   ]
+  ],
+  "cap": "Positions are typical ranges (illustrative). Primer ch. 137."
+ },
+ "desk": [
+  "SOFR was **3.92%** in November 2026.",
+  "CRE CLOs fund many bridge lenders; a falling value can breach their own coverage tests.",
+  "Debt yield does not depend on an appraiser, which is why lenders lean on it when values are uncertain.",
+  "Extend and pretend: lenders extend in exchange for small paydowns when they expect recovery."
+ ],
+ "wrong": [
+  "**Relying on the cash sweep.** It stops leakage; it does not repay.",
+  "**Watching only LTV.** Debt yield does not depend on an appraiser.",
+  "**Assuming the borrower will pay in.** It pays only if it expects values to recover."
+ ],
+ "links": [
+  "R1",
+  "R2",
+  "C2",
+  "C5",
+  "D4"
+ ],
+ "recall": [
+  [
+   "Debt yield at origination and after the shock?",
+   "8.57% and 7.71%."
+  ],
+  [
+   "Which extension test binds?",
+   "LTV: $56.0m against $67.5m on debt yield."
+  ],
+  [
+   "Paydown needed to extend?",
+   "$14.0m, more than the borrower's $10.0m of remaining equity."
+  ],
+  [
+   "Spare cash under the sweep?",
+   "Only $0.36m a year, 0.5% of the loan."
+  ]
+ ],
+ "mem": {
+  "cue": "The equity is the cushion",
+  "idea": "A real estate lender is safe until the equity beneath it is gone; the extension test forces the choice.",
+  "pic": "shield"
+ }
+}

@@ -1,0 +1,255 @@
+{
+"why": "A buyout borrower can raise its debt in three markets. **Syndicated loans** are arranged by banks and sold, mostly to **CLOs**. **High-yield bonds** are sold to fund managers. **Private credit** is lent and held by a small club of direct lenders. In June 2021 Quillon chose a **$960m unitranche** at SOFR + 5.75%. A syndicated first and second lien would have cost about **0.7 points** a year less, roughly **$52m** over five years. In return Quillon got certainty, four lenders who could agree a rescue in one room, privacy, and a pre-agreed delayed draw. This page prices both structures, shows the arranger's risk, and opens the CLO that buys most leveraged loans: its overcollateralisation test is what turns defaults into diverted cash.",
+"flow": {
+"h": "Arrange, sell, hold, test",
+"s": [
+[
+"Commit",
+"Banks underwrite at signing for a fee (about **2.25%** in 2021) and carry the market risk until they sell."
+],
+[
+"Syndicate",
+"Loans sold at an issue price; **flex** lets arrangers widen margins if demand is weak."
+],
+[
+"Rate",
+"CLO buyers need ratings; CCC loans above **7.5%** of a CLO count at market value."
+],
+[
+"Direct",
+"Unitranche: one loan, one document, held to maturity, usually one maintenance covenant."
+],
+[
+"Test",
+"CLO OC test: adjusted collateral ÷ notes; a breach diverts cash from equity to pay down AAA."
+],
+[
+"Refinance",
+"2024: record $1.3tn syndicated issuance, 85% refinancing; Q3 2026: **$16.4bn** of private loans refinanced into syndicated."
+]
+]
+},
+"maths": [
+{
+"n": "Borrower's all-in cost",
+"tex": "(P-F)N=\\sum_{t=1}^{n}\\frac{C_t N}{(1+y/4)^t}+\\frac{RN}{(1+y/4)^n}",
+"say": "The cost y is the rate that equates what the borrower actually receives, after discount and fees, with what it pays back. Lenders' yield is the same sum without the fee.",
+"vars": [
+[
+"P",
+"issue price (fraction of par)"
+],
+[
+"F",
+"arranger fees"
+],
+[
+"C_t",
+"quarterly coupon: base rate or floor, plus margin, over four"
+],
+[
+"R",
+"repayment price"
+],
+[
+"y",
+"annual cost, quarterly compounding"
+]
+],
+"der": [
+[
+"A: unitranche, 98.0, SOFR + 5.75%, floor 0.75%.",
+"y_A=7.25\\%\\text{ (3-yr)}"
+],
+[
+"B: 1st lien 99.5 at +4.25%, 2nd lien 99.0 at +7.25%, fees 2.25%.",
+"y_B=6.56\\%\\text{ (3-yr)}"
+],
+[
+"To maturity.",
+"6.86\\%\\ \\text{vs}\\ 6.05\\%"
+],
+[
+"B with full flex (+0.50%, −1 point).",
+"y_B=7.45\\%>y_A"
+]
+]
+},
+{
+"n": "Blended coupon",
+"tex": "c=\\frac{\\sum_i N_i c_i}{\\sum_i N_i}",
+"say": "The weighted average of each tranche's coupon by its size.",
+"vars": [
+[
+"N_i,c_i",
+"tranche size and coupon"
+]
+],
+"der": [
+[
+"B: $720m at 4.75%, $240m at 7.75%.",
+"\\frac{3{,}420+1{,}860}{960}=5.50\\%"
+],
+[
+"A at close.",
+"0.75+5.75=6.50\\%"
+]
+]
+},
+{
+"n": "Arranger break-even",
+"tex": "P^{*}=P_{\\text{issue}}-f",
+"say": "An underwriter that collected fee f loses money only if it must sell below the issue price less its fee.",
+"vars": [
+[
+"f",
+"underwriting fee, points"
+]
+],
+"der": [
+[
+"First lien: 99.5 − 2.25.",
+"97.25"
+],
+[
+"Second lien.",
+"96.75"
+]
+]
+},
+{
+"n": "The CLO OC test",
+"tex": "\\mathrm{OC}_k=\\frac{\\text{adjusted collateral par}}{\\text{par of class }k\\text{ and all senior}}",
+"say": "Defaulted loans count at the lower of market value and recovery; excess CCC at market value. If OC falls below its trigger, interest that would go to equity buys back senior notes.",
+"vars": [
+[
+"k",
+"note class"
+]
+],
+"der": [
+[
+"Illustrative $500m CLO, bottom cushion.",
+"111.11\\%-106.6\\%=4.51\\text{ pts}"
+],
+[
+"Wave of defaults: $52.4m at 65% recovery.",
+"\\text{par lost }\\$18.4\\text{m}"
+],
+[
+"Cure needed: 450.0 − 475.5 ÷ 1.066.",
+"\\$3.9\\text{m}>\\$1.74\\text{m available}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Quillon: unitranche against first and second lien",
+"tag": "Illustrative",
+"lines": [
+"**A**: $960m from four lenders, SOFR + 5.75%, floor 0.75%, issued at 98 (cost **$19.2m**), maturity June 2028, 102/101 call, one covenant.",
+"**B**: TLB $720m (4.5×) at SOFR + 4.25%, floor 0.50%, 99.5, covenant-lite; second lien $240m (1.5×) at 99.0.",
+"Upfront for B: fees $21.6m + OID $3.6m + $2.4m = **$27.6m**, $8.4m more than A.",
+"Coupons 2023: A **10.76%**, B 9.91%. Cash interest $119.4m against $109.9m; cover 1.26× against 1.37×.",
+"What A bought: fixed terms at signing, a four-lender amendment for a **$5.55m** fee, privacy, and a $150m delayed draw at the same price."
+],
+"r": "About 0.7 points a year, $51.8m over five years, was the price of certainty and a lender group that could say yes."
+},
+{
+"t": "A CLO through a default wave",
+"tag": "Illustrative",
+"lines": [
+"Portfolio $500m at SOFR 4.00% + 300 bps = 7.00%; first-quarter interest about **$8.73m**.",
+"Notes cost $6.46m a quarter (AAA: $310m × 5.30% ÷ 4 = **$4.11m**).",
+"Six quarters of defaults total $52.4m; par falls to **$482.0m** by quarter 12.",
+"The junior OC test fails: $1.74m meant for fees and equity is diverted to repay AAA; equity receives **nothing** that quarter.",
+"As recoveries are reinvested and CCC shares fall, the test cures and payments to equity resume."
+],
+"r": "The waterfall works as written: losses land on equity first and the AAA notes get shorter."
+}
+],
+"table": {
+"t": "Three ways to borrow for a single-B buyout",
+"h": [
+"",
+"Syndicated loan",
+"High-yield bond",
+"Unitranche"
+],
+"r": [
+[
+"Coupon",
+"Floating, SOFR + 3–4.5%",
+"Fixed, 8 years",
+"Floating, SOFR + 5–6.5%"
+],
+[
+"Covenants",
+"Covenant-lite",
+"Incurrence only",
+"Usually one maintenance test"
+],
+[
+"Holders",
+"CLOs, loan funds",
+"Bond funds, insurers",
+"4–10 direct lenders"
+],
+[
+"Call",
+"101 soft call, 6 months",
+"Non-call 3 years",
+"102/101"
+],
+[
+"Certainty",
+"Flex risk until sold",
+"Market risk",
+"Fixed at signing"
+]
+],
+"cap": "After Primer ch. 90, Exhibit 90.3 (Kirkland & Ellis, LCD, White & Case)."
+},
+"desk": [
+"US leveraged loans **$1,568bn** against US private credit **$1,504bn** in 2026 Q2 (Federal Reserve, via Primer ch. 90).",
+"US CLO issuance was a record **$209bn** in 2025 (LCD); median CLO portfolio spread about **298 bps** in September 2026, a ten-year tight.",
+"Spread gap between direct-lender and syndicated buyout financing: about **162 bps** (Primer ch. 90).",
+"Finastra shows the round trip: $4.8bn unitranche at SOFR + 7.25% in 2023, back to syndicated at + 4.00% in July 2025."
+],
+"wrong": [
+"**Comparing margins only.** Floors, OID, fees and flex change the all-in cost.",
+"**Calling the unitranche simply expensive.** It bought an option on a friendly amendment that Quillon used.",
+"**Treating a CLO as a fund that sells in a crisis.** It is locked-in financing; stress shows up as diverted cash, not forced sales."
+],
+"links": [
+"PE2",
+"C1",
+"C3",
+"K6",
+"K7"
+],
+"recall": [
+[
+"What upfront cost did Structure A carry, and B?",
+"A: $19.2m OID; B: $27.6m of fees and discounts."
+],
+[
+"What is B's blended opening coupon?",
+"5.50%: $720m at 4.75% and $240m at 7.75%."
+],
+[
+"What happens when a CLO's OC test fails?",
+"Interest due to junior notes and equity is diverted to repay senior notes until it cures."
+],
+[
+"Name two things the unitranche bought for its extra cost.",
+"Certainty at signing and a small lender group that could agree an amendment (also privacy, delayed draw)."
+]
+],
+"mem": {
+"cue": "Cheaper if sold, surer if held",
+"idea": "Syndicated debt is cheaper when markets are open; private debt sells certainty and a lender you can call.",
+"pic": "pipe"
+}
+}

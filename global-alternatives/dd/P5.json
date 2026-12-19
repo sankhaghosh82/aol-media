@@ -1,0 +1,217 @@
+{
+"why": "Since 2021 the industry has been **buying itself**: alternative managers buy specialists, traditional managers buy alternatives firms, and insurers buy managers. Large investors want fewer, larger relationships and wealth platforms want every strategy on one shelf. A sale is priced on **forward FRE**, often with an earn-out on fundraising. The deal works because the buyer's own share multiple is higher than the price it pays. This page works a $5bn manager's sale from both sides.",
+"flow": {
+"h": "Why a $5bn manager sells",
+"s": [
+[
+"The squeeze",
+"Fundraising fell for a fifth year; funds of $1bn+ took **78.2%** of H1 2026 commitments."
+],
+[
+"The seller's problem",
+"Founders own a fee stream that ends when they retire; the younger partners cannot afford to buy it."
+],
+[
+"The price",
+"About 10× FRE plus an earn-out; recent deals run up to **15–25×** forward FRE."
+],
+[
+"The buyer's gain",
+"Earnings bought at 13× are worth 22× inside the buyer: **$127m** of value before any synergy."
+],
+[
+"Distribution",
+"The buyer's sales force raises more money; back-office costs are shared."
+],
+[
+"What the team gives up",
+"A share of future carry: 35% in the example."
+]
+]
+},
+"maths": [
+{
+"n": "Price on FRE",
+"tex": "\\text{Price}=m\\times\\text{FRE}+\\text{earn-out}",
+"say": "The buyer pays a multiple of the fee annuity and defers part on fundraising targets.",
+"vars": [
+[
+"m",
+"multiple of FRE"
+]
+],
+"der": [
+[
+"Seller's fees: $4.0bn FPAUM at 1.40%.",
+"\\$56.0\\text{m}"
+],
+[
+"Less costs of $36.4m.",
+"\\text{FRE}=\\$19.6\\text{m},\\ 35\\%"
+],
+[
+"Price at 10×.",
+"\\$196\\text{m}"
+],
+[
+"With a $60m earn-out.",
+"\\frac{256}{19.6}=13.1\\times"
+]
+]
+},
+{
+"n": "Multiple arbitrage",
+"tex": "\\Delta V=E_{\\text{at}}\\times M_{\\text{buyer}}-\\text{Price}",
+"say": "After-tax earnings bought are revalued at the buyer's own price-to-earnings multiple.",
+"vars": [
+[
+"E_{\\text{at}}",
+"after-tax earnings acquired"
+],
+[
+"M_{\\text{buyer}}",
+"buyer's P/E"
+]
+],
+"der": [
+[
+"After-tax FRE at 25% tax.",
+"19.6\\times0.75=\\$14.7\\text{m}"
+],
+[
+"Price paid as P/E.",
+"\\frac{196}{14.7}=13.3\\times"
+],
+[
+"Inside a 22× buyer.",
+"14.7\\times22=\\$323\\text{m}"
+],
+[
+"Value created.",
+"323-196=\\$127\\text{m}"
+]
+]
+},
+{
+"n": "EPS accretion",
+"tex": "\\text{EPS}'=\\frac{E+E_{\\text{at}}-\\text{lost interest}}{N+\\Delta N}",
+"say": "New earnings, less after-tax interest on cash spent, over the enlarged share count.",
+"vars": [
+[
+"N",
+"buyer's shares"
+],
+[
+"\\Delta N",
+"new shares issued"
+]
+],
+"der": [
+[
+"Half in shares at $44.00.",
+"\\frac{98}{44}=2.23\\text{m}"
+],
+[
+"Interest lost on $98m at 5% after tax.",
+"\\$3.7\\text{m}"
+],
+[
+"Before synergy.",
+"\\frac{500+14.7-3.7}{252.23}=\\$2.026\\ (+1.3\\%)"
+],
+[
+"With synergies, FRE $31.8m.",
+"\\frac{500+23.9-3.7}{252.23}=\\$2.062\\ (+3.1\\%)"
+]
+]
+}
+],
+"ex": [
+{
+"t": "A $5bn mid-sized manager sells to a listed platform",
+"tag": "Illustrative",
+"lines": [
+"Seller: $5.0bn AUM, $4.0bn fee-paying; FRE **$19.6m** (35% margin). Founders own 80%, eight partners 20%.",
+"Buyer: earnings $500m, 250m shares, EPS $2.00, price $44.00 (22×).",
+"Price 10× FRE = **$196m**: $98m cash plus 2.23m shares locked up three years; earn-out up to $60m if FPAUM reaches $5.5bn by 2030.",
+"Value created on day one: $323m − $196m = **$127m**; EPS +1.3%.",
+"Synergies: $5.0m of shared costs plus $1.0bn new FPAUM at 1.20% (60% to FRE = $7.2m): FRE $31.8m, effective price **6.2×**, EPS +3.1%.",
+"Founders receive $156.8m ($78.4m cash) against a $15.7m a year stream that depends on them working.",
+"Carry: alone, $1.5bn fund keeps $180m; on the platform, $2.0bn fund keeps 65% = **$156m**, buyer takes $84m."
+],
+"r": "The buyer is paid by the gap between its multiple and the price, then by distribution; the founders convert a stream that ends at retirement into cash.",
+"src": "Primer ch. 31, worked example, p. 588"
+}
+],
+"table": {
+"h": [
+"Buyer type",
+"What it buys",
+"Why"
+],
+"r": [
+[
+"Large alternative manager",
+"Credit, infrastructure, secondaries specialists",
+"Complete the shelf; feed wealth channel"
+],
+[
+"Traditional asset manager",
+"Alternatives firms",
+"Public-fund fees are falling; alternatives fees are higher and stickier"
+],
+[
+"Insurer",
+"Managers",
+"Origination for its balance sheet; fee income"
+],
+[
+"GP-stakes fund",
+"Minority stakes",
+"Share of fees and carry without control"
+]
+],
+"cap": "Who buys whom. From Primer ch. 31."
+},
+"desk": [
+"**Partners usually keep carry on existing funds**; the buyer gets fees and a share of future carry.",
+"**LPs are cutting the number of managers they back**, which concentrates fundraising in platforms.",
+"**Two-step deals** (minority now, control later) give founders a second payday and the buyer time to keep the team.",
+"**The squeezed middle.** Mid-sized generalists are the ones being bought; small specialists and large platforms survive."
+],
+"wrong": [
+"**Assuming bigger means better returns.** Scale helps fundraising and fee stability; evidence on mega-fund returns is mixed.",
+"**Reading EPS accretion as the whole gain.** The market capitalises the earnings; the value gain ($127m) dwarfs the EPS change.",
+"**Ignoring retention.** The asset walks out of the door; lock-ups, earn-outs and carry keep it.",
+"**Forgetting the buyer's multiple must hold.** The arbitrage needs the buyer's 22× to survive the deal."
+],
+"links": [
+"P4",
+"P3",
+"F11",
+"H6"
+],
+"recall": [
+[
+"Seller's FRE: $4.0bn at 1.40%, costs $36.4m?",
+"$19.6m, 35% margin."
+],
+[
+"Value created by buying $14.7m after-tax earnings for $196m at a 22× buyer?",
+"$323m − $196m = $127m."
+],
+[
+"Effective price after synergies?",
+"196 ÷ 31.8 = 6.2× FRE."
+],
+[
+"Share of H1 2026 commitments to $1bn+ funds?",
+"78.2%."
+]
+],
+"mem": {
+"cue": "Platforms, specialists, and the squeezed middle",
+"idea": "Mid-sized generalists sell to platforms because the platform's multiple pays for the deal.",
+"pic": "magnet"
+}
+}

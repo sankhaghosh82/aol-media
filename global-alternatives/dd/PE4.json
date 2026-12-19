@@ -1,0 +1,226 @@
+{
+"why": "Buyouts come in four shapes, each with its own seller and its own way of losing money. A **take-private** buys every share of a listed company: KKR paid **104.9%** over Spectris's undisturbed price after a bidding contest with Advent. A **carve-out** buys a division and must rebuild what the parent provided. A **sponsor-to-sponsor** sale buys a company whose easy improvements have been done. **Structured equity** buys a slice with downside protection. Each is bought through a process, usually a two-round auction, and each comes with a **management incentive plan**, which is a call option on the equity struck at the sponsor's cost. This page prices the Spectris contest, walks the auction and the diligence budget, and values Quillon's plan.",
+"flow": {
+"h": "Teaser, bid, dig, sign",
+"s": [
+[
+"Teaser",
+"Seller's bank contacts buyers; Yellow's Chapter 11 sale reached about **650** parties and **400+** NDAs."
+],
+[
+"Round 1",
+"Non-binding bids on the information memorandum; a shortlist goes forward."
+],
+[
+"Diligence",
+"Commercial, financial, legal, tax, ESG: Quillon's illustrative budget **$8.0m**."
+],
+[
+"Round 2",
+"Binding bid with committed financing and a marked-up purchase agreement."
+],
+[
+"Sign",
+"Warranty and indemnity insurance often replaces seller indemnities in Europe."
+],
+[
+"Incentivise",
+"Managers roll equity and receive a pool (mean **8.9%** of fully diluted equity) above a threshold."
+]
+]
+},
+"maths": [
+{
+"n": "Take-private premium",
+"tex": "\\pi=\\frac{P_{\\text{offer}}}{P_{\\text{undisturbed}}}-1",
+"say": "The premium is measured against the price before anyone knew a bid was coming, not against the last close.",
+"vars": [
+[
+"P_{\\text{undisturbed}}",
+"price before the offer period"
+]
+],
+"der": [
+[
+"Spectris, KKR final £41.75 vs £20.38.",
+"\\pi=104.9\\%"
+],
+[
+"Advent first bid £37.63.",
+"\\pi=84.6\\%"
+],
+[
+"Electronic Arts, $210 vs $168.32.",
+"\\pi\\approx25\\%"
+]
+]
+},
+{
+"n": "Equity price to enterprise value",
+"tex": "\\mathrm{EV}=E+\\text{debt}+\\text{leases}+\\text{pensions}-\\text{cash}-\\text{associates}",
+"say": "Bidders quote a share price; lenders and comparisons use enterprise value, the price of the whole business.",
+"vars": [
+[
+"E",
+"equity price for all shares"
+]
+],
+"der": [
+[
+"Spectris: equity £4,235m plus net £604m.",
+"\\mathrm{EV}=\\pounds4{,}839\\text{m}"
+],
+[
+"÷ 2024 EBITDA £239m.",
+"20.2\\times"
+],
+[
+"Term facility £1,500m ÷ £239m.",
+"6.3\\times"
+]
+]
+},
+{
+"n": "Management incentive plan",
+"tex": "\\text{MIP}=v\\times p\\times\\max(0,\\ E-T)",
+"say": "Managers get a share p of equity value above a threshold T, on the fraction v that has vested. It is a call option on the equity.",
+"vars": [
+[
+"v",
+"vested fraction"
+],
+[
+"p",
+"pool share of fully diluted equity"
+],
+[
+"E",
+"equity value at exit"
+],
+[
+"T",
+"threshold, usually the sponsor's cost"
+]
+],
+"der": [
+[
+"Card: 1 × 10% × (2,000 − 800).",
+"120"
+],
+[
+"Quillon at 13.0×: half vested, T = 1,465.",
+"0.5\\times10\\%\\times44.8=\\$2.24\\text{m}"
+],
+[
+"Plan is worthless below.",
+"(1{,}465+1{,}155.2)\\div205=12.78\\times"
+],
+[
+"Each extra 0.1 turn adds $20.5m of equity.",
+"+\\$1.025\\text{m vested}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "The Spectris contest, 2025",
+"tag": "From the primer",
+"lines": [
+"Advent bids **3,763p** (June 2025); KKR counters at **4,000p** (July); the ladder ends at **4,175p**.",
+"Undisturbed equity **£2,067m** (£20.38 × 101.444m shares): holders gain **£2,167m**.",
+"The auction itself (from £40.00 to £41.75) added **£178m**; KKR's last 75p step about £76m.",
+"Financing: equity commitment up to £2,628m (later about £3.65bn) and a **£1,500m** interim term facility at risk-free + 3.75%.",
+"Court meeting: **85.64%** by number, **99.93%** by value of shares voted."
+],
+"r": "In a contested take-private the seller is the share register and the price is set by the second-highest bidder."
+},
+{
+"t": "Quillon's management plan",
+"tag": "Illustrative",
+"lines": [
+"At closing: incentive units of **10%** of fully diluted equity to about 25 managers; **30%** of the pool to the CEO.",
+"Threshold: closing equity **$1,340m**, raised by $125m to $1,465m with the follow-on.",
+"Managers also rolled **$40m** into the same units as the fund (2.73%).",
+"At 12.0×: equity $1,304.8m, below threshold, **worthless**; at 13.0×: full pool $4.48m; at 15.0×: **$45.48m**."
+],
+"r": "A plan struck at the sponsor's cost pays only when the sponsor makes money: at Quillon, barely."
+}
+],
+"table": {
+"t": "The four deal types",
+"h": [
+"Type",
+"Seller",
+"Main risk",
+"What the buyer pays for"
+],
+"r": [
+[
+"Take-private",
+"Public shareholders",
+"Premium, deal certainty, financing",
+"Control and a re-levered balance sheet"
+],
+[
+"Carve-out",
+"Corporate parent",
+"Stand-alone costs, transition services",
+"Focus and an under-managed unit"
+],
+[
+"Sponsor-to-sponsor",
+"Another fund",
+"Easy gains already taken",
+"A professionalised platform"
+],
+[
+"Structured equity",
+"Owner needing capital",
+"Terms, not price",
+"Downside protection with upside"
+]
+],
+"cap": "After Primer ch. 89, Exhibit 89.2."
+},
+"desk": [
+"UK Takeover Code Rule 21.2 bans most break fees; US deals use go-shops and termination fees.",
+"W&I claims are real: Howden placed **1,462** policies on 872 deals in 2024 (€21.3bn of limit); financial-statement breaches were over half of paid claims.",
+"Profits interests are taxed on liquidation value at grant (Rev. Proc. 93-27 and 2001-43): zero if struck at the money.",
+"Ratchets add **2–5%** to the managers' pool when the sponsor's return passes a target (Alvarez & Marsal)."
+],
+"wrong": [
+"**Measuring premium against yesterday's price** after rumours have moved it.",
+"**Assuming a sponsor-to-sponsor deal is low risk** because it is well run: the price already reflects that.",
+"**Valuing a MIP at the pool share of equity.** It is an option struck at the threshold, often worth nothing."
+],
+"links": [
+"PE2",
+"PE3",
+"PE6",
+"F9"
+],
+"recall": [
+[
+"Against which price is a take-private premium measured?",
+"The undisturbed price before the offer period."
+],
+[
+"What was Spectris's EV multiple at KKR's price?",
+"£4,839m ÷ £239m = 20.2× EBITDA."
+],
+[
+"Write the MIP payout formula.",
+"v × p × max(0, E − T)."
+],
+[
+"Below what exit multiple is Quillon's plan worthless?",
+"12.78×, where equity equals the $1,465m threshold."
+]
+],
+"mem": {
+"cue": "Teaser, bid, dig, sign, and give the team a slice above the bar",
+"idea": "Know who is selling, what can go wrong for that deal type, and strike the managers' option at the sponsor's cost.",
+"pic": "key"
+}
+}

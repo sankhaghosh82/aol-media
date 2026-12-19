@@ -1,0 +1,222 @@
+{
+"why": "A **business development company (BDC)** is a US closed-end fund that lends to middle-market private companies. It pays out at least **90%** of taxable income (so no corporate tax), may borrow until **asset coverage** falls to **150%** (debt up to twice equity), and comes **listed**, **non-traded** or **private**. Its return is a bank's: asset yield plus leverage on the spread, less fees and losses. Leverage doubles the bite of every loss point. This page builds a BDC's ROE line by line and checks it against Ares Capital.",
+"flow": {
+"h": "Raise, borrow, lend, earn, pay out",
+"s": [
+[
+"Raise equity",
+"Listed IPO, wealth platforms (non-traded), or institutions (private)."
+],
+[
+"Borrow",
+"Secured lines and unsecured bonds; **150%** coverage, i.e. D/E up to 2.0× (since 2018)."
+],
+[
+"Lend",
+"First-lien loans to US companies, mostly floating rate."
+],
+[
+"Earn",
+"Interest minus interest expense minus base fee minus income incentive fee."
+],
+[
+"Pay out",
+"At least **90%** of taxable income as dividends."
+],
+[
+"Exit",
+"Listed: sell shares (often at a discount); non-traded: quarterly 5% tender."
+]
+]
+},
+"maths": [
+{
+"n": "Asset coverage",
+"tex": "\\text{AC}=\\frac{E+D}{D}\\ge150\\%",
+"say": "Total assets over debt; at 150%, debt is twice equity.",
+"vars": [
+[
+"E",
+"net assets"
+],
+[
+"D",
+"debt"
+]
+],
+"der": [
+[
+"Rearrange the limit.",
+"\\tfrac{E}{D}\\ge0.5\\Rightarrow\\tfrac{D}{E}\\le2"
+],
+[
+"BCRED, 30 Sep 2026.",
+"\\tfrac{41.1+34.8}{34.8}=218\\%"
+],
+[
+"Its leverage.",
+"\\tfrac{34.8}{41.1}=0.85\\times"
+]
+]
+},
+{
+"n": "Return on equity",
+"tex": "r_E=y+L(y-c)-f-\\ell(1+L)",
+"say": "Asset yield, plus leverage L on the spread over debt cost c, less fees f and losses ℓ on all assets.",
+"vars": [
+[
+"y",
+"asset yield"
+],
+[
+"L",
+"debt to equity"
+],
+[
+"\\ell",
+"loss rate on assets"
+]
+],
+"der": [
+[
+"y 10%, L 1.0, c 6.5%, f 2.5%, ℓ 1%.",
+"10+3.5-2.5-2=9.0\\%"
+],
+[
+"Losses 2%.",
+"7.0\\%"
+],
+[
+"Losses 3%.",
+"5.0\\%"
+]
+]
+},
+{
+"n": "Income incentive fee",
+"tex": "\\text{end of catch-up}=\\frac{h}{1-s}",
+"say": "Quarterly hurdle h; adviser takes all income in the catch-up, then share s of everything.",
+"vars": [
+[
+"h",
+"1.75% a quarter"
+],
+[
+"s",
+"17.5%"
+]
+],
+"der": [
+[
+"Catch-up ends.",
+"\\tfrac{1.75}{0.825}=2.121\\%"
+],
+[
+"Income 2.5% a quarter.",
+"17.5\\%\\times2.5=0.44"
+],
+[
+"Income 2.0% (inside catch-up).",
+"2.0-1.75=0.25"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Return on equity of an illustrative listed BDC",
+"tag": "Illustrative",
+"lines": [
+"Equity $100, debt $110 (1.10×, close to Ares's 1.11×), loans **$210** at 10.5%; debt cost 6.0%.",
+"Income $22.05; interest $6.60; base fee 1.5% × 210 = $3.15; other $0.60: pre-incentive **$11.70**.",
+"Per quarter 2.925%, above the 2.121% end of catch-up: incentive 17.5% × 11.70 = **$2.05**.",
+"Net investment income $9.65: **9.65% ROE**. Adviser takes $5.20, 23.6% of gross income.",
+"Losses of 1% of assets cost $2.10: total return **7.55%**.",
+"Unlevered, income is 8.4% (2.1% a quarter, in the catch-up): shareholders get exactly the 7.0% hurdle."
+],
+"r": "ROE is about three-quarters spread and one-quarter leverage; risk is losses multiplied by 2.1. Ares Capital's Q3 2026 build (9.4% NII on equity) lands within a quarter point.",
+"src": "Primer ch. 48, worked example, p. 924 (Ares Capital Q3 2026 10-Q)"
+},
+{
+"t": "Why defaults hurt a BDC twice",
+"tag": "Illustrative",
+"lines": [
+"y 10%, L 1.0, c 6.5%, f 2.5%.",
+"Losses 1% → **9.0%**; 2% → 7.0%; 3% → 5.0%.",
+"Base rate down 1 point with fixed-rate debt: 9 + (9 − 6.5) − 2.5 − 2 = **7.0%**."
+],
+"r": "Leverage doubles the loss rate's bite, and falling base rates cut asset yield but not fixed-rate debt costs.",
+"src": "Module E3"
+}
+],
+"table": {
+"h": [
+"Type",
+"How bought",
+"Exit",
+"Price signal"
+],
+"r": [
+[
+"Listed BDC",
+"Exchange",
+"Sell shares daily",
+"Market price; median discount −16.1% (Dec 2026)"
+],
+[
+"Non-traded BDC",
+"Wealth platforms, share classes",
+"Quarterly 5% tender",
+"NAV only; the queue shows stress"
+],
+[
+"Private BDC",
+"Institutions, capital calls",
+"Term-end or IPO",
+"None"
+]
+],
+"cap": "From Primer ch. 48; discount from MarketCrash.net, 15 Dec 2026."
+},
+"desk": [
+"**Q2 2026 requests at the ten largest non-traded BDCs were 13–14%** against a 5% cap (S&P Global Market Intelligence, Nov 2026).",
+"**BCRED repurchased $7.56bn** in the first nine months of 2026 (primer ch. 99).",
+"**Watch non-accruals and PIK income share**: trend, not level.",
+"**A discount lets a listed BDC buy back accretively**; a premium lets it issue accretively (MAIN)."
+],
+"wrong": [
+"**Reading the dividend yield as the return.** It can include PIK not yet received in cash.",
+"**Thinking leverage is 'up to 2× so 2×'.** Large BDCs run about 1.0–1.2×.",
+"**Ignoring the fee share.** The adviser took 23.6% of gross income in the example.",
+"**Assuming falling rates are harmless.** One point lower asset yield cut ROE 1.7 points at 1.10×."
+],
+"links": [
+"E2",
+"E4",
+"E1",
+"X1"
+],
+"recall": [
+[
+"BDC leverage limit?",
+"Asset coverage 150%: debt up to twice equity."
+],
+[
+"BCRED asset coverage at Sep 2026?",
+"(41.1 + 34.8) ÷ 34.8 = 218%."
+],
+[
+"ROE: y 10%, L 1, c 6.5%, f 2.5%, losses 2%?",
+"7.0%."
+],
+[
+"End of catch-up for 17.5% over 1.75% a quarter?",
+"2.121%."
+]
+],
+"mem": {
+"cue": "90 out, 150 cover, 2× max",
+"idea": "Pay out 90% of income, keep 150% asset coverage, so at most 2× debt.",
+"pic": "vault"
+}
+}

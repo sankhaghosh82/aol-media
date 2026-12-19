@@ -1,0 +1,288 @@
+{
+ "why": "Event-driven funds ($1.57tn at 3Q26, HFR) are paid to carry the risk that a public, dated event does not happen. A merger spread is an option price: an illustrative $50 cash bid with the target at $47.50 implies a **91.0%** chance of completion once the cost of waiting is counted, and the arbitrageur risks $9.50 to make $2.50. Credit funds trade one part of a capital structure against another. A Merton model calibrated to Northwold Cable's share price says its bonds should trade at 314bp; they trade at 514bp, so the fund buys the bonds and shorts 1.71m shares. The hedge works for small moves and covers less than a quarter of the loss in default.",
+ "flow": {
+  "h": "From a public event to a priced probability",
+  "s": [
+   [
+    "Announcement",
+    "Target $40 → $47.50 on a $50 cash bid."
+   ],
+   [
+    "Spread",
+    "$2.50, 5.26% over nine months, 7.08% a year."
+   ],
+   [
+    "Implied odds",
+    "79.2% ignoring time; **91.0%** with 4% carry."
+   ],
+   [
+    "Asymmetry",
+    "Win $2.50, lose $9.50: 3.8 to 1."
+   ],
+   [
+    "Capital structure",
+    "Merton: V $8,399m, σV 30.6%, fair spread 314bp vs market 514bp."
+   ],
+   [
+    "Outcomes",
+    "Recovery +16.6%; refinancing +17.2%; default −44.1%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Merger spread and implied probability",
+   "tex": "p=\\frac{P_0(1+rT)-P_{\\text{fail}}}{P_{\\text{deal}}-P_{\\text{fail}}}",
+   "say": "The target's forward price is a probability-weighted average of the deal price and the fall-back price.",
+   "vars": [
+    [
+     "P_0",
+     "$47.50"
+    ],
+    [
+     "P_{deal}",
+     "$50.00"
+    ],
+    [
+     "P_{fail}",
+     "$38.00"
+    ],
+    [
+     "r, T",
+     "4%, 0.75 years"
+    ]
+   ],
+   "der": [
+    [
+     "Ignoring time.",
+     "9.50/12.00=79.2\\%"
+    ],
+    [
+     "Forward price.",
+     "47.50\\times1.03=\\$48.93"
+    ],
+    [
+     "With carry.",
+     "(48.93-38)/12=91.0\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Expected value and the cost of delay",
+   "tex": "E[P_T]=q\\,P_{\\text{deal}}+(1-q)\\,P_{\\text{fail}},\\qquad r_{\\text{ann}}=\\frac{P_{\\text{deal}}/P_0-1}{T}",
+   "say": "The fund buys only if its own probability is higher than the market's; delay cuts the annual return even when the deal closes.",
+   "vars": [
+    [
+     "q",
+     "fund's view, 95%"
+    ]
+   ],
+   "der": [
+    [
+     "Expected value.",
+     "0.95(50)+0.05(38)=\\$49.40"
+    ],
+    [
+     "Expected gain.",
+     "\\$1.90=4.0\\%\\text{ vs cash }3.0\\%"
+    ],
+    [
+     "Delay to 15 months.",
+     "7.0\\%\\to4.2\\%\\text{ a year}"
+    ]
+   ]
+  },
+  {
+   "n": "Merton: equity is a call on the assets",
+   "tex": "E=V N(d_1)-De^{-rT}N(d_2),\\qquad \\sigma_E E=N(d_1)\\,\\sigma_V V",
+   "say": "Two equations in two unknowns: solve for the asset value and asset volatility that reproduce the share price and equity volatility, then value the debt as assets less equity.",
+   "vars": [
+    [
+     "E",
+     "$3,500m"
+    ],
+    [
+     "\\sigma_E",
+     "60%"
+    ],
+    [
+     "D",
+     "$7,000m, 5 years"
+    ],
+    [
+     "r",
+     "4%"
+    ]
+   ],
+   "der": [
+    [
+     "Asset value.",
+     "V=\\$8{,}399\\text{m}"
+    ],
+    [
+     "Asset volatility.",
+     "\\sigma_V=30.6\\%"
+    ],
+    [
+     "Debt value.",
+     "8{,}399-3{,}500=\\$4{,}899\\text{m}"
+    ],
+    [
+     "Fair spread.",
+     "314\\text{bp}"
+    ],
+    [
+     "Delta.",
+     "N(d_1)=0.816"
+    ]
+   ]
+  },
+  {
+   "n": "Hedge ratio and the three outcomes",
+   "tex": "h=\\frac{\\partial B/\\partial V}{\\partial E/\\partial V}\\cdot\\frac{1}{\\text{shares}},\\qquad \\Pi=\\Delta B-h\\,\\Delta S+\\text{coupon}+\\text{rebate}",
+   "say": "Bump the asset value, revalue both legs and short enough shares to offset the bond's move for small changes.",
+   "vars": [
+    [
+     "B",
+     "$100m face at 93.65"
+    ],
+    [
+     "h",
+     "1.71m shares, $11.95m"
+    ]
+   ],
+   "der": [
+    [
+     "Recovery.",
+     "8.95-1.34+7.50+0.42=\\$15.53\\text{m}=16.6\\%"
+    ],
+    [
+     "Refinancing at 101.875.",
+     "\\$16.14\\text{m}=17.2\\%"
+    ],
+    [
+     "Default, recovery 40.",
+     "-53.65+11.95+\\ldots=-\\$41.28\\text{m}=-44.1\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A cash takeover spread",
+   "tag": "Illustrative",
+   "lines": [
+    "Target $40.00; bid $50.00 cash; trades at **$47.50**; nine months to close.",
+    "Spread 5.26%, **7.08%** a year; implied completion 91.0% with carry.",
+    "Fund's own view 95%: expected value $49.40, gain 4.0% vs cash 3.0%."
+   ],
+   "r": "One break wipes out the gains from almost four completions of the same size."
+  },
+  {
+   "t": "Electronic Arts, November 2025",
+   "tag": "Market data",
+   "lines": [
+    "$210 cash bid by PIF, Silver Lake and Affinity Partners; deal about $55bn.",
+    "Shares $200.60 on 7 November 2025: spread **$9.40**, 4.7%.",
+    "Downside if the deal failed: perhaps $32 a share."
+   ],
+   "r": "The spread is the market's price for carrying regulatory, financing and political risk."
+  },
+  {
+   "t": "Northwold Cable: bonds against shares",
+   "tag": "Illustrative",
+   "lines": [
+    "Buy $100m face at 93.65 (514bp); short 1.71m shares at $7.00 ($11.95m).",
+    "Recovery: +$15.53m (16.6%). Refinancing: +$16.14m (17.2%).",
+    "Default before the first coupon: −$41.28m (**−44.1%**)."
+   ],
+   "r": "A hedge calibrated to small moves protects only against small moves; the hedge ratio rises as the share price falls."
+  }
+ ],
+ "table": {
+  "t": "Event-driven and credit in numbers",
+  "h": [
+   "Measure",
+   "Value",
+   "Source"
+  ],
+  "r": [
+   [
+    "Event-driven capital, 3Q26",
+    "$1.57tn",
+    "HFR, primer ch. 151"
+   ],
+   [
+    "Activist campaigns, 2025",
+    "297 (record)",
+    "Lazard, primer ch. 151"
+   ],
+   [
+    "Japan campaigns, 1H26",
+    "52, up 53%",
+    "Lazard, primer ch. 151"
+   ],
+   [
+    "Credit hedge fund net assets, 1Q26",
+    "$325bn, up 35% in two years",
+    "Form PF, primer ch. 152"
+   ],
+   [
+    "Credit fund gross notional ÷ NAV",
+    "3.6× (relative value 43.4×)",
+    "Form PF, primer ch. 152"
+   ],
+   [
+    "CDS notional outstanding, end-2025",
+    "$11.0tn",
+    "BIS, primer ch. 152"
+   ]
+  ],
+  "cap": "Market data as cited in the primer."
+ },
+ "desk": [
+  "What breaks deals: antitrust (the CMA blocked Microsoft–Activision before a revised deal), foreign-investment reviews and financing.",
+  "Arini's flagship credit fund was reported down 32% to end-October 2026 (Bloomberg).",
+  "Activism is the other half of event-driven: a minority stake used to force change, with 2025 a record year in the Lazard and Barclays reviews.",
+  "Japan's governance reforms and Korea's new Commercial Act widened the activist market in Asia."
+ ],
+ "wrong": [
+  "**Reading the spread as free money.** It is insurance against a break, with 3.8-to-1 downside.",
+  "**Ignoring carry in the implied probability.** 79% and 91% describe the same price.",
+  "**Trusting a delta hedge in default.** The short covered less than a quarter of the bond loss."
+ ],
+ "links": [
+  "HF2",
+  "HF3",
+  "D1",
+  "D3",
+  "F3"
+ ],
+ "recall": [
+  [
+   "Implied probability with carry?",
+   "91.0%."
+  ],
+  [
+   "Win/lose ratio on the $50 bid?",
+   "$2.50 vs $9.50, 3.8 to 1."
+  ],
+  [
+   "Northwold model spread vs market?",
+   "314bp vs 514bp."
+  ],
+  [
+   "Hedge?",
+   "Short 1.71m shares, $11.95m."
+  ],
+  [
+   "Default outcome?",
+   "−$41.28m, −44.1%."
+  ]
+ ],
+ "mem": {
+  "cue": "Sell insurance on the event",
+  "idea": "Merger arbitrage and capital-structure arbitrage both price the odds of a known event and carry the gap.",
+  "pic": "umbrella"
+ }
+}

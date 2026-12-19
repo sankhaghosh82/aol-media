@@ -1,0 +1,239 @@
+{
+"why": "Private credit is the fastest-growing part of alternatives, and its origin is not mysterious: **rules pushed loans out of banks, and zero rates pulled savers into them**. The GFC first tested every liquidity promise: banks were left with hung buyout loans, hedge funds gated, and endowments found unfunded commitments were a liability. The rules written afterwards made levered middle-market loans expensive for banks. This page traces the mechanism and compares the same company financed in 2006 and in 2018.",
+"flow": {
+"h": "How a loan moved from a bank to a fund",
+"s": [
+[
+"Banks underwrite to distribute",
+"Before 2007 banks committed the full buyout debt at signing and planned to sell it to CLOs and bond buyers."
+],
+[
+"The market freezes",
+"From July 2007 about **$230bn** of announced deals still needed funding; loans sold at losses of 3–10%."
+],
+[
+"Three mismatches break",
+"Hung bank loans, hedge funds with monthly redemptions on illiquid assets, and LPs whose calls kept coming as exits stopped."
+],
+[
+"Rules follow",
+"Basel III capital and liquidity, Dodd-Frank, the Volcker rule, and the 2013 leveraged-lending guidance (concern above **6×** leverage)."
+],
+[
+"Non-banks step in",
+"Direct lenders funded by pensions and insurers replace bank clubs and mezzanine with one **unitranche** loan."
+],
+[
+"Zero rates supply demand",
+"A decade of low yields sent savers looking for 8–9% floating-rate loans."
+]
+]
+},
+"maths": [
+{
+"n": "Writedowns on a hung pipeline",
+"tex": "W=\\delta\\times H",
+"say": "Loss from selling hung loans at a discount δ on an undistributed pipeline H.",
+"vars": [
+[
+"\\delta",
+"discount to face, 3–10% in 2007"
+],
+[
+"H",
+"undistributed loans and bonds"
+]
+],
+"der": [
+[
+"End-2007 undistributed: about $160bn of loans and $70bn of bonds.",
+"H\\approx\\$230\\text{bn}"
+],
+[
+"Low end.",
+"3\\%\\times230=\\$6.9\\text{bn}"
+],
+[
+"High end.",
+"10\\%\\times230=\\$23\\text{bn}"
+]
+]
+},
+{
+"n": "Interest cover under a floating rate",
+"tex": "\\text{Cover}=\\frac{\\text{EBITDA}}{\\sum_j D_j\\,(b+m_j)}",
+"say": "Each floating tranche pays base rate b plus its margin m; a fixed tranche pays its coupon. A rise in b hits only floating debt.",
+"vars": [
+[
+"b",
+"base rate (LIBOR)"
+],
+[
+"m_j",
+"margin on tranche j"
+],
+[
+"D_j",
+"tranche size"
+]
+],
+"der": [
+[
+"2006: senior $144m at 5.06% + 3.00%, mezzanine $48m at 12% fixed.",
+"144\\times8.06\\%+48\\times12\\%=\\$17.37\\text{m}"
+],
+[
+"Cover in 2006.",
+"\\frac{40}{17.37}=2.30\\times"
+],
+[
+"2018: unitranche $216m at 2.19% + 6.00%.",
+"216\\times8.19\\%=\\$17.69\\text{m}"
+],
+[
+"Cover in 2018.",
+"\\frac{40}{17.69}=2.26\\times"
+],
+[
+"A 1-point rise: 2006 adds $1.44m (senior only floats).",
+"\\frac{40}{18.81}=2.13\\times"
+],
+[
+"2018 adds $2.16m (all debt floats).",
+"\\frac{40}{19.85}=2.02\\times"
+]
+]
+},
+{
+"n": "Equity cushion under the lender",
+"tex": "e=\\frac{\\text{EV}-D}{\\text{EV}}",
+"say": "The share of the price paid in equity: the loss the sponsor absorbs before the lender is hit.",
+"vars": [
+[
+"\\text{EV}",
+"enterprise value = multiple × EBITDA"
+],
+[
+"D",
+"total debt"
+]
+],
+"der": [
+[
+"2006: 8.1 × $40m, debt 4.8×.",
+"e=\\frac{324-192}{324}=40.7\\%"
+],
+[
+"2018: 10.2 × $40m, debt 5.4×.",
+"e=\\frac{408-216}{408}=47.1\\%"
+],
+[
+"Leverage rose 0.6 turns but price rose 2.1 turns, so the cushion grew.",
+"\\Delta e=+6.4\\text{ pts}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "The same company financed in 2006 and in 2018",
+"tag": "Illustrative",
+"lines": [
+"Business-services firm with EBITDA of **$40m**; market terms from S&P LCD.",
+"2006: price 8.1× = **$324m**; senior 3.6× = $144m from a four-bank club; mezzanine 1.2× = $48m; equity $132m (40.7%).",
+"2018: price 10.2× = **$408m**; one direct lender provides a 5.4× unitranche of $216m; no mezzanine; equity $192m (47.1%).",
+"Interest: $17.37m (blended 9.04%) in 2006 vs $17.69m in 2018; a 2-point OID takes the lender's yield to **8.86%**.",
+"Cover 2.30× vs 2.26×; a 1-point base-rate rise cuts them to 2.13× and **2.02×**, because all the 2018 debt floats."
+],
+"r": "The lender changed from a bank club to a fund; the borrower got simplicity and certainty, and the lender took more rate sensitivity in exchange for a bigger equity cushion.",
+"src": "Primer ch. 18, worked example, p. 335 (company illustrative; terms from S&P LCD)"
+},
+{
+"t": "The 2007 hung pipeline",
+"tag": "From the primer",
+"lines": [
+"BIS (September 2007, citing S&P): about **$230bn** of announced acquisitions still to fund; Bank of England: about $450bn of hung exposure.",
+"CGFS: commitments of about $400bn in June 2007; market flex rarely allowed more than **50 bp** of extra margin.",
+"Loans sold at **3–10%** below face; on $230bn undistributed at end-2007 that implies $6.9–23bn of writedowns (primer's illustration).",
+"By end-October the overhang was about $245bn, cut partly by selling the First Data and TXU loans."
+],
+"r": "The originate-to-distribute model works only while the distribution channel is open. When it shut, banks owned the risk and the regulators noticed.",
+"src": "Primer ch. 17, §17.3, p. 313"
+}
+],
+"table": {
+"h": [
+"Rule",
+"What it did",
+"Effect on lending"
+],
+"r": [
+[
+"Basel III",
+"More and better capital; liquidity ratios",
+"Levered, illiquid loans cost more capital"
+],
+[
+"Dodd-Frank",
+"Registration, stress tests",
+"Large banks constrained on risk"
+],
+[
+"Volcker rule",
+"Limited proprietary trading and fund stakes",
+"Banks stepped back from principal risk"
+],
+[
+"2013 leveraged-lending guidance",
+"Scrutiny of deals above about 6× leverage",
+"Highest-leverage deals moved to funds"
+]
+],
+"cap": "The push. From Primer ch. 18 and ch. 78."
+},
+"desk": [
+"**Three mismatches stacked in 2007:** banks' warehouse risk, hedge funds' redemption terms against illiquid books, and LPs' unfunded commitments.",
+"**Marks told different stories.** Listed assets showed the crash at once; private marks lagged, which created the denominator effect and deep secondary discounts.",
+"**Patient capital won.** Firms that had raised long-term money before the crash bought from those that had not, at prices rarely seen again.",
+"**Private credit is now rate-sensitive.** All-floating unitranche means base-rate rises hit cover directly, as 2022–2023 showed."
+],
+"wrong": [
+"**Saying private credit replaced banks entirely.** Banks still lend to funds (subscription lines, back leverage); risk moved, the links remain.",
+"**Ignoring that unitranche cover falls faster with rates.** All the debt floats.",
+"**Reading lagged private marks as resilience.** In 2008 sellers of fund stakes had to accept prices far below reported NAV.",
+"**Treating the rules as the only cause.** Zero rates supplied the investor demand; both were needed."
+],
+"links": [
+"H2",
+"H4",
+"C1",
+"C2"
+],
+"recall": [
+[
+"Which US guidance raised concern about leverage above 6×?",
+"The 2013 Interagency Guidance on Leveraged Lending."
+],
+[
+"What range of writedowns did the 3–10% discount imply on $230bn?",
+"About $6.9bn to $23bn."
+],
+[
+"Same $40m EBITDA firm: equity share in 2006 and 2018?",
+"40.7% and 47.1%."
+],
+[
+"Why does a 1-point rate rise hurt the 2018 structure more?",
+"All $216m of unitranche floats; in 2006 only the $144m senior loan floated."
+],
+[
+"Name the three mismatches of 2007.",
+"Banks' hung pipeline, hedge fund redemption terms, LPs' unfunded commitments."
+]
+],
+"mem": {
+"cue": "Rules push, rates pull",
+"idea": "Capital rules pushed levered loans out of banks; zero rates pulled savers into funds that made them.",
+"pic": "bridge"
+}
+}

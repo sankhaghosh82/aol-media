@@ -1,0 +1,226 @@
+{
+"why": "Leverage in alternatives is rarely in one place. The **company** borrows against its cash flows; the **fund** borrows against investors' promises and then against its portfolio; the **investor** may itself be levered. Each layer is reported separately and looks sensible. The **look-through** measure adds them up against the value of the underlying business and shows how thin the cushion really is. This page adds up Saltmarsh's exposure to Quillon through the fund, co-investment and NAV loan.",
+"flow": {
+"h": "Company, fund, investor: add the layers",
+"s": [
+[
+"Company",
+"Buyout debt: Quillon **5.61×** EBITDA, 43.1% of EV."
+],
+[
+"Fund, early",
+"Subscription line on uncalled commitments: bridges calls."
+],
+[
+"Fund, late",
+"NAV facility on the portfolio: $600m, **9.8%** of the pool."
+],
+[
+"Investor",
+"Pension or insurer borrowing (LDI, repo) on top."
+],
+[
+"Look-through",
+"All debt ahead of you ÷ the value of what you own a share of."
+],
+[
+"Who goes first",
+"The layer with the thinnest cushion and the shortest maturity."
+]
+]
+},
+"maths": [
+{
+"n": "Look-through LTV",
+"tex": "\\text{LTV}_{LT}=\\frac{D_{co}+D_{fund}+D_{inv}}{\\text{EV}}",
+"say": "All debt ahead of the investor, divided by the value of the underlying business.",
+"vars": [
+[
+"D_{co}",
+"company debt"
+],
+[
+"D_{fund}",
+"fund debt allocated to the company"
+],
+[
+"D_{inv}",
+"investor's own borrowing"
+]
+],
+"der": [
+[
+"EV 100: company 50.",
+"50\\%"
+],
+[
+"Plus allocated NAV loan 5.",
+"55\\%"
+],
+[
+"Plus investor borrowing 3.",
+"58\\%"
+],
+[
+"Cushion against a value fall.",
+"100-58=42\\%"
+]
+]
+},
+{
+"n": "Wipe-out loss",
+"tex": "x^{*}=\\frac{E}{A}=\\frac{1}{\\lambda}",
+"say": "With assets λ times equity, a fall of 1/λ erases the equity.",
+"vars": [
+[
+"\\lambda",
+"assets ÷ equity"
+]
+],
+"der": [
+[
+"LTCM, about 26×.",
+"\\tfrac{1}{26}=3.8\\%"
+],
+[
+"Quillon look-through 48.4%.",
+"\\lambda=1.94\\Rightarrow x^{*}=51.6\\%"
+]
+]
+},
+{
+"n": "Levered return",
+"tex": "r_E=r_A+(r_A-r_D)\\tfrac{D}{E}",
+"say": "Asset return plus the spread over debt cost, times debt-to-equity (no tax).",
+"vars": [
+[
+"r_A",
+"asset return"
+],
+[
+"r_D",
+"debt cost"
+]
+],
+"der": [
+[
+"8% assets, 6% debt, D/E 1.5.",
+"8+2\\times1.5=11\\%"
+],
+[
+"Assets −10%.",
+"-10-16\\times1.5=-34\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Saltmarsh's look-through leverage on Quillon, 31 Dec 2025",
+"tag": "Illustrative",
+"lines": [
+"Quillon EV 13.0 × $205m = **$2,665m**. Debt $1,110m plus seven quarters of PIK = $1,149.4m: 5.61×, LTV **43.1%**.",
+"Owners: fund 69.97% ($1,025m of $1,465m), Saltmarsh's co-invest 6.83%, others 20.48%, management 2.73%.",
+"NAV facility $600m on a $6,150m pool (9.76%); Quillon is 16.4% of gross NAV, so **$98.6m** is attributed to it.",
+"Co-invest route: EV $181.9m, debt $78.5m, equity $103.5m: LTV 43.1%, multiplier **1.76×**.",
+"Fund route: EV $93.2m, debt $40.2m + NAV loan $4.9m, equity $48.1m: LTV **48.4%**, 1.94×.",
+"Combined: EV $275.1m, debt ahead $123.6m: **44.9%**, 1.82×."
+],
+"r": "Almost all the debt is at the company ($118.7m of $123.6m). The \"unlevered\" co-investment carries the full 43.1% company leverage.",
+"src": "Primer ch. 58, worked example, pp. 1109–1110"
+},
+{
+"t": "One company, three balance sheets",
+"tag": "Illustrative",
+"lines": [
+"EV 100; company debt 50; fund NAV loan 5 (allocated); pension's LDI borrowing 3.",
+"Company LTV 50%; fund look-through 55%; investor look-through **58%**.",
+"A 42% value fall wipes out the investor, not the 50% the company number suggests."
+],
+"r": "The investor's true cushion is 42 points.",
+"src": "Module L1"
+}
+],
+"table": {
+"h": [
+"Layer",
+"Instrument",
+"Secured on",
+"Typical size"
+],
+"r": [
+[
+"Company",
+"Term loan, bonds",
+"Company cash flows",
+"5–7× EBITDA"
+],
+[
+"Fund, early",
+"Subscription line",
+"Uncalled commitments",
+"15–25% of commitments"
+],
+[
+"Fund, late",
+"NAV facility",
+"Portfolio equity",
+"10–25% LTV"
+],
+[
+"GP",
+"GP / management-company loan",
+"Fees and carry",
+"Varies"
+],
+[
+"Investor",
+"Repo, LDI, fund-of-funds borrowing",
+"Investor balance sheet",
+"Varies"
+]
+],
+"cap": "From Primer ch. 58."
+},
+"desk": [
+"**Sub-line commitments are $1.1–1.5tn** (Fund Finance Association survey, June 2026, primer ch. 64).",
+"**Regulators (BoE, IMF, FSB) have pushed for look-through data** since 2024 because no single report shows the stack.",
+"**Fund-level lenders rely on the same equity** that company lenders count as cushion: they can clash in a workout.",
+"**Look-through is gross of accrued carry**; net of carry the LP's equity is thinner still."
+],
+"wrong": [
+"**Reading \"fund leverage 0.2×\" as low risk.** On top of 6× company debt, the cushion is thinner than either number.",
+"**Calling co-investment unlevered.** It has no fund debt but full company debt.",
+"**Ignoring maturity.** A short NAV loan on long-dated equity is a refinancing risk.",
+"**Adding leverage ratios instead of debts.** Add the debts, then divide by EV."
+],
+"links": [
+"L2",
+"L3",
+"L6",
+"S7"
+],
+"recall": [
+[
+"Look-through LTV with 50 + 5 + 3 on 100?",
+"58%."
+],
+[
+"Saltmarsh's fund-route LTV on Quillon?",
+"48.4%."
+],
+[
+"Loss that wipes out equity at 26×?",
+"3.8%."
+],
+[
+"Where is most of the debt ahead of Saltmarsh?",
+"At the company: $118.7m of $123.6m."
+]
+],
+"mem": {
+"cue": "Add the layers, then ask who goes first",
+"idea": "Sum company, fund and investor debt against the business value.",
+"pic": "layers"
+}
+}

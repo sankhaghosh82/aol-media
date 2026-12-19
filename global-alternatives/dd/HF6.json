@@ -1,0 +1,232 @@
+{
+ "why": "A hedge fund's fee is a call option on the fund, struck at its high-water mark. The fee rules decide how much of the gross return the investor keeps, and the liquidity terms decide whether the investor can leave. This page works through the fee arithmetic and the high-water mark, then tests whether Kestrel's 200%-gross book fits inside a **UCITS**: the commitment approach caps derivatives at **100%** of NAV, while absolute VaR of about **6.6%** is well within the 20% ceiling. It ends with portfolio construction: an optimiser builds a five-fund book at **6.65%** expected return and 3.80% volatility, and holding correlation with equities to 0.30 costs 0.34 points a year.",
+ "flow": {
+  "h": "Terms, wrappers and the portfolio",
+  "s": [
+   [
+    "Fees",
+    "Management fee on NAV; performance fee above the high-water mark."
+   ],
+   [
+    "High-water mark",
+    "No fee until losses are recovered."
+   ],
+   [
+    "Wrapper",
+    "Offshore fund, SMA, UCITS or '40 Act fund."
+   ],
+   [
+    "UCITS limits",
+    "Borrow ≤10%; no physical shorts; commitment ≤100%; VaR ≤20%."
+   ],
+   [
+    "Due diligence",
+    "Track record, exposure, liquidity terms, operations."
+   ],
+   [
+    "Portfolio",
+    "Five funds: vol ≤4.0%, equity correlation ≤0.30."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Performance fee and the high-water mark",
+   "tex": "\\text{Fee}_t=p\\,\\max\\big(0,\\ NAV_t-mNAV_{t-1}-HWM\\big),\\qquad HWM_t=\\max(HWM_{t-1},NAV^{\\text{net}}_t)",
+   "say": "The performance fee is charged only on gains above the highest net asset value on which a fee has been paid.",
+   "vars": [
+    [
+     "p",
+     "20%"
+    ],
+    [
+     "m",
+     "1.5% management fee"
+    ],
+    [
+     "HWM",
+     "high-water mark"
+    ]
+   ],
+   "der": [
+    [
+     "Year 1: $100m → $90m.",
+     "\\text{no fee; HWM }100"
+    ],
+    [
+     "Year 2: back to $105m before fees.",
+     "\\text{fee on }5-1.35\\text{ only}"
+    ],
+    [
+     "Kestrel, 10% gross from the HWM.",
+     "1.5+1.7=\\$3.2\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "UCITS commitment approach",
+   "tex": "\\text{Commitment}=\\sum_j|N_j|\\ \\le\\ 100\\%\\ NAV",
+   "say": "Derivative exposure, measured by notional after permitted netting, may not exceed net assets.",
+   "vars": [
+    [
+     "N_j",
+     "swap notional"
+    ]
+   ],
+   "der": [
+    [
+     "Long cash 100%, swap long 20%, swap short 80%.",
+     "20+80=100\\%"
+    ],
+    [
+     "Any extra gross",
+     "\\text{breaches}"
+    ]
+   ]
+  },
+  {
+   "n": "UCITS absolute VaR",
+   "tex": "VaR_{99\\%,1m}=2.33\\,\\sigma\\sqrt{20/250}\\ \\le\\ 20\\%",
+   "say": "The alternative to commitment: one-month 99% VaR must stay under a fifth of NAV.",
+   "vars": [
+    [
+     "\\sigma",
+     "annual volatility, 10%"
+    ]
+   ],
+   "der": [
+    [
+     "VaR.",
+     "2.33\\times10\\%\\times0.283=6.6\\%"
+    ],
+    [
+     "Headroom to 20%.",
+     "\\approx3\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Correlation of a fund book with equities",
+   "tex": "\\rho_{p,m}=\\frac{\\beta_p\\,\\sigma_m}{\\sigma_p}",
+   "say": "A low-beta book can still be highly correlated with equities if its own volatility is low.",
+   "vars": [
+    [
+     "\\beta_p",
+     "book beta"
+    ],
+    [
+     "\\sigma_m",
+     "16%"
+    ]
+   ],
+   "der": [
+    [
+     "Equal weights.",
+     "0.17\\times16/4.06=0.67"
+    ],
+    [
+     "Optimised.",
+     "0.071\\times16/3.80=0.30"
+    ],
+    [
+     "Cost of the 0.30 target.",
+     "6.99-6.65=0.34\\text{ pts}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Would Kestrel fit inside a UCITS?",
+   "tag": "Illustrative",
+   "lines": [
+    "Offshore: long 120%, short 80%, prime broker finances and lends stock.",
+    "UCITS: 100% cash longs + swaps for 20% long and 80% short = **100%** commitment, exactly at the limit.",
+    "Eight longs at 6% = 48%, above the 40% ceiling on positions over 5%; six at 6% plus two at 5% complies."
+   ],
+   "r": "The strategy fits with small changes, but it is not the same fund."
+  },
+  {
+   "t": "Building a five-fund portfolio",
+   "tag": "Illustrative",
+   "lines": [
+    "Equal weights: 6.85% return, 4.06% volatility, correlation **0.67**: fails both targets.",
+    "Optimised: Kestrel 6.8%, platform 35%, macro 35%, RV 18.2%, event 5%: **6.65%**, 3.80%, correlation 0.30.",
+    "Macro holds 35% of capital and **55.7%** of variance."
+   ],
+   "r": "Removing the correlation target lifts return to 6.99% at 4.0% volatility, but correlation rises to 0.66."
+  }
+ ],
+ "table": {
+  "t": "Liquidity tools and what they did",
+  "h": [
+   "Tool",
+   "How it works",
+   "When it bit"
+  ],
+  "r": [
+   [
+    "Lock-up",
+    "no redemptions for a set period",
+    "platforms: 4–5 years to exit fully"
+   ],
+   [
+    "Gate",
+    "caps redemptions per date",
+    "2008"
+   ],
+   [
+    "Side pocket",
+    "illiquid assets split out",
+    "2008, 2022"
+   ],
+   [
+    "Suspension",
+    "redemptions stopped",
+    "Infinity Q, February 2021 (SEC order)"
+   ]
+  ],
+  "cap": "Primer ch. 161."
+ },
+ "desk": [
+  "Alternative UCITS assets **$287bn** at end-2025 (Kepler Partners).",
+  "Bridgewater launched a UCITS absolute return fixed income fund with Lumyna in November 2025.",
+  "Operational checks (custody, administrator, auditor) would have caught Madoff; valuation checks Infinity Q.",
+  "Ask for Form PF-style leverage: gross notional to NAV differs hugely by strategy (credit 3.6×, RV 43.4×)."
+ ],
+ "wrong": [
+  "**Thinking the high-water mark resets each year.** It carries forward until losses are recovered.",
+  "**Assuming the UCITS copy is the same fund.** Limits change the book.",
+  "**Using equal weights.** The equity sleeves dominate risk; target correlation explicitly."
+ ],
+ "links": [
+  "HF1",
+  "HF5",
+  "F8",
+  "F9",
+  "F10"
+ ],
+ "recall": [
+  [
+   "UCITS commitment limit?",
+   "100% of NAV."
+  ],
+  [
+   "Kestrel's one-month 99% VaR at 10% vol?",
+   "About 6.6%."
+  ],
+  [
+   "Optimised five-fund book?",
+   "6.65% return, 3.80% vol, correlation 0.30."
+  ],
+  [
+   "Cost of the correlation target?",
+   "0.34 points a year."
+  ]
+ ],
+ "mem": {
+  "cue": "Fee above the watermark, exit through the gate",
+  "idea": "Fees are an option struck at the high-water mark; liquidity terms and wrappers decide what the investor really owns.",
+  "pic": "hourglass"
+ }
+}

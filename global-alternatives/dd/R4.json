@@ -1,0 +1,238 @@
+{
+ "why": "Infrastructure is a long-lived asset with a monopoly, a contract or a regulator behind its revenue. There are three models. **Regulated**: a water company earns an allowed return on an indexed asset base. **Contracted**: a solar farm sells under a 20-year PPA. **Merchant**: a battery trades the market. This page values an illustrative 30-year toll road at $2,257m and tests it for traffic, inflation and the discount rate. It works out what equity earns in an English water company at 55% and 70% gearing in a good and a bad year. It also shows how a contract roughly doubles a solar project's debt capacity.",
+ "flow": {
+  "h": "Three ways to earn from infrastructure",
+  "s": [
+   [
+    "Concession",
+    "Toll road: CPI-linked tolls for 30 years, then hand back."
+   ],
+   [
+    "Regulated",
+    "RAB × allowed return, plus indexation; totex and ODI incentives."
+   ],
+   [
+    "Contracted",
+    "PPA or toll at a fixed price for 15–20 years."
+   ],
+   [
+    "Merchant",
+    "Market price: half the revenue and a third of the debt."
+   ],
+   [
+    "Gearing",
+    "Equity return depends on debt cost against the regulator's assumption."
+   ],
+   [
+    "Risk",
+    "Indexation protects real value, not against a rise in real rates."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Concession value",
+   "tex": "V=\\sum_{t=1}^{T}\\frac{FCF_t}{(1+k)^t}",
+   "say": "Discount 30 years of free cash flow; the value falls to zero at hand-back, so length matters.",
+   "vars": [
+    [
+     "FCF_t",
+     "free cash flow"
+    ],
+    [
+     "k",
+     "8.0% nominal"
+    ],
+    [
+     "T",
+     "30 years"
+    ]
+   ],
+   "der": [
+    [
+     "Hollowmere Link at 8.0%.",
+     "\\$2{,}257\\text{m}=15.8\\times\\ \\text{EBITDA}"
+    ],
+    [
+     "Discount rate 9% / 7%.",
+     "-10.9\\%,\\ +13.0\\%"
+    ],
+    [
+     "20 / 60 years left.",
+     "\\$1{,}716\\text{m},\\ \\$3{,}096\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Equity return in a regulated utility",
+   "tex": "r_E=\\frac{\\text{RCV}\\times r_{\\text{allowed}}+\\text{RCV}\\times\\pi-D\\times i}{E}",
+   "say": "Equity earns the allowed return on the asset base plus its indexation, less interest on the actual debt.",
+   "vars": [
+    [
+     "RCV",
+     "regulatory capital value, £5,000m"
+    ],
+    [
+     "\\pi",
+     "CPIH, 3.0%"
+    ],
+    [
+     "i",
+     "cost of debt, 5.2%"
+    ]
+   ],
+   "der": [
+    [
+     "Allowed: 55% × 3.15% + 45% × 5.10%.",
+     "4.03\\%\\ \\text{real}"
+    ],
+    [
+     "55% gearing.",
+     "208.4/2{,}250=9.26\\%"
+    ],
+    [
+     "70% gearing.",
+     "169.4/1{,}500=11.3\\%"
+    ],
+    [
+     "Bad year at 70%.",
+     "18.9/1{,}500=1.3\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Debt sized on coverage",
+   "tex": "D=\\sum_{t=1}^{n}\\frac{CFADS_t/\\mathrm{DSCR}}{(1+i)^t}",
+   "say": "Lenders size debt so cash flow covers debt service by a set multiple; volatile merchant revenue gets a higher multiple and a shorter tenor.",
+   "vars": [
+    [
+     "CFADS",
+     "cash flow available for debt service"
+    ],
+    [
+     "DSCR",
+     "1.35× contracted, 1.75× merchant"
+    ]
+   ],
+   "der": [
+    [
+     "Contracted: CFADS $33.4m, 15 years at 6.5%.",
+     "\\$220.7\\text{m}"
+    ],
+    [
+     "Merchant: CFADS $14.6m, 12 years at 7.5%.",
+     "\\$65.5\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Hollowmere Link toll road",
+   "tag": "Illustrative",
+   "lines": [
+    "36.5m trips at $5.00 in 2027: revenue **$182.5m**, EBITDA $142.5m (78% margin).",
+    "Value **$2,257m** at 8.0%; first ten years supply 45%; duration 12.9 years.",
+    "Inflation 3.5% at a fixed discount rate: +12.6%; with the real rate held: −1.0%."
+   ],
+   "r": "Indexation protects the real value of the road, not the owner against higher real rates."
+  },
+  {
+   "t": "Harrowmere Water under the RAB model",
+   "tag": "Illustrative",
+   "lines": [
+    "£5,000m RCV; allowed return **4.03% real**, £201.4m; indexation £150m (not cash).",
+    "Good year (totex saving, ODI rewards): **13.3%**.",
+    "Bad year (2% inflation, 6.5% refinancing, penalties): **1.3%**."
+   ],
+   "r": "Much of the equity return is indexation, an accounting gain; paying dividends out of it means borrowing to invest."
+  },
+  {
+   "t": "Solar plus storage, contracted or merchant",
+   "tag": "Illustrative",
+   "lines": [
+    "200MW solar + 400MWh battery, $320m; PPA at $62/MWh; battery toll $11/kW-month.",
+    "ITC 30% on 95% of cost: $91.2m sold at 92 cents for **$83.9m**.",
+    "Contracted debt $220.7m; merchant debt **$65.5m**; merchant equity $170.6m with the credit."
+   ],
+   "r": "The contract, not the panel, is what the lender finances."
+  }
+ ],
+ "table": {
+  "t": "Infrastructure models",
+  "h": [
+   "",
+   "Regulated",
+   "Contracted",
+   "Merchant"
+  ],
+  "r": [
+   [
+    "Revenue",
+    "Allowed return on RAB",
+    "Fixed price, 15–25 years",
+    "Market price"
+   ],
+   [
+    "Main risk",
+    "Regulatory reset, gearing",
+    "Counterparty, re-contracting",
+    "Price and volume"
+   ],
+   [
+    "Typical gearing",
+    "55–70%",
+    "70–80%",
+    "40–55%"
+   ],
+   [
+    "Example",
+    "Harrowmere Water",
+    "Solar PPA",
+    "Texas battery"
+   ]
+  ],
+  "cap": "Gearing ranges are typical (illustrative). Primer ch. 138–140."
+ },
+ "desk": [
+  "Thames Water: up to **£3bn** super-senior interim facility at 9.75% in 2025 to avoid special administration.",
+  "Texas batteries earned **$24–193** per kW a year in 2023–26.",
+  "LevelTen solar PPA index $64.23/MWh.",
+  "15.8× first-year EBITDA is in the range at which large toll roads have changed hands (Primer ch. 138)."
+ ],
+ "wrong": [
+  "**Calling all infrastructure inflation-proof.** Real rate rises hurt even indexed assets.",
+  "**Treating indexation as cash.** It is recovered over decades through bills.",
+  "**Ignoring concession length.** The last 30 of 60 years add little value."
+ ],
+ "links": [
+  "R5",
+  "R6",
+  "D2",
+  "C8",
+  "F3"
+ ],
+ "recall": [
+  [
+   "Value of Hollowmere Link at 8.0%?",
+   "$2,257m, 15.8× first-year EBITDA."
+  ],
+  [
+   "Harrowmere's equity return at 55% and 70% gearing?",
+   "9.26% and 11.3%."
+  ],
+  [
+   "Debt capacity contracted vs merchant solar?",
+   "$220.7m against $65.5m."
+  ],
+  [
+   "What does an ITC transfer at 92 cents raise?",
+   "$83.9m on a $91.2m credit."
+  ]
+ ],
+ "mem": {
+  "cue": "Monopoly, contract or market",
+  "idea": "Infrastructure value depends on who guarantees the revenue: a regulator, a counterparty or nobody.",
+  "pic": "bridge"
+ }
+}

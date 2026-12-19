@@ -1,0 +1,80 @@
+{
+"why": "Private funds report results through two kinds of number. **IRR** says how fast money grew while the manager held it; **multiples** say how much came back. Because the manager controls when cash moves, the manager can move the IRR, with subscription lines, early winners or timing, without changing the money an investor makes. Reading both together, with DPI first, is the core skill of an LP.",
+"flow": {"h": "From three quantities to every performance number", "s": [
+ ["Paid-in capital", "Everything the LP has contributed, including fees and expenses."],
+ ["Distributions", "Cash (occasionally securities) returned to the LP; only this is money in hand."],
+ ["NAV", "The manager's estimate of what is still held; RVPI is this divided by paid-in."],
+ ["Multiples: how much", "DPI + RVPI = TVPI. MOIC is the gross, invested-capital version before fees and carry."],
+ ["IRR: how fast", "The single rate that makes the present value of all flows and the final NAV zero; money-weighted."],
+ ["Context", "Gross vs net, pooled vs average, since inception vs horizon, with and without the subscription line."]
+]},
+"maths": [
+ {"n": "The internal rate of return", "tex": "\\sum_{t=0}^{T}\\frac{C_t}{(1+\\text{IRR})^{t}}+\\frac{NAV_T}{(1+\\text{IRR})^{T}}=0", "say": "Find the rate that discounts all contributions (negative), distributions (positive) and the final NAV to zero. There is no closed form; solve by trial.", "der": [
+  ["−100 now, +60 in each of years 1 and 2.", "-100+\\frac{60}{1+r}+\\frac{60}{(1+r)^2}=0"],
+  ["Try r = 13%: 53.10 + 46.99 = 100.09, just above 100.", "r\\approx13.1\\%"],
+  ["With one payment at T the IRR is the T-th root of the multiple.", "\\text{IRR}=M^{1/T}-1"],
+  ["2.0× in five years versus 1.5× in three years.", "2.0^{1/5}-1=14.9\\%,\\quad 1.5^{1/3}-1=14.5\\%"]
+ ]},
+ {"n": "The multiples", "tex": "DPI=\\frac{D}{PIC},\\quad RVPI=\\frac{NAV}{PIC},\\quad TVPI=DPI+RVPI", "say": "Divide by paid-in capital, including the part spent on fees.", "der": [
+  ["80 in, 40 out, NAV 70.", "DPI=0.50\\times,\\ RVPI=0.875\\times,\\ TVPI=1.375\\times"]
+ ]},
+ {"n": "How a subscription line lifts IRR", "tex": "\\text{IRR}_{\\text{line}}=\\left(\\frac{D}{C(1+i)^{d}}\\right)^{1/(T-d)}-1", "say": "Borrowing for d years before calling shortens the time the LP's money is at work; interest i reduces the multiple.", "der": [
+  ["No line: −100 in year 0, +160 in year 4.", "\\text{IRR}=1.6^{1/4}-1=12.5\\%,\\ 1.60\\times"],
+  ["Line for one year at 6%: call 106 in year 1.", "C(1+i)=106"],
+  ["IRR rises, multiple falls.", "\\left(\\tfrac{160}{106}\\right)^{1/3}-1=14.7\\%,\\ \\tfrac{160}{106}=1.51\\times"]
+ ]},
+ {"n": "Modified IRR", "tex": "\\text{MIRR}=\\left(\\frac{FV_{\\text{dist}}(r_{\\text{re}})}{PV_{\\text{contrib}}(r_{\\text{fin}})}\\right)^{1/n}-1", "say": "IRR implicitly reinvests distributions at the IRR itself; MIRR reinvests at a stated rate, removing the early-winner flattery.", "der": [
+  ["Harbourstone VI projected life-of-fund at a 4% reinvestment rate.", "\\text{MIRR}=7.4\\%\\ \\text{vs IRR } 9.6\\%"]
+ ]},
+ {"n": "Two IRRs when signs change twice", "tex": "-100+\\frac{230}{1+r}-\\frac{132}{(1+r)^2}=0\\ \\Rightarrow\\ r\\in\\{10\\%,20\\%\\}", "say": "A recall or clawback after a distribution makes the polynomial have two positive roots.", "der": [
+  ["At 10%: −100 + 209.09 − 109.09 = 0.", "r=10\\%"],
+  ["At 20%: −100 + 191.67 − 91.67 = 0.", "r=20\\%"]
+ ]}
+],
+"ex": [
+ {"t": "Harbourstone VI: every measure at end-2025", "tag": "From the primer", "lines": [
+  "Fund: $6.0bn, 2019 vintage, fee 1.50% of commitments ($90m a year) then 1.25% of net invested after March 2024; 20% carry over an 8% pref, full catch-up, European waterfall.",
+  "Paid in $5,745.6m; distributed $1,800.0m; NAV $6,017.2m: **DPI 0.31×, RVPI 1.05×, TVPI 1.36×**.",
+  "**Net IRR 8.3%**, **gross IRR 12.5%**: a **4.2-point** gross-to-net gap.",
+  "Projected life of fund: **TVPI 1.65×, net IRR 9.6%**; the gap narrows to 3.6 points as fees weigh on a larger base."
+ ], "r": "In 2026 ask for DPI first: distributions are slow and most TVPI is still a mark.", "src": "Primer ch. 6, pp. 118–121"},
+ {"t": "Same multiple, different speed", "tag": "Illustrative", "lines": [
+  "Fund A doubles money in **3 years**: IRR = 2^(1/3) − 1 = **26%**.",
+  "Fund B doubles money in **6 years**: IRR = 2^(1/6) − 1 = **12%**.",
+  "Fund C turns $10m into $13m in one year (30% IRR); Fund D turns $100m into $250m in eight years (12% IRR).",
+  "Fund D made **$150m**; Fund C made **$3m**."
+ ], "r": "A high IRR on a small sum held briefly can make less money than a modest IRR on a large sum held for years."},
+ {"t": "Currency changes the answer", "tag": "From the primer", "lines": [
+  "GPIF's foreign private equity returned **8.27%** in dollars and **15.39%** in yen over the same period.",
+  "The 7-point difference is the yen's depreciation, not manager skill."
+ ], "r": "Always state the currency of a return.", "src": "Primer ch. 6"}
+],
+"table": {"t": "Which number answers which question", "h": ["Measure", "Question", "Moved by", "Blind spot"], "r": [
+ ["DPI", "How much cash have I had back?", "Exits, recaps, NAV-loan distributions", "Ignores what is still held"],
+ ["TVPI", "How much value per dollar in?", "Marks and cash", "Mostly an estimate early on"],
+ ["IRR", "How fast did my money grow?", "Timing, sub lines, early winners", "Reinvestment assumption; scale"],
+ ["MOIC (gross)", "How did the deals do?", "Deal outcomes", "Ignores fees and carry"],
+ ["PME (F7)", "Did it beat the index?", "Index path", "Not risk-adjusted for leverage"]
+], "cap": "After Exhibit 6.2, Primer ch. 6."},
+"desk": [
+ "**IRR is money-weighted for a reason.** GIPS allows it only when the manager controls the cash flows; hedge fund investors' dollar-weighted returns ran 3–7 points below buy-and-hold (Dichev and Yu) because they controlled the timing.",
+ "**ILPA asks for IRRs with and without subscription facilities.** Since 2017 that has been the direction of travel for LP reporting.",
+ "**Pooled and average returns differ.** Cambridge Associates' index figures are pooled horizon IRRs; large funds carry more weight.",
+ "**Horizon IRR treats starting NAV as a contribution.** It allows comparison over fixed windows but inherits the marks at both ends."
+],
+"wrong": [
+ "**Ranking funds by since-inception IRR across vintages.** Compare like vintages, add PME and always show DPI.",
+ "**Taking a high IRR with a low multiple as a great fund.** It may be a quick small win, possibly engineered by a subscription line.",
+ "**Assuming a unique IRR.** Cash flows that change sign twice can have two.",
+ "**Comparing gross MOIC with a net LP multiple.** One is before fees and carry, the other after."
+],
+"links": ["F5", "F7", "F8", "L2"],
+"recall": [
+ ["IRR of 2.0× in five years?", "14.9%."],
+ ["80 in, 40 out, NAV 70: DPI and TVPI?", "0.50× and 1.375×."],
+ ["A one-year line at 6% before a 100 call that becomes 160 in year 4: new IRR and multiple?", "14.7% and 1.51×, versus 12.5% and 1.60× without."],
+ ["Why does IRR flatter early-winner funds?", "It implicitly reinvests distributions at the IRR itself; MIRR at a realistic rate corrects it."],
+ ["Harbourstone VI gross and net IRR at end-2025?", "12.5% gross, 8.3% net, a 4.2-point gap."]
+],
+"mem": {"cue": "IRR is speed, TVPI is distance, DPI is cash in your pocket", "idea": "Ask for all three, and the currency, before you believe any of them.", "pic": "compass"}
+}

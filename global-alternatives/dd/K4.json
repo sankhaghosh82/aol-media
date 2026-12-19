@@ -1,0 +1,227 @@
+{
+"why": "Banks sell loans in three ways. **Portfolio sales** move a whole book once, when the bank needs capital or is leaving a business. **Forward flows** sell new loans continuously, at a formula price, as they are made. **NPL sales** move bad loans at last, when holding them in provisions, capital and workout staff costs more than a buyer will pay. The price is always the buyer's present value of the cash flows at its required return; the seller's decision depends on its accounting carrying value, the capital freed and its own, lower, cost of money. This page prices a $1bn performing consumer portfolio on both sides.",
+"flow": {
+"h": "Once, always, at last",
+"s": [
+[
+"Once",
+"Portfolio sale: US regional banks after March 2023; PacWest's $2.6bn of construction loans."
+],
+[
+"Always",
+"Forward flow: PayPal–KKR, Affirm–Sixth Street, Klarna–Elliott."
+],
+[
+"At last",
+"NPLs: Italy's GACS and Greece's Hercules after 2015."
+],
+[
+"Price",
+"Buyer discounts net cash flows at its target return."
+],
+[
+"Book",
+"Seller compares price with carrying value net of allowance."
+],
+[
+"Capital",
+"Freed equity × cost of equity, against value given up."
+]
+]
+},
+"maths": [
+{
+"n": "Buyer's price",
+"tex": "P=\\sum_t\\frac{CF_t-s_t}{(1+r_b)^t}",
+"say": "Expected net cash flows after defaults, recoveries and servicing, discounted at the buyer's return.",
+"vars": [
+[
+"r_b",
+"buyer's target, 7.0%"
+],
+[
+"s_t",
+"servicing"
+]
+],
+"der": [
+[
+"$1,089.4m of net cash flows at 7.0%.",
+"\\$993.1\\text{m}"
+],
+[
+"Per 100 of principal.",
+"99.31"
+]
+]
+},
+{
+"n": "Seller's accounting gain",
+"tex": "G=P-(B-A)-c",
+"say": "Price less carrying amount (book less allowance) less transaction costs.",
+"vars": [
+[
+"B",
+"book, $1,000m"
+],
+[
+"A",
+"allowance, $16.0m"
+],
+[
+"c",
+"costs, $2.5m"
+]
+],
+"der": [
+[
+"993.1 − 984.0 − 2.5.",
+"\\$6.6\\text{m}"
+],
+[
+"Break-even price.",
+"98.65\\%"
+]
+]
+},
+{
+"n": "Seller's hurdle yield",
+"tex": "y^*=\\text{FTP}+e\\cdot\\frac{k_e}{1-t}",
+"say": "Funding cost plus allocated equity per dollar times the pre-tax cost of equity.",
+"vars": [
+[
+"e",
+"equity per dollar, 9.75%"
+],
+[
+"k_e",
+"11%"
+]
+],
+"der": [
+[
+"4.27 + 9.75% × 13.17%.",
+"5.55\\%"
+],
+[
+"Value to the bank.",
+"\\$1{,}011.5\\text{m}"
+],
+[
+"Given up by selling.",
+"\\$18.4\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Pacific Crown sells $1bn of performing personal loans",
+"tag": "From the primer",
+"lines": [
+"9.0% fixed, 36 months left; prepayments 10%, defaults 2.0%, recoveries 15%: loss rate **1.70%** a year; lifetime losses $24.5m.",
+"Buyer at 7.0% pays **$993.1m (99.31%)**; with 80% leverage at 5.67% its equity of $193.1m earns **11.97%**.",
+"Seller: carrying amount $984.0m after a $16.0m allowance; gain **$6.6m** pre-tax ($5.5m after). Any price above 98.65% avoids a loss.",
+"Capital: RWAs −$750.0m (75% retail); frees **$97.5m**; CET1 +3.87 bp.",
+"Kept, the loans earn 2.03% net: **17.4%** on the equity. At the bank's 5.55% hurdle they are worth $1,011.5m.",
+"Selling gives up **$18.4m**, about 19 cents per dollar of equity released."
+],
+"r": "The bank books a gain yet gives up economic value, because its cost of money is lower than the fund's. It sells only if it needs the capital, can earn more on it, or is leaving the business.",
+"src": "Primer ch. 82, worked example, p. 1569"
+},
+{
+"t": "Pricing a bad-loan book",
+"tag": "Illustrative",
+"lines": [
+"Gross NPLs €100m; expected recoveries €24m in year three; buyer's return 15%; servicing €1.5m.",
+"Price ≈ 24 ÷ 1.15³ − 1.5 = **€14.3m**: about 14 cents in the euro.",
+"UniCredit's FINO: €17.7bn gross already written down to €2.2bn net, about **13 cents**, before the sale."
+],
+"r": "NPL sales clear when the seller's carrying value has fallen to the buyer's price; provisioning, not the sale, takes the loss.",
+"src": "Module K4; Primer ch. 82"
+}
+],
+"table": {
+"h": [
+"Sale",
+"When",
+"Buyer",
+"Example"
+],
+"r": [
+[
+"Portfolio",
+"Capital need, exit",
+"Funds, insurers",
+"PacWest $2.6bn, 2023"
+],
+[
+"Forward flow",
+"Continuous",
+"Funds, insurers",
+"PayPal–KKR €40bn (2023)"
+],
+[
+"Forward flow",
+"Continuous",
+"Funds",
+"Affirm–Sixth Street $4bn"
+],
+[
+"NPL",
+"After provisioning",
+"Specialist funds",
+"FINO €17.7bn gross"
+],
+[
+"NPL with guarantee",
+"State schemes",
+"Funds; bank keeps senior",
+"GACS €119bn, Hercules €49.5bn"
+]
+],
+"cap": "From Primer ch. 82."
+},
+"desk": [
+"**PayPal–KKR renewed in November 2025**: up to €65bn of European receivables through March 2028 under a €6bn replenishing commitment (primer ch. 82).",
+"**Klarna–Elliott (2024)** funds more than £30bn of UK volume; **Klarna–Nelnet (2025)** up to $26bn of US Pay in 4.",
+"**GACS moved €119bn** of bad loans across 42 securitisations, 2015–2022; Greek NPL ratio fell to 8.7% by end-2022.",
+"**EU servicers directive 2021/2167** applied from 30 December 2023; Spain had still not transposed it in November 2026."
+],
+"wrong": [
+"**Assuming a sale below book destroys value.** Pacific Crown sells below face and still books a gain on the allowance release.",
+"**Assuming an accounting gain creates value.** The same sale gives up $18.4m against the bank's own hurdle.",
+"**Forgetting the allowance basis.** A US lifetime-loss seller books about $15.1m on the same price.",
+"**Ignoring buyer pessimism.** Doubling defaults cuts the price about 2.3 points; a buyer expecting more losses may not bid."
+],
+"links": [
+"K3",
+"K1",
+"I5",
+"K2",
+"K8"
+],
+"recall": [
+[
+"Buyer's price on the $1bn book?",
+"$993.1m, 99.31% at 7.0%."
+],
+[
+"Seller's gain and break-even price?",
+"$6.6m pre-tax; 98.65%."
+],
+[
+"Equity freed and value given up?",
+"$97.5m freed; $18.4m given up."
+],
+[
+"What is a forward flow?",
+"A contract to sell future loans as they are made, at a formula price."
+]
+],
+"mem": {
+"cue": "Once, always, at last",
+"idea": "Portfolio once, forward flow always, NPLs at last: the buyer's discount rate sets the price, the bank's capital sets the decision.",
+"pic": "cycle"
+}
+}

@@ -1,0 +1,225 @@
+{
+ "why": "Private loans rarely fail in one step. First the interest is paid in kind. Then covenants are waived or reset and maturities pushed out. Only after that does the lender stop booking income, and only then, if ever, does the borrower miss a payment. That is why Bloomberg found private credit default rates quoted anywhere from about **1% to 19%** in September 2026. Fitch counted **6.2%**, Proskauer **2.41%** and KBRA DLD **2.0%**. This page follows Larkspur from PIK to amendment to a lender takeover with **64.3%** recovery, though it never missed a scheduled payment. It then shows one portfolio reporting six honest default rates, and values the loan the way a BDC's board must, at fair value.",
+ "flow": {
+  "h": "The slow road to default",
+  "s": [
+   [
+    "PIK at signing",
+    "2022–23: eight PIK amounts total **$44.35m**; loan $720m → $764.35m (+6.16%)."
+   ],
+   [
+    "Breach",
+    "March 2024: test converts to net leverage 7.5×; actual **16.14×**."
+   ],
+   [
+    "Amend",
+    "May 2024: waiver, four-quarter holiday, reset to 12.5×, $100m sponsor equity repays principal, PIK reinstated ($35.67m)."
+   ],
+   [
+    "Drift",
+    "2025 tests pass at 11.37–11.74×; liquidity falls $63.8m → $55.5m; loan $700.02m."
+   ],
+   [
+    "Default",
+    "31 March 2026: 12.16× against 11.0× limit; event of default."
+   ],
+   [
+    "Take the keys",
+    "30 June 2026: lenders take control; recovery **64.3%** of a $700.0m claim."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Count rate and value rate",
+   "tex": "d_{\\#}=\\frac{N_{def}}{N},\\qquad d_{\\$}=\\frac{\\sum_{i\\in def}B_i}{\\sum_i B_i}",
+   "say": "The same fund can count defaults by number of loans or by dollars, and can choose which events count as a default. Each choice gives a different, true number.",
+   "vars": [
+    [
+     "N",
+     "number of loans"
+    ],
+    [
+     "B_i",
+     "principal of loan i"
+    ]
+   ],
+   "der": [
+    [
+     "Payment defaults only: 2 loans, $100m of $10,000m.",
+     "d_\\#=2.0\\%,\\ d_\\$=1.0\\%"
+    ],
+    [
+     "Add three restructurings ($250m).",
+     "5.0\\%,\\ 3.5\\%"
+    ],
+    [
+     "Add two non-accruals and four amendment PIKs ($510m).",
+     "11.0\\%,\\ 8.6\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Loss is a separate number",
+   "tex": "L=\\sum_i B_i\\,(1-R_i)",
+   "say": "Default rates say how many loans got into trouble; the loss rate says how much money was lost after recoveries.",
+   "vars": [
+    [
+     "R_i",
+     "recovery on loan i"
+    ]
+   ],
+   "der": [
+    [
+     "$100m at 50% recovery plus $250m at 65%.",
+     "50.0+87.5=\\$137.5\\text{m}"
+    ],
+    [
+     "As share of $10,000m.",
+     "1.38\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Fair value of a stressed loan",
+   "tex": "V=p\\,V_{yield}+(1-p)\\,\\frac{\\min(EV-S,\\ C)}{(1+r)^{\\tau}}",
+   "say": "Weigh the value if the borrower keeps paying (discounted cash flows) against the value if it is restructured (what the enterprise value leaves the loan, discounted at a distressed buyer's return).",
+   "vars": [
+    [
+     "p",
+     "probability the borrower pays or refinances"
+    ],
+    [
+     "S",
+     "claims ahead, here the super-senior RCF"
+    ],
+    [
+     "r",
+     "return required on restructuring claims"
+    ],
+    [
+     "\\tau",
+     "time to the restructuring"
+    ]
+   ],
+   "der": [
+    [
+     "Yield method at 12%.",
+     "V_{yield}=97.2"
+    ],
+    [
+     "EV 8.0× 2025 EBITDA of $60m.",
+     "\\$480\\text{m}"
+    ],
+    [
+     "Left for the term loan: 480 − 53.3 + 20.",
+     "\\$446.7\\text{m}=63.8\\%"
+    ],
+    [
+     "Six months at 20%.",
+     "58.3"
+    ],
+    [
+     "Weighted 30% / 70%.",
+     "0.3(97.2)+0.7(58.3)=69.9"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Larkspur: PIK by design and PIK by amendment",
+   "tag": "Illustrative",
+   "lines": [
+    "Total PIK **$80.02m**: $44.35m (55.4%) at signing, $35.67m (44.6%) by amendment, 12.9% of the $620m left after the sponsor's repayment.",
+    "SOFR rose from near zero to above 5%: the all-in rate went from 7.25% to **11.82%**.",
+    "From January 2026 cash interest resumed at about $17.8m a quarter, which liquidity could not carry.",
+    "A payment-default rate would never have counted Larkspur, though its lenders lost **35.7%** of their claim."
+   ],
+   "r": "PIK and amendments buy time. They work when the problem is liquidity and fail when it is solvency."
+  },
+  {
+   "t": "Valuing Larkspur's loan at 31 December 2025",
+   "tag": "Illustrative",
+   "lines": [
+    "Contractual flows at SOFR 3.66%: coupon 10.16%, $17.78m a quarter for eight quarters plus $700.02m: **$842.26m** undiscounted.",
+    "Yield method: 101.5 at 9.5% (performing comparables), 97.2 at 12%, 84.7 at 20%.",
+    "EV cross-check: 8.0× EBITDA = $480m (1.57× ARR); against total debt $724.6m, coverage **0.66×**: the EV method governs.",
+    "Probability-weighted mark **69.9**, about $489m on a $700.02m claim."
+   ],
+   "r": "The yield method alone cannot get below about 85 for a loan that still pays; only the enterprise-value test finds the hole."
+  }
+ ],
+ "table": {
+  "t": "Who counts what as default",
+  "h": [
+   "Measure",
+   "Rate",
+   "What it counts"
+  ],
+  "r": [
+   [
+    "Fitch US private credit",
+    "6.2% (12 m to Oct 2026)",
+    "Count-weighted, includes distressed exchanges"
+   ],
+   [
+    "Proskauer Private Credit Default Index",
+    "2.41% (Q3 2026)",
+    "Count of loans in its sample"
+   ],
+   [
+    "KBRA DLD trailing",
+    "2.0%",
+    "Rated direct-lending deals"
+   ],
+   [
+    "Lincoln 'bad PIK'",
+    "about 6%",
+    "Loans with PIK added after closing"
+   ]
+  ],
+  "cap": "After Primer ch. 107, opening exhibit."
+ },
+ "desk": [
+  "Four large BDCs' Level 3 first-lien discount rates clustered at **9.0–10.4%** weighted average at end-2025, with range tops of 24.9–48.2% (Primer ch. 108, 10-K filings).",
+  "At least eight BDCs held the same Medallia first-lien loan in December 2025 at different marks.",
+  "SEC Rule 2a-5 (compliance from 8 September 2022) governs fair value by the board or a valuation designee.",
+  "Fair value is an exit price under both IFRS 13 and ASC 820; almost every private loan is Level 3."
+ ],
+ "wrong": [
+  "**Quoting one default rate.** Ask whether it counts loans or dollars, and whether PIK amendments and restructurings are in.",
+  "**Treating PIK as income received.** It is a bigger claim on the same borrower.",
+  "**Marking a stressed loan by yield alone.** When enterprise value does not cover the debt, the recovery method governs."
+ ],
+ "links": [
+  "C3",
+  "C2",
+  "C9",
+  "F4",
+  "PE6"
+ ],
+ "recall": [
+  [
+   "How much PIK did Larkspur accrue, and how much by amendment?",
+   "$80.02m in total; $35.67m (44.6%) by amendment."
+  ],
+  [
+   "Give the six default rates of the illustrative fund.",
+   "1.0%, 2.0%, 3.5%, 5.0%, 8.6% and 11.0%; loss 1.38%."
+  ],
+  [
+   "Why did the EV method govern Larkspur's mark?",
+   "Coverage was 0.66×: EV $480m against $724.6m of debt."
+  ],
+  [
+   "What mark does probability weighting give?",
+   "69.9 (30% at 97.2, 70% at 58.3)."
+  ]
+ ],
+ "mem": {
+  "cue": "Time bought, not solvency",
+  "idea": "PIK, waivers and extensions buy time; they rescue a liquidity problem and only delay a solvency one.",
+  "pic": "hourglass"
+ }
+}

@@ -1,0 +1,229 @@
+{
+"why": "Today's structures are answers to past problems. The 20% carry started with A.W. Jones in 1952, the ten-year limited partnership started with venture firms that needed equity pay and one layer of tax, and the gates and proration in semi-liquid funds started with 2008 and 2022. If you know which problem each feature solved, you can predict how it will behave under stress. This page puts **eight decades on one line**, with the numbers that defined each wave.",
+"flow": {
+"h": "Eight decades, seven waves",
+"s": [
+[
+"Families and merchant banks (to 1970)",
+"Partners risked their own money; ARD (1946) put **$70,000** into DEC and made 550×. The venture LP solved pay and tax."
+],
+[
+"The hedged fund (from 1949)",
+"Jones borrowed, went long and short, and took **20%** of profits; the structure was common to all hedge funds by 1966."
+],
+[
+"The LBO revolution (1976–1989)",
+"KKR, Drexel's junk bonds and the 1979 ERISA prudence rule; RJR Nabisco at **1.17×** interest cover was the peak."
+],
+[
+"Bust and rebirth (1989–1999)",
+"Drexel failed, junk defaults topped 10%, the S&L clean-up cost taxpayers **$124bn**; opportunity, distressed and secondaries funds bought the wreckage. LTCM ended the decade."
+],
+[
+"Golden age and the GFC (2000–2010)",
+"Cheap credit, mega-buyouts, then hung loans of about **$230bn**, gates and the denominator effect."
+],
+[
+"Banks retreat (2010–2019)",
+"Basel III, Dodd-Frank and leveraged-lending guidance pushed mid-market loans to private credit."
+],
+[
+"Wealth arrives (2020–2026)",
+"Boom, the 2022 shock, then the liquidity era: distributions near **13% of NAV**, and semi-liquid funds prorating requests."
+]
+]
+},
+"maths": [
+{
+"n": "The first venture home run: multiple and annual return",
+"tex": "\\text{IRR}=M^{1/T}-1",
+"say": "A multiple M earned over T years corresponds to a compound annual return. ARD's DEC cheque is the classic case.",
+"vars": [
+[
+"M",
+"multiple of money: value ÷ cost"
+],
+[
+"T",
+"years held"
+]
+],
+"der": [
+[
+"ARD's stake at DEC's 1966 listing was worth about $38.5m on a $70,000 cheque.",
+"M=\\frac{38.5\\text{m}}{0.07\\text{m}}=550"
+],
+[
+"Over about nine years.",
+"550^{1/9}-1\\approx102\\%\\text{ a year}"
+],
+[
+"By the 1971 distribution the shares were worth $355m.",
+"\\frac{355\\text{m}}{0.07\\text{m}}\\approx5{,}070\\times"
+],
+[
+"The cheque was a small position in ARD's first raise.",
+"\\frac{70{,}000}{3{,}581{,}750}\\approx2.0\\%"
+]
+]
+},
+{
+"n": "Jones's hedged fund: gross and net exposure",
+"tex": "\\text{Gross}=\\frac{L+S}{E},\\qquad \\text{Net}=\\frac{L-S}{E}",
+"say": "Gross exposure measures how much is at work; net measures how much market risk is left after the shorts.",
+"vars": [
+[
+"L",
+"long positions"
+],
+[
+"S",
+"short positions"
+],
+[
+"E",
+"investors' capital"
+]
+],
+"der": [
+[
+"Jones's portfolio: $110,000 long and $40,000 short on $100,000 of capital.",
+"\\text{Gross}=\\frac{110+40}{100}=150\\%"
+],
+[
+"Net exposure, Jones's \"risk 70\".",
+"\\text{Net}=\\frac{110-40}{100}=70\\%"
+],
+[
+"If every stock falls 10%, only the net exposure loses.",
+"10\\%\\times70{,}000=\\$7{,}000"
+],
+[
+"An investor 80% in stocks loses more.",
+"10\\%\\times80{,}000=\\$8{,}000"
+]
+]
+}
+],
+"ex": [
+{
+"t": "ARD and Digital Equipment Corporation, 1957–1971",
+"tag": "From the primer",
+"lines": [
+"Olsen and Anderson asked for $100,000; ARD offered **$70,000** for a majority stake (70% or 78%; sources differ).",
+"Implied post-money value: 70,000 ÷ 0.70 = **$100,000** (or about $89,700 at 78%). The price was set by the cash needed, not by an earnings forecast.",
+"DEC was profitable by end-1958 on sales of $94,000; the PDP-1 sold at $120,000 in 1960 against $1m+ for IBM mainframes.",
+"1966 listing: 375,000 shares at $22 raised $8.25m; ARD's stake was worth about **$38.5m**, 550× the first cheque, about 102% a year.",
+"1971: distributed shares worth **$355m**, about 5,070× the first cheque."
+],
+"r": "One position at 2% of capital made the fund. That skew is still the defining fact of venture returns.",
+"src": "Primer ch. 12, worked example, pp. 229–230"
+},
+{
+"t": "Jones's \"risk 70\" portfolio",
+"tag": "Illustrative",
+"lines": [
+"Conventional investor: $80,000 in stocks, $20,000 in bonds. Jones: borrows $50,000, goes $110,000 long and $40,000 short.",
+"Market falls 10%: Jones loses **$7,000**, the conventional investor $8,000 (Jones's own figures).",
+"Market rises 10%, longs +15%, shorts +5% (the primer's assumption): gain 16,500 − 2,000 = **$14,500** before interest.",
+"General partners take 20% = $2,900; the LP keeps **11.6%** against 8.0% on the conventional portfolio's stocks."
+],
+"r": "Leverage plus a short book let stock picking earn more without more market risk, and the 20% fee was paid only on profit.",
+"src": "Primer ch. 13, §13.3, p. 243 (steps 5–6 are the primer's illustration)"
+}
+],
+"table": {
+"h": [
+"Wave",
+"Years",
+"Problem it solved",
+"What it left in 2026"
+],
+"r": [
+[
+"Merchant banks, families, ARD",
+"to 1970",
+"Patient equity for new firms",
+"The venture LP, 20% carry, SBIC leverage"
+],
+[
+"The hedged fund",
+"1949–1997",
+"Earn on stock picking, hedge the market",
+"Performance fee, gross and net exposure"
+],
+[
+"The LBO",
+"1976–1989",
+"Unlock conglomerate cash with debt",
+"Sponsor model, high-yield bonds, Revlon auctions"
+],
+[
+"Bust and rebirth",
+"1989–1999",
+"Buy from forced sellers",
+"Opportunity, distressed and secondaries funds; endowment model"
+],
+[
+"Golden age and GFC",
+"2000–2010",
+"Cheap credit at scale",
+"Gates, side pockets, the denominator effect"
+],
+[
+"Regulated decade",
+"2010–2019",
+"Banks shed risky loans",
+"Private credit, BDCs, direct lending"
+],
+[
+"Liquidity era",
+"2020–2026",
+"Get cash back; reach wealth",
+"Continuation vehicles, NAV loans, semi-liquid funds"
+]
+],
+"cap": "Each era as a problem and the answer it left behind. From Primer ch. 12–22."
+},
+"desk": [
+"**Read every feature as a scar.** Gates, clawbacks and high-water marks each came from a specific failure; ask which failure before you negotiate them away.",
+"**Law shaped where the industry grew.** Glass-Steagall (1933) kept US banks out of equity risk until the late 1990s, which is one reason venture and buyouts grew outside banks.",
+"**Forced sellers create asset classes.** The RTC, Drexel's failure and the GFC each produced a new kind of fund to buy what others had to sell.",
+"**The four repeating forces** (Primer ch. 22): leverage builds in good years, a liquidity promise meets illiquid assets, valuations lag, and a rule follows. See H6."
+],
+"wrong": [
+"**Treating \"2 and 20\" as timeless.** It describes roughly 1995–2008; the 20% share is older, the 2% fee came later.",
+"**Assuming innovation happens in booms.** Most 1990s strategies were built in a recession to absorb forced sales.",
+"**Calling DEC a 5,070× fund return.** It is the multiple on one $70,000 cheque; ARD's later funding and other positions are not in it.",
+"**Forgetting that each crisis's rule shapes the next product.** A fee cap creates a structure just under the cap; an exemption creates a product to fit through it."
+],
+"links": [
+"H2",
+"H3",
+"H4",
+"H6"
+],
+"recall": [
+[
+"What did ARD's $70,000 in DEC become by 1971?",
+"About $355m, roughly 5,070× the first cheque."
+],
+[
+"Jones: $110k long, $40k short on $100k. Gross and net?",
+"Gross 150%, net 70%."
+],
+[
+"Name the seven waves in order.",
+"Families and merchant banks, the hedged fund, the LBO, bust and rebirth, golden age and GFC, banks retreat, wealth arrives."
+],
+[
+"Why did venture and buyouts grow up outside US banks?",
+"Glass-Steagall separated deposit banking from securities and equity risk-taking from 1933 to the late 1990s."
+]
+],
+"mem": {
+"cue": "Families, Funds, Buyouts, Bust, Boom, Banks retreat, Wealth arrives",
+"idea": "Seven words for eight decades. Each wave was a response to the last one's problem and left a feature you still see in fund documents.",
+"pic": "stairs"
+}
+}

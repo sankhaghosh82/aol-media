@@ -1,0 +1,214 @@
+{
+"why": "**Back-leverage** is how a credit fund turns a 9–10% loan yield into a low-teens return on equity. Loans go into a **special purpose vehicle**; a bank lends at an **advance rate** that depends on each loan's quality; the fund keeps the spread. Concentration limits and tests decide the **borrowing base**. When loans are marked down, downgraded or stop paying, the base shrinks and the fund must repay or post loans within days. This page builds and stresses a $500m facility.",
+"flow": {
+"h": "Pool, haircut, advance, test, cure",
+"s": [
+[
+"Pool",
+"Loans move to an SPV: $700m at par, 30 first-lien, 2 second-lien."
+],
+[
+"Haircut concentrations",
+"Single-obligor and industry limits remove $39.5m."
+],
+[
+"Advance",
+"70% first lien, 40% second lien: **68.18%** weighted."
+],
+[
+"Three tests",
+"Facility less unfunded; advance + cash − reserve; minimum equity. Base = the least."
+],
+[
+"Mark",
+"Bank can revalue in a dislocation; defaults count at zero."
+],
+[
+"Cure",
+"Repay or post loans within 3 (or 10) business days."
+]
+]
+},
+"maths": [
+{
+"n": "Levered credit return",
+"tex": "r_E=y+\\tfrac{D}{E}(y-c)",
+"say": "Asset yield plus leverage on the spread over debt cost.",
+"vars": [
+[
+"y",
+"asset yield"
+],
+[
+"c",
+"debt cost"
+]
+],
+"der": [
+[
+"BCRED: 9.4%, D/E 0.847, spread 3.69%.",
+"9.4+0.847\\times3.69"
+],
+[
+"Gross ROE.",
+"12.5\\%"
+]
+]
+},
+{
+"n": "Borrowing base",
+"tex": "B=\\min(T_1,T_2,T_3)",
+"say": "The least of three tests.",
+"vars": [
+[
+"T_2",
+"Σ advance × eligible + cash − reserve"
+]
+],
+"der": [
+[
+"T₁: 500 − 15 unfunded.",
+"485.0"
+],
+[
+"T₂: 450.35 + 10 − 15.",
+"445.3"
+],
+[
+"T₃: 660.5 − 100 + 10 − 15.",
+"555.5"
+],
+[
+"Base.",
+"B=445.3"
+]
+]
+},
+{
+"n": "Cure with new collateral",
+"tex": "X=\\frac{S}{a(1+\\ell)}",
+"say": "Each new dollar adds advance a and releases ℓ of the industry excess.",
+"vars": [
+[
+"S",
+"shortfall"
+],
+[
+"\\ell",
+"industry limit, 17.5%"
+]
+],
+"der": [
+[
+"Shortfall.",
+"425-409.3=15.7"
+],
+[
+"Effective advance.",
+"0.70\\times1.175=0.8225"
+],
+[
+"New loans needed.",
+"\\tfrac{15.7}{0.8225}=\\$19.1\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Pacific Crown Bank's $500m facility to a Harbourstone credit fund SPV",
+"tag": "Illustrative",
+"lines": [
+"Pool $700m: $660m first lien (software $160m; largest loan $42m) + $40m second lien; cash $10m; unfunded $15m; drawn **$425m**.",
+"Excess: obligor cap $40m (−$2m); software limit 17.5% = $122.5m (−$37.5m). Eligible **$660.5m**.",
+"Advance: $620.5m × 70% + $40m × 40% = $450.35m (68.18%).",
+"Base = least of 485.0, 445.3, 555.5 = **$445.3m**; headroom $20.3m.",
+"Stress: software at 85%, two at 60%, two loans non-accrual: pool $624.0m; base **$409.3m**.",
+"Margin call **$15.7m**: repay cash, or post about $19.1m of new first-lien loans."
+],
+"r": "Back-leverage turns credit losses into liquidity needs within days, just as a gate turns redemptions into a queue.",
+"src": "Primer ch. 62, worked example, pp. 1177–1178"
+},
+{
+"t": "Margin pressure in three lines",
+"tag": "Illustrative",
+"lines": [
+"Loans 200, advance 65%, drawn 125: base 130.",
+"Two loans (20) go non-accrual: 180 × 65% = 117.",
+"Shortfall **8** to repay or post."
+],
+"r": "Defaults cut the base, not just the income.",
+"src": "Module L5"
+}
+],
+"table": {
+"h": [
+"Loan type",
+"Typical advance rate"
+],
+"r": [
+[
+"Broadly syndicated first lien",
+"70%+"
+],
+[
+"Middle-market first lien / unitranche",
+"55–70%"
+],
+[
+"Recurring-revenue loans",
+"Lower"
+],
+[
+"Second lien",
+"~40%"
+],
+[
+"Non-accrual / defaulted",
+"0%"
+]
+],
+"cap": "From Primer ch. 62."
+},
+"desk": [
+"**BDCs mix secured SPV facilities with unsecured bonds** to avoid concentrated margin risk.",
+"**Asset coverage floor 150%** applies on top of facility tests (primer ch. 48).",
+"**Diversity score drives the maximum advance** (72% at a score of 20 in the example).",
+"**Market-dislocation clauses** let the bank re-mark loans in a sell-off."
+],
+"wrong": [
+"**Assuming fund leverage is harmless because it is non-recourse.** A shortfall forces sales of the best loans at the worst time.",
+"**Ignoring concentration excess.** It can remove 5–6% of a pool before any loss.",
+"**Counting coupon cash as collateral.** Only principal cash counts.",
+"**Sizing headroom for normal times.** $20m of headroom vanished after one sector shock."
+],
+"links": [
+"E3",
+"L1",
+"L6",
+"E4"
+],
+"recall": [
+[
+"BCRED's gross ROE build?",
+"9.4% + 0.847 × 3.69% = 12.5%."
+],
+[
+"Base after the software stress?",
+"$409.3m."
+],
+[
+"Margin call?",
+"$15.7m."
+],
+[
+"New collateral needed?",
+"About $19.1m."
+]
+],
+"mem": {
+"cue": "Lend at ten, borrow at six, keep the gap twice",
+"idea": "Back-leverage earns the spread on borrowed money, and margin calls come with it.",
+"pic": "lever"
+}
+}

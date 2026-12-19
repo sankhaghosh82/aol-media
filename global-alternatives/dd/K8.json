@@ -1,0 +1,244 @@
+{
+"why": "Since 2023 the banks have introduced their clients to their supposed competitors. Citi and Apollo signed a **$25bn** programme; Wells Fargo refers middle-market borrowers to Centerbridge's Overland Advantage; Barclays feeds AGL. The logic is a split of four jobs. The bank keeps **origination** and **agency** and a slice of each loan; the manager's funds take most of the **money** and the **risk**. Fees need no capital, so the bank lends to more clients with less equity. The price is a set of conflicts: who gets the best loans, what information crosses, and who wins in distress. This page decomposes the bank's income, asks how much it should keep, and runs the downturn on both sides.",
+"flow": {
+"h": "Bank finds, partner funds, both disclose",
+"s": [
+[
+"Originate",
+"Bank's coverage finds the borrower: $75–300m loans."
+],
+[
+"Underwrite",
+"Manager alone, or both independently."
+],
+[
+"Split",
+"Bank keeps **20%**, the fund takes **80%**."
+],
+[
+"Fees",
+"Arrangement, agency and a share of the manager's fee: no capital."
+],
+[
+"Agency",
+"Bank runs the loan: payments, covenants, waivers."
+],
+[
+"Conflicts",
+"Minimum hold, objective allocation rule, information barrier."
+]
+]
+},
+"maths": [
+{
+"n": "The bank's income",
+"tex": "I=sL\\left(m+\\tfrac{\\mathrm{OID}}{T}\\right)+F_{\\text{fees}}",
+"say": "Only the first term needs capital. F is the fee term: arrangement fee aO, agency fee, and the bank's share of the manager's base fee. These three are paid for jobs the bank does, not for its balance sheet.",
+"vars": [
+[
+"F_{\\text{fees}}",
+"arrangement + agency + share of the manager's base fee"
+],
+[
+"s",
+"bank's share of each loan, 20%"
+],
+[
+"L",
+"programme loans, $3.0bn"
+],
+[
+"a,O",
+"arrangement fee 0.5% on $1.0bn a year of originations"
+],
+[
+"\\rho f\\,\\mathrm{NAV}",
+"20% of the manager's $15.0m base fee"
+]
+],
+"der": [
+[
+"Margin: $600m × 5.75%.",
+"\\$34.5\\text{m}"
+],
+[
+"OID: $600m × 1.5% ÷ 3 years.",
+"\\$3.0\\text{m}"
+],
+[
+"Arrangement, agency, fee share.",
+"\\$5.0\\text{m}+\\$2.25\\text{m}+\\$3.0\\text{m}"
+],
+[
+"Total, of which fees $10.25m (21.5%).",
+"I=\\$47.75\\text{m}"
+]
+]
+},
+{
+"n": "Return and stress",
+"tex": "\\text{RoAE}=\\frac{(1-t)\\,(I-C-\\text{EL})}{\\text{Eq}}",
+"say": "Same cast rules as K1: equity is the higher of 13% of RWAs and 4% of leverage exposure.",
+"vars": [
+[
+"C",
+"costs: funding f + operating c + dedicated team"
+],
+[
+"\\text{EL}",
+"PD × LGD × held loans"
+],
+[
+"\\text{Eq}",
+"13% × 114.2% × $600m = $89.1m"
+]
+],
+"der": [
+[
+"Base: 47.75 − 2.1 − 2.4 − 5.0 − 7.2, after tax.",
+"\\$25.93\\text{m}\\Rightarrow29.1\\%"
+],
+[
+"Losses 3% a year (PD 6%, LGD 50%): EL $18.0m.",
+"\\$16.9\\text{m}\\Rightarrow19.0\\%"
+],
+[
+"Rating migration: RW 141.9%, equity $110.7m.",
+"15.3\\%"
+]
+]
+},
+{
+"n": "Capital velocity",
+"tex": "v=\\frac{\\text{client loans}}{\\text{allocated equity}}",
+"say": "How many dollars of client lending each dollar of bank equity supports.",
+"vars": [
+[
+"v",
+"velocity"
+]
+],
+"der": [
+[
+"Partnership: $3.0bn ÷ $89.1m.",
+"v=33.7"
+],
+[
+"Hold everything: $3.0bn ÷ $445.3m.",
+"v=6.7"
+]
+]
+}
+],
+"ex": [
+{
+"t": "One $100m loan, split three ways",
+"tag": "Illustrative",
+"lines": [
+"Upfront fee **$2.0m**: Pacific Crown keeps $0.5m as arranger and 20% of the $1.5m OID, $0.3m: **$0.8m**, 4.0% of its $20m hold.",
+"The fund receives $1.2m of OID, 1.5% of its $80m.",
+"Fund at full deployment: $2.4bn of loans on $1.2bn of equity; pre-incentive income 12.87% of NAV; incentive fee 15% ($23.2m); investors net **8.54%**.",
+"Harbourstone keeps $12.0m of base fee after paying $3.0m to the bank, plus $23.2m incentive: **$35.2m** a year.",
+"Downturn: investors fall to **4.94%**, the bank to 15.3%; the manager's income fee does not fall, because it is charged before credit losses."
+],
+"r": "The fee lines are small beside the margin, but they lift the bank from 24.2% on a plain $600m hold to 29.1%.",
+"src": "Primer ch. 80, worked example, pp. 1530–1531"
+},
+{
+"t": "Why not keep more?",
+"tag": "Illustrative",
+"lines": [
+"A full $3.0bn hold earns **24.6%** on $445.3m: it still clears the 11% cost of equity in a good year.",
+"But the bank caps single-B names at **$60m**; loans run $75–300m, so it could not hold one whole.",
+"In the stress case the full hold loses $90m a year against $18m, and its return falls to **11.7%**.",
+"A full hold would cut CET1 by about **17 bp** against 3 bp for the partnership.",
+"At a 5% hold RoAE is **46%**, but profit is only $10.2m and alignment weak."
+],
+"r": "About 20% is where the bank has enough of its own money in each loan to be credible while earning a clear premium over a plain hold.",
+"src": "Primer ch. 80, sensitivity, p. 1532"
+}
+],
+"table": {
+"h": [
+"Model",
+"Example",
+"Loan sits with",
+"Bank paid by"
+],
+"r": [
+[
+"Referral",
+"Wells Fargo–Overland; Barclays–AGL",
+"The fund",
+"Referral or service fee; stake in adviser"
+],
+[
+"Co-lending",
+"Citi–Apollo $25bn; JPMorgan $50bn + $15bn",
+"Bank slice + partner",
+"Interest on slice, arrangement, agency"
+],
+[
+"JV manager",
+"Webster–Marathon (50/50); PNC–TCW",
+"JV-managed vehicle",
+"Share of JV profits"
+],
+[
+"Affiliated",
+"Deutsche–DWS; HSBC AM; BNP–AXA IM",
+"Group's own funds",
+"Management fees in the group"
+],
+[
+"Forward flow",
+"Consumer, mortgage, ABF (K4)",
+"Buyer's balance sheet",
+"Sale price and servicing"
+]
+],
+"cap": "Primer ch. 80, Exhibits 80.2 and 80.5."
+},
+"desk": [
+"**The European template came first:** Société Générale–AXA (May 2012), Crédit Agricole–AXA's Neopost loan (October 2012), Commerzbank–AXA (June 2013): retained share, independent approval, bank servicing.",
+"**The US trigger was 2023:** after SVB, PacWest sold a $3.5bn lender-finance book to Ares (Barclays financed the buyer), and the Basel endgame proposal followed in July.",
+"**The money is concentrated:** Mubadala in Citi–Apollo, ADIA in AGL and Overland, Nippon Life in TCW Steel City, QIA–JPMAM $20bn including $5bn of senior lending.",
+"**FFF Enterprises (February 2025)** shows the split: Wells Fargo's $904m asset-based loan is short and senior; Overland's $215m is the longer, riskier term debt.",
+"**Asian banks partner abroad:** SMBC with Monroe and MA Financial ($1.7bn), Bain and Muzinich (€1.5bn each); MUFG with AlbaCore; Mizuho under 5% of Golub."
+],
+"wrong": [
+"**Thinking the bank partners because the loan does not pay.** Even a full hold earns 24.6%; hold limits, stress, policy and capital velocity decide it.",
+"**Ignoring adverse selection.** The SEC asked AGL to disclose that referred deals might be of lesser quality; the cure is a minimum hold and objective segment tests.",
+"**Assuming aligned interests in distress.** A bank with the senior revolver wants repayment; the fund holding the term loan wants time.",
+"**Treating a no-capital referral as costless.** Reputation travels with each referred loan."
+],
+"links": [
+"K2",
+"K6",
+"K7",
+"K4"
+],
+"recall": [
+[
+"Five partnership models?",
+"Referral, co-lending, JV manager, affiliated manager and forward flow."
+],
+[
+"Pacific Crown's income and fee share?",
+"$47.75m, of which $10.25m (21.5%) from fees that use no capital."
+],
+[
+"RoAE at 20% hold, in the downturn?",
+"29.1% → 19.0% on losses, 15.3% with rating migration."
+],
+[
+"Capital velocity, partnership vs full hold?",
+"33.7 vs 6.7 dollars of loans per dollar of equity."
+]
+],
+"mem": {
+"cue": "Bank finds, partner funds, both disclose",
+"idea": "A partnership swaps a capital problem for a conflicts problem: fees without capital, in exchange for deciding which loans to pass on.",
+"pic": "bridge"
+}
+}

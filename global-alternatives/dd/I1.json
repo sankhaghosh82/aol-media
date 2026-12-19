@@ -1,0 +1,255 @@
+{
+"why": "A life insurer selling **fixed annuities** is a spread business: it promises savers a rate, invests the premium and keeps the difference after costs, defaults and the cost of its capital. Near-zero rates after 2009 squeezed that difference to nothing. Alternative managers could originate **private, illiquid, investment-grade credit** at higher yields, and they wanted **permanent capital** that never has to be raised again. Each side solved the other's problem. This page works through the arithmetic: why a few tenths of a point of yield decide whether the business pays for its capital.",
+"flow": {
+"h": "Insurer needs yield, manager needs years",
+"s": [
+[
+"Saver",
+"Pays a premium; is credited a guaranteed rate (MYGA) or an index-linked floor (FIA)."
+],
+[
+"Insurer",
+"Invests in bonds and loans; keeps the **spread**; holds regulatory capital."
+],
+[
+"Squeeze",
+"2009–21: Baa yields fell from 6.48% (2007) to **3.39%** (2021); guarantees stopped paying."
+],
+[
+"Manager",
+"Originates private IG, ABF, CLO debt and mortgages the insurer cannot source alone."
+],
+[
+"Deal",
+"Manager buys, partners with or manages the insurer: fees, spread or both."
+],
+[
+"Result",
+"PE-backed insurers: **$67bn** of liabilities in 2012 to about **$900bn**."
+]
+]
+},
+"maths": [
+{
+"n": "Spread insurer ROE",
+"tex": "\\text{ROE}=\\frac{(1-t)(sA+r_kK)}{K}",
+"say": "After-tax spread on assets plus the return on the capital itself, divided by the capital.",
+"vars": [
+[
+"s",
+"net spread on assets"
+],
+[
+"A",
+"assets, 100"
+],
+[
+"K",
+"capital, 8"
+],
+[
+"r_k",
+"return on capital, 5%"
+],
+[
+"t",
+"tax, 21%"
+]
+],
+"der": [
+[
+"Public bonds only: spread 0.5%.",
+"\\tfrac{0.79(0.5+0.4)}{8}=8.9\\%"
+],
+[
+"Private tilt: spread 1.0%.",
+"\\tfrac{0.79(1.0+0.4)}{8}=13.8\\%"
+],
+[
+"Capital cut to 6 by reinsurance.",
+"\\tfrac{0.79(1.0+0.3)}{6}=17.1\\%"
+]
+]
+},
+{
+"n": "Net spread",
+"tex": "s=y-c-e-\\ell",
+"say": "Asset yield less the all-in cost of the liability, investment expenses and expected credit losses.",
+"vars": [
+[
+"y",
+"asset yield"
+],
+[
+"c",
+"liability cost incl. credited rate"
+],
+[
+"e",
+"expenses"
+],
+[
+"\\ell",
+"expected loss"
+]
+],
+"der": [
+[
+"Liability: 4.85% + 0.40% issue + 0.10% upkeep.",
+"c=5.35\\%"
+],
+[
+"Case a, public IG.",
+"5.03-0.10-0.05-5.35=-0.47\\%"
+],
+[
+"Case b, 40% private.",
+"5.83-0.20-0.15-5.35=+0.14\\%"
+]
+]
+},
+{
+"n": "Leverage on yield",
+"tex": "\\Delta\\text{ROE}\\approx\\frac{\\Delta y\\,A}{K}",
+"say": "With capital at 6% of assets, every slice of extra yield is multiplied about 17 times on equity.",
+"vars": [
+[
+"\\Delta y",
+"extra yield"
+],
+[
+"A/K",
+"assets ÷ capital, 16.7"
+]
+],
+"der": [
+[
+"Ardmore: +0.10% on $60bn.",
+"\\$60\\text{m a year}"
+],
+[
+"Over $3.6bn of capital.",
+"\\approx1.7\\text{ pts of ROE}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Ardmore Life: $1bn of five-year MYGAs sold in 2025",
+"tag": "From the primer",
+"lines": [
+"Credited **4.85%**; commission and issue 2.0% ($20m) = 0.40% a year; upkeep 0.10%: liability cost **5.35%**.",
+"Case a: public IG (55% A at 4.89%, 45% BBB at 5.21%) yields 5.03%; losses 0.10%, costs 0.05%: spread **−0.47%**, about −$4.7m a year.",
+"Case b: $400m private sleeve at +2.00 pts (7.03%); portfolio 5.83%, losses 0.20%, costs 0.15%: spread **+0.14%**, $1.4m a year.",
+"Capital at 410% of company action level: **$61.4m** (a) or **$66.6m** (b), 6.1–6.7% of the tranche.",
+"Return on capital after 21% tax: **−2.1%** (a) and **5.5%** (b), both below a 10% hurdle.",
+"Break-even: the private premium must reach **2.94 pts**, the top of Apollo's 1.5–3.0 range."
+],
+"r": "Neither strategy pays for its capital on its own. Lower capital, cheaper distribution and higher-yielding assets close the gap: exactly the levers the manager-owned insurers pull.",
+"src": "Primer ch. 65, worked example, pp. 1236–1237"
+},
+{
+"t": "What 50 bp of private yield is worth",
+"tag": "Illustrative",
+"lines": [
+"Assets 100, capital 8 earning 5%, tax 21%.",
+"Spread 0.5%: ROE **8.9%**. Spread 1.0%: **13.8%**.",
+"Same spread with capital cut to 6 via Bermuda reinsurance: **17.1%**."
+],
+"r": "Two levers drive ROE: more spread (private assets) and less capital (jurisdiction and reinsurance). Regulators now scrutinise both.",
+"src": "Module I1"
+}
+],
+"table": {
+"h": [
+"Group",
+"Insurer",
+"Model"
+],
+"r": [
+[
+"Apollo",
+"Athene, Athora",
+"Owner-manager; $427bn of Apollo's perpetual capital"
+],
+[
+"KKR",
+"Global Atlantic",
+"Owner-manager; Ivy sidecars"
+],
+[
+"Brookfield",
+"Brookfield Wealth Solutions",
+"Owner; American Equity, Just Group offer"
+],
+[
+"Blackstone",
+"Corebridge, F&G, Resolution",
+"Fee mandates, minority stakes"
+],
+[
+"Carlyle",
+"Fortitude Re",
+"Reinsurer, Japanese partners"
+],
+[
+"Sixth Street",
+"Talcott",
+"Owner"
+],
+[
+"Ares",
+"Aspida",
+"Owner-manager"
+],
+[
+"Blue Owl",
+"Kuvare",
+"Partner-manager"
+]
+],
+"cap": "Eight insurer–manager groups. From Primer ch. 76 and module I1; Apollo figure at 30 Sep 2026 (Primer ch. 2)."
+},
+"desk": [
+"**US individual annuity sales set records** in 2022, 2023 and 2024: $434.1bn in 2024 and about $1.1tn over three years (LIMRA, primer ch. 65).",
+"**Athene's net investment spread was 1.38%** in Q3 2026, down from 1.60% a year earlier (Form 10-Q, primer ch. 67).",
+"**F&G: Blackstone managed about 78%** of its $69bn portfolio at end-2025, fee cap raised from 0.26% to 0.30% (primer ch. 65).",
+"**History rhymes**: junk bonds and property in the 1980s, structured credit before 2008, affiliated private credit and offshore reinsurance today. The losses came through liquidity."
+],
+"wrong": [
+"**\"Private equity buying insurers to take risk.\"** The core trade is liability-driven: long, predictable outflows matched with long, illiquid, high-grade assets.",
+"**Assuming the extra yield is free.** It must be an illiquidity and complexity premium, not hidden credit risk, or the ROE is borrowed from the future.",
+"**Forgetting the capital.** Ardmore's private tilt turns the spread positive but still earns only 5.5% on capital.",
+"**Treating annuity money as permanent.** It is sticky, not locked: surrender charges and MVAs only slow the exit."
+],
+"links": [
+"I2",
+"I3",
+"I6",
+"P4"
+],
+"recall": [
+[
+"ROE with spread 1.0%, capital 8 at 5%, tax 21%?",
+"13.8%."
+],
+[
+"Ardmore's MYGA spread on public IG only?",
+"−0.47%: it loses about $4.7m a year."
+],
+[
+"Private premium needed to earn 10% on capital?",
+"2.94 percentage points."
+],
+[
+"What does each side want?",
+"The insurer wants yield; the manager wants permanent, fee-paying capital."
+]
+],
+"mem": {
+"cue": "Insurer needs yield, manager needs years",
+"idea": "A spread business levered 17 to 1 on yield meets a manager that wants capital that never leaves.",
+"pic": "magnet"
+}
+}

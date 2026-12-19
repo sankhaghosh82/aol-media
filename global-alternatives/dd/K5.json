@@ -1,0 +1,227 @@
+{
+"why": "A bank that commits to a private fund owns a slice of a **levered portfolio it does not control**. Basel makes it pay capital by **looking through** to the fund's assets and multiplying their average risk weight by the fund's leverage, capped at 1,250%. If the bank cannot see the assets it must use the **mandate** (the worst portfolio the fund is allowed to hold) or the **fall-back** of 1,250%, effectively a full deduction. In the US the **Volcker rule** adds a second gate, limiting ownership of covered funds with exemptions for credit, venture and non-US funds. This page computes Pacific Crown's $100m commitment under every approach.",
+"flow": {
+"h": "See through or pay through",
+"s": [
+[
+"Exposure",
+"Funded share of NAV + unfunded commitment at 100%: **$101.2m**."
+],
+[
+"Look-through",
+"Fund RWAs ÷ fund assets × leverage: **199.3%**."
+],
+[
+"Third party",
+"If the administrator computes it: × 1.2 = 239.1%."
+],
+[
+"Mandate",
+"Worst portfolio the LPA allows: **509.9%**."
+],
+[
+"Fall-back",
+"1,250%: $1,265.0m of RWAs."
+],
+[
+"Volcker",
+"Covered fund limits; 2020 exemptions; Pacific Crown uses the non-US exemption."
+]
+]
+},
+"maths": [
+{
+"n": "Equity investment in funds",
+"tex": "\\text{RWA}=\\min(\\bar w\\cdot\\lambda,\\ 1250\\%)\\times X",
+"say": "Average risk weight of the fund's assets times its leverage, capped, times the bank's exposure.",
+"vars": [
+[
+"\\bar w",
+"fund RWAs ÷ fund assets"
+],
+[
+"\\lambda",
+"fund assets ÷ fund equity"
+],
+[
+"X",
+"bank's exposure"
+]
+],
+"der": [
+[
+"Module: 100% × 2 × 50.",
+"100"
+],
+[
+"Pacific Crown: 101.6% × 1.961.",
+"199.3\\%"
+],
+[
+"× $101.2m.",
+"\\$201.7\\text{m}"
+]
+]
+},
+{
+"n": "Fund's own RWAs",
+"tex": "\\bar w=\\frac{\\sum w_iA_i+\\text{CCR}}{A}",
+"say": "Standardised weights on every asset, plus counterparty risk on its hedges, over total assets.",
+"vars": [
+[
+"A",
+"fund assets, $3,000m"
+]
+],
+"der": [
+[
+"Loans 2,560 + sub 255 + equity 175 + deposits 38.8.",
+"3{,}028.8"
+],
+[
+"FX forwards (SA-CCR × 1.5 × 30%).",
+"+19.8"
+],
+[
+"Over 3,000.",
+"101.6\\%"
+]
+]
+},
+{
+"n": "Break-even risk weight",
+"tex": "w^*=\\frac{\\pi}{k_e\\cdot k\\cdot X}",
+"say": "The look-through weight at which the stake just earns the cost of equity.",
+"vars": [
+[
+"\\pi",
+"after-tax profit, $3.05m fully drawn"
+],
+[
+"k",
+"13% of RWAs"
+]
+],
+"der": [
+[
+"3.05 ÷ (11% × 13% × 100).",
+"213\\%"
+],
+[
+"Actual.",
+"199.3\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Pacific Crown's $100m commitment to a Harbourstone credit fund",
+"tag": "From the primer",
+"lines": [
+"4.0% of a $2.5bn Cayman senior lending fund; funded **$61.2m**, unfunded $40m: exposure **$101.2m**.",
+"Fund: $3,000m of assets on $1,530m of NAV: leverage **1.961**; average weight 101.6%.",
+"Look-through **199.3%**: RWAs $201.7m, equity **$26.2m**. Third-party look-through 239.1%: $31.5m.",
+"Mandate: 10% equity at 400%, 20% sub at 150%, 70% unrated loans at 150%, 1.5× debt: **509.9%**, equity $67.1m.",
+"Fall-back 1,250%: RWAs $1,265.0m, equity **$164.5m**.",
+"Fund nets **8.12%**; the stake earns $1.86m after tax: RoAE **7.1%** now, **11.8%** fully drawn; mandate 2.8%, fall-back 1.1%."
+],
+"r": "Only look-through by the bank itself, on a fully invested fund, clears the 11% cost of equity, and only just. The commitment period is expensive, and the mandate matters as much as the portfolio.",
+"src": "Primer ch. 83, worked example, pp. 1585–1586"
+},
+{
+"t": "See through or pay through",
+"tag": "Illustrative",
+"lines": [
+"Bank invests 50 in a fund with average asset weight 100% and leverage 2.",
+"Look-through: 100% × 2 × 50 = **100** of RWAs (200%).",
+"Opaque fund: 1,250% × 50 = **625**, six times more."
+],
+"r": "Transparency from the manager is worth as much capital as the assets themselves.",
+"src": "Module K5"
+}
+],
+"table": {
+"h": [
+"Approach",
+"Risk weight",
+"RWAs",
+"Equity",
+"RoAE"
+],
+"r": [
+[
+"Look-through (bank)",
+"199.3%",
+"$201.7m",
+"$26.2m",
+"7.1%"
+],
+[
+"Look-through (third party)",
+"239.1%",
+"$242.0m",
+"$31.5m",
+"lower"
+],
+[
+"Mandate-based",
+"509.9%",
+"$516.1m",
+"$67.1m",
+"2.8%"
+],
+[
+"Fall-back",
+"1,250%",
+"$1,265.0m",
+"$164.5m",
+"1.1%"
+]
+],
+"cap": "Pacific Crown Bank (illustrative), 30 Sep 2026. From Primer ch. 83."
+},
+"desk": [
+"**Volcker's 2020 revisions** exempted credit funds, venture funds and family-wealth vehicles, reopening some bank investing (primer ch. 83).",
+"**European banks** hold fund stakes more freely but face the same Basel equity-in-funds rules under CRR3.",
+"**Unfunded commitments count at 100%** in Hong Kong as forward purchases: capital before income.",
+"**Banks' fund stakes are the costliest relationship** per dollar in Pacific Crown's book (primer ch. 77)."
+],
+"wrong": [
+"**Assuming banks can easily seed or co-invest.** Capital and Volcker make it expensive except in exempt structures.",
+"**Ignoring fund leverage.** Under look-through the average weight is multiplied by it.",
+"**Treating the LPA as boilerplate.** The mandate-based charge is 2.6 times the look-through charge because of what the fund is allowed to do.",
+"**Forgetting hedges.** The fund's FX forwards add counterparty RWAs, multiplied by 1.5 in place of a CVA charge."
+],
+"links": [
+"K1",
+"K2",
+"I4",
+"L6",
+"K9",
+"K10"
+],
+"recall": [
+[
+"RWAs on 50 with average weight 100% and leverage 2?",
+"100."
+],
+[
+"Pacific Crown's look-through weight?",
+"199.3%: 101.6% × 1.961."
+],
+[
+"Mandate-based and fall-back weights?",
+"509.9% and 1,250%."
+],
+[
+"Break-even look-through weight?",
+"213%."
+]
+],
+"mem": {
+"cue": "See through or pay through",
+"idea": "A fund stake is charged at its assets' weight times leverage if the bank can see them, and at up to 1,250% if not.",
+"pic": "lens"
+}
+}

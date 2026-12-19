@@ -1,0 +1,268 @@
+{
+"why": "Every buyout gain can be split three ways: the company **earned more**, the market paid a **higher multiple**, or **debt was repaid**. Bain's 2026 report put the shift in one line, \"12 is the new 5\": a typical 2015 deal needed about **5%** a year of EBITDA growth to make 2.5× in five years, because half the price was borrowed at 6% and multiples rose from 10.0× to 12.5×. A 2025 deal, at 14.0× with 36% debt at 8%, needs about **11.4%**, and **12.8%** if the multiple does not rise. This page derives the bridge, rebuilds Bain's arithmetic, applies it to Quillon and to a small-company roll-up, and shows which levers (pricing, add-ons, operations) an owner actually controls.",
+"flow": {
+"h": "Grow it, rerate it, de-lever it",
+"s": [
+[
+"Entry",
+"Price set by multiple × EBITDA; every turn paid is a turn that must be earned back."
+],
+[
+"100 days",
+"New KPIs, management changes, pricing review, procurement, cash conversion."
+],
+[
+"Grow",
+"Organic growth plus **add-ons** bought at lower multiples than the platform."
+],
+[
+"Margin",
+"Pricing is the fastest lever: 1% on price at a 14.5% margin is about **7%** more EBITDA."
+],
+[
+"De-lever",
+"Free cash flow repays debt, so each dollar of debt repaid is a dollar to equity."
+],
+[
+"Exit",
+"Exit multiple decides how much growth was worth; attribution must use one order consistently."
+]
+]
+},
+"maths": [
+{
+"n": "The value bridge",
+"tex": "\\Delta E=m_0(\\mathrm{EB}_1-\\mathrm{EB}_0)+(m_1-m_0)\\,\\mathrm{EB}_1+(D_0-D_1)",
+"say": "Growth valued at the entry multiple, plus the change in multiple on exit earnings, plus debt paid down.",
+"vars": [
+[
+"m_0,m_1",
+"entry and exit multiples"
+],
+[
+"\\mathrm{EB}_0,\\mathrm{EB}_1",
+"EBITDA at entry and exit"
+],
+[
+"D_0,D_1",
+"net debt at entry and exit"
+]
+],
+"der": [
+[
+"Card: 10× on $50m, debt 250; exit 10× on $70m, debt 150.",
+"10\\times20+0+100=300"
+],
+[
+"Equity 250 → 550.",
+"2.2\\times,\\ 17.1\\%\\text{ a year}"
+],
+[
+"Exit at 12× instead.",
+"690\\Rightarrow2.76\\times"
+]
+]
+},
+{
+"n": "Bain's growth hurdle",
+"tex": "m_1\\,\\mathrm{EB}_0(1+g)^5-D_5(g)=2.5\\,E_0",
+"say": "Find the growth rate g at which exit value less remaining debt is 2.5 times the equity. Debt falls as 50% of EBITDA, less interest, repays it.",
+"vars": [
+[
+"g",
+"annual EBITDA growth"
+],
+[
+"D_5",
+"debt after five years of cash sweep"
+]
+],
+"der": [
+[
+"2015: 10.0× → 12.5×, 50% debt at 6%.",
+"g=4.98\\%"
+],
+[
+"2025: 14.0× → 15.0×, 36% debt at 8%.",
+"g=11.43\\%"
+],
+[
+"2025 with a flat 14.0× exit.",
+"g=12.84\\%"
+],
+[
+"2015 multiples with 2025 debt.",
+"g\\approx7.2\\%"
+]
+]
+},
+{
+"n": "Buy-and-build arbitrage",
+"tex": "V_{\\text{arb}}=(m_P-m_A)\\,\\mathrm{EB}_A",
+"say": "An add-on bought at a lower multiple is valued at the platform's multiple the day it joins. That is multiple arbitrage, not operating improvement.",
+"vars": [
+[
+"m_P",
+"platform multiple"
+],
+[
+"m_A",
+"add-on purchase multiple"
+],
+[
+"\\mathrm{EB}_A",
+"add-on EBITDA"
+]
+],
+"der": [
+[
+"Quillon add-on 1: $15m at 10.0× vs 14.0×.",
+"(14-10)\\times15=\\$60\\text{m}"
+],
+[
+"Add-on 2: $15m at 7.5×.",
+"(14-7.5)\\times15=\\$97.5\\text{m}"
+],
+[
+"At the 13.0× reference instead.",
+"\\$45\\text{m}+\\$82.5\\text{m}"
+]
+]
+},
+{
+"n": "The pricing lever",
+"tex": "\\frac{\\Delta\\mathrm{EB}}{\\mathrm{EB}}=\\frac{p}{\\mu}",
+"say": "If volumes hold, a price rise of p falls straight to EBITDA, so its percentage effect is p divided by the margin.",
+"vars": [
+[
+"p",
+"price increase"
+],
+[
+"\\mu",
+"EBITDA margin"
+]
+],
+"der": [
+[
+"Quillon 2025 (illustrative): $205m on $1,410m revenue.",
+"\\mu=14.5\\%"
+],
+[
+"1% price, volumes unchanged.",
+"+\\$14.1\\text{m}=+6.9\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Quillon's bridge, entry to 30 June 2026",
+"tag": "Illustrative",
+"lines": [
+"Start with equity invested: $1,340.0m + $125.0m = **$1,465.0m**.",
+"EBITDA growth at 14.0×: organic $15m × 14 = **+$210.0m**; acquired $30m × 14 = **+$420.0m**.",
+"Multiple 14.0× → 13.0× on $205m: **−$205.0m**.",
+"More debt: $150m delayed draw + $45.2m PIK: **−$195.2m**.",
+"Fees **−$60.0m**; follow-on equity spent on add-on 2 **−$125.0m**.",
+"Result: **$1,509.8m**, 1.03×."
+],
+"r": "$630m of EBITDA growth was offset by $320m of new debt and follow-on equity and $205m of multiple contraction, and two-thirds of the growth was bought."
+},
+{
+"t": "Bain's 2025 deal, rebuilt",
+"tag": "From the primer",
+"lines": [
+"EV 14.0 × $100m = $1,400m; debt 36% = $504m; equity **$896m**; target 2.5× = $2,240m.",
+"Solving gives **11.43%** growth: year-5 EBITDA $171.8m, debt falls to $336.7m at 8%.",
+"Exit 15.0 × 171.8 = $2,576.7m; equity $2,240.0m.",
+"Gain $1,344m: EBITDA growth 14.0 × 71.8 = **$1,004.9m (75%)**.",
+"At only 5% growth: **1.69×** with a 15.0× exit, **1.54×** flat."
+],
+"r": "With cash conversion at 40% or 60% the answers move by under a point: the conclusion is robust."
+}
+],
+"table": {
+"t": "The levers and how fast they work",
+"h": [
+"Lever",
+"What it changes",
+"Speed",
+"Risk"
+],
+"r": [
+[
+"Pricing",
+"Revenue at no extra cost",
+"Months",
+"Volume loss, reputation"
+],
+[
+"Procurement",
+"Cost of goods",
+"6–12 months",
+"Supplier concentration"
+],
+[
+"Buy-and-build",
+"EBITDA and multiple",
+"1–3 years",
+"Integration, overpaying"
+],
+[
+"Operations",
+"Margins, cash conversion",
+"1–3 years",
+"Execution, management bandwidth"
+],
+[
+"Multiple",
+"Exit value",
+"At exit only",
+"Market, rates: not controllable"
+]
+],
+"cap": "After Primer ch. 88, Exhibit 88.2."
+},
+"desk": [
+"Add-ons were about **72.9%** of US buyout deals in 2025 (PitchBook, via Primer ch. 88).",
+"Re-attribute fund-report bridges yourself: the order of terms moves credit between growth and multiple.",
+"Separate organic from acquired EBITDA; acquired growth costs equity or debt that must be netted off.",
+"Ask what multiple the next buyer will pay; the rung above (PE1) inherits today's arbitrage."
+],
+"wrong": [
+"**Crediting operations for a gain that came from buying at 8× and selling at 12×.**",
+"**Ignoring the cost of acquired growth.** Quillon's $420m acquired value cost $275.2m of debt and new equity.",
+"**Using 2015 hurdles in 2025.** The growth needed more than doubled."
+],
+"links": [
+"PE2",
+"PE4",
+"PE6",
+"PE8",
+"F3"
+],
+"recall": [
+[
+"Write the three terms of the bridge.",
+"Growth × entry multiple, change in multiple × exit EBITDA, debt repaid."
+],
+[
+"What growth did Bain say a 2025 deal needs for 2.5×?",
+"About 11.4% a year (12.8% with a flat multiple), against about 5% in 2015."
+],
+[
+"How much did Quillon's add-on 1 gain from arbitrage at 14×?",
+"(14 − 10) × $15m = $60m."
+],
+[
+"Why is pricing the fastest lever?",
+"A price rise falls straight to EBITDA; its effect is p ÷ margin."
+]
+],
+"mem": {
+"cue": "Grow it, rerate it, de-lever it, then ask which one you control",
+"idea": "Three sources of gain; only growth and debt paydown are in the owner's hands.",
+"pic": "bridge"
+}
+}

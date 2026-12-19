@@ -1,0 +1,226 @@
+{
+ "why": "Private credit is quoted at anything from **$1.5tn** to **$40tn**, and every figure is right for what it counts. The Financial Stability Board puts narrow direct lending at **$1.5–2.0tn** (end-2024). The Federal Reserve counts **$1,504bn** of US private credit loans (2026 Q2). The Alternative Credit Council counts **$4.1tn** of manager capital (end-2025). Apollo's **$40tn** is an addressable market, not a measurement. This page sorts the market into eight segments and five measurement layers. It reconciles the big and small numbers step by step, then sorts the lenders by the four kinds of money they use: institutional, wealth, insurance and borrowed.",
+ "flow": {
+  "h": "From manager capital to loans outstanding",
+  "s": [
+   [
+    "L5 Manager capital",
+    "Loans + other assets + dry powder + leverage: ACC **$4.1tn**, end-2025, up 17%."
+   ],
+   [
+    "Remove dry powder",
+    "Gross AUM is 82.8% of total capital: $4.1tn × 82.8% = **$3.39tn**; about $0.71tn uncalled."
+   ],
+   [
+    "Keep corporate",
+    "Corporate lending is 54% of gross AUM: $3.39tn × 54% = **$1.83tn**."
+   ],
+   [
+    "Compare",
+    "$1.83tn sits inside the FSB's $1.5–2.0tn and just below the IMF's nearly $2tn."
+   ],
+   [
+    "Check the US",
+    "$1.83tn × 64.5% US share = $1.18tn against the Fed's **$1,121bn** US corporate (2026 Q2)."
+   ],
+   [
+    "Go wider",
+    "Add insurers' private credit (NAIC $1.21tn) to approach $5tn; add bank loans and mortgages to reach $40tn."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "The layer identity",
+   "tex": "L5=\\text{loans held}+\\text{other assets}+\\text{dry powder}-\\text{double counts}",
+   "say": "Every published size sits on one of five layers. Moving from the manager's capital down to loans outstanding means peeling off dry powder, non-loan assets and anything counted twice.",
+   "vars": [
+    [
+     "L5",
+     "manager capital, the widest fund-based measure"
+    ],
+    [
+     "\\text{dry powder}",
+     "committed but not yet lent"
+    ]
+   ],
+   "der": [
+    [
+     "Fed: US private credit vehicles, total financial assets end-2025.",
+     "\\$2{,}661\\text{bn}"
+    ],
+    [
+     "Of which loans.",
+     "\\$1{,}628\\text{bn}\\ (61\\%)"
+    ],
+    [
+     "Of which to US borrowers.",
+     "\\$1{,}458\\text{bn}"
+    ],
+    [
+     "Dry powder on top.",
+     "\\$307\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Reconciling ACC with FSB",
+   "tex": "4.1\\times0.828\\times0.54\\approx1.83\\ \\text{tn}",
+   "say": "Take the ACC's market total, keep the share that is deployed or borrowed, then keep only corporate lending. The answer lands inside the regulator's range.",
+   "vars": [
+    [
+     "0.828",
+     "gross AUM ÷ total capital ($1,998bn ÷ $2,414bn)"
+    ],
+    [
+     "0.54",
+     "corporate share of gross AUM"
+    ]
+   ],
+   "der": [
+    [
+     "Gross invested capital.",
+     "4.1\\times0.828=3.39"
+    ],
+    [
+     "Corporate.",
+     "3.39\\times0.54=1.83"
+    ],
+    [
+     "US corporate (64.5% regional share).",
+     "1.83\\times0.645=1.18"
+    ]
+   ]
+  },
+  {
+   "n": "What a manager earns per dollar",
+   "tex": "\\text{fee rate}=\\frac{\\text{annualised fees}}{\\text{equity or assets}}",
+   "say": "The fee rate falls as the money gets stickier and larger: a listed BDC pays its manager far more per dollar than an insurer does.",
+   "vars": [
+    [
+     "fees",
+     "base plus incentive, Q3 2026 × 4"
+    ]
+   ],
+   "der": [
+    [
+     "Ares Capital: base $109m + incentive $82m a quarter, on equity $13,946m.",
+     "3.1\\%+2.4\\%=5.5\\%"
+    ],
+    [
+     "BCRED: $135.2m + $135.2m on NAV $41,130m.",
+     "1.3\\%+1.3\\%\\approx2.6\\%"
+    ],
+    [
+     "Apollo on Athene's assets.",
+     "\\approx0.5\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three balance sheets on 30 September 2026",
+   "tag": "Observed",
+   "lines": [
+    "**Ares Capital** (listed BDC): total assets $30,596m, equity $13,946m, assets ÷ equity **2.19×**; debt $15,474m is 1.11× equity, 64.0% unsecured notes.",
+    "**BCRED** (non-traded BDC): total assets $79,133.9m, net assets $41,130.4m, **1.92×**; 90.6% first lien; debt 43.9% unsecured, 28.2% bank SPV facilities, 21.6% CLOs.",
+    "**Athene** (insurer behind Apollo): total assets $477,571m, equity $29,144m, **16.4×**; policy balances $347,264m, 73% of assets.",
+    "Ares Capital's fees equal 25.0% of its total investment income of $763m; BCRED's 15.3% of $1,772.2m."
+   ],
+   "r": "Leverage is a choice of channel: a BDC is capped at 150% asset coverage and runs near 1×; an insurer runs at 16× against long, surrender-charged liabilities."
+  }
+ ],
+ "table": {
+  "t": "Eight segments and their dated size",
+  "h": [
+   "Segment",
+   "Size range",
+   "Chapter"
+  ],
+  "r": [
+   [
+    "Direct lending",
+    "$0.85–2.5tn",
+    "101"
+   ],
+   [
+    "Mezzanine",
+    "about $0.16tn",
+    "102"
+   ],
+   [
+    "Distressed and special situations",
+    "$0.27–0.46tn",
+    "108"
+   ],
+   [
+    "Asset-based finance",
+    "$0.26–0.46tn (funds); $6tn+ addressable",
+    "109, 192"
+   ],
+   [
+    "Real estate debt",
+    "$0.20–0.68tn",
+    "—"
+   ],
+   [
+    "Infrastructure debt",
+    "$0.08–0.14tn",
+    "—"
+   ],
+   [
+    "Private investment grade",
+    "US life insurers $849bn of private placements (2024)",
+    "112"
+   ],
+   [
+    "Venture debt",
+    "small, specialist",
+    "114"
+   ]
+  ],
+  "cap": "After Primer ch. 99, Exhibits 99.2 and 99.4 (FSB, IMF, Fed, BIS, ACC, Preqin, PitchBook via MSIM)."
+ },
+ "desk": [
+  "Fed: US private credit **$1,504bn** in 2026 Q2, up 13.8% in a year, about 6% of US non-financial business debt against 1% in 2012 (Primer ch. 99).",
+  "IMF (April 2026): direct lending about **$2tn**, roughly 15% (about $300bn) in semi-liquid vehicles.",
+  "ACC survey: 46.3% of loans in respondents' largest corporate funds were to companies with EBITDA below $50m.",
+  "US vehicles held about $1.9tn in 2025: $940bn private debt funds, $570bn BDCs, $290bn interval and tender-offer funds, $50bn middle-market CLOs (Fed)."
+ ],
+ "wrong": [
+  "**Comparing $40tn with $1.5tn.** One is an addressable market, the other is loans outstanding: different layers.",
+  "**Treating AUM as credit extended.** AUM includes dry powder and, for some firms, leverage and an insurer's whole general account.",
+  "**Assuming the risk sits with the manager.** Losses fall on fund investors, BDC shareholders or policyholders' insurer; the manager loses fees and carry."
+ ],
+ "links": [
+  "F11",
+  "C2",
+  "C8",
+  "C9",
+  "K7"
+ ],
+ "recall": [
+  [
+   "Name the FSB, Fed and ACC figures and what each counts.",
+   "FSB $1.5–2.0tn narrow direct lending (end-2024); Fed $1,504bn US loans (2026 Q2); ACC $4.1tn manager capital (end-2025)."
+  ],
+  [
+   "How do you get from $4.1tn to $1.83tn?",
+   "× 82.8% to remove dry powder (3.39tn), × 54% corporate share."
+  ],
+  [
+   "What are the four kinds of money?",
+   "Institutional commitments, wealth money, insurance money, and borrowed money on top."
+  ],
+  [
+   "Why does a BDC run near 1× debt to equity?",
+   "Statute caps it at 150% asset coverage, about 2×; managers keep a buffer."
+  ]
+ ],
+ "mem": {
+  "cue": "Five layers, one loan",
+  "idea": "Every private credit number is the same loans seen from a different layer: loans, vehicles, assets, AUM or manager capital.",
+  "pic": "layers"
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "why": "A GP stake buys a slice of the manager itself: its fee-related earnings (FRE), a share of carry and its balance sheet. A secondaries fund, by contrast, buys fund interests, and its return comes from four sources: NAV growth, the purchase discount, deferred payments and fund-level leverage. This page values an illustrative 15% stake in Harbourstone Capital at **$1,697.2m** by discounting three streams. It then takes one secondaries deal apart, showing how much of a 13.0% net IRR comes from each source and what fees take away.",
+ "flow": {
+  "h": "Two ways to own the business of private markets",
+  "s": [
+   [
+    "GP stake",
+    "Minority share of the manager: FRE, a slice of carry and GP commitments."
+   ],
+   [
+    "FRE",
+    "Fees on $106bn of fee-paying AUM, blended 1.13%; 50% margin."
+   ],
+   [
+    "Carry",
+    "Lumpy; discounted at about 24%."
+   ],
+   [
+    "Secondaries return",
+    "Growth 8.0 + discount 5.4 + deferral 1.4 + facility 1.2 points."
+   ],
+   [
+    "Fees",
+    "1% management fee and 12.5% carry take 3.0 points."
+   ],
+   [
+    "Net",
+    "**13.0%** and 1.40× to investors."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Value of a GP stake: three streams",
+   "tex": "V=\\sum_{t=1}^{10}\\frac{s\\,F_t}{(1+r_F)^t}+\\frac{M_F sF_{10}}{(1+r_F)^{10}}+\\sum_{t=1}^{10}\\frac{s\\,c\\,C_t}{(1+r_C)^t}+\\frac{M_C s c C_{10}}{(1+r_C)^{10}}+sB",
+   "say": "FRE and carry are discounted separately at their own rates, each with a terminal multiple, and the stake's share of the balance sheet is added at NAV.",
+   "vars": [
+    [
+     "s",
+     "stake, 15%"
+    ],
+    [
+     "F_t",
+     "FRE"
+    ],
+    [
+     "c",
+     "firm's share of carry, 30%"
+    ],
+    [
+     "r_F, r_C",
+     "12% and 24%"
+    ],
+    [
+     "B",
+     "balance sheet, $1,100m"
+    ]
+   ],
+   "der": [
+    [
+     "FRE stream (52% terminal value).",
+     "\\$1{,}422.3\\text{m}"
+    ],
+    [
+     "Carry stream.",
+     "\\$109.9\\text{m}"
+    ],
+    [
+     "Balance sheet 15% × 1,100.",
+     "\\$165.0\\text{m}"
+    ],
+    [
+     "Total stake value.",
+     "\\$1{,}697.2\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Price and implied firm value",
+   "tex": "\\frac{P}{V}=\\frac{1{,}500}{1{,}697.2},\\qquad \\text{Firm}=\\frac{P}{s}",
+   "say": "The price as a share of estimated value, and the whole firm's value implied by the stake price.",
+   "vars": [
+    [
+     "P",
+     "price, $1,500m"
+    ]
+   ],
+   "der": [
+    [
+     "Price ÷ value.",
+     "88.4\\%"
+    ],
+    [
+     "Multiple of 2025 FRE share ($93.75m).",
+     "16.0\\times"
+    ],
+    [
+     "Implied firm value.",
+     "\\$10.0\\text{bn}"
+    ],
+    [
+     "Buyer's return to 2035.",
+     "14.6\\%,\\ 2.92\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Secondaries return attribution",
+   "tex": "\\mathrm{IRR}_{\\text{net}}=g+\\Delta_{\\text{disc}}+\\Delta_{\\text{def}}+\\Delta_{\\text{lev}}-\\Delta_{\\text{fees}}",
+   "say": "Start from NAV growth and add each layer in turn: buy at a discount, defer part of the price, borrow against the fund, then deduct fees and carry.",
+   "vars": [
+    [
+     "g",
+     "NAV growth, 8.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Par: 1.31×.",
+     "8.0\\%"
+    ],
+    [
+     "At 85%: 1.54×.",
+     "13.4\\%\\ (+5.4)"
+    ],
+    [
+     "Defer 30% by a year.",
+     "14.7\\%\\ (+1.4)"
+    ],
+    [
+     "Borrow 20% at 7%: 1.51×.",
+     "15.9\\%\\ (+1.2)"
+    ],
+    [
+     "After fees and carry: 1.40×.",
+     "13.0\\%\\ (-3.0)"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A 15% stake in Harbourstone Capital",
+   "tag": "Illustrative",
+   "lines": [
+    "AUM $140bn; fee-paying $106bn; fees **$1,202m** plus $48m other; FRE $625m at 50%.",
+    "Carry over ten years $6,126.4m; the stake's 4.5% is $275.7m undiscounted.",
+    "Price **$1,500m** ($1,200m secondary, $300m primary); priority distribution of at least $75m a year for five years."
+   ],
+   "r": "Petershill's FRE multiples of 15.6–16.1× give $1,550–1,600m for the FRE stream, within 9–13% of the DCF."
+  },
+  {
+   "t": "Where a secondaries return comes from",
+   "tag": "Illustrative",
+   "lines": [
+    "$1,000m NAV growing 8%; distributions $1,307.1m over five years.",
+    "Discount supplies **$150.0m** of the $457.1m profit (32.8%).",
+    "Leverage adds about 2.5 points of IRR but costs 0.03× of multiple."
+   ],
+   "r": "Discount and deferral raise IRR more than multiple; that is why buyers of young funds can pay near par."
+  }
+ ],
+ "table": {
+  "t": "Return sources compared",
+  "h": [
+   "Layer",
+   "IRR",
+   "Multiple"
+  ],
+  "r": [
+   [
+    "NAV growth (bought at par)",
+    "8.0%",
+    "1.31×"
+   ],
+   [
+    "+ 15% discount",
+    "13.4%",
+    "1.54×"
+   ],
+   [
+    "+ 30% deferred a year",
+    "14.7%",
+    "1.54×"
+   ],
+   [
+    "+ 20% fund facility",
+    "15.9%",
+    "1.51×"
+   ],
+   [
+    "Net of fees and carry",
+    "13.0%",
+    "1.40×"
+   ]
+  ],
+  "cap": "Primer ch. 132 worked example."
+ },
+ "desk": [
+  "Petershill Partners used discount rates close to 12% (FRE) and 24% (carry) in 2024–25.",
+  "GP-stake buyers typically get a priority distribution in early years; here **$75m** (5% of price).",
+  "Blue Owl, Petershill and Blackstone's GP stakes strategy are the largest buyers of manager stakes.",
+  "Secondaries buyer TVPI with a 15% discount and 1.6× on NAV: **1.88×**."
+ ],
+ "wrong": [
+  "**Valuing carry like FRE.** Carry is lumpy and deserves a much higher discount rate.",
+  "**Crediting the discount with all the return.** Growth supplied two-thirds of the profit in the example.",
+  "**Thinking leverage raises the multiple.** It raises IRR and lowers the multiple."
+ ],
+ "links": [
+  "X1",
+  "X2",
+  "F8",
+  "F9",
+  "I1"
+ ],
+ "recall": [
+  [
+   "Value of the 15% Harbourstone stake?",
+   "$1,697.2m: FRE $1,422.3m + carry $109.9m + balance sheet $165.0m."
+  ],
+  [
+   "Implied value of all of Harbourstone?",
+   "$10.0bn ($1,500m ÷ 15%)."
+  ],
+  [
+   "Net IRR of the secondaries deal and its sources?",
+   "13.0%: growth 8.0, discount 5.4, deferral 1.4, facility 1.2, less fees 3.0."
+  ],
+  [
+   "Share of profit supplied by the discount?",
+   "32.8% ($150.0m of $457.1m)."
+  ]
+ ],
+ "mem": {
+  "cue": "Own the toll booth, or buy the tickets cheap",
+  "idea": "A GP stake owns the manager's fee stream; a secondaries fund buys fund interests and earns growth plus discount plus timing.",
+  "pic": "stairs"
+ }
+}

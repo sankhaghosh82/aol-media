@@ -1,0 +1,227 @@
+{
+"why": "Every insurer that buys a private loan must hold capital against it, and the amount depends on where its regulator sits. **Factor regimes** (US, Bermuda, Korea) multiply the book value by a percentage per rating; **stress regimes** (Solvency II, UK, Hong Kong, Singapore, Australia, Japan's spread module) charge the fall in market value under a spread shock, so the charge scales with **duration**. On the same $100m BBB loan the gap is roughly eightfold. That gap explains private letter ratings, Bermuda reinsurance and the regulatory pushback.",
+"flow": {
+"h": "Factor or shock?",
+"s": [
+[
+"Capital charge",
+"Shareholders' money that must stand behind an asset; a cost of holding it."
+],
+[
+"Factor",
+"Book value × rating factor: US NAIC 2.B **1.523%** pre-tax."
+],
+[
+"Stress",
+"Price fall under a prescribed spread widening: scales with duration."
+],
+[
+"Model",
+"Approved internal models: UK annuity writers, large EU groups, Bermuda."
+],
+[
+"Calibration",
+"99.5% one-year VaR (most); 99% TVaR (Bermuda); US 10-year default model."
+],
+[
+"Offsets",
+"Matching adjustment and liability stresses recover part of the spread charge."
+]
+]
+},
+"maths": [
+{
+"n": "Solvency II spread charge",
+"tex": "\\text{SCR}=MV\\times D_{mod}\\times f",
+"say": "Market value times modified duration times the rating factor per year of duration.",
+"vars": [
+[
+"D_{mod}",
+"modified duration, 4.21"
+],
+[
+"f",
+"2.5% for BBB, 3.0% unrated"
+]
+],
+"der": [
+[
+"BBB: 100 × 4.21 × 2.5%.",
+"\\$10.53\\text{m}"
+],
+[
+"Unrated: 100 × 4.21 × 3.0%.",
+"\\$12.64\\text{m}"
+]
+]
+},
+{
+"n": "ICS and Japan ESR spread shock",
+"tex": "\\Delta s=\\max\\bigl(0.4\\%,\\min(1.5\\%,\\tfrac34 s)\\bigr)",
+"say": "The spread widens by three-quarters of itself, with a floor of 40 bp and a cap of 150 bp.",
+"vars": [
+[
+"s",
+"current spread, 200 bp"
+]
+],
+"der": [
+[
+"0.75 × 200 = 150 bp, at the cap.",
+"s'=350\\text{ bp}"
+],
+[
+"Yield 7.5%; price.",
+"\\$93.93"
+],
+[
+"Spread loss.",
+"\\$6.07\\text{m}"
+]
+]
+},
+{
+"n": "US RBC covariance",
+"tex": "\\text{RBC}=C_0+C_{4a}+\\sqrt{\\textstyle\\sum C_i^2}",
+"say": "Some charges add; the main risks combine in a square root so they diversify.",
+"vars": [
+[
+"C_i",
+"asset, insurance, rate and business components"
+],
+[
+"\\text{CAL}",
+"= RBC after covariance; ACL is half"
+]
+],
+"der": [
+[
+"Primer check: square root of 169 + 25 + 25 + 1 + 1.",
+"\\sqrt{221}=14.9"
+],
+[
+"Add C0 = 1 and C4a = 2.",
+"3+14.9=17.9"
+]
+]
+}
+],
+"ex": [
+{
+"t": "The capital charge on one $100m BBB private loan",
+"tag": "From the primer",
+"lines": [
+"Five-year bullet, 6.0% coupon: 4.0% risk-free + **200 bp** spread. Modified duration **4.21**.",
+"**US**: 1.523% pre-tax = $1.52m; after the 16.8% tax factor **$1.27m**. **Bermuda** class 4 at 3.0%: **$3.00m**. **Korea** 4.5%: **$4.50m**.",
+"**Solvency II / UK**: 2.5% × 4.21 = **$10.53m** (unrated $12.64m).",
+"**Japan**: credit $4.50m + spread to 350 bp, price $93.93, $6.07m: **$10.57m** gross.",
+"**Hong Kong** +275 bp: **$10.77m**. **Singapore** +245 bp: $9.67m as a security, $5.00m as a loan. **Australia**: **$9.26m**.",
+"The loan's $2.0m spread covers **158%** of US after-tax capital, 67% in Bermuda, 44% in Korea, about **19–22%** in stress regimes."
+],
+"r": "Factor regimes charge $1.3–4.5m; stress regimes $9.3–10.8m. The split is not generosity: a stress regime charges one year's price risk, mostly spread; a factor regime only credit losses. Liability offsets shrink the gross stress figure in practice.",
+"src": "Primer ch. 68, worked example, pp. 1299–1301"
+},
+{
+"t": "How maturity changes the answer",
+"tag": "From the primer",
+"lines": [
+"Repeat for 3-, 5- and 7-year bullets at the same 6.0% yield.",
+"US and Bermuda factors do not move with maturity; Japan and Korea credit factors rise only from **3.6% to 5.1%**.",
+"Stress charges rise almost in proportion to duration; Hong Kong and Singapore soften with smaller shocks beyond five years."
+],
+"r": "A long infrastructure loan is far dearer in Frankfurt than in Iowa; a short unitranche loan narrows the gap.",
+"src": "Primer ch. 68, Exhibit 68.7"
+}
+],
+"table": {
+"h": [
+"Regime",
+"Method",
+"Charge on $100m BBB"
+],
+"r": [
+[
+"US RBC",
+"Factor, book value",
+"$1.27m after tax"
+],
+[
+"Bermuda BSCR",
+"Factor (class 4)",
+"$3.00m"
+],
+[
+"Korea K-ICS",
+"Factor (grade 4)",
+"$4.50m"
+],
+[
+"Australia",
+"Stress + default",
+"$9.26m"
+],
+[
+"Singapore RBC 2",
+"Stress (security)",
+"$9.67m"
+],
+[
+"Solvency II / UK",
+"Stress × duration",
+"$10.53m"
+],
+[
+"Japan ESR",
+"Credit + spread",
+"$10.57m gross"
+],
+[
+"Hong Kong RBC",
+"Stress (rule 48)",
+"$10.77m"
+]
+],
+"cap": "Illustrative five-year BBB loan. From Primer ch. 68, Exhibit 68.5."
+},
+"desk": [
+"**Athene's US insurer reported an estimated 436%** of company action level at end-2025 (primer ch. 68).",
+"**NAIC from 1 January 2026**: the SVO may challenge designations derived from private letter ratings (primer ch. 69, 73).",
+"**Japan's ESR went live in fiscal 2025** (first reporting March 2026), pushing insurers to hedge spreads and buy shorter private credit.",
+"**UK matching adjustment reform (2024)** widened eligible assets to \"highly predictable\" cash flows, opening ABF and infrastructure."
+],
+"wrong": [
+"**Assuming a rating is a fact.** Private letter ratings from smaller agencies can be optimistic; capital arbitrage often starts there.",
+"**Comparing raw charges as like for like.** US capital sits on a statutory, amortised-cost balance sheet; the others are market-consistent.",
+"**Ignoring liability offsets.** MA and liability stresses recover much of the gross spread charge; no regulator publishes a standard offset.",
+"**Saying the US has no spread risk.** It is not charged in RBC; asset adequacy testing is meant to catch it instead."
+],
+"links": [
+"I3",
+"I5",
+"I6",
+"I8"
+],
+"recall": [
+[
+"Solvency II charge: $100m, duration 4.21, BBB?",
+"$10.53m."
+],
+[
+"ICS spread shock on 200 bp?",
+"Up 150 bp (the cap) to 350 bp."
+],
+[
+"US after-tax charge on the same loan?",
+"$1.27m."
+],
+[
+"Share of US capital the loan's spread covers?",
+"158%."
+]
+],
+"mem": {
+"cue": "Factor or shock?",
+"idea": "The US counts the rating; Europe and Asia shock the spread, so duration drives the charge.",
+"pic": "globe"
+}
+}

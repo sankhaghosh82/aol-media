@@ -1,0 +1,246 @@
+{
+"why": "Private credit is usually told as a story of banks being pushed out. The primer's numbers say something sharper. At direct-lending margins a bank earns **20%** on equity holding a single-B loan, more than the fund's investors. What a bank cannot do cheaply is **hold** that loan through a downturn, **fund** it with deposits that can leave, satisfy **examiners** who flag leverage above 6×, and **promise** a sponsor certain terms months before it can sell the debt. That promise is an option, and in 2022 it cost the banks about $700m on Citrix and an estimated $4bn of paper losses on Twitter. This page prices the option, shows where the output floor bites, and traces how the banks came back in 2024–26.",
+"flow": {
+"h": "Hold it, fund it, defend it, promise it",
+"s": [
+[
+"Capital",
+"IRB weights rise as ratings fall: **114.2%** at PD 3%, **171.6%** at PD 10%."
+],
+[
+"Floor",
+"Total RWAs at least **72.5%** of standardised from 2028–30: hits low-weight fund finance."
+],
+[
+"Liquidity",
+"NSFR: **85%** stable funding behind a loan over one year; LCR outflows on undrawn lines."
+],
+[
+"Supervision",
+"2013 US guidance: above **6×** raises concerns; sell down within about 90 days."
+],
+[
+"The option",
+"Commit at signing, syndicate later: a put on loan prices for a **1–2%** fee."
+],
+[
+"The return",
+"2025: guidance withdrawn by OCC and FDIC; record **$16.4bn** refinanced back in Q3 2026."
+]
+]
+},
+"maths": [
+{
+"n": "The underwriting option",
+"tex": "L=\\max\\!\\left(0,\\ P_0-P_T-\\phi\\right)Q-F",
+"say": "The arranger loses the fall in price beyond what flex lets it pass to the sponsor, on the amount it sells, less the fee it was paid.",
+"vars": [
+[
+"P_0",
+"price committed at signing (par)"
+],
+[
+"P_T",
+"price investors pay at syndication"
+],
+[
+"\\phi",
+"flex: price or margin change the sponsor must accept"
+],
+[
+"Q,F",
+"amount sold; underwriting fee"
+]
+],
+"der": [
+[
+"Citrix term loans: 9 points on $4.55bn.",
+"\\$409.5\\text{m}"
+],
+[
+"Secured bonds at 83.6 on $4bn.",
+"\\$656\\text{m}"
+],
+[
+"Gross discount on the $8.55bn sold.",
+"\\approx\\$1.07\\text{bn}"
+],
+[
+"Fees of 1–2% on about $15bn offset part of it (reconciled on this page).",
+"\\$150\\text{–}300\\text{m}"
+],
+[
+"Reported loss (Reuters; Bloomberg about $600m).",
+"\\approx\\$700\\text{m}"
+]
+]
+},
+{
+"n": "The output floor",
+"tex": "\\mathrm{RWA}=\\max\\!\\left(\\mathrm{RWA}_{\\mathrm{IRB}},\\ \\varphi\\,\\mathrm{RWA}_{\\mathrm{SA}}\\right)",
+"say": "Applied to the whole bank, not loan by loan. A floor-bound bank pays the floor share of the standardised weight on each extra exposure.",
+"vars": [
+[
+"\\varphi",
+"floor: 55% (HKMA 2026) rising to 72.5% (2030)"
+],
+[
+"\\mathrm{RWA}_{\\mathrm{SA}}",
+"standardised RWAs: 100% for an unrated corporate"
+]
+],
+"der": [
+[
+"$100m sub line, F-IRB 40.1%: equity 13% × 40.1.",
+"\\$5.21\\text{m}\\Rightarrow 20.1\\%"
+],
+[
+"Floor 55%: equity 13% × 55.",
+"\\$7.15\\text{m}\\Rightarrow 14.7\\%"
+],
+[
+"Floor 72.5%: equity 13% × 72.5.",
+"\\$9.43\\text{m}\\Rightarrow 11.1\\%"
+],
+[
+"Single-B loan: 114.2% IRB is above 72.5% × 100%.",
+"\\text{floor does not bind}"
+]
+]
+},
+{
+"n": "Stable funding",
+"tex": "\\text{RSF}=85\\%\\times L",
+"say": "A performing loan over one year that does not qualify for a 35% weight must be 85% funded by stable sources: retail deposits, long-term debt or equity.",
+"vars": [
+[
+"L",
+"loan balance"
+],
+[
+"\\text{RSF}",
+"required stable funding"
+]
+],
+"der": [
+[
+"Seven-year $100m buyout loan.",
+"\\$85\\text{m stable funding}"
+],
+[
+"Undrawn $50m revolver to a company: LCR assumes 10% drawn in 30 days.",
+"\\$5\\text{m of liquid assets}"
+],
+[
+"Same line to a financial firm: 40% or more.",
+"\\ge\\$20\\text{m}"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Two hung deals of 2022",
+"tag": "From the primer",
+"lines": [
+"**Citrix** ($16.5bn take-private by Vista and Elliott): banks led by Bank of America, Credit Suisse and Goldman committed about $15bn in January 2022.",
+"On 20–21 September they sold $4.55bn of loans at **91** (SOFR + 4.50%) and $4bn of secured bonds at **83.6** (about 10%), and kept **$6.45bn**. Loss about $700m.",
+"**Twitter**: seven banks committed $13bn in April 2022 and could not sell at closing in October. Paper losses about **$4bn** (Bloomberg, January 2023).",
+"They sold $5.5bn of the loan at **97** and $4.74bn of 9.5% secured debt at par in February 2025, and the last $1.2bn at 98 in April 2025.",
+"Q2 2022 write-downs of about $1.5bn equalled more than half of the year's buyout arranging fees; about $40bn of buyout debt was still on bank books in January 2023."
+],
+"r": "Citrix was a market-risk loss on a pipeline; Twitter was a credit position held by necessity for two years. Both were what the 2013 guidance asked banks to limit, and in both the sponsors were paid on the promised terms.",
+"src": "Primer ch. 78, case files, pp. 1491–1492"
+},
+{
+"t": "Where the floor bites on Pacific Crown's fund finance",
+"tag": "Illustrative",
+"lines": [
+"$100m drawn on a sub line at SOFR + 1.85%, treated as a corporate exposure: **$1.05m** after tax; F-IRB weight **40.1%**.",
+"No floor: equity $5.21m, RoAE **20.1%**.",
+"HKMA floor 55% in 2026: equity $7.15m, RoAE **14.7%**.",
+"Floor 72.5% from 2030: equity $9.43m, RoAE **11.1%**, just above the 11% cost of equity.",
+"Back-leverage as a securitisation uses SEC-SA in both calculations and is held to the leverage ratio, so the floor leaves it unchanged."
+],
+"r": "The floor pushes against the cheap end of fund finance, the low-weight corporate exposures, rather than against the single-B loans it is often blamed for.",
+"src": "Primer ch. 78, Exhibit 78.7 inputs, p. 1490; returns computed on this page"
+}
+],
+"table": {
+"h": [
+"Era",
+"Pressure on banks",
+"Where the risk went",
+"Marker"
+],
+"r": [
+[
+"1989–1992",
+"HLT definition and reporting",
+"Institutional loan buyers",
+"HLT assets 56.5% → 34.7% of capital"
+],
+[
+"1995–2007",
+"Banks arrange and sell",
+"CLOs, about 2/3 of term loans",
+"Lead-bank hold 21% → 6.7%"
+],
+[
+"2013–2024",
+"Basel III, NSFR, 6× guidance, ECB 2017 and 2022",
+"Private credit funds",
+"84% of 2025 LBOs by count"
+],
+[
+"2025–2026",
+"OCC and FDIC withdraw guidance; lighter US capital",
+"Back to syndicated loans",
+"$16.4bn refinanced, Q3 2026"
+]
+],
+"cap": "Primer ch. 78, sections 78.2 and 78.8."
+},
+"desk": [
+"**Funds win on certainty, hold size, flexibility and speed, not price.** The direct-lending premium was 162 bp in the US (PitchBook LCD, three months to August 2026) and 159 bp in Europe (CVC Credit, Q3 2026).",
+"**Evidence that it is not lax lending:** 98% of direct loans had financial covenants; lenders intervened after 80% of breaches against 67% for banks (Jang, 2025).",
+"**Banks stayed in the chain:** the 2025 Shared National Credit review covered $6.9tn; US banks held 45% of commitments but only 22% of non-pass loans.",
+"**The ECB went the other way in 2022:** hold-book leveraged exposures had risen from about 40% to close to 60% of CET1, and it asked banks to cut deals above 6× to low levels.",
+"**Asia:** Hong Kong banks' CET1 was 19.6% in June 2026; the leveraged book is mostly an export of US and European sponsor deals."
+],
+"wrong": [
+"**Saying leveraged loans do not pay.** At direct-lending terms a held loan earns 20%; at syndicated terms 10.1%, and after a downgrade 2.8%.",
+"**Treating the 2025 withdrawal as the whole story.** It removed the examiner's 6× line, not the capital, NSFR or underwriting option; the Fed's SR 13-3 was still posted in November 2026.",
+"**Blaming the output floor for the retreat.** It rarely binds on single-B loans; it bites on sub lines and NAV loans treated as corporates.",
+"**Reading the hung-deal losses as the cost.** The larger cost was a year in which banks could not commit to new buyouts while funds could."
+],
+"links": [
+"K1",
+"K7",
+"K8",
+"K3"
+],
+"recall": [
+[
+"What four costs push a bank out of holding leveraged loans?",
+"Capital that rises with downgrades, stable-funding and liquidity rules, supervision above 6×, and the underwriting option."
+],
+[
+"Citrix: what sold, at what price, and what stayed?",
+"$4.55bn of loans at 91 and $4bn of bonds at 83.6; $6.45bn kept; loss about $700m."
+],
+[
+"Sub line RoAE at no floor, 55% and 72.5%?",
+"20.1%, 14.7% and 11.1%."
+],
+[
+"How many borrowers moved from direct to syndicated loans in 2025, and what did they save?",
+"40 borrowers, about 226 bp on average."
+]
+],
+"mem": {
+"cue": "Hold it, fund it, defend it, promise it",
+"idea": "Banks left leveraged lending because holding, funding, supervision and underwriting got expensive, not because the loans stopped paying.",
+"pic": "anchor"
+}
+}

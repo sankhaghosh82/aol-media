@@ -1,0 +1,206 @@
+{
+ "why": "In October 2025 Beignet Investor LLC sold **$27.3bn** of A+ rated secured notes due 2049 at **225 bps** over Treasuries, with Pimco taking about $18bn. Two weeks later Meta sold $30bn of its own bonds, and the 20-year tranche priced at **88 bps**. Both rest on the cash flows of the Hyperion data centre. The gap is the private investment-grade premium, and life insurers are the buyers paid to earn it. Their liabilities run 10 to 30 years, so illiquidity costs them little. This page splits a private IG premium into illiquidity, complexity and structure, adjusts it for rating risk, and measures the return on an insurer's risk-based capital.",
+ "flow": {
+  "h": "From issuer need to insurer capital",
+  "s": [
+   [
+    "Issuer",
+    "Wants size, odd tenors, delayed draw, confidentiality: a 4(a)(2) private placement."
+   ],
+   [
+    "Buyer",
+    "Life insurer with long, predictable liabilities; does its own credit work."
+   ],
+   [
+    "Rate",
+    "Private letter rating maps to an NAIC designation; the factor is the same as for a public bond."
+   ],
+   [
+    "Price",
+    "Premium for illiquidity, complexity and structure: about **160 bps** in the worked case."
+   ],
+   [
+    "Adjust",
+    "Subtract the expected-loss uplift if private ratings are optimistic: 12.9 bps."
+   ],
+   [
+    "Capital",
+    "NAIC 2.B factor 1.523% pre-tax; held at 400% ACL, **2.53%** of par."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Splitting the premium",
+   "tex": "\\pi=\\pi_{liq}+\\pi_{cx}+\\pi_{str}",
+   "say": "The extra spread over a public bond of the same rating pays for three things: you cannot sell it quickly, it is harder to analyse, and it gives the issuer options a bond cannot.",
+   "vars": [
+    [
+     "\\pi_{liq}",
+     "illiquidity"
+    ],
+    [
+     "\\pi_{cx}",
+     "complexity"
+    ],
+    [
+     "\\pi_{str}",
+     "structure: delayed draw, certainty, speed"
+    ]
+   ],
+   "der": [
+    [
+     "45 + 55 + 60.",
+     "160\\text{ bps}"
+    ],
+    [
+     "Shares.",
+     "28.1\\%,\\ 34.4\\%,\\ 37.5\\%"
+    ],
+    [
+     "Spread and yield: 115 + 160 over Treasuries at 5.10%.",
+     "275\\text{ bps},\\ 7.85\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Rating-risk adjustment",
+   "tex": "\\Delta EL=(PD_{priv}-PD_{pub})\\times(1-R)",
+   "say": "If private ratings are too kind, the note defaults more often than its public twin. The extra expected loss comes off the premium.",
+   "vars": [
+    [
+     "PD",
+     "annual default probability"
+    ],
+    [
+     "R",
+     "recovery, 62.2% (SOA)"
+    ]
+   ],
+   "der": [
+    [
+     "0.43% − 0.09%.",
+     "0.34\\%"
+    ],
+    [
+     "× 37.8% loss given default.",
+     "12.9\\text{ bps}"
+    ],
+    [
+     "Net premium.",
+     "160-12.9=147.1\\text{ bps}"
+    ]
+   ]
+  },
+  {
+   "n": "Return on insurer capital",
+   "tex": "K=2\\times f\\,(1-t),\\qquad \\rho=\\frac{\\pi_{net}}{K}",
+   "say": "An insurer that holds capital at 400% of the authorised control level needs twice the after-tax factor. The net premium divided by that capital is the return on the capital the note consumes.",
+   "vars": [
+    [
+     "f",
+     "NAIC factor, 1.523% at 2.B"
+    ],
+    [
+     "t",
+     "tax adjustment, 16.8%"
+    ]
+   ],
+   "der": [
+    [
+     "1.523% × 0.832 × 2.",
+     "2.53\\%\\text{ of par}"
+    ],
+    [
+     "$1.47m net premium on $2.53m capital ($100m note).",
+     "58.1\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A privately placed IG holdco note",
+   "tag": "Illustrative",
+   "lines": [
+    "Bankruptcy-remote JV holdco owns a stake in an asset leased to a BBB+ operator; $1bn delayed draw over 18 months.",
+    "Illiquidity **45 bps** (anchors: Apollo 40–70 bps, Chicago Fed 39 bps, Drexler–Polacek 59 bps).",
+    "Complexity **55 bps** (Foundry JV HoldCo notes traded 40–70 bps wide); structure **60 bps** (Apollo: optionality 25–100 bps).",
+    "Yield 7.85% at 275 bps; Apollo's IG originations in Q3 2026 came at about 285 bps over Treasuries."
+   ],
+   "r": "Of the 160 bps, only 45 is pay for illiquidity; the rest pays for work and for options given to the issuer."
+  }
+ ],
+ "table": {
+  "t": "NAIC risk-based capital factors, life insurers, 2026",
+  "h": [
+   "Designation",
+   "Pre-tax factor",
+   "After 16.8% tax"
+  ],
+  "r": [
+   [
+    "1.A",
+    "0.158%",
+    "0.131%"
+   ],
+   [
+    "2.B",
+    "1.523%",
+    "1.267%"
+   ],
+   [
+    "2.C",
+    "2.168%",
+    "1.804%"
+   ],
+   [
+    "3.B",
+    "4.537%",
+    "3.775%"
+   ]
+  ],
+  "cap": "After Primer ch. 112 (NAIC RBC factors); after-tax values are primer arithmetic."
+ },
+ "desk": [
+  "Chicago Fed: life insurers' private placements yielded about **60 bps** more than comparable public bonds (39 bps non-financial, 78 bps financial); private ABS 156 bps against 82 bps public.",
+  "Drexler and Polacek: private-letter-rated bonds bought by life insurers 2020–25 carried **126 bps** more than publicly rated bonds of the same rating.",
+  "Before 1934 private placements were about 3% of US corporate issuance; 1934–1965 they averaged about **46%**.",
+  "US life insurers held $849bn of private placements in 2024 (Chicago Fed, via Primer ch. 99)."
+ ],
+ "wrong": [
+  "**Calling the whole premium an illiquidity premium.** Complexity and issuer options are most of it.",
+  "**Taking private letter ratings at face value.** Evidence suggests they run about three notches generous.",
+  "**Ignoring capital.** The RBC factor is the same for public and private bonds, so the premium goes straight to return on capital."
+ ],
+ "links": [
+  "C1",
+  "C5",
+  "K8",
+  "F3",
+  "I1"
+ ],
+ "recall": [
+  [
+   "Beignet against Meta's own bond: spreads?",
+   "225 bps against 88 bps on the 20-year."
+  ],
+  [
+   "Split the 160 bps premium.",
+   "Illiquidity 45, complexity 55, structure 60."
+  ],
+  [
+   "Net premium after rating risk?",
+   "147.1 bps (12.9 bps expected-loss uplift)."
+  ],
+  [
+   "Capital at NAIC 2.B held at 400% ACL?",
+   "2.53% of par; return 58.1%."
+  ]
+ ],
+ "mem": {
+  "cue": "Paid to wait and to work",
+  "idea": "Private IG pays insurers for patience, for analysis and for options given to the issuer; the capital charge is the same as public.",
+  "pic": "anchor"
+ }
+}

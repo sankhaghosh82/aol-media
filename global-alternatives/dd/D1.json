@@ -1,0 +1,232 @@
+{
+ "why": "Distressed investing is a bet on three numbers: the price paid, the value eventually received and the time between them. When Hertz filed in May 2020 its unsecured bonds traded near **40 cents**; thirteen months later holders were paid in full. A default wave pushes prices down faster than values, and that gap is the opportunity. This page prices a bond bought at 40 under twelve outcomes and shows why the timetable matters as much as the valuation. It then finds the **fulcrum security**, the class that becomes the new owner, and maps the small, repeat cast of a restructuring and how each member is paid.",
+ "flow": {
+  "h": "How a distressed buyer makes money",
+  "s": [
+   [
+    "Sellers",
+    "CLOs, high-yield funds and banks cannot hold defaulted paper (CCC limits, redemptions, capital), so they sell below value."
+   ],
+   [
+    "Price",
+    "Bond at **40** per $100 of face; no coupon while the company restructures."
+   ],
+   [
+    "Value",
+    "Enterprise value split by the absolute priority rule: find where it breaks."
+   ],
+   [
+    "Time",
+    "The same 55 recovery is 37.5% a year after 12 months but 13.6% after 30."
+   ],
+   [
+    "Control",
+    "Buy the fulcrum class and the debt becomes the equity of the reorganised company."
+   ],
+   [
+    "Exit",
+    "Sell the new shares or a re-rated claim."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Multiple and IRR of a distressed purchase",
+   "tex": "\\mathrm{MOIC}=\\frac{R}{P},\\qquad \\mathrm{IRR}=\\left(\\frac{R}{P}\\right)^{12/m}-1",
+   "say": "The multiple ignores time; the annual return is driven by it. R is the recovery per $100, P the price, m the months until it is paid.",
+   "vars": [
+    [
+     "R",
+     "recovery per $100 of face"
+    ],
+    [
+     "P",
+     "price paid"
+    ],
+    [
+     "m",
+     "months to recovery"
+    ]
+   ],
+   "der": [
+    [
+     "Recovery 55 after 12 months at a price of 40.",
+     "1.375\\times,\\ 37.5\\%"
+    ],
+    [
+     "Same recovery after 18 and 30 months.",
+     "23.7\\%,\\ 13.6\\%"
+    ],
+    [
+     "Recovery 70 after 12, 18, 30 months.",
+     "75.0\\%,\\ 45.2\\%,\\ 25.1\\%"
+    ],
+    [
+     "Recovery 20 after 12 and 30 months.",
+     "-50.0\\%,\\ -24.2\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Expected recovery and the cost of time",
+   "tex": "E[R]=\\sum_i p_i R_i,\\qquad R^{*}=P\\,(1+r)^{m/12}",
+   "say": "Weight each outcome by its probability. R* is the recovery needed to earn a target return r: the longer the wait, the higher it must be.",
+   "vars": [
+    [
+     "p_i",
+     "probability of outcome i"
+    ],
+    [
+     "R^{*}",
+     "break-even recovery"
+    ],
+    [
+     "r",
+     "target return"
+    ]
+   ],
+   "der": [
+    [
+     "0.15 × 20 + 0.30 × 35 + 0.35 × 55 + 0.20 × 70.",
+     "46.75\\ (1.17\\times)"
+    ],
+    [
+     "To beat 4% in 12 and 30 months.",
+     "41.6,\\ 44.1"
+    ],
+    [
+     "To earn 15% in 12 and 30 months.",
+     "46.0,\\ 56.7"
+    ]
+   ]
+  },
+  {
+   "n": "Recovery by rank: finding the fulcrum",
+   "tex": "R_i=\\min\\!\\left(1,\\max\\!\\left(0,\\frac{EV-C_{\\text{ahead}}}{C_i}\\right)\\right)",
+   "say": "Each class is paid only from what is left after the classes ahead of it. The fulcrum is the first class with a recovery between 0 and 100%.",
+   "vars": [
+    [
+     "EV",
+     "enterprise value at exit"
+    ],
+    [
+     "C_{\\text{ahead}}",
+     "claims ranking ahead"
+    ],
+    [
+     "C_i",
+     "claim of class i"
+    ]
+   ],
+   "der": [
+    [
+     "EV 600; revolver 50 and first lien 450 ahead; second lien 300.",
+     "(600-500)/300=33\\%"
+    ],
+    [
+     "Buy the second lien at 25.",
+     "33/25-1=33\\%\\ \\text{plus the equity}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A bond bought at 40",
+   "tag": "Illustrative",
+   "lines": [
+    "Four recoveries (20, 35, 55, 70) × three timings (12, 18, 30 months) = twelve outcomes.",
+    "Expected recovery **46.75**, multiple 1.17×; IRR of the expected cash flows **10.2%**; the fund loses money in 45% of outcomes.",
+    "Buy earlier and collect one 4.5 coupon before default: the IRR at 55 and 12 months rises to 51.3%; the expected IRR to **18.0%**."
+   ],
+   "r": "A thin multiple can be a good return if it is paid quickly; distressed funds study the court timetable as hard as the valuation."
+  },
+  {
+   "t": "Who is paid in Wellpath (Houston, 2024–25)",
+   "tag": "Observed",
+   "lines": [
+    "Debtor counsel McDermott Will & Emery at a blended **$1,472** an hour; committee counsel Proskauer at **$1,712**.",
+    "Kirkland & Ellis 2026 partner range **$1,395–2,975** an hour; average blended rate in large cases $1,299 (Debtwire, March 2025).",
+    "Bankers: a monthly fee plus a completion fee; financial advisers by the hour, often supplying the chief restructuring officer."
+   ],
+   "r": "The estate pays almost everyone, so professional fees come out of the value the most junior creditors would otherwise receive."
+  }
+ ],
+ "table": {
+  "t": "The default cycle since 1990",
+  "h": [
+   "",
+   "Peak default rate",
+   "What drove it"
+  ],
+  "r": [
+   [
+    "1991",
+    "11.02%",
+    "LBO debt and the savings and loan crisis"
+   ],
+   [
+    "2001",
+    "9.71%",
+    "Telecoms and the dot-com bust"
+   ],
+   [
+    "2009",
+    "9.89%",
+    "Global financial crisis"
+   ],
+   [
+    "2020",
+    "5.56%",
+    "Pandemic"
+   ],
+   [
+    "2025",
+    "3.08% (median year)",
+    "Distressed exchanges: about 65% of defaults (Moody's)"
+   ]
+  ],
+  "cap": "S&P global speculative-grade default rate. Primer ch. 116."
+ },
+ "desk": [
+  "ICE BofA US high-yield spread peaked at **4.61%** in April 2025 and was 3.43% in November 2026; the record is 21.82% (December 2008).",
+  "PitchBook LCD loan distress ratio **8.01%** in October 2026, the first reading above 8% since July 2020.",
+  "Payment default rate 0.55% by amount, but **2.93%** dual-track including LMEs (October 2026).",
+  "Oaktree Opportunities Fund XII closed in February 2025 at about **$16bn**."
+ ],
+ "wrong": [
+  "**Valuing a claim at face.** Only enterprise value and the claims ahead matter.",
+  "**Ignoring time.** The same recovery can be a 37.5% or a 13.6% return.",
+  "**Quoting one default rate.** Moody's 2025 global rate was 4.4% with distressed exchanges and 1.6% without."
+ ],
+ "links": [
+  "D2",
+  "D3",
+  "D4",
+  "C4",
+  "H3"
+ ],
+ "recall": [
+  [
+   "IRR of 55 after 18 months on a price of 40?",
+   "23.7%: (55 ÷ 40)^(12/18) − 1."
+  ],
+  [
+   "Expected recovery and multiple in the worked example?",
+   "46.75 and 1.17×; IRR 10.2%."
+  ],
+  [
+   "What is the fulcrum security?",
+   "The most senior class not paid in full; it usually receives the new equity."
+  ],
+  [
+   "Share of 2025 defaults that were distressed exchanges (Moody's)?",
+   "About 65%, a third successive record."
+  ]
+ ],
+ "mem": {
+  "cue": "Price, value, time",
+  "idea": "A distressed buyer wins when the recovery beats the price fast enough; the fulcrum class ends up owning the company.",
+  "pic": "cycle"
+ }
+}

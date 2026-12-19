@@ -1,0 +1,213 @@
+{
+"why": "A **NAV facility** is a loan to a mature fund secured on the value of the portfolio it already owns. It is the asset-side twin of the sub line: a sub line looks **up** to investors; a NAV loan looks **down** to the portfolio. LTVs are kept low (10–25%) because the collateral is equity in companies that are already levered, and **cash sweeps** step up as LTV rises. Uses: follow-ons, defensive liquidity and, controversially, **distributions**. This page sizes Harbourstone VI's $600m loan and stresses it.",
+"flow": {
+"h": "Size, draw, mark, sweep, repay",
+"s": [
+[
+"Size",
+"Gross NAV $5,800m less $300m excluded: pool **$5,500m**."
+],
+[
+"Draw",
+"$600m at SOFR + 5.50%: LTV **10.9%**."
+],
+[
+"Mark",
+"Quarterly NAV drives LTV."
+],
+[
+"Sweep",
+"50% of distributions above 12.5% LTV; 100% above 15%."
+],
+[
+"Covenant",
+"Default above **20%** LTV."
+],
+[
+"Repay",
+"From exits; interest about $56.5m a year meanwhile."
+]
+]
+},
+"maths": [
+{
+"n": "Loan-to-value",
+"tex": "\\text{LTV}=\\frac{L}{\\text{eligible NAV}}",
+"say": "Loan over the eligible collateral pool.",
+"vars": [
+[
+"L",
+"loan outstanding"
+]
+],
+"der": [
+[
+"At drawing.",
+"\\tfrac{600}{5{,}500}=10.9\\%"
+],
+[
+"150 on 1,000, then NAV −25%.",
+"15\\%\\to20\\%"
+]
+]
+},
+{
+"n": "Fall that hits each trigger",
+"tex": "x=1-\\frac{L}{k\\,V_0}",
+"say": "Pool fall x that takes LTV to trigger k.",
+"vars": [
+[
+"k",
+"trigger LTV"
+],
+[
+"V_0",
+"pool at drawing"
+]
+],
+"der": [
+[
+"12.5% sweep.",
+"1-\\tfrac{4{,}800}{5{,}500}=12.7\\%"
+],
+[
+"15% full sweep.",
+"27.3\\%"
+],
+[
+"20% covenant.",
+"45.5\\%"
+]
+]
+},
+{
+"n": "Leverage on fund equity",
+"tex": "\\frac{\\Delta E}{E}=\\frac{\\Delta V}{V-L}",
+"say": "A small loan amplifies the fall in the fund's equity a little.",
+"vars": [
+[
+"E",
+"pool less loan"
+]
+],
+"der": [
+[
+"Pool 5,500 → 4,125.",
+"4{,}900\\to3{,}525"
+],
+[
+"Fall in equity.",
+"-28.1\\%\\ \\text{vs}\\ -25\\%"
+]
+]
+}
+],
+"ex": [
+{
+"t": "Sizing Harbourstone VI's NAV loan and stressing it for a 25% fall",
+"tag": "Illustrative",
+"lines": [
+"NAV at 30 Jun 2024 (interpolated) $5,800m; pool **$5,500m**; loan $600m: LTV 10.9%.",
+"Cost: SOFR 5.34% + 5.50% = 10.84% ($65.0m a year); at SOFR 3.92%, 9.42% (**$56.5m**).",
+"Triggers: 12.5% at a 12.7% fall; 15% at 27.3%; covenant 20% at 45.5%.",
+"25% stress: pool $4,125m, LTV **14.5%**: inside the 50% sweep band.",
+"Sell a $400m company: $200m to the lender, $200m to investors; LTV 10.7%, sweep off.",
+"At a 30% fall: LTV 15.6%; full sweep: investors get **nothing** from that sale."
+],
+"r": "A low-LTV NAV loan rarely loses the lender money; it changes who waits. Four years of interest would be about $226m out of investors' returns.",
+"src": "Primer ch. 60, worked example, pp. 1141–1142"
+},
+{
+"t": "Vista's NAV facility",
+"tag": "From the primer",
+"lines": [
+"$1.5bn facility backed by Athene and Goldman Sachs, 2025.",
+"About **$500m** used for distributions to Vista's investors.",
+"Concern: LPs get cash from borrowing; interest runs and DPI rises without exits."
+],
+"r": "ILPA's 2024 guidance asks GPs to disclose NAV loans, explain their purpose and seek LPAC approval before using them for distributions.",
+"src": "Primer ch. 20"
+}
+],
+"table": {
+"h": [
+"",
+"Subscription line",
+"NAV facility"
+],
+"r": [
+[
+"Secured on",
+"Uncalled commitments",
+"Portfolio equity"
+],
+[
+"Fund stage",
+"Early",
+"Late"
+],
+[
+"Typical size",
+"15–25% of commitments",
+"10–25% LTV"
+],
+[
+"Price",
+"~SOFR + 175–200 bp",
+"~SOFR + 500–700 bp"
+],
+[
+"Lenders",
+"Banks",
+"Specialists, insurers, banks (~60%)"
+],
+[
+"Repaid from",
+"Capital calls",
+"Exits, sweeps"
+]
+],
+"cap": "From Primer ch. 59–60 and ch. 20."
+},
+"desk": [
+"**NAV loans outstanding about $100–225bn**, depending on definition (primer ch. 60).",
+"**Athene wrote about $18bn** of NAV loans in 2025 (Bloomberg, primer ch. 20); banks took about 60% of reported volume, up from 27% in 2024.",
+"**About 25% of 2022 NAV loans funded distributions** (17Capital, primer ch. 58).",
+"**Rated NAV financings** (KBRA: $23bn across 38 deals in 2025) let insurers hold them at investment-grade charges."
+],
+"wrong": [
+"**Counting NAV-loan distributions as returns.** They are borrowed against the same assets.",
+"**Relying on LTV alone.** The lender's real protection is diversification across 10–20 companies.",
+"**Ignoring the sweep.** It diverts cash from investors exactly when they want it.",
+"**Treating it as cheap.** The fund pays private-credit rates on its equity."
+],
+"links": [
+"L2",
+"L4",
+"L1",
+"H4"
+],
+"recall": [
+[
+"Harbourstone's LTV at drawing?",
+"600 ÷ 5,500 = 10.9%."
+],
+[
+"Fall that breaches the 20% covenant?",
+"45.5%."
+],
+[
+"LTV after a 25% fall?",
+"14.5%: half sweep."
+],
+[
+"Sub line vs NAV loan in four words?",
+"Sub line looks up; NAV loan looks down."
+]
+],
+"mem": {
+"cue": "Sub line looks up, NAV loan looks down",
+"idea": "One is secured on investors' promises, the other on the portfolio.",
+"pic": "anchor"
+}
+}
