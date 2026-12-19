@@ -1,0 +1,2151 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "How to use this primer",
+"p": 96,
+"p1": 100,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "",
+"t": "1. What a bank is: the balance sheet as a machine",
+"p": 101,
+"p1": 116,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "",
+"t": "2. The prudential rulebook: Basel, national regimes, resolution and G-SIBs",
+"p": 117,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "",
+"t": "3. Bank business models: how banks make money and how they are valued",
+"p": 143,
+"p1": 156,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "",
+"t": "4. Reading a bank's accounts",
+"p": 157,
+"p1": 172,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "",
+"t": "5. Capital from first principles",
+"p": 173,
+"p1": 185,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "",
+"t": "6. Liquidity, funding and transfer pricing",
+"p": 186,
+"p1": 198,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "",
+"t": "How to use this volume",
+"p": 199,
+"p1": 204,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "",
+"t": "1. Why banks hold capital",
+"p": 205,
+"p1": 216,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "",
+"t": "2. The history of the Basel Accords",
+"p": 217,
+"p1": 228,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "",
+"t": "3. What counts as capital",
+"p": 229,
+"p1": 242,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "",
+"t": "4. Regulatory adjustments: from equity to CET1",
+"p": 243,
+"p1": 255,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "",
+"t": "5. Credit risk I: the standardised approach",
+"p": 256,
+"p1": 268,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "",
+"t": "6. Credit risk II: the internal ratings-based approach",
+"p": 269,
+"p1": 280,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "",
+"t": "7. Credit risk III: mitigation, counterparty risk and CVA",
+"p": 281,
+"p1": 289,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "",
+"t": "8. Credit risk IV: securitisation in the banking book",
+"p": 290,
+"p1": 307,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "",
+"t": "9. Market risk capital: from VaR to FRTB",
+"p": 308,
+"p1": 327,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "",
+"t": "10. Operational risk capital",
+"p": 328,
+"p1": 341,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "",
+"t": "11. The output floor",
+"p": 342,
+"p1": 349,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "",
+"t": "12. Pillar 2: ICAAP, SREP and bank-specific capital",
+"p": 350,
+"p1": 358,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "",
+"t": "13. Capital buffers and the maximum distributable amount",
+"p": 359,
+"p1": 366,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "",
+"t": "14. Systemically important banks",
+"p": 367,
+"p1": 383,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "",
+"t": "15. Loss-absorbing capacity: TLAC and MREL",
+"p": 384,
+"p1": 412,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "",
+"t": "16. The United States",
+"p": 413,
+"p1": 422,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "",
+"t": "17. Europe: the EU, the UK and Switzerland",
+"p": 423,
+"p1": 431,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "",
+"t": "18. Asia-Pacific",
+"p": 432,
+"p1": 440,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "",
+"t": "19. Capital management",
+"p": 441,
+"p1": 449,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "",
+"t": "How to use this volume",
+"p": 450,
+"p1": 454,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "",
+"t": "1. Why banks run out of cash",
+"p": 455,
+"p1": 464,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "",
+"t": "2. A history of runs and liquidity rules",
+"p": 465,
+"p1": 474,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "",
+"t": "3. The LCR I: high-quality liquid assets",
+"p": 475,
+"p1": 484,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "",
+"t": "4. The LCR II: outflows and inflows",
+"p": 485,
+"p1": 494,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "",
+"t": "5. The net stable funding ratio",
+"p": 495,
+"p1": 503,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "",
+"t": "6. Beyond the ratios: monitoring tools",
+"p": 504,
+"p1": 511,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "",
+"t": "7. Intraday liquidity and payment systems",
+"p": 512,
+"p1": 521,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "",
+"t": "8. Currency liquidity and FX funding",
+"p": 522,
+"p1": 529,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "",
+"t": "9. Central banks and the lender of last resort",
+"p": 530,
+"p1": 541,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "",
+"t": "10. 2023: the fastest runs in history",
+"p": 542,
+"p1": 553,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "",
+"t": "11. Liquidity rules around the world",
+"p": 554,
+"p1": 562,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "",
+"t": "12. Group structure, intragroup liquidity and liquidity in resolution",
+"p": 563,
+"p1": 572,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "",
+"t": "How to use this volume",
+"p": 573,
+"p1": 577,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "",
+"t": "1. The internal liquidity framework: an overview",
+"p": 578,
+"p1": 586,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "",
+"t": "2. Building a stress framework I: architecture, risks and scenarios",
+"p": 587,
+"p1": 599,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "",
+"t": "3. Building a stress framework II: behavioural analysis of deposits",
+"p": 600,
+"p1": 612,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "",
+"t": "4. Building a stress framework III: other outflows and inflows",
+"p": 613,
+"p1": 623,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "",
+"t": "5. Building a stress framework IV: the bank's own liquid asset buffer",
+"p": 624,
+"p1": 635,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "",
+"t": "6. Building a stress framework V: appetite, limits, early warnings and the contingency plan",
+"p": 636,
+"p1": 645,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "",
+"t": "7. Building a stress framework VI: reverse stress tests, validation, data and reporting",
+"p": 646,
+"p1": 655,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "",
+"t": "8. Funds transfer pricing I: architecture and the base rate",
+"p": 656,
+"p1": 666,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "",
+"t": "9. Funds transfer pricing II: contingent charges, behavioural tenors and product examples",
+"p": 667,
+"p1": 675,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "",
+"t": "10. Treasury and the Chief Investment Office",
+"p": 676,
+"p1": 685,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "",
+"t": "11. Liquidity management in practice",
+"p": 686,
+"p1": 694,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "",
+"t": "12. Intraday and currency liquidity in the internal framework",
+"p": 695,
+"p1": 702,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "",
+"t": "13. Meridian under stress: sixty days",
+"p": 703,
+"p1": 707,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "",
+"t": "Appendix: the stress day by day",
+"p": 708,
+"p1": 714,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "",
+"t": "How to use this volume",
+"p": 715,
+"p1": 719,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "",
+"t": "1. Why a leverage ratio",
+"p": 720,
+"p1": 731,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "",
+"t": "2. A history of leverage limits",
+"p": 732,
+"p1": 742,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "",
+"t": "3. Exposure measure I: on- and off-balance-sheet items",
+"p": 743,
+"p1": 754,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "",
+"t": "4. Exposure measure II: derivatives and SFTs",
+"p": 755,
+"p1": 766,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "",
+"t": "5. Calibration, buffers and disclosure",
+"p": 767,
+"p1": 776,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "",
+"t": "6. When leverage binds",
+"p": 777,
+"p1": 787,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "",
+"t": "7. United States",
+"p": 788,
+"p1": 797,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "",
+"t": "8. EU, UK and Switzerland",
+"p": 798,
+"p1": 807,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "",
+"t": "9. Asia-Pacific and Canada",
+"p": 808,
+"p1": 816,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "",
+"t": "10. Large exposures I: the Basel framework",
+"p": 817,
+"p1": 827,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "",
+"t": "11. Large exposures II: national regimes and concentration risk",
+"p": 828,
+"p1": 839,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "",
+"t": "How to use this volume",
+"p": 840,
+"p1": 845,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "",
+"t": "1. Why stress test",
+"p": 846,
+"p1": 857,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "",
+"t": "2. A history of stress testing",
+"p": 858,
+"p1": 868,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "",
+"t": "3. Designing scenarios",
+"p": 869,
+"p1": 880,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "",
+"t": "4. Projecting credit losses",
+"p": 881,
+"p1": 893,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "",
+"t": "5. Market, counterparty, securities and operational losses",
+"p": 894,
+"p1": 903,
+"b": 1
+},
+{
+"k": "c73",
+"lab": "",
+"t": "6. Pre-provision net revenue",
+"p": 904,
+"p1": 913,
+"b": 1
+},
+{
+"k": "c74",
+"lab": "",
+"t": "7. From projections to capital",
+"p": 914,
+"p1": 924,
+"b": 1
+},
+{
+"k": "c75",
+"lab": "",
+"t": "8. The United States",
+"p": 925,
+"p1": 936,
+"b": 1
+},
+{
+"k": "c76",
+"lab": "",
+"t": "9. Europe and the United Kingdom",
+"p": 937,
+"p1": 947,
+"b": 1
+},
+{
+"k": "c77",
+"lab": "",
+"t": "10. Asia-Pacific and Canada",
+"p": 948,
+"p1": 956,
+"b": 1
+},
+{
+"k": "c78",
+"lab": "",
+"t": "11. Liquidity, climate and system-wide tests",
+"p": 957,
+"p1": 966,
+"b": 1
+},
+{
+"k": "c79",
+"lab": "",
+"t": "12. Stress testing inside the bank",
+"p": 967,
+"p1": 976,
+"b": 1
+},
+{
+"k": "c80",
+"lab": "",
+"t": "13. Loan classification under stress: HFI, HFS, FVO and AFS",
+"p": 977,
+"p1": 987,
+"b": 1
+},
+{
+"k": "c81",
+"lab": "",
+"t": "14. Regression in stress testing",
+"p": 988,
+"p1": 1000,
+"b": 1
+},
+{
+"k": "c82",
+"lab": "",
+"t": "15. Case study: how a global bank runs its own stress test",
+"p": 1001,
+"p1": 1015,
+"b": 1
+},
+{
+"k": "c83",
+"lab": "",
+"t": "How to use this volume",
+"p": 1016,
+"p1": 1020,
+"b": 1
+},
+{
+"k": "c84",
+"lab": "",
+"t": "1. Why banks cannot simply go bankrupt",
+"p": 1021,
+"p1": 1031,
+"b": 1
+},
+{
+"k": "c85",
+"lab": "",
+"t": "2. A history of bank failures and rescues",
+"p": 1032,
+"p1": 1043,
+"b": 1
+},
+{
+"k": "c86",
+"lab": "",
+"t": "3. The international architecture",
+"p": 1044,
+"p1": 1054,
+"b": 1
+},
+{
+"k": "c87",
+"lab": "",
+"t": "4. Recovery planning",
+"p": 1055,
+"p1": 1065,
+"b": 1
+},
+{
+"k": "c88",
+"lab": "",
+"t": "5. Resolution tools, triggers and safeguards",
+"p": 1066,
+"p1": 1076,
+"b": 1
+},
+{
+"k": "c89",
+"lab": "",
+"t": "6. Bail-in mechanics",
+"p": 1077,
+"p1": 1086,
+"b": 1
+},
+{
+"k": "c90",
+"lab": "",
+"t": "7. Resolution strategies: SPE and MPE",
+"p": 1087,
+"p1": 1095,
+"b": 1
+},
+{
+"k": "c91",
+"lab": "",
+"t": "8. Funding in resolution",
+"p": 1096,
+"p1": 1116,
+"b": 1
+},
+{
+"k": "c92",
+"lab": "",
+"t": "9. The United States",
+"p": 1117,
+"p1": 1120,
+"b": 1
+},
+{
+"k": "c93",
+"lab": "Chapter 11",
+"t": "SPOE",
+"p": 1120,
+"p1": 1127,
+"b": 1
+},
+{
+"k": "c94",
+"lab": "",
+"t": "10. The EU Banking Union",
+"p": 1128,
+"p1": 1137,
+"b": 1
+},
+{
+"k": "c95",
+"lab": "",
+"t": "11. The United Kingdom and Switzerland",
+"p": 1138,
+"p1": 1147,
+"b": 1
+},
+{
+"k": "c96",
+"lab": "",
+"t": "12. Asia-Pacific and Canada",
+"p": 1148,
+"p1": 1156,
+"b": 1
+},
+{
+"k": "c97",
+"lab": "",
+"t": "13. Valuation, NCWO and the creditor's view",
+"p": 1157,
+"p1": 1165,
+"b": 1
+},
+{
+"k": "c98",
+"lab": "",
+"t": "14. Case study: a resolution weekend",
+"p": 1166,
+"p1": 1176,
+"b": 1
+},
+{
+"k": "c99",
+"lab": "",
+"t": "How to use this volume",
+"p": 1177,
+"p1": 1181,
+"b": 1
+},
+{
+"k": "c100",
+"lab": "",
+"t": "1. Why banks are valued differently",
+"p": 1182,
+"p1": 1193,
+"b": 1
+},
+{
+"k": "c101",
+"lab": "",
+"t": "2. Reading bank accounts for valuation",
+"p": 1194,
+"p1": 1201,
+"b": 1
+},
+{
+"k": "c102",
+"lab": "",
+"t": "3. Return on tangible equity",
+"p": 1202,
+"p1": 1209,
+"b": 1
+},
+{
+"k": "c103",
+"lab": "",
+"t": "4. The cost of equity",
+"p": 1210,
+"p1": 1218,
+"b": 1
+},
+{
+"k": "c104",
+"lab": "",
+"t": "5. Justified P/TBV and residual income",
+"p": 1219,
+"p1": 1227,
+"b": 1
+},
+{
+"k": "c105",
+"lab": "",
+"t": "6. Dividend discount with a capital constraint",
+"p": 1228,
+"p1": 1235,
+"b": 1
+},
+{
+"k": "c106",
+"lab": "",
+"t": "7. Multiples and relative valuation",
+"p": 1236,
+"p1": 1243,
+"b": 1
+},
+{
+"k": "c107",
+"lab": "",
+"t": "8. Marking the balance sheet",
+"p": 1244,
+"p1": 1251,
+"b": 1
+},
+{
+"k": "c108",
+"lab": "",
+"t": "9. Rates, credit and scenarios",
+"p": 1252,
+"p1": 1258,
+"b": 1
+},
+{
+"k": "c109",
+"lab": "",
+"t": "10. Regulation and the value of capital",
+"p": 1259,
+"p1": 1265,
+"b": 1
+},
+{
+"k": "c110",
+"lab": "",
+"t": "11. Sum of the parts: conglomerates, insurers and stakes",
+"p": 1266,
+"p1": 1273,
+"b": 1
+},
+{
+"k": "c111",
+"lab": "",
+"t": "12. Bank mergers and acquisitions",
+"p": 1274,
+"p1": 1281,
+"b": 1
+},
+{
+"k": "c112",
+"lab": "",
+"t": "13. Below book, around the world, and in distress",
+"p": 1282,
+"p1": 1289,
+"b": 1
+},
+{
+"k": "c113",
+"lab": "",
+"t": "14. Case study: valuing JPMorgan Chase and HSBC",
+"p": 1290,
+"p1": 1297,
+"b": 1
+},
+{
+"k": "c114",
+"lab": "",
+"t": "How to use this volume",
+"p": 1298,
+"p1": 1304,
+"b": 1
+},
+{
+"k": "c115",
+"lab": "",
+"t": "1. The bank balance sheet from first principles",
+"p": 1305,
+"p1": 1323,
+"b": 1
+},
+{
+"k": "c116",
+"lab": "",
+"t": "2. The interest rate toolkit",
+"p": 1324,
+"p1": 1341,
+"b": 1
+},
+{
+"k": "c117",
+"lab": "",
+"t": "3. The ALM function, ALCO and the banking book",
+"p": 1342,
+"p1": 1359,
+"b": 1
+},
+{
+"k": "c118",
+"lab": "",
+"t": "4. Funds transfer pricing",
+"p": 1360,
+"p1": 1377,
+"b": 1
+},
+{
+"k": "c119",
+"lab": "",
+"t": "5. Liquidity risk and its regulation",
+"p": 1378,
+"p1": 1397,
+"b": 1
+},
+{
+"k": "c120",
+"lab": "",
+"t": "6. The economics of the deposit franchise",
+"p": 1398,
+"p1": 1413,
+"b": 1
+},
+{
+"k": "c121",
+"lab": "",
+"t": "7. Deposit modelling from first principles to regime models",
+"p": 1414,
+"p1": 1441,
+"b": 1
+},
+{
+"k": "c122",
+"lab": "",
+"t": "8. Mathematics for deposit modelling",
+"p": 1442,
+"p1": 1453,
+"b": 1
+},
+{
+"k": "c123",
+"lab": "",
+"t": "9. The non-maturity deposit literature",
+"p": 1454,
+"p1": 1467,
+"b": 1
+},
+{
+"k": "c124",
+"lab": "",
+"t": "10. Estimating deposit run-off: the hardest number in banking",
+"p": 1468,
+"p1": 1482,
+"b": 1
+},
+{
+"k": "c125",
+"lab": "",
+"t": "11. Repricing assumptions: what drives deposit betas",
+"p": 1483,
+"p1": 1495,
+"b": 1
+},
+{
+"k": "c126",
+"lab": "",
+"t": "12. Volume assumptions: what drives deposit balances",
+"p": 1496,
+"p1": 1507,
+"b": 1
+},
+{
+"k": "c127",
+"lab": "",
+"t": "13. Measuring the interest rate and liquidity risk of deposits",
+"p": 1508,
+"p1": 1519,
+"b": 1
+},
+{
+"k": "c128",
+"lab": "",
+"t": "14. Indexed remuneration: caps, floors and managed rates",
+"p": 1520,
+"p1": 1530,
+"b": 1
+},
+{
+"k": "c129",
+"lab": "",
+"t": "15. Hedging the margin versus hedging present value",
+"p": 1531,
+"p1": 1543,
+"b": 1
+},
+{
+"k": "c130",
+"lab": "",
+"t": "How to use this volume",
+"p": 1544,
+"p1": 1551,
+"b": 1
+},
+{
+"k": "c131",
+"lab": "",
+"t": "1. The Basel IRRBB standard",
+"p": 1552,
+"p1": 1568,
+"b": 1
+},
+{
+"k": "c132",
+"lab": "",
+"t": "2. Implementation across jurisdictions and the 2026 agenda",
+"p": 1569,
+"p1": 1583,
+"b": 1
+},
+{
+"k": "c133",
+"lab": "",
+"t": "3. The duration of deposits",
+"p": 1584,
+"p1": 1603,
+"b": 1
+},
+{
+"k": "c134",
+"lab": "",
+"t": "4. Non-linearity and negative convexity",
+"p": 1604,
+"p1": 1618,
+"b": 2
+},
+{
+"k": "c135",
+"lab": "",
+"t": "5. Hedging deposit margin compression",
+"p": 1619,
+"p1": 1632,
+"b": 2
+},
+{
+"k": "c136",
+"lab": "",
+"t": "6. Mathematical preliminaries",
+"p": 1633,
+"p1": 1644,
+"b": 2
+},
+{
+"k": "c137",
+"lab": "",
+"t": "7. Threshold models",
+"p": 1645,
+"p1": 1656,
+"b": 2
+},
+{
+"k": "c138",
+"lab": "",
+"t": "8. Markov-switching models",
+"p": 1657,
+"p1": 1671,
+"b": 2
+},
+{
+"k": "c139",
+"lab": "",
+"t": "9. Behavioural models as earnings engines",
+"p": 1672,
+"p1": 1685,
+"b": 2
+},
+{
+"k": "c140",
+"lab": "",
+"t": "10. Dynamic IRRBB and heatmaps",
+"p": 1686,
+"p1": 1700,
+"b": 2
+},
+{
+"k": "c141",
+"lab": "",
+"t": "11. Deposits and IRRBB at the end of 2026",
+"p": 1701,
+"p1": 1712,
+"b": 2
+},
+{
+"k": "c142",
+"lab": "",
+"t": "12. Capstone: running the banking book",
+"p": 1713,
+"p1": 1728,
+"b": 2
+},
+{
+"k": "c143",
+"lab": "",
+"t": "How to use this volume",
+"p": 1729,
+"p1": 1734,
+"b": 2
+},
+{
+"k": "c144",
+"lab": "",
+"t": "1. The structural hedge: concept and mechanics",
+"p": 1735,
+"p1": 1745,
+"b": 2
+},
+{
+"k": "c145",
+"lab": "",
+"t": "2. Designing the programme",
+"p": 1746,
+"p1": 1761,
+"b": 2
+},
+{
+"k": "c146",
+"lab": "",
+"t": "3. Deposit convexity: the short option inside the franchise",
+"p": 1762,
+"p1": 1773,
+"b": 2
+},
+{
+"k": "c147",
+"lab": "",
+"t": "4. United Kingdom: the disclosure laboratory",
+"p": 1774,
+"p1": 1784,
+"b": 2
+},
+{
+"k": "c148",
+"lab": "",
+"t": "5. Continental Europe and Switzerland: replication after negative rates",
+"p": 1785,
+"p1": 1794,
+"b": 2
+},
+{
+"k": "c149",
+"lab": "",
+"t": "6. United States: the securities book as the hedge",
+"p": 1795,
+"p1": 1803,
+"b": 2
+},
+{
+"k": "c150",
+"lab": "",
+"t": "7. Canada and Australia: tractors, replicating portfolios and capital velocity",
+"p": 1804,
+"p1": 1811,
+"b": 2
+},
+{
+"k": "c151",
+"lab": "",
+"t": "8. Japan: normalisation and the duration decision",
+"p": 1812,
+"p1": 1818,
+"b": 2
+},
+{
+"k": "c152",
+"lab": "",
+"t": "9. Singapore and Hong Kong: borrowed rate cycles",
+"p": 1819,
+"p1": 1825,
+"b": 2
+},
+{
+"k": "c153",
+"lab": "",
+"t": "10. China: administered rates and the bond book",
+"p": 1826,
+"p1": 1832,
+"b": 2
+},
+{
+"k": "c154",
+"lab": "",
+"t": "11. The global comparison and the G-SIB scorecard",
+"p": 1833,
+"p1": 1840,
+"b": 2
+},
+{
+"k": "c155",
+"lab": "",
+"t": "12. Hedge accounting foundations",
+"p": 1841,
+"p1": 1851,
+"b": 2
+},
+{
+"k": "c156",
+"lab": "",
+"t": "13. Macro hedging: portfolios, the EU carve-out and risk mitigation accounting",
+"p": 1852,
+"p1": 1861,
+"b": 2
+},
+{
+"k": "c157",
+"lab": "",
+"t": "14. How banks use hedge accounting: reading the notes and the capital link",
+"p": 1862,
+"p1": 1870,
+"b": 2
+},
+{
+"k": "c158",
+"lab": "",
+"t": "15. Capstone: designing Meridian's structural hedge",
+"p": 1871,
+"p1": 1879,
+"b": 2
+},
+{
+"k": "c159",
+"lab": "",
+"t": "How to use this volume",
+"p": 1880,
+"p1": 1885,
+"b": 2
+},
+{
+"k": "c160",
+"lab": "",
+"t": "1. Foreign operations and translation accounting",
+"p": 1886,
+"p1": 1895,
+"b": 2
+},
+{
+"k": "c161",
+"lab": "",
+"t": "2. Why currency moves change capital ratios",
+"p": 1896,
+"p1": 1904,
+"b": 2
+},
+{
+"k": "c162",
+"lab": "",
+"t": "3. Hedging instruments and net investment hedge accounting",
+"p": 1905,
+"p1": 1912,
+"b": 2
+},
+{
+"k": "c163",
+"lab": "",
+"t": "4. The regulatory exemption for structural FX positions",
+"p": 1913,
+"p1": 1919,
+"b": 2
+},
+{
+"k": "c164",
+"lab": "",
+"t": "5. How banks manage structural FX in practice",
+"p": 1920,
+"p1": 1928,
+"b": 2
+},
+{
+"k": "c165",
+"lab": "",
+"t": "6. The anatomy of accumulated other comprehensive income",
+"p": 1929,
+"p1": 1936,
+"b": 2
+},
+{
+"k": "c166",
+"lab": "",
+"t": "7. AOCI and regulatory capital",
+"p": 1937,
+"p1": 1943,
+"b": 2
+},
+{
+"k": "c167",
+"lab": "",
+"t": "8. Pensions and own credit: the reserves regulators remove",
+"p": 1944,
+"p1": 1952,
+"b": 2
+},
+{
+"k": "c168",
+"lab": "",
+"t": "9. Deferred tax accounting for banks",
+"p": 1953,
+"p1": 1959,
+"b": 2
+},
+{
+"k": "c169",
+"lab": "",
+"t": "10. Deferred tax assets and regulatory capital",
+"p": 1960,
+"p1": 1967,
+"b": 2
+},
+{
+"k": "c170",
+"lab": "",
+"t": "11. Deferred tax credits: the southern European solution",
+"p": 1968,
+"p1": 1975,
+"b": 2
+},
+{
+"k": "c171",
+"lab": "",
+"t": "12. Investments in other financial institutions",
+"p": 1976,
+"p1": 1983,
+"b": 2
+},
+{
+"k": "c172",
+"lab": "",
+"t": "13. Insurance subsidiaries and the Danish compromise",
+"p": 1984,
+"p1": 1992,
+"b": 2
+},
+{
+"k": "c173",
+"lab": "",
+"t": "14. The capital-volatility stack: Meridian under stress",
+"p": 1993,
+"p1": 2001,
+"b": 2
+},
+{
+"k": "c174",
+"lab": "",
+"t": "How to use this volume",
+"p": 2002,
+"p1": 2109,
+"b": 3
+},
+{
+"k": "c175",
+"lab": "",
+"t": "1. Public sources and the diagnostic toolkit",
+"p": 2110,
+"p1": 2116,
+"b": 3
+},
+{
+"k": "c176",
+"lab": "",
+"t": "2. The rates cycle, 2019–2026",
+"p": 2117,
+"p1": 2141,
+"b": 3
+},
+{
+"k": "c177",
+"lab": "",
+"t": "3. G-SIB scores and buckets",
+"p": 2142,
+"p1": 2148,
+"b": 3
+},
+{
+"k": "c178",
+"lab": "",
+"t": "4. Thirty-one systems side by side",
+"p": 2149,
+"p1": 2164,
+"b": 3
+},
+{
+"k": "c179",
+"lab": "",
+"t": "5. The map",
+"p": 2165,
+"p1": 2230,
+"b": 3
+},
+{
+"k": "c180",
+"lab": "",
+"t": "6. Structural hedges: rates, FX and credit",
+"p": 2231,
+"p1": 2242,
+"b": 3
+},
+{
+"k": "c181",
+"lab": "",
+"t": "7. Liquidity from first principles: global and banking-sector liquidity",
+"p": 2243,
+"p1": 2258,
+"b": 3
+},
+{
+"k": "c182",
+"lab": "",
+"t": "8. The United States",
+"p": 2259,
+"p1": 2481,
+"b": 4
+},
+{
+"k": "c183",
+"lab": "",
+"t": "9. Canada",
+"p": 2482,
+"p1": 2676,
+"b": 4
+},
+{
+"k": "c184",
+"lab": "",
+"t": "10. The United Kingdom",
+"p": 2677,
+"p1": 2880,
+"b": 5
+},
+{
+"k": "c185",
+"lab": "",
+"t": "11. France",
+"p": 2881,
+"p1": 3077,
+"b": 5
+},
+{
+"k": "c186",
+"lab": "",
+"t": "12. Germany",
+"p": 3078,
+"p1": 3251,
+"b": 6
+},
+{
+"k": "c187",
+"lab": "",
+"t": "13. The Netherlands",
+"p": 3252,
+"p1": 3414,
+"b": 6
+},
+{
+"k": "c188",
+"lab": "",
+"t": "14. Belgium",
+"p": 3415,
+"p1": 3555,
+"b": 7
+},
+{
+"k": "c189",
+"lab": "",
+"t": "15. Austria",
+"p": 3556,
+"p1": 3709,
+"b": 7
+},
+{
+"k": "c190",
+"lab": "",
+"t": "16. Ireland",
+"p": 3710,
+"p1": 3866,
+"b": 7
+},
+{
+"k": "c191",
+"lab": "",
+"t": "17. Portugal",
+"p": 3867,
+"p1": 4000,
+"b": 8
+},
+{
+"k": "c192",
+"lab": "",
+"t": "18. Spain",
+"p": 4001,
+"p1": 4189,
+"b": 8
+},
+{
+"k": "c193",
+"lab": "",
+"t": "19. Italy",
+"p": 4190,
+"p1": 4376,
+"b": 9
+},
+{
+"k": "c194",
+"lab": "",
+"t": "20. Switzerland",
+"p": 4377,
+"p1": 4556,
+"b": 9
+},
+{
+"k": "c195",
+"lab": "",
+"t": "21. The Nordic countries",
+"p": 4557,
+"p1": 4768,
+"b": 10
+},
+{
+"k": "c196",
+"lab": "",
+"t": "22. Japan",
+"p": 4769,
+"p1": 4970,
+"b": 10
+},
+{
+"k": "c197",
+"lab": "",
+"t": "23. China",
+"p": 4971,
+"p1": 5203,
+"b": 11
+},
+{
+"k": "c198",
+"lab": "",
+"t": "24. Hong Kong",
+"p": 5204,
+"p1": 5382,
+"b": 11
+},
+{
+"k": "c199",
+"lab": "",
+"t": "25. Singapore",
+"p": 5383,
+"p1": 5537,
+"b": 12
+},
+{
+"k": "c200",
+"lab": "",
+"t": "26. South Korea",
+"p": 5538,
+"p1": 5729,
+"b": 12
+},
+{
+"k": "c201",
+"lab": "",
+"t": "27. India",
+"p": 5730,
+"p1": 5891,
+"b": 13
+},
+{
+"k": "c202",
+"lab": "",
+"t": "28. Malaysia",
+"p": 5892,
+"p1": 6077,
+"b": 13
+},
+{
+"k": "c203",
+"lab": "",
+"t": "29. Thailand",
+"p": 6078,
+"p1": 6276,
+"b": 14
+},
+{
+"k": "c204",
+"lab": "",
+"t": "30. Indonesia",
+"p": 6277,
+"p1": 6452,
+"b": 14
+},
+{
+"k": "c205",
+"lab": "",
+"t": "31. Australia",
+"p": 6453,
+"p1": 6651,
+"b": 15
+},
+{
+"k": "c206",
+"lab": "",
+"t": "32. Brazil",
+"p": 6652,
+"p1": 6854,
+"b": 15
+},
+{
+"k": "c207",
+"lab": "",
+"t": "33. Mexico",
+"p": 6855,
+"p1": 7032,
+"b": 16
+},
+{
+"k": "c208",
+"lab": "",
+"t": "34. Chile",
+"p": 7033,
+"p1": 7229,
+"b": 16
+},
+{
+"k": "c209",
+"lab": "",
+"t": "35. Colombia",
+"p": 7230,
+"p1": 7405,
+"b": 17
+},
+{
+"k": "c210",
+"lab": "",
+"t": "36. South Africa",
+"p": 7406,
+"p1": 7596,
+"b": 17
+},
+{
+"k": "c211",
+"lab": "",
+"t": "37. The United Arab Emirates",
+"p": 7597,
+"p1": 7790,
+"b": 18
+},
+{
+"k": "c212",
+"lab": "",
+"t": "38. Saudi Arabia",
+"p": 7791,
+"p1": 7982,
+"b": 18
+},
+{
+"k": "c213",
+"lab": "",
+"t": "39. What 145 banks tell us",
+"p": 7983,
+"p1": 7995,
+"b": 18
+},
+{
+"k": "c214",
+"lab": "",
+"t": "How to use this volume",
+"p": 7996,
+"p1": 8001,
+"b": 18
+},
+{
+"k": "c215",
+"lab": "",
+"t": "1. What credit risk is",
+"p": 8002,
+"p1": 8012,
+"b": 18
+},
+{
+"k": "c216",
+"lab": "",
+"t": "2. The loan book and how it is underwritten",
+"p": 8013,
+"p1": 8021,
+"b": 18
+},
+{
+"k": "c217",
+"lab": "",
+"t": "3. Default, recovery and migration",
+"p": 8022,
+"p1": 8032,
+"b": 18
+},
+{
+"k": "c218",
+"lab": "",
+"t": "4. From incurred to expected loss",
+"p": 8033,
+"p1": 8044,
+"b": 18
+},
+{
+"k": "c219",
+"lab": "",
+"t": "5. IFRS 9: staging and significant increase in credit risk",
+"p": 8045,
+"p1": 8057,
+"b": 18
+},
+{
+"k": "c220",
+"lab": "",
+"t": "6. Measuring expected credit losses",
+"p": 8058,
+"p1": 8069,
+"b": 19
+},
+{
+"k": "c221",
+"lab": "",
+"t": "7. US CECL",
+"p": 8070,
+"p1": 8080,
+"b": 19
+},
+{
+"k": "c222",
+"lab": "",
+"t": "8. Provisions and regulatory capital",
+"p": 8081,
+"p1": 8090,
+"b": 19
+},
+{
+"k": "c223",
+"lab": "",
+"t": "9. Non-performing exposures, forbearance and the EU backstop",
+"p": 8091,
+"p1": 8100,
+"b": 19
+},
+{
+"k": "c224",
+"lab": "",
+"t": "10. Reading asset quality",
+"p": 8101,
+"p1": 8109,
+"b": 19
+},
+{
+"k": "c225",
+"lab": "",
+"t": "11. Resolving non-performing loans",
+"p": 8110,
+"p1": 8118,
+"b": 19
+},
+{
+"k": "c226",
+"lab": "",
+"t": "12. Credit risk across the world",
+"p": 8119,
+"p1": 8128,
+"b": 19
+},
+{
+"k": "c227",
+"lab": "",
+"t": "13. Capstone: Meridian through a recession",
+"p": 8129,
+"p1": 8138,
+"b": 19
+},
+{
+"k": "c228",
+"lab": "",
+"t": "How to use this volume",
+"p": 8139,
+"p1": 8143,
+"b": 19
+},
+{
+"k": "c229",
+"lab": "",
+"t": "1. How a bank funds itself",
+"p": 8144,
+"p1": 8152,
+"b": 19
+},
+{
+"k": "c230",
+"lab": "",
+"t": "2. Deposits, wholesale and central bank funding",
+"p": 8153,
+"p1": 8163,
+"b": 19
+},
+{
+"k": "c231",
+"lab": "",
+"t": "3. Senior debt, holding companies and MREL",
+"p": 8164,
+"p1": 8173,
+"b": 19
+},
+{
+"k": "c232",
+"lab": "",
+"t": "4. Covered bonds",
+"p": 8174,
+"p1": 8182,
+"b": 19
+},
+{
+"k": "c233",
+"lab": "",
+"t": "5. Additional Tier 1",
+"p": 8183,
+"p1": 8191,
+"b": 19
+},
+{
+"k": "c234",
+"lab": "",
+"t": "6. Tier 2 and the capital stack",
+"p": 8192,
+"p1": 8199,
+"b": 19
+},
+{
+"k": "c235",
+"lab": "",
+"t": "7. Liability management",
+"p": 8200,
+"p1": 8207,
+"b": 19
+},
+{
+"k": "c236",
+"lab": "",
+"t": "8. Securitisation from first principles",
+"p": 8208,
+"p1": 8215,
+"b": 19
+},
+{
+"k": "c237",
+"lab": "",
+"t": "9. Significant risk transfer",
+"p": 8216,
+"p1": 8224,
+"b": 19
+},
+{
+"k": "c238",
+"lab": "",
+"t": "10. How rating agencies rate banks",
+"p": 8225,
+"p1": 8232,
+"b": 19
+},
+{
+"k": "c239",
+"lab": "",
+"t": "11. RAROC and capital allocation",
+"p": 8233,
+"p1": 8240,
+"b": 19
+},
+{
+"k": "c240",
+"lab": "",
+"t": "12. The capital optimisation toolkit",
+"p": 8241,
+"p1": 8248,
+"b": 19
+},
+{
+"k": "c241",
+"lab": "",
+"t": "13. Meridian's funding and capital plan",
+"p": 8249,
+"p1": 8257,
+"b": 19
+},
+{
+"k": "c242",
+"lab": "",
+"t": "How to use this volume",
+"p": 8258,
+"p1": 8263,
+"b": 19
+},
+{
+"k": "c243",
+"lab": "",
+"t": "1. Why bank accounts are different",
+"p": 8264,
+"p1": 8272,
+"b": 19
+},
+{
+"k": "c244",
+"lab": "",
+"t": "2. The balance sheet line by line",
+"p": 8273,
+"p1": 8281,
+"b": 19
+},
+{
+"k": "c245",
+"lab": "",
+"t": "3. The income statement line by line",
+"p": 8282,
+"p1": 8290,
+"b": 19
+},
+{
+"k": "c246",
+"lab": "",
+"t": "4. Cash flows, comprehensive income and equity",
+"p": 8291,
+"p1": 8299,
+"b": 19
+},
+{
+"k": "c247",
+"lab": "",
+"t": "5. Classifying and measuring financial instruments",
+"p": 8300,
+"p1": 8308,
+"b": 19
+},
+{
+"k": "c248",
+"lab": "",
+"t": "6. Fair value, Level 3 and valuation adjustments",
+"p": 8309,
+"p1": 8317,
+"b": 19
+},
+{
+"k": "c249",
+"lab": "",
+"t": "7. Derivatives, netting and offsetting",
+"p": 8318,
+"p1": 8327,
+"b": 19
+},
+{
+"k": "c250",
+"lab": "",
+"t": "8. Consolidation and off-balance sheet exposures",
+"p": 8328,
+"p1": 8336,
+"b": 19
+},
+{
+"k": "c251",
+"lab": "",
+"t": "9. Segment reporting and the notes that matter",
+"p": 8337,
+"p1": 8344,
+"b": 19
+},
+{
+"k": "c252",
+"lab": "",
+"t": "10. IFRS and US GAAP for banks",
+"p": 8345,
+"p1": 8354,
+"b": 19
+},
+{
+"k": "c253",
+"lab": "",
+"t": "11. Merger accounting",
+"p": 8355,
+"p1": 8363,
+"b": 19
+},
+{
+"k": "c254",
+"lab": "",
+"t": "12. Pillar 3 and regulatory reporting",
+"p": 8364,
+"p1": 8372,
+"b": 19
+},
+{
+"k": "c255",
+"lab": "",
+"t": "13. Capstone: reading Meridian's annual report",
+"p": 8373,
+"p1": 8380,
+"b": 19
+},
+{
+"k": "c256",
+"lab": "",
+"t": "How to use this volume",
+"p": 8381,
+"p1": 8386,
+"b": 19
+},
+{
+"k": "c257",
+"lab": "",
+"t": "1. What supervisors do",
+"p": 8387,
+"p1": 8397,
+"b": 19
+},
+{
+"k": "c258",
+"lab": "",
+"t": "2. SREP and Pillar 2",
+"p": 8398,
+"p1": 8408,
+"b": 19
+},
+{
+"k": "c259",
+"lab": "",
+"t": "3. CAMELS and US supervision",
+"p": 8409,
+"p1": 8419,
+"b": 19
+},
+{
+"k": "c260",
+"lab": "",
+"t": "4. Governance, risk culture and accountability",
+"p": 8420,
+"p1": 8430,
+"b": 19
+},
+{
+"k": "c261",
+"lab": "",
+"t": "5. Holding companies and group structures",
+"p": 8431,
+"p1": 8439,
+"b": 19
+},
+{
+"k": "c262",
+"lab": "",
+"t": "6. Double leverage and capital fungibility",
+"p": 8440,
+"p1": 8448,
+"b": 19
+},
+{
+"k": "c263",
+"lab": "",
+"t": "7. Ring-fencing and structural separation",
+"p": 8449,
+"p1": 8458,
+"b": 19
+},
+{
+"k": "c264",
+"lab": "",
+"t": "8. Payment systems",
+"p": 8459,
+"p1": 8467,
+"b": 19
+},
+{
+"k": "c265",
+"lab": "",
+"t": "9. Stablecoins",
+"p": 8468,
+"p1": 8476,
+"b": 19
+},
+{
+"k": "c266",
+"lab": "",
+"t": "10. Tokenised deposits and central bank digital currency",
+"p": 8477,
+"p1": 8485,
+"b": 19
+},
+{
+"k": "c267",
+"lab": "",
+"t": "11. Capstone: Meridian in 2030",
+"p": 8486,
+"p1": 8500,
+"b": 19
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/bbs-rd/",
+"pages": null,
+"nimg": 2589
+}
