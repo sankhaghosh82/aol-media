@@ -1,0 +1,439 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "1",
+"t": "· The one question behind every charge",
+"p": 5,
+"p1": 22,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "2",
+"t": "· The probability toolkit",
+"p": 23,
+"p1": 44,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "3",
+"t": "· Genesis I: Basel I and the 1996 market risk amendment",
+"p": 45,
+"p1": 74,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "4",
+"t": "· Genesis II: Basel II, counterparty risk and what the crisis exposed",
+"p": 75,
+"p1": 110,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "5",
+"t": "· Stressed VaR and the Basel 2.5 capital stack",
+"p": 111,
+"p1": 132,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "6",
+"t": "· The incremental risk charge and credit migration",
+"p": 133,
+"p1": 157,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "7",
+"t": "· Correlation trading and the comprehensive risk measure",
+"p": 158,
+"p1": 201,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "8",
+"t": "· Three engines, one data set: why Basel 2.5 was not enough",
+"p": 202,
+"p1": 225,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "9",
+"t": "· The fundamental review and the trading-book boundary",
+"p": 226,
+"p1": 247,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "10",
+"t": "· The architecture of the FRTB",
+"p": 248,
+"p1": 265,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "11",
+"t": "· Sensitivities and the aggregation engine",
+"p": 266,
+"p1": 284,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "12",
+"t": "· General interest rate risk and FX risk",
+"p": 285,
+"p1": 304,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "13",
+"t": "· Credit spread risk",
+"p": 305,
+"p1": 322,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "14",
+"t": "· Equity and commodity risk",
+"p": 323,
+"p1": 344,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "15",
+"t": "· Vega, curvature and the sensitivities-based method assembled",
+"p": 345,
+"p1": 366,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "16",
+"t": "· The default risk charge",
+"p": 367,
+"p1": 389,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "17",
+"t": "· The residual risk add-on and the simplified approach",
+"p": 390,
+"p1": 406,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "18",
+"t": "· Funds, ETFs and indices",
+"p": 407,
+"p1": 426,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "19",
+"t": "· Hybrids and hedges with swaps",
+"p": 427,
+"p1": 444,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "20",
+"t": "· Expected shortfall, liquidity horizons and stress calibration",
+"p": 445,
+"p1": 464,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "21",
+"t": "· The capital equation, non-modellable risk factors and stressed expected shortfall",
+"p": 465,
+"p1": 483,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "22",
+"t": "· Default risk in the internal models approach: from IRC and CRM to DRC",
+"p": 484,
+"p1": 504,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "23",
+"t": "· Desk eligibility: P&L attribution, backtesting and approval",
+"p": 505,
+"p1": 524,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "24",
+"t": "· Total capital and the output floor",
+"p": 525,
+"p1": 541,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "25",
+"t": "· Neighbours, securitisation corner cases and the implementation landscape",
+"p": 542,
+"p1": 561,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "26",
+"t": "· From Basel 2.5 to FRTB: the translation map and the cliff cases",
+"p": 562,
+"p1": 579,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "27",
+"t": "· Desk strategy and the capstone cases",
+"p": 580,
+"p1": 599,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "28",
+"t": "· Exposure: what a counterparty can come to owe you",
+"p": 600,
+"p1": 617,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "29",
+"t": "· SA-CCR I: replacement cost and the add-ons",
+"p": 618,
+"p1": 657,
+"b": 1
+},
+{
+"k": "c29",
+"lab": "30",
+"t": "· SA-CCR II: the multiplier, alpha, netting and collateral",
+"p": 658,
+"p1": 683,
+"b": 1
+},
+{
+"k": "c30",
+"lab": "31",
+"t": "· SA-CCR end to end: three methods, one netting set",
+"p": 684,
+"p1": 698,
+"b": 1
+},
+{
+"k": "c31",
+"lab": "32",
+"t": "· The internal model method for exposure",
+"p": 699,
+"p1": 713,
+"b": 1
+},
+{
+"k": "c32",
+"lab": "33",
+"t": "· Default RWA: from exposure to capital",
+"p": 714,
+"p1": 738,
+"b": 1
+},
+{
+"k": "c33",
+"lab": "34",
+"t": "· CVA: the price of counterparty risk",
+"p": 739,
+"p1": 755,
+"b": 1
+},
+{
+"k": "c34",
+"lab": "35",
+"t": "· Wrong-way risk and the CVA desk",
+"p": 756,
+"p1": 770,
+"b": 1
+},
+{
+"k": "c35",
+"lab": "36",
+"t": "· CVA capital I: the Basel III charges of 2010",
+"p": 771,
+"p1": 786,
+"b": 1
+},
+{
+"k": "c36",
+"lab": "37",
+"t": "· CVA capital II: the basic approach and the simple alternative",
+"p": 787,
+"p1": 806,
+"b": 1
+},
+{
+"k": "c37",
+"lab": "38",
+"t": "· CVA capital III: the standardised approach",
+"p": 807,
+"p1": 824,
+"b": 1
+},
+{
+"k": "c38",
+"lab": "39",
+"t": "· The XVA family and the funding valuation adjustment",
+"p": 825,
+"p1": 842,
+"b": 1
+},
+{
+"k": "c39",
+"lab": "40",
+"t": "· MVA, KVA and the rest of the XVA family",
+"p": 843,
+"p1": 871,
+"b": 1
+},
+{
+"k": "c40",
+"lab": "41",
+"t": "· Uncleared margin rules and the Grid",
+"p": 872,
+"p1": 889,
+"b": 1
+},
+{
+"k": "c41",
+"lab": "42",
+"t": "· SIMM: architecture, sensitivities and a full calculation",
+"p": 890,
+"p1": 911,
+"b": 1
+},
+{
+"k": "c42",
+"lab": "43",
+"t": "· SIMM governance, backtesting and disputes",
+"p": 912,
+"p1": 927,
+"b": 1
+},
+{
+"k": "c43",
+"lab": "44",
+"t": "· One architecture: the same book through every framework",
+"p": 928,
+"p1": 947,
+"b": 1
+},
+{
+"k": "c44",
+"lab": "45",
+"t": "· Interactions and optimisation: which lever moves which charge",
+"p": 948,
+"p1": 969,
+"b": 1
+},
+{
+"k": "c45",
+"lab": "46",
+"t": "· Insurance capital through a banking lens",
+"p": 970,
+"p1": 991,
+"b": 1
+},
+{
+"k": "c46",
+"lab": "47",
+"t": "· Standardised approaches side by side",
+"p": 992,
+"p1": 1015,
+"b": 1
+},
+{
+"k": "c47",
+"lab": "48",
+"t": "· Internal models side by side",
+"p": 1016,
+"p1": 1039,
+"b": 1
+},
+{
+"k": "c48",
+"lab": "49",
+"t": "· Capstone: one book, every charge",
+"p": 1040,
+"p1": 1060,
+"b": 1
+},
+{
+"k": "c49",
+"lab": "",
+"t": "A · Mathematical toolkit and proofs",
+"p": 1061,
+"p1": 1076,
+"b": 1
+},
+{
+"k": "c50",
+"lab": "",
+"t": "B · Supervisory parameters as at 25 November 2026",
+"p": 1077,
+"p1": 1091,
+"b": 1
+},
+{
+"k": "c51",
+"lab": "",
+"t": "C · The running book",
+"p": 1092,
+"p1": 1096,
+"b": 1
+},
+{
+"k": "c52",
+"lab": "",
+"t": "D · Notation and abbreviations",
+"p": 1097,
+"p1": 1103,
+"b": 1
+},
+{
+"k": "c53",
+"lab": "",
+"t": "E · Sources",
+"p": 1104,
+"p1": 1114,
+"b": 1
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/frtb-rd/",
+"pages": null,
+"nimg": 1006
+}
