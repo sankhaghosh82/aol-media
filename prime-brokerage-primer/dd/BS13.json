@@ -1,0 +1,141 @@
+{
+ "why": "Banks fund hedges through **outperformance swaps** with ETFs and SPVs. This chapter covers the mechanics, **tax edge** and Ashdown.\n\n**Why it matters.** A swap-based exchange-traded fund is a prime broker’s balance sheet turned inside out. The fund owns shares the bank used to own, the bank keeps their economics through a swap, and the cash the fund raised from investors ends up funding the bank’s hedge book. The same pattern runs through fund-linked swaps, delta-one notes and repackaging vehicles. Delta-one structurers and resource managers use them to move positions off balance sheet; supervisors have asked since 2011 whether that funding is stable and whether investors know whom they are exposed to. This chapter takes the structures apart and prices one for Northbridge. (Primer ch. 102)",
+ "flow": {
+  "h": "Swap ETF",
+  "s": [
+   [
+    "Fund",
+    "Buys substitute basket."
+   ],
+   [
+    "Swap",
+    "Basket TR for index."
+   ],
+   [
+    "Bank",
+    "Funded; hedges kept."
+   ],
+   [
+    "Tax",
+    "Gross dividends."
+   ],
+   [
+    "Protect",
+    "UCITS limits, collateral."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Withholding edge",
+   "tex": "\\Delta=y\\,(k-0.70)",
+   "say": "Extra dividend kept versus NTR.",
+   "vars": [
+    [
+     "y",
+     "1.10%"
+    ],
+    [
+     "k",
+     "100%"
+    ]
+   ],
+   "der": [
+    [
+     "\\Delta.",
+     "33\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Ashdown",
+   "tag": "Illustrative (primer ch. 102)",
+   "lines": [
+    "Ashdown S&P 500 Swap UCITS ETF, an Irish ICAV sub-fund, has $1bn of assets.",
+    "Northbridge International plc is its swap counterparty.",
+    "All figures are illustrative, at 30 September 2026, with SOFR at 3.92%.",
+    "Ashdown buys a $1bn substitute basket of 50 European and Japanese large caps, $20m each, from Northbridge International.",
+    "These shares were hedges for clients’ long swaps.",
+    "Ashdown pays the basket’s total return and receives S&P 500 NTR + 20bp a year (a swap spread of −20bp in Xtrackers’ convention).",
+    "The $1bn was funded at the desk rate of SOFR + 10bp = 4.02% (Chapter 69), $40.2m a year.",
+    "If the sale fails derecognition, as in Northbridge International plc’s IFRS accounts, the shares stay on balance sheet, the capital saving is lost and the trade earns −$1.7m + $1.3m = −$0.4m."
+   ],
+   "r": "Earnings from tax and reuse."
+  },
+  {
+   "t": "Market share",
+   "tag": "Observed (primer ch. 102, Table 102.1)",
+   "lines": [
+    "Swap-based ETFs held about **€302bn**, 11.78% of European ETF assets, at the end of 2025.",
+    "Full-replication physical ETFs held **49.88%** and optimised physical ETFs **37.14%**.",
+    "In Hong Kong synthetic ETFs fell from 49 of 76 in 2011 to five (seven counters) out of 224 in 2026, after the FSB and BIS raised concerns about basket quality and counterparty risk.",
+    "Where they survive, the edge is often tax: a qualified-index S&P 500 swap sits outside Section 871(m), giving about 33bp a year over NTR against 16.5bp for a physical Irish fund."
+   ],
+   "r": "Synthetic replication is a niche, about one euro in eight, that survives where the swap delivers a tax or tracking edge."
+  }
+ ],
+ "table": {
+  "t": "Withholding",
+  "h": [
+   "Holder",
+   "Kept",
+   "vs NTR"
+  ],
+  "r": [
+   [
+    "NTR",
+    "70%",
+    "0"
+   ],
+   [
+    "Irish physical",
+    "85%",
+    "+16.5bp"
+   ],
+   [
+    "Swap fund",
+    "100%",
+    "+33bp"
+   ]
+  ],
+  "cap": "Primer ch. 102, Table 102.2."
+ },
+ "desk": [
+  "Full replication 49.88% and optimised 37.14% of European ETF assets.",
+  "Invesco uses the term outperformance swap.",
+  "SPVs repackage exposure into notes for investors who cannot hold swaps.",
+  "Desk shorthand: ‘Outperformance’ is Invesco’s term.",
+  "**On the desk.** The ETF swap is one of several ways to ‘fund the hedge book’. The desk compares, per $1bn a year, financing the shares itself (funding plus capital on the leverage exposure), lending them to short sellers (Chapter 69), swapping them into an ETF or replacing them with futures. In Chapter 101’s terms (Section 101.1), the basket sale plus the basket swap is a funding swap, and ‘synthetic repo’ is the economic description of the same trade; both are desk usage with no fixed public definition. (Primer ch. 102)",
+  "**How experts say it.** ‘We’ve swapped the Euro Stoxx hedges into the ETF’ means the desk sold its hedge shares to a fund and kept the return through a basket swap. ‘We’re paying minus twenty’ means the bank pays the fund 20bp over the index. ‘Does it sheet back?’ asks whether the vehicle or the sold assets will be consolidated onto the bank’s balance sheet. (Primer ch. 102)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming synthetic ETFs are riskier because they hold different stocks. Exposure is collateralised and capped; the basket is the collateral.",
+  "**Taking the bank’s capital saving as given.** Under IFRS 9 shares sold with a TRS stay on the seller’s balance sheet, so in an IFRS entity the saving can disappear; US GAAP may allow derecognition."
+ ],
+ "links": [
+  "BS12",
+  "SY7",
+  "BS9"
+ ],
+ "recall": [
+  [
+   "Share?",
+   "11.78%."
+  ],
+  [
+   "Edge?",
+   "33bp."
+  ],
+  [
+   "Basket?",
+   "Bank hedges."
+  ]
+ ],
+ "mem": {
+  "cue": "Basket for index",
+  "idea": "The ETF owns the bank’s hedge basket, pays the bank cash, and the swap gives both sides back their economics.",
+  "pic": "bridge"
+ }
+}

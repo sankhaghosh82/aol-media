@@ -1,0 +1,169 @@
+{
+ "why": "US shorting and margin have layered rules. This chapter runs **Rule 204**, four **margin regimes** and the **rebate**.\n\n**Why it matters.** The United States is where most prime brokerage money is made and most of its rules were written. Northbridge earns about 60% of its prime revenue on US and other Americas exposure, measured by the market of the underlying, so a desk that cannot run a US short cleanly, size its margin and explain its borrow cost has little left to sell. Regulation SHO decides when a short may be sold and how fast a fail must be cured; Regulation T and FINRA set the minimum margin; Rule 15c3-3 decides how much of the client’s collateral the prime broker may reuse to fund itself; the lending market sets the price of every borrow. Each of these is on the regulators’ agenda in 2026. This chapter puts the rules, the numbers and the live changes in one place, so that the reader can talk to a US stock-loan trader, a fund treasurer and a FINRA examiner on their own terms. (Primer ch. 168)",
+ "flow": {
+  "h": "Short life",
+  "s": [
+   [
+    "Locate",
+    "Before sale."
+   ],
+   [
+    "Sell",
+    "Marked short."
+   ],
+   [
+    "Settle",
+    "T+1."
+   ],
+   [
+    "Fail",
+    "Rule 204."
+   ],
+   [
+    "Rebate",
+    "SOFR − spread."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Short rebate",
+   "tex": "R=N(r-s)\\frac{d}{360}",
+   "say": "Interest on proceeds.",
+   "vars": [
+    [
+     "r",
+     "3.92%"
+    ],
+    [
+     "s",
+     "0.30%"
+    ]
+   ],
+   "der": [
+    [
+     "30 days on \\$10m.",
+     "\\$30{,}166.67"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Veterans Day",
+   "tag": "Illustrative (primer ch. 168)",
+   "lines": [
+    "Kestrel’s Hong Kong portfolio manager shorts 200,000 shares of Company K, a US mid-cap, at $25.00 ($5.0m) through Northbridge.",
+    "Northbridge grants the locate at 08:00 New York time (ET) on Monday 9 November 2026, which is 21:00 in Hong Kong (HKT).",
+    "The sale executes at 10:00 ET (23:00 HKT Monday).",
+    "Trade date plus one is Tuesday 10 November.",
+    "The agent lender’s shares do not arrive, because a pension fund has sold them, and Northbridge’s CNS position in Company K fails.",
+    "Wednesday 11 November is Veterans Day: the holiday notice of the Depository Trust & Clearing Corporation (DTCC) says NSCC processes trades but nothing settles.",
+    "Northbridge must buy or borrow 200,000 shares by the open, 09:30 ET on Thursday 12 November, which is 14:30 in London and 22:30 HKT on Thursday.",
+    "If Northbridge buys in, Kestrel bears any rise in price: a buy-in at $25.60 costs 200,000 × ($25.60 − $25.00) = $120,000 against the original sale price."
+   ],
+   "r": "So the next settlement day after the settlement date is Thursday 12 November."
+  },
+  {
+   "t": "$10m long",
+   "tag": "Illustrative (primer ch. 168)",
+   "lines": [
+    "one $10m long under Reg T, portfolio margin and house margin Kestrel buys $10m of one US large-cap stock in its Northbridge account.",
+    "Reg T initial margin: 50% × $10m = $5.0m of Kestrel’s money;",
+    "Northbridge may lend $5.0m.",
+    "FINRA maintenance: 25% × $10m = $2.5m of equity must be kept every day in a strategy-based account.",
+    "Portfolio margin: the largest loss under the ±15% range is 15% × $10m = $1.5m.",
+    "That is the minimum before any house add-on;",
+    "Northbridge may lend up to $8.5m."
+   ],
+   "r": "The leverage gap: Reg T allows 2 times leverage on this position ($10m ÷ $5.0m); the PM floor allows 6.7 times ($10m ÷ $1.5m)."
+  },
+  {
+   "t": "Worked example 168.3: what Kestrel earns on a $10m short, GC and hard to borrow",
+   "tag": "Illustrative, Primer ch. 168, 168.4 The lending market",
+   "lines": [
+    "**Set-up.** Kestrel earns on a $10m short, GC and hard to borrow Kestrel shorts $10m of stock for 30 days through Northbridge; the proceeds stay with Northbridge as collateral.",
+    "A GC name, plentiful and cheap. Kestrel’s short proceeds earn SOFR − 30bp = 3.92% − 0.30% = 3.62%: $10m × 3.62% × 30 ÷ 360 = $30,166.67, money received.",
+    "An HTB name at Kestrel’s 5.0% borrow charge (Chapter 32). The rebate is 3.92% − 5.0% = −1.08%: Kestrel pays $10m × 1.08% × 30 ÷ 360 = $9,000.",
+    "The difference, $39,166.67 a month on $10m, is the cost of shorting the scarce name rather than the plentiful one. The short’s thesis must beat it."
+   ],
+   "src": "Primer ch. 168, 168.4 The lending market"
+  },
+  {
+   "t": "Worked example 168.4: does a $12m short cross the Form SHO thresholds?",
+   "tag": "Illustrative, Primer ch. 168, 168.6 Reporting",
+   "lines": [
+    "**Set-up.** Kestrel holds a steady $12m short in Company K, an SEC-reporting company with a $400m market capitalisation. Test it in November 2026 and again in January 2028.",
+    "The dollar test: a monthly average of $12m is at least $10m, so it is crossed.",
+    "The percentage test: $12m ÷ $400m = 3.0% of shares outstanding, at least 2.5%, so it is crossed too.",
+    "In November 2026 nothing is filed: managers are exempt until January 2028.",
+    "For January 2028 Kestrel Capital Management, as the manager with investment discretion, would file Form SHO by 14 February 2028, unless the rule has been amended first."
+   ],
+   "src": "Primer ch. 168, 168.6 Reporting"
+  }
+ ],
+ "table": {
+  "t": "Lending 3Q26",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "Revenue",
+    "$1,044m"
+   ],
+   [
+    "On loan",
+    "$973bn"
+   ],
+   [
+    "Fee",
+    "0.42%"
+   ],
+   [
+    "Utilisation",
+    "2.7%"
+   ]
+  ],
+  "cap": "Primer ch. 168, Table 168.1."
+ },
+ "desk": [
+  "Rule 204: 200,000 Company K fails; Veterans Day pushes the deadline.",
+  "PM allows Northbridge to lend up to $8.5m.",
+  "House adds concentration add-ons.",
+  "September 2026 fee 0.35%.",
+  "Desk shorthand: ‘Reg SHO’.",
+  "**On the desk.** The locate is where the desk’s money and its regulatory risk meet. Each locate consumes availability: if the desk grants 2m shares of locates against 1m of real supply and every client sells, half the shorts will fail. Large prime brokers therefore decrement availability as locates are granted, haircut agent lenders’ morning files, which are indications rather than commitments, and stop granting locates in a name once availability is used, which is the point of the 2016 SEC case against Goldman Sachs that Chapter 55 tells. A locate desk that says ‘no’ too often loses the client’s flow to another prime; one that says ‘yes’ too easily ends up in the penalty box. (Primer ch. 168)",
+  "**How experts say it.** ‘He’s on PM, so his Reg T excess doesn’t matter’: the account is margined on portfolio margin, so the Reg T calculation is not the binding one. ‘Where’s the house over the rule?’: how far the prime broker’s requirement sits above the regulatory floor, which is the real measure of how conservatively it lends. ‘Margin debt’s at a record’: usually a reference to FINRA’s monthly debit series, which mixes retail and institutional borrowing. (Primer ch. 168)",
+  "**On the desk.** The box manager’s day starts with the overnight segregation run: which client securities are ‘free’ (reusable under 140%) and which must be locked up. A short squeeze can turn the calculation within hours. As a client’s longs rise in price, more of them become excess and must be pulled back from loans or pledges; as its debit falls, perhaps because it sold longs, its 140% allowance shrinks. The desk therefore recalls lent box securities, or substitutes others, before the next computation. A prime broker that funds itself heavily from the box carries a quiet liquidity risk: the reuse capacity falls exactly when clients deleverage. (Primer ch. 168)"
+ ],
+ "wrong": [
+  "**Trap.** Counting calendar days for Rule 204. The clock runs on settlement days; holidays change the deadline.",
+  "**Treating the Reg T number as the binding margin.** On portfolio margin a $10m long needs $1.5m, but Northbridge’s house rate of 18% asks $1.8m before any concentration add-on; the strictest of the regimes sets the requirement."
+ ],
+ "links": [
+  "GM9",
+  "GM11",
+  "SL10"
+ ],
+ "recall": [
+  [
+   "Reg T?",
+   "50%."
+  ],
+  [
+   "Revenue?",
+   "$1,044m."
+  ],
+  [
+   "HTB rebate?",
+   "−1.08%."
+  ]
+ ],
+ "mem": {
+  "cue": "Locate, deliver",
+  "idea": "Locate before the short, deliver by the settlement-day deadline, and margin at the strictest of four regimes.",
+  "pic": "clock"
+ }
+}

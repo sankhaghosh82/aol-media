@@ -1,0 +1,217 @@
+{
+ "why": "Before a prime can serve a hedge fund it must know what one is. This chapter defines it by **mandate** (leverage, shorting, derivatives) and **fees**, compares it with mutual funds, UCITS and private funds, splits returns into **cash, beta and alpha** to show what the fee pays for, sizes the industry, and shows why **scale** dominates a manager’s economics.\n\n**Why it matters.** Volume I looked at hedge funds from the prime broker’s side of the table: as borrowers, as short sellers and as sources of revenue. Volume II crosses to the other side. Before the following chapters open up structures, fees, operations and strategies, it helps to be clear about what sort of firm a prime broker is actually serving. Almost every judgement a prime broker makes, from onboarding and margin to capital introduction and pricing, rests on an answer to that question. A prime broker that cannot tell a hedge fund from a family office, or a well-capitalised platform from a manager that only just covers its costs, will misprice its risk and misread its clients. (Primer ch. 17)",
+ "flow": {
+  "h": "Decomposing a 14% gross return",
+  "s": [
+   [
+    "Cash",
+    "4.0%."
+   ],
+   [
+    "Beta",
+    "0.5 × (12% − 4%) = 4.0%."
+   ],
+   [
+    "Alpha",
+    "6.0%, $60m."
+   ],
+   [
+    "Fees",
+    "1.5% + 20% × 12.5% = 4.0%."
+   ],
+   [
+    "Net",
+    "10.0%; net alpha 2.0%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Return decomposition",
+   "tex": "R=r_f+\\beta(R_m-r_f)+\\alpha",
+   "say": "Cash, market exposure and skill.",
+   "vars": [
+    [
+     "r_f",
+     "4%"
+    ],
+    [
+     "\\beta",
+     "0.5"
+    ],
+    [
+     "R_m",
+     "12%"
+    ],
+    [
+     "R",
+     "14%"
+    ]
+   ],
+   "der": [
+    [
+     "Alpha.",
+     "6\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Incentive fee on cash and beta",
+   "tex": "F_{cb}=p\\,(r_f+\\beta(R_m-r_f))",
+   "say": "The part of the incentive fee paid for things investors can buy cheaply.",
+   "vars": [
+    [
+     "p",
+     "20%"
+    ]
+   ],
+   "der": [
+    [
+     "Paid on cash and beta.",
+     "20\\%\\times8\\%=1.6\\%=\\$16\\text{m}"
+    ],
+    [
+     "With cash hurdle.",
+     "20\\%\\times(12.5\\%-4\\%)=1.7\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Break-even assets",
+   "tex": "A^*=\\frac{C_{fixed}}{f_m}",
+   "say": "Assets at which the management fee covers fixed costs.",
+   "vars": [
+    [
+     "C",
+     "$16m; $80m"
+    ],
+    [
+     "f_m",
+     "1.5%; 1.25%"
+    ]
+   ],
+   "der": [
+    [
+     "A.",
+     "\\$1.07\\text{bn}"
+    ],
+    [
+     "B.",
+     "\\$6.4\\text{bn}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Worked example 17.1: what the fee pays for",
+   "tag": "Illustrative (primer ch. 17)",
+   "lines": [
+    "$1bn fund, **14.0%** gross; cash 4%, market 12%, β 0.5.",
+    "Management fee **$15m**; incentive fee **$25m**; total **4.0%**.",
+    "Investor nets **10.0%**; net alpha **2.0%**.",
+    "Manager keeps two-thirds of the 6% alpha."
+   ],
+   "r": "Hurdles exist to stop paying for beta."
+  },
+  {
+   "t": "Worked example 17.2: two managers",
+   "tag": "Illustrative (primer ch. 17)",
+   "lines": [
+    "A: $1bn, 1.5/20, fixed $16m; B: $10bn, 1.25/18, fixed $80m.",
+    "Good year: A profit **$7.5m (23%)**; B **$123.75m (44%)**.",
+    "Flat year: A **−$1m**; B **+$45m**."
+   ],
+   "r": "Scale is the moat."
+  },
+  {
+   "t": "Worked example 17.2: a $1bn manager and a $10bn manager",
+   "tag": "Illustrative, Primer ch. 17, 17.6 The manager’s economics",
+   "lines": [
+    "**Set-up.** Managers A and B are generic, not Kestrel, whose own cost base is set out in Chapter 21. Manager A runs $1bn and charges 1.5% and 20%. Manager B runs $10bn and, because large investors negotiate, charges 1.25% and 18%. Manager A has fixed costs of $16m a year. Manager B has $80m. Each pays half of its incentive fee into the bonus pool. Both earn 10% before fees in a good year.",
+    "Management fee: A earns 1.5% × $1bn = $15m. B earns 1.25% × $10bn = $125m.",
+    "Incentive fee: A earns 20% × ($100m − $15m) = $17m. B earns 18% × ($1,000m − $125m) = $157.5m.",
+    "Total revenue: A $32m; B $282.5m.",
+    "Costs: A $16m + $8.5m bonus = $24.5m. B $80m + $78.75m bonus = $158.75m.",
+    "Operating profit: A $7.5m (23% margin). B $123.75m (44% margin).",
+    "Break-even assets on the management fee alone: A needs $16m ÷ 1.5% = $1.07bn. B needs $80m ÷ 1.25% = $6.4bn.",
+    "In a flat year with no incentive fee, A loses $1m ($15m − $16m). B still makes $45m ($125m − $80m). Fixed costs are 1.6% of assets for A but 0.8% for B. B charges less and still earns nearly twice A’s operating margin."
+   ],
+   "src": "Primer ch. 17, 17.6 The manager’s economics"
+  }
+ ],
+ "table": {
+  "t": "Hedge funds against other vehicles",
+  "h": [
+   "Vehicle",
+   "Liquidity",
+   "Leverage",
+   "Shorting",
+   "Fees"
+  ],
+  "r": [
+   [
+    "Hedge fund",
+    "Monthly/quarterly, lock-ups, gates",
+    "Wide",
+    "Central",
+    "Mgmt + 15–20%"
+   ],
+   [
+    "US mutual fund",
+    "Daily",
+    "300% coverage; Rule 18f-4",
+    "Limited",
+    "Mgmt only"
+   ],
+   [
+    "UCITS",
+    "At least fortnightly",
+    "100% derivative exposure or VaR",
+    "Synthetic only",
+    "Mgmt, some perf"
+   ]
+  ],
+  "cap": "Primer ch. 17, Table 17.1."
+ },
+ "desk": [
+  "A hurdle at the cash rate would cut the incentive fee in Worked example 17.1 from 2.5% to 1.7%.",
+  "Hedge funds: monthly or quarterly liquidity, often with lock-ups and gates; mutual funds daily.",
+  "Fixed costs are 1.6% of assets for the $1bn manager and 0.8% for the $10bn one.",
+  "A prime broker’s client is the fund; the manager signs as its agent.",
+  "Allocators ask ‘what’s your beta?’ before ‘what’s your return?’, and treat fees paid on beta as leakage."
+ ],
+ "wrong": [
+  "**Trap.** Calling any high return alpha. With β 0.5 in a 12% market, 8% of a 14% return is cash and beta an investor could buy cheaply.",
+  "**Treating ‘hedge fund’ as a legal category.** Regulators catch hedge funds through rules on managers, offerings and investors; in the US the fund relies on section 3(c)(1) or 3(c)(7) to avoid registering as an investment company."
+ ],
+ "links": [
+  "HF1",
+  "HF12",
+  "HF13",
+  "HF2"
+ ],
+ "recall": [
+  [
+   "Alpha in example 17.1?",
+   "6%."
+  ],
+  [
+   "Net alpha?",
+   "2%."
+  ],
+  [
+   "A’s break-even AUM?",
+   "$1.07bn."
+  ],
+  [
+   "Why does scale matter?",
+   "Fixed costs fall as a share of assets."
+  ]
+ ],
+ "mem": {
+  "cue": "Pay for alpha, not beta",
+  "idea": "Strip cash and market out before paying for skill.",
+  "pic": "lens"
+ }
+}

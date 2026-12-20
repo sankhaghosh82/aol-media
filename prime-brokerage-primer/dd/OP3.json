@@ -1,1 +1,132 @@
-{"why": "Onboarding runs **KYC, AML and sanctions, credit, documentation and set-up in parallel**. In a master–feeder structure, **the customer is the master**. To find **beneficial owners**, multiply ownership down each chain. The threshold is **25% or more** in the US (and the EU from 10 July 2027) but **more than 25%** in the UK and Hong Kong. **OFAC** blocks entities **50% or more owned in aggregate** by blocked persons; **OFSI** uses more than 50%, without aggregating. Broker-dealers file **SARs** above $5,000 within 30 days. FinCEN's AML rule for investment advisers applies from **1 January 2028**.", "flow": {"h": "Onboarding in parallel", "s": [["KYC", "Entity, control."], ["UBO", "Multiply down chains."], ["Sanctions", "OFAC 50% aggregate."], ["Credit", "Limits."], ["Docs", "PBA, ISDA."], ["Set-up", "Accounts, SSIs."]]}, "maths": [{"n": "Look-through ownership", "tex": "o_{master}=\\prod_j o_j", "say": "Multiply along the chain; never add.", "vars": [["o", "15.7\\%\\times70\\%"]], "der": [["Largest offshore.", "15.7\\%\\times70\\%=11.0\\%"], ["Largest onshore.", "30\\%\\times30\\%=9.0\\%"]]}], "ex": [{"t": "Heron Bay's look-through", "tag": "Illustrative (primer ch. 115)", "lines": ["Master owned 70% by the offshore feeder, 30% by the onshore feeder.", "Largest offshore investor: 15.7% × 70% = **11.0%** of the master.", "University endowment: 30% of the onshore feeder × 30% = **9.0%**. It owns 25% of the feeder but not of the customer.", "No one reaches 25%, so the file names the control side: the CIO and the board (CIO plus two independent Cayman directors), plus the administrator's letter."], "r": "No owner at 25% means control persons are named."}], "table": {"t": "Thresholds", "h": ["Test", "Rule"], "r": [["UBO US / EU (Jul 2027)", "25% or more"], ["UBO UK / HK", "More than 25%"], ["OFAC", "50% or more, aggregated"], ["OFSI", "More than 50%, not aggregated"], ["SAR (BD)", "Above $5,000, 30 days"]], "cap": "Primer ch. 115."}, "desk": ["Run sanctions on owners and controllers, not only the fund.", "Get the administrator's ownership letter.", "Re-screen on every change of investor base."], "wrong": ["**Adding percentages across chains without multiplying.** 50% of 50% is 25%, not 50%.", "**Treating feeder owners as owners of the master.** Look through."], "links": ["HF1", "HF3", "OP4", "RG1"], "recall": [["Who is the customer in a master–feeder?", "The master."], ["OFAC rule?", "50% or more owned in aggregate by blocked persons."], ["Endowment's share of the master?", "9.0%."]], "mem": {"cue": "Multiply, don't add", "idea": "Ownership dilutes at each layer of the chain.", "pic": "chain"}}
+{
+ "why": "Onboarding runs **KYC, AML and sanctions, credit, documentation and set-up in parallel**. In a master–feeder structure, **the customer is the master**. To find **beneficial owners**, multiply ownership down each chain. The threshold is **25% or more** in the US (and the EU from 10 July 2027) but **more than 25%** in the UK and Hong Kong. **OFAC** blocks entities **50% or more owned in aggregate** by blocked persons; **OFSI** uses more than 50%, without aggregating. Broker-dealers file **SARs** above $5,000 within 30 days. FinCEN's AML rule for investment advisers applies from **1 January 2028**.",
+ "flow": {
+  "h": "Onboarding in parallel",
+  "s": [
+   [
+    "KYC",
+    "Entity, control."
+   ],
+   [
+    "UBO",
+    "Multiply down chains."
+   ],
+   [
+    "Sanctions",
+    "OFAC 50% aggregate."
+   ],
+   [
+    "Credit",
+    "Limits."
+   ],
+   [
+    "Docs",
+    "PBA, ISDA."
+   ],
+   [
+    "Set-up",
+    "Accounts, SSIs."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Look-through ownership",
+   "tex": "o_{master}=\\prod_j o_j",
+   "say": "Multiply along the chain; never add.",
+   "vars": [
+    [
+     "o",
+     "15.7%×70%"
+    ]
+   ],
+   "der": [
+    [
+     "Largest offshore.",
+     "15.7\\%\\times70\\%=11.0\\%"
+    ],
+    [
+     "Largest onshore.",
+     "30\\%\\times30\\%=9.0\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Heron Bay's look-through",
+   "tag": "Illustrative (primer ch. 115)",
+   "lines": [
+    "Master owned 70% by the offshore feeder, 30% by the onshore feeder.",
+    "Largest offshore investor: 15.7% × 70% = **11.0%** of the master.",
+    "University endowment: 30% of the onshore feeder × 30% = **9.0%**. It owns 25% of the feeder but not of the customer.",
+    "No one reaches 25%, so the file names the control side: the CIO and the board (CIO plus two independent Cayman directors), plus the administrator's letter."
+   ],
+   "r": "No owner at 25% means control persons are named."
+  }
+ ],
+ "table": {
+  "t": "Thresholds",
+  "h": [
+   "Test",
+   "Rule"
+  ],
+  "r": [
+   [
+    "UBO US / EU (Jul 2027)",
+    "25% or more"
+   ],
+   [
+    "UBO UK / HK",
+    "More than 25%"
+   ],
+   [
+    "OFAC",
+    "50% or more, aggregated"
+   ],
+   [
+    "OFSI",
+    "More than 50%, not aggregated"
+   ],
+   [
+    "SAR (BD)",
+    "Above $5,000, 30 days"
+   ]
+  ],
+  "cap": "Primer ch. 115."
+ },
+ "desk": [
+  "Run sanctions on owners and controllers, not only the fund.",
+  "Get the administrator's ownership letter.",
+  "Re-screen on every change of investor base."
+ ],
+ "wrong": [
+  "**Adding percentages across chains without multiplying.** 50% of 50% is 25%, not 50%.",
+  "**Treating feeder owners as owners of the master.** Look through."
+ ],
+ "links": [
+  "HF1",
+  "HF3",
+  "OP4",
+  "RG1"
+ ],
+ "recall": [
+  [
+   "Who is the customer in a master–feeder?",
+   "The master."
+  ],
+  [
+   "OFAC rule?",
+   "50% or more owned in aggregate by blocked persons."
+  ],
+  [
+   "Endowment's share of the master?",
+   "9.0%."
+  ]
+ ],
+ "mem": {
+  "cue": "Multiply, don't add",
+  "idea": "Ownership dilutes at each layer of the chain.",
+  "pic": "chain"
+ }
+}

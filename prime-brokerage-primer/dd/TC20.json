@@ -1,0 +1,166 @@
+{
+ "why": "Execution scheduling balances **impact** and **risk**. This chapter solves **Almgren–Chriss** for a 1m-share sale and adds the closing auction.\n\n**Why it matters.** Every algorithm Northbridge runs for a client, every risk bid its desk prices and every close-out its risk team plans has to answer the same question: how fast to trade. Trading quickly pushes the price away; trading slowly leaves the order exposed to whatever the market does in the meantime. Almgren and Chriss turned that dilemma into a calculation, and their answer sits inside the implementation-shortfall algorithms of Section 126.1, behind the urgency dial a portfolio manager turns, and behind the liquidation horizons of the bank’s margin models (Chapter 84). For anyone heading into high-frequency trading, the same reasoning, a cost of trading set against a cost of holding inventory, runs through market making (Chapter 49E) and through every engine that slices orders. For a prime broker, it decides what a client’s order should cost and how uncertain that cost is, what the bank should charge to take a block onto its own book, and how long it should allow to sell a defaulted client’s positions. (Primer ch. 126C)",
+ "flow": {
+  "h": "Schedule",
+  "s": [
+   [
+    "Inputs",
+    "X, T, σ, η, γ."
+   ],
+   [
+    "Cost",
+    "Impact."
+   ],
+   [
+    "Risk",
+    "Variance."
+   ],
+   [
+    "Frontier",
+    "Cost vs risk."
+   ],
+   [
+    "Choose",
+    "By risk aversion."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Steady sale",
+   "tex": "C_{temp}=\\frac{\\eta X^2}{T},\\ \\ \\text{sd}=\\sigma X\\sqrt{T/3}",
+   "say": "Cost and risk of an even schedule.",
+   "vars": [
+    [
+     "X",
+     "10⁶"
+    ],
+    [
+     "\\sigma",
+     "60.6c"
+    ]
+   ],
+   "der": [
+    [
+     "1 day.",
+     "\\$132.5\\text{k},\\ \\$349.9\\text{k}"
+    ]
+   ]
+  },
+  {
+   "n": "With auction",
+   "tex": "v=\\frac{X}{T+\\eta/\\alpha}",
+   "say": "Pace when the close absorbs a block.",
+   "vars": [
+    [
+     "\\alpha",
+     "auction cost"
+    ]
+   ],
+   "der": [
+    [
+     "Close share.",
+     "X\\frac{\\eta/\\alpha}{T+\\eta/\\alpha}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Horizon table",
+   "tag": "Illustrative (primer ch. 126C, Table 126C.2)",
+   "lines": [
+    "Over **2 hours** expected cost is **$278.8k**, standard deviation **$194.1k**.",
+    "Over **1 day**: **$132.5k ± $349.9k**.",
+    "Over **5 days**: **$80.5k ± $782.3k**.",
+    "The slowest schedule is cheapest on average but carries four times the risk of the fastest."
+   ],
+   "r": "Risk rises as cost falls: the right horizon depends on how much uncertainty the seller can bear."
+  },
+  {
+   "t": "Closing auction",
+   "tag": "Illustrative (primer ch. 126C)",
+   "lines": [
+    "The closing auction concentrates a large share of the day’s volume at one price.",
+    "A seller can trade a block there at lower impact than in continuous trading.",
+    "The optimal schedule leaves a share of the order for the close.",
+    "Because that share is reserved, the continuous pace during the day falls."
+   ],
+   "r": "Use the auction: it is a deadline with its own liquidity."
+  },
+  {
+   "t": "The pod expects a fall",
+   "tag": "Illustrative, Primer ch. 126C, 126C.6 Schedules that react to the market",
+   "lines": [
+    "**Set-up.** Suppose the pod expects Halden to fall by 0.5% over the day, 20.2 cents, a third of a typical day’s move of 1.5%.",
+    "Size of the hump: μ ÷ 4η is −0.202 ÷ (4 × 6.5 × 10⁻⁸), about −776,900 shares, so at 12:45 the pod holds 500,000 − 776,900 ÷ 4, about 305,800 shares, instead of 500,000.",
+    "Pace: about 1.78 million shares a day at 09:30, falling to about 223,000 a day at 16:00.",
+    "Cost if the view is right: temporary impact plus the cost of the expected fall on the shares still held comes to about $152,900, against $166,000 for steady selling. The saving is about $13,100, or 1.3 cents a share.",
+    "Cost if the view is wrong and the price does not fall: about $13,100 more than steady selling, the extra temporary impact of selling unevenly."
+   ],
+   "src": "Primer ch. 126C, 126C.6 Schedules that react to the market"
+  }
+ ],
+ "table": {
+  "t": "Inputs",
+  "h": [
+   "Input",
+   "Value"
+  ],
+  "r": [
+   [
+    "X",
+    "1,000,000"
+   ],
+   [
+    "S₀",
+    "$40.40"
+   ],
+   [
+    "T",
+    "1 day"
+   ],
+   [
+    "σ",
+    "60.6c"
+   ]
+  ],
+  "cap": "Primer ch. 126C, Table 126C.1."
+ },
+ "desk": [
+  "Permanent impact γ is the same whatever the speed.",
+  "Temporary impact depends on pace.",
+  "Arrival price is the benchmark (implementation shortfall).",
+  "The closing auction is modelled as a cheaper block at the end.",
+  "Desk shorthand: ‘IS’ = implementation shortfall.",
+  "**On the desk.** Northbridge’s head of execution research asks five questions whenever a schedule is chosen for a client’s order, a risk bid or a close-out. What is the risk aversion, and who chose it? The urgency setting translated into λ, and whether it reflects the client’s limits or a default (Sections 126C.4 and 126.2). Which deadline is real? A hard close, or a closing auction that can take the remainder within its cap (Section 126C.3). Is there a view, and how good is it? A forecast of the price or of other traders’ flow, and its record; a wrong view costs as much as a right one saves (Section 126C.6). How does impact fade? The refill time of the book and the shape of the propagator, which decide how much to trade at the start and the end (Section 126C.7). Which limits bind? The participation cap, the limit price and the size of the order compared with the day’s volume, which often matter more than the model (Sections 126C.5 and 126C.8). (Primer ch. 126C)"
+ ],
+ "wrong": [
+  "**Trap.** Minimising expected cost alone. The slowest schedule is cheapest on average but carries the most risk.",
+  "**Fixing the schedule at the start.** A schedule can react to a price limit, to other traders’ orders, to a view and to the price itself."
+ ],
+ "links": [
+  "TC19",
+  "TC21",
+  "MP12"
+ ],
+ "recall": [
+  [
+   "1-day cost?",
+   "$132,500."
+  ],
+  [
+   "Uncertainty formula?",
+   "σX√(T/3)."
+  ],
+  [
+   "Risk-averse?",
+   "Front-load."
+  ]
+ ],
+ "mem": {
+  "cue": "Fast impact, slow risk",
+  "idea": "Selling fast pays impact, selling slowly carries risk: the risk aversion chooses the point on the Almgren–Chriss frontier.",
+  "pic": "seesaw"
+ }
+}

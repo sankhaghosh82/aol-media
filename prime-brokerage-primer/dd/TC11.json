@@ -1,0 +1,155 @@
+{
+ "why": "A decoder for the technology vocabulary, linked to owning chapters, built around reading a **FIX** message.\n\n**Why it matters.** An engineer who builds field-programmable gate arrays (FPGAs) and a prime broker’s chief operating officer can describe the same order in vocabularies that barely overlap. The prime broker’s risk sits in the gaps between them: a credit officer who does not know what ‘cancel-on-disconnect’ means cannot ask whether it is switched on, and a sales head who confuses one-way with round-trip latency will misquote a client by a factor of two. This chapter is the volume’s phrasebook. It adds no new facts. Every line repeats the owning chapter’s definition and points back to it, so that a reader preparing for a meeting can check a term in seconds and then go to the chapter that explains it properly. (Primer ch. 137)",
+ "flow": {
+  "h": "Read a fill",
+  "s": [
+   [
+    "35",
+    "What message."
+   ],
+   [
+    "150",
+    "What happened."
+   ],
+   [
+    "39",
+    "State after."
+   ],
+   [
+    "32/31",
+    "Last qty/px."
+   ],
+   [
+    "14/151",
+    "Cum/leaves."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Leaves",
+   "tex": "L=Q-C",
+   "say": "Remaining quantity.",
+   "vars": [
+    [
+     "Q",
+     "10,000"
+    ],
+    [
+     "C",
+     "8,000"
+    ]
+   ],
+   "der": [
+    [
+     "L.",
+     "2{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s first fill",
+   "tag": "Primer ch. 137",
+   "lines": [
+    "Decoding Kestrel’s first fill Chapter 122’s tag table decodes the core of the first execution report on Kestrel’s order (FIX 4.4; header, IDs and check fields omitted): 35=8|150=F|39=1|32=8000|31=50.01|14=8000|151=2000|851=2 1.",
+    "35=8: MsgType ExecutionReport, a report on an order’s state.",
+    "150=F: ExecType Trade, so this report carries a fill.",
+    "39=1: OrdStatus PartiallyFilled, so the order is still working after it.",
+    "32=8000 and 31=50.01: LastQty and LastPx, 8,000 shares in this fill at $50.01.",
+    "14=8000 and 151=2000: CumQty and LeavesQty, 8,000 filled in total and 2,000 still open;",
+    "8,000 + 2,000 = 10,000, the order quantity."
+   ],
+   "r": "2,000 are still working.’"
+  },
+  {
+   "t": "Low latency",
+   "tag": "Primer ch. 137, Table 137.3",
+   "lines": [
+    "**FPGA cards** put parsing, risk checks and order building in hardware, cutting software paths of microseconds to nanoseconds.",
+    "**Kernel bypass** lets the application read the network card directly, avoiding system calls and context switches of a few microseconds each.",
+    "**Co-location** removes distance: light in fibre costs 4.897 µs per km, so Kestrel’s 41 km route to Carteret costs about 200 µs one way.",
+    "Benchmarks such as STAC-T0 (13.9 ns, posted June 2024) measure wire to wire, not the whole trading loop."
+   ],
+   "r": "Hardware in the loop: the fastest firms remove distance first, then the kernel, then software."
+  },
+  {
+   "t": "Decoding an engineer’s sentence",
+   "tag": "Illustrative, Primer ch. 137, 137.4 Access and venue terms",
+   "lines": [
+    "**Set-up.** An illustrative sentence from a vendor meeting: ‘Our FPGA gateway does sub-microsecond tick-to-trade off the A and B ITCH feeds, with layer-1 fan-out in the Carteret cage and cancel-on-disconnect on every OUCH port.’",
+    "FPGA (Chapter 128): the gateway logic runs in configurable hardware, not software.",
+    "Tick-to-trade (Chapter 127): the claim is about time from a market-data packet in to an order out, here under 1 µs. Ask: wire-to-wire, at what percentile, and on what message size.",
+    "A and B feeds (Chapter 123) and ITCH (Chapter 122): it reads both copies of Nasdaq’s binary market-data feed and keeps whichever packet arrives first.",
+    "Layer-1 fan-out (Chapter 127): a layer-1 switch copies the incoming feed to several servers in a few nanoseconds.",
+    "Carteret cage (Chapter 129): the equipment sits in the firm’s own fenced space in Nasdaq’s Carteret data centre.",
+    "Cancel-on-disconnect (Chapters 124 and 125) and OUCH (Chapter 122): if any Nasdaq order-entry session drops, the exchange cancels that session’s open orders. In plain English: ‘Our hardware reads Nasdaq’s prices from both copies of the feed and can send an order in under a microsecond from our own space next to the exchange; if a connection drops, the exchange pulls our orders automatically.’ The prime broker’s questions follow: whose risk checks sit in the path, are they in hardware, and who can press the kill switch?"
+   ],
+   "src": "Primer ch. 137, 137.4 Access and venue terms"
+  }
+ ],
+ "table": {
+  "t": "Terms",
+  "h": [
+   "Term",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "Bandwidth",
+    "Pipe width"
+   ],
+   [
+    "A/B feeds",
+    "Duplicate paths"
+   ],
+   [
+    "35=J",
+    "Allocation"
+   ],
+   [
+    "AvgPx (6)",
+    "Average price"
+   ]
+  ],
+  "cap": "Primer ch. 137."
+ },
+ "desk": [
+  "A and B feeds: two copies on separate paths; first arrival wins.",
+  "35=J allocation; 35=AK confirmation.",
+  "BOE and PITCH: Cboe order entry and market-data protocols.",
+  "FPGA cards put the trading loop in hardware.",
+  "Desk shorthand: Ops read FIX logs daily.",
+  "**How experts say it.** ‘We’re sub-micro tick-to-trade.’ Our reaction from packet in to order out is under 1 µs; ask whether that is wire-to-wire and at what percentile. ‘Get it off the hot path.’ Move logging, allocation or any slow call out of the code that every order passes through. ‘The tail blew out on Thursday.’ The median held, but the 99th or 99.9th percentile rose on a busy day, usually from queuing. ‘That’s half round trip.’ The vendor’s figure is half of a measured round trip, not a true one-way time. (Primer ch. 137)",
+  "**On the desk.** Before a meeting with a vendor, an exchange or a client’s technology team, the prime broker’s electronic-trading risk lead typically asks about four words from these tables: throttle, price collar, kill switch and cancel-on-disconnect. The answers show who can stop the client’s flow, and how quickly. (Primer ch. 137)"
+ ],
+ "wrong": [
+  "**Trap.** Reading 39 (status) as the event. 150 says what just happened; 39 gives the order’s state after it.",
+  "**Quoting a latency without its qualifiers.** Ask whether it is one way, round trip or half round trip, where it is measured, and at what percentile."
+ ],
+ "links": [
+  "TC10",
+  "TC12",
+  "TC2"
+ ],
+ "recall": [
+  [
+   "35=8?",
+   "ExecReport."
+  ],
+  [
+   "150=F?",
+   "Trade."
+  ],
+  [
+   "Leaves?",
+   "2,000."
+  ]
+ ],
+ "mem": {
+  "cue": "35, 150, 39",
+  "idea": "Read an execution report as 35 (what message), 150 (what just happened) and 39 (where the order now stands).",
+  "pic": "key"
+ }
+}

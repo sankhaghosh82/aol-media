@@ -1,0 +1,135 @@
+{
+ "why": "Asia-Pacific is many markets. This chapter compares **size**, **velocity** and **hours**.\n\n**Why it matters.** A hedge fund that trades Asia does not trade one market. It trades a dozen exchanges across five time zones, under rules that range from Tokyo’s, close to New York’s, to mainland China’s, where a foreign investor needs a licence or an access link and onshore stock lending to short sellers has been suspended since July 2024. Asian shares carried the world’s richest equity borrow in 2026, but a prime broker must hold a different entity, inventory pool and operating model for almost every market. This chapter is the map: how big the region is, where it fragments, where the people sit and how the largest banks are organised. Chapters 182–194 then take the markets one by one, and Chapter 195 sets them side by side. (Primer ch. 181)",
+ "flow": {
+  "h": "Reading the region",
+  "s": [
+   [
+    "Size",
+    "WFE ranks."
+   ],
+   [
+    "Velocity",
+    "Intensity."
+   ],
+   [
+    "Hours",
+    "Converted."
+   ],
+   [
+    "Investors",
+    "Retail vs institutional."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Velocity",
+   "tex": "v=\\frac{VT_{ann}}{MC}",
+   "say": "Turnover.",
+   "vars": [
+    [
+     "VT",
+     "14.28"
+    ],
+    [
+     "MC",
+     "8.873"
+    ]
+   ],
+   "der": [
+    [
+     "JPX.",
+     "161\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Velocity",
+   "tag": "Observed (primer ch. 181)",
+   "lines": [
+    "Velocity: same size, different intensity How differently do JPX and HKEX, within a factor of 1.6 by capitalisation, trade?",
+    "JPX: value traded January–September 2026 = US$10.71tn.",
+    "Annualised: 10.71 × 12 ÷ 9 = US$14.28tn.",
+    "JPX velocity = 14.28 ÷ 8.873 = 1.61, or 161% a year: the whole market changes hands about once every seven and a half months.",
+    "HKEX: 4.69 × 12 ÷ 9 = US$6.25tn; velocity = 6.25 ÷ 5.796 = 1.08, or 108%.",
+    "Shenzhen: 38.97 × 12 ÷ 9 = US$51.96tn; velocity = 51.96 ÷ 7.139 = 7.28, or 728%, almost seven times Hong Kong’s."
+   ],
+   "r": "A market turned over seven times a year is retail-driven, and shorts face crowded, momentum-driven prices; one turned over once a year is institutional, and its long holders keep, and lend, their shares."
+  },
+  {
+   "t": "Asian open",
+   "tag": "Illustrative (primer ch. 181)",
+   "lines": [
+    "The Asian open, seen from New York on Sunday November 2026 Bulbul, an illustrative New York equity fund, wants to trade the Sydney, Tokyo and Hong Kong opens on Monday 9 November.",
+    "New York is UTC−5, Sydney UTC+11, Tokyo UTC+9 and Hong Kong UTC+8.",
+    "ASX opens at about 10:00 AEDT Monday = 23:00 UTC Sunday = 18:00 EST Sunday.",
+    "TSE opens at 09:00 JST Monday = 00:00 UTC Monday = 19:00 EST Sunday.",
+    "HKEX pre-opening session starts at 09:00 HKT = 01:00 UTC = 20:00 EST Sunday; continuous trading starts at 09:30 HKT = 20:30 EST.",
+    "TSE closes at 15:30 JST = 06:30 UTC Monday = 01:30 EST Monday, and HKEX’s closing auction ends at about 16:10 HKT = 03:10 EST.",
+    "Northbridge’s New York margin cycle (Chapter 50) runs the other way: a call issued by 10:00 New York reaches Asia at 23:00 HKT, after every Asian close, and is due at 15:00 New York, 04:00 HKT.",
+    "A call raised intraday on a falling Tokyo market reaches Bulbul in the middle of its night."
+   ],
+   "r": "So Bulbul’s trader works Sunday evening to the early hours of Monday."
+  }
+ ],
+ "table": {
+  "t": "Velocity",
+  "h": [
+   "Market",
+   "%"
+  ],
+  "r": [
+   [
+    "Shenzhen",
+    "728"
+   ],
+   [
+    "JPX",
+    "161"
+   ],
+   [
+    "HKEX",
+    "108"
+   ]
+  ],
+  "cap": "Primer ch. 181."
+ },
+ "desk": [
+  "New York UTC−5; Sydney UTC+11; Tokyo UTC+9; Hong Kong UTC+8 in November.",
+  "JPX changes hands about every 7.5 months.",
+  "WFE ranks the ten largest exchanges.",
+  "Comparative tables in ch. 195.",
+  "Desk shorthand: ‘Turnover’.",
+  "**On the desk.** Asian desks talk about ‘the handover’. At about 08:00 Hong Kong time the Asian shift picks up the New York book from the overnight batch, checks the Asian breaks (a margin excess that moved with the yen, a recall in Seoul, a Taiwan short that the new SBL cap now blocks) and calls the funds that sit in Hong Kong and Singapore before the Hong Kong open. (Primer ch. 181)"
+ ],
+ "wrong": [
+  "**Trap.** Comparing markets by size alone. Velocity changes how shorts and lenders behave.",
+  "**Ranking by capitalisation and assuming the rest follows.** JPX and HKEX are within a factor of 1.6 by size, yet JPX turns over 161% a year against HKEX’s 108% and Shenzhen’s 728%. Velocity, not size, tells you who holds the shares and whether they lend."
+ ],
+ "links": [
+  "AS1",
+  "AS13",
+  "AS14"
+ ],
+ "recall": [
+  [
+   "Velocity?",
+   "VT ÷ cap."
+  ],
+  [
+   "SZ?",
+   "728%."
+  ],
+  [
+   "HK?",
+   "108%."
+  ]
+ ],
+ "mem": {
+  "cue": "Velocity = owners",
+  "idea": "How often a market changes hands tells you whether retail traders or lending institutions own it.",
+  "pic": "globe"
+ }
+}

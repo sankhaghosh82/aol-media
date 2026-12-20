@@ -1,0 +1,156 @@
+{
+ "why": "J.P. Morgan’s prime grew from a crisis acquisition. This chapter reads its **filings**, the **Bear exchange ratio** and its **capital headroom**.\n\n**Why it matters.** A hedge fund treasurer choosing primes, a consultant benchmarking them and a bank equity analyst reading results all meet the same problem with J.P. Morgan: it is one of the three largest prime brokers, yet its filings never isolate the business. Prime revenue sits inside a line that also holds cash equities and equity derivatives; prime balances are described in words, never in dollars. Knowing exactly what is public, what each number contains and where the gaps are is what lets a practitioner talk about J.P. Morgan at full depth without repeating rumour or inventing a figure. Chapters 151 and 152 apply the same structure to Goldman Sachs and Morgan Stanley; Chapter 154 sets the three side by side. (Primer ch. 153)",
+ "flow": {
+  "h": "Reading JPM",
+  "s": [
+   [
+    "Entities",
+    "Holding company, banks, broker."
+   ],
+   [
+    "Segment",
+    "CIB since 2Q24."
+   ],
+   [
+    "Prime",
+    "Prime Finance."
+   ],
+   [
+    "Capital",
+    "CET1, leverage."
+   ],
+   [
+    "Caveat",
+    "No prime line."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "CET1 headroom",
+   "tex": "H=\\text{CET1}-r\\times\\text{RWA}",
+   "say": "Dollars above requirement.",
+   "vars": [
+    [
+     "\\text{CET1}",
+     "$304,146m"
+    ],
+    [
+     "r",
+     "11.5%"
+    ],
+    [
+     "RWA",
+     "$2,177,516m"
+    ]
+   ],
+   "der": [
+    [
+     "H.",
+     "\\approx\\$53.7\\text{bn}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "What the revised ratio did",
+   "tag": "Primer ch. 153, 153.1 History",
+   "lines": [
+    "Original ratio 0.05473; revised ratio 0.21753 (JPMorgan Chase 8-K exhibits).",
+    "0.21753 ÷ 0.05473 = 3.97 (our calculation): the revised terms gave Bear’s shareholders almost four times as many JPMorgan Chase shares.",
+    "The firm’s own values, about $2 and about $10 a share, rose fivefold because they were measured at different JPMorgan Chase share prices (15 March and 20 March 2008).",
+    "The 95 million new shares, 39.5% of Bear after issue, gave JPMorgan Chase a large block of votes towards approval of the merger."
+   ],
+   "src": "Primer ch. 153, 153.1 History"
+  },
+  {
+   "t": "Headroom in dollars, and what it is not",
+   "tag": "Primer ch. 153, 153.4 Balance-sheet strength",
+   "lines": [
+    "**Set-up.** All figures from the 10-Q at 30 September 2026; all ratios and dollar headrooms are our calculation.",
+    "CET1 headroom. Requirement 11.5% × Standardised RWA $2,177,516m = $250,414m. CET1 $304,146m − $250,414m = $53.7bn. On the rounded ratios, 2.5pp × $2,177.5bn ≈ $54.4bn.",
+    "Cross-check against the release. $304bn ÷ 13.9% implies Standardised RWA of about $2,187bn; 2.4pp of headroom on it is about $52bn. The two documents differ by about $2bn of headroom because of rounding, not because anything changed.",
+    "In RWA terms. $304,146m ÷ 11.5% = $2,644.7bn of RWA could be supported, $467bn more than today.",
+    "Leverage headroom. Tier 1 capital $324,229m ÷ total leverage exposure $5,932,201m = 5.47%. Tier 1 needed at 4.3%: $255,085m, so tier 1 headroom is $69.1bn; in exposure terms, $324,229m ÷ 4.3% − $5,932,201m ≈ $1,608bn.",
+    "The 2028 step. If the requirement rose by one percentage point to 12.5% with nothing else changed, CET1 headroom would fall to about 1.5pp, $32.0bn.",
+    "What it is not. None of this headroom is allocated to prime brokerage in any public document. Banks run management buffers above the requirement, the SCB is reset each year, and the headroom serves every business in the group. It would be wrong to read $54bn, or $1.6tn of leverage exposure, as capacity available to the prime desk."
+   ],
+   "src": "Primer ch. 153, 153.4 Balance-sheet strength"
+  },
+  {
+   "t": "What the two revisions moved in 2023",
+   "tag": "Primer ch. 153, 153.5 The numbers",
+   "lines": [
+    "**Set-up.** Three published versions of 2023 exist (all differences are our calculation).",
+    "As first reported (4Q23 supplement): Fixed Income Markets $18,813m, Equity Markets $8,979m, Markets $27,792m.",
+    "After the 2Q24 segment combination (reorganisation supplement): $18,977m, $8,987m and $27,964m. Prior periods were revised ‘to include the markets-related revenues of the former Commercial Banking business 36 21 segment’: +$164m in Fixed Income, +$8m in Equity, +$172m in total.",
+    "After the 4Q24 reclassification (4Q24 supplement): $19,180m, $8,784m and $27,964m. Fixed Income +$203m, Equity −$203m, total unchanged: this is the net funding cost move, equal and opposite as a reclassification should be.",
+    "End to end, Equity Markets fell $195m (8,979 to 8,784, 2.2%), but that is the funding move of −$203m net of the +$8m from Commercial Banking. Fixed Income rose $367m = $164m + $203m.",
+    "The same check works for 1Q24: Equity Markets $2,686m after the combination against $2,585m revised, a 21 36 funding move of $101m, with Fixed Income $5,327m against $5,428m. ,",
+    "Lesson: compare Equity Markets across years only on one basis, and say which."
+   ],
+   "src": "Primer ch. 153, 153.5 The numbers"
+  }
+ ],
+ "table": {
+  "t": "Ratios",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "CET1 headroom",
+    "≈$53.7bn"
+   ],
+   [
+    "Supportable RWA",
+    "$2,644.7bn"
+   ],
+   [
+    "Tier 1 leverage",
+    "5.47%"
+   ]
+  ],
+  "cap": "Primer ch. 153 (our calculation)."
+ },
+ "desk": [
+  "RWA that could be supported: $2,644.7bn, $467bn more.",
+  "Leverage: $324,229m ÷ $5,932,201m.",
+  "Two documents differ by ≈$2bn of headroom from rounding.",
+  "Prime Finance is JPM’s name for prime brokerage.",
+  "Desk shorthand: ‘Fortress balance sheet’.",
+  "**On the desk.** A hedge fund chief operating officer doing due diligence on J.P. Morgan as a prime typically asks for what the public record does not hold: which entity will face the fund for cash, swaps and futures; where client assets will sit and under which segregation regime; how the firm’s margin model treats concentration; and how the prime desk sources hard-to-borrow stock. The public record answers only the first question in outline. The rest comes from the prime brokerage agreement, the International Swaps and Derivatives Association (ISDA) documents and the credit term sheet (Chapters 105 to 110). (Primer ch. 153)",
+  "**On the desk.** How a bank equity analyst handles the gap. The analyst does not estimate J.P. Morgan’s prime revenue. Instead the analyst tracks four observable things each quarter: the Equity Markets number and its year-on-year change; whether the release names Prime among the drivers; the leverage exposure and SLR, which show how much balance sheet the whole firm is using; and the 10-Q’s narrative on receivables and payables ‘including prime brokerage’. When all four move together, the analyst can say that prime is contributing, and no more. (Primer ch. 153)",
+  "**How experts say it.** ‘It’s in the Equity Markets line’ means there is no separate prime number for J.P. Morgan: any figure quoted as its prime revenue is an estimate by someone else. ‘Revised basis’ means the post-4Q24 series, after net funding costs moved from Fixed Income into Equity Markets. ‘They named Prime this quarter’ means the earnings release listed Prime among the drivers of Equity Markets, as it did in 2Q24, 3Q25, 4Q25 and 3Q26. ‘Bucket four bank’ means the only bank in the Financial Stability Board’s (FSB’s) highest occupied G-SIB bucket in 2025, with the surcharge that goes with it. ‘Tri-party agent, not clearing bank’ means J.P. Morgan runs global tri-party collateral but left US tri-party repo clearing to BNY. (Primer ch. 153)"
+ ],
+ "wrong": [
+  "**Trap.** Reading group capital headroom as prime capacity. No disclosure allocates it to prime brokerage.",
+  "**Quoting a J.P. Morgan prime revenue figure as disclosed.** Prime Finance reports inside Equity Markets, and after 4Q24 net funding costs moved into that line, so the series also breaks."
+ ],
+ "links": [
+  "BZ4",
+  "BZ16",
+  "BS12"
+ ],
+ "recall": [
+  [
+   "Ratio?",
+   "0.21753."
+  ],
+  [
+   "Headroom?",
+   "$53.7bn."
+  ],
+  [
+   "Segment?",
+   "CIB."
+  ]
+ ],
+ "mem": {
+  "cue": "Bear built it",
+  "idea": "J.P. Morgan’s prime came with Bear Stearns in 2008 and is still not disclosed as its own line.",
+  "pic": "vault"
+ }
+}

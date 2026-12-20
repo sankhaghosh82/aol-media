@@ -1,0 +1,300 @@
+{
+ "why": "Every prime conversation is underneath a conversation about **borrowing and lending against assets**. This chapter builds the five tools that every later chapter assumes: **basis points** (single bp on prime balances are millions), **compounding and present value**, the **balance-sheet identity** in which equity is the gap and therefore takes losses first, **daily mark-to-market P&L**, and **credit risk** with collateral and haircuts. It ends with the bank itself: funded by withdrawable deposits, it can fail from a **run** alone.\n\n**Why it matters.** Every conversation in prime brokerage is, underneath, a conversation about borrowing and lending against assets. A prime broker lends a hedge fund cash to buy securities, lends it securities to sell short, holds collateral to protect itself and values everything every day. A head of prime brokerage thinks in basis points, balance sheet and capital; a hedge fund treasurer thinks in financing cost, net asset value and the risk that a lender pulls its lines. None of that makes sense without five older ideas: money, interest, the balance sheet, the loan and the bank. This chapter builds them from nothing, with numbers. (Primer ch. 1)",
+ "flow": {
+  "h": "Bank Alpha from launch to a run",
+  "s": [
+   [
+    "Launch",
+    "$10 equity and $100 deposits: $10 reserves, $20 bonds, $80 loans; 9.1% equity, 11× leverage."
+   ],
+   [
+    "Bad loans",
+    "5% of loans go bad: −$4, all on equity; equity $6 (5.7% of assets)."
+   ],
+   [
+    "Run, step 1",
+    "Depositors want $30: the first $10 comes from reserves."
+   ],
+   [
+    "Step 2",
+    "$20 of bonds fetch $19 because rates have risen: equity $5."
+   ],
+   [
+    "Step 3",
+    "$1 more needs $1.43 of loans sold at 70 cents: equity about $4.57."
+   ],
+   [
+    "Tomorrow",
+    "Another $10 means about $14 of fire-sale loans: equity near zero."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Present value",
+   "tex": "PV=\\frac{FV}{(1+r)^n}",
+   "say": "Discount a future amount back to today at the rate it could safely earn.",
+   "vars": [
+    [
+     "FV",
+     "$1,000,000"
+    ],
+    [
+     "r",
+     "4%"
+    ],
+    [
+     "n",
+     "1"
+    ]
+   ],
+   "der": [
+    [
+     "At 4%.",
+     "1{,}000{,}000/1.04=\\$961{,}538"
+    ],
+    [
+     "Check.",
+     "961{,}538\\times1.04=\\$1{,}000{,}000"
+    ],
+    [
+     "At 5%.",
+     "1{,}000{,}000/1.05=\\$952{,}381"
+    ]
+   ]
+  },
+  {
+   "n": "Money-market interest",
+   "tex": "I=P\\times r\\times\\frac{d}{360}",
+   "say": "Actual days over a fixed 360-day year for dollars.",
+   "vars": [
+    [
+     "P",
+     "$10m"
+    ],
+    [
+     "r",
+     "5%"
+    ],
+    [
+     "d",
+     "1"
+    ]
+   ],
+   "der": [
+    [
+     "One day.",
+     "10{,}000{,}000\\times0.05/360=\\$1{,}388.89"
+    ]
+   ]
+  },
+  {
+   "n": "Expected loss",
+   "tex": "EL=PD\\times LGD\\times EAD",
+   "say": "Probability of default times loss given default times exposure at default.",
+   "vars": [
+    [
+     "PD",
+     "2%"
+    ],
+    [
+     "LGD",
+     "1-40%=60%"
+    ],
+    [
+     "EAD",
+     "$1m"
+    ]
+   ],
+   "der": [
+    [
+     "Unsecured.",
+     "0.02\\times0.60\\times1{,}000{,}000=\\$12{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Equity hit from a loan loss",
+   "tex": "\\Delta E=-L\\times A_{loans}",
+   "say": "Depositors are owed in full, so loan losses come straight off equity.",
+   "vars": [
+    [
+     "L",
+     "5%"
+    ],
+    [
+     "A_{loans}",
+     "$80"
+    ]
+   ],
+   "der": [
+    [
+     "Loss.",
+     "0.05\\times80=\\$4"
+    ],
+    [
+     "Equity.",
+     "10-4=\\$6;\\ 6/106=5.7\\%"
+    ],
+    [
+     "Insolvency point.",
+     "10/80=12.5\\%\\ \\text{of loans}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Trade blotter: 10,000 shares bought at $50.00",
+   "tag": "Illustrative (primer ch. 1, Section 1.4)",
+   "lines": [
+    "**Mon** buy 10,000 @ $50.00, pay **$500,000**; close $52.00: P&L **+$20,000** unrealised.",
+    "**Tue** close $49.00: value $490,000; P&L **−$30,000**; cumulative −$10,000, all unrealised.",
+    "**Wed** sell 10,000 @ $51.00: P&L **+$20,000**; total **+$10,000**, now realised.",
+    "Check: (51 − 50) × 10,000 = $10,000."
+   ],
+   "r": "P&L is marked daily; Tuesday’s loss came with no decision at all."
+  },
+  {
+   "t": "Secured against unsecured: the same $1m default",
+   "tag": "Illustrative (primer ch. 1, Section 1.5)",
+   "lines": [
+    "**Unsecured:** recover 40%; loss **$600,000**.",
+    "**Secured, 20% haircut:** shares worth $1.25m at inception fall 15% to $1,062,500; repay $1m, return **$62,500**; loss **zero**.",
+    "**Secured, 30% fall:** shares fetch $875,000; loss **$125,000**, claimable as unsecured."
+   ],
+   "r": "Collateral works only if the haircut exceeds the fall before the sale."
+  },
+  {
+   "t": "Leverage on a house",
+   "tag": "Illustrative (primer ch. 1, Table 1.1)",
+   "lines": [
+    "House $500,000 and savings $50,000 against a $400,000 mortgage: equity **$150,000**.",
+    "Same house with $50,000 down and a $450,000 mortgage: equity $50,000 plus savings.",
+    "A 10% fall in the house ($50,000) is a third of the first equity and all of the second."
+   ],
+   "r": "Borrowing is the first form of leverage."
+  },
+  {
+   "t": "The present value of $1m received in a year",
+   "tag": "Illustrative, Primer ch. 1, 1.2 Interest and the time value of money",
+   "lines": [
+    "**Set-up.** A fund is promised $1m in exactly one year by a borrower who will certainly pay. Money can be placed safely for a year at 4%. The rates are illustrative.",
+    "Present value = $1,000,000 ÷ 1.04 = $961,538.",
+    "Check: $961,538 placed at 4% for a year grows to $961,538 × 1.04 = $1,000,000.",
+    "At 5%, the present value is $1,000,000 ÷ 1.05 = $952,381. At 10%, it is $909,091. Higher rates make future money worth less today.",
+    "If the $1m arrives in two years at 4%, the present value is $1,000,000 ÷ 1.042 = $924,556.",
+    "If the borrower might not pay, a lender demands a higher rate to compensate. Discounting at 10% instead of 4% knocks $52,447 off the value: that gap is the price of the risk."
+   ],
+   "src": "Primer ch. 1, 1.2 Interest and the time value of money"
+  },
+  {
+   "t": "Daily P&L on a position",
+   "tag": "Illustrative, Primer ch. 1, 1.4 Profit and loss",
+   "lines": [
+    "**Set-up.** A fund buys 10,000 shares at $50.00 on Monday, paying $500,000 of its own cash. Prices are illustrative and costs are ignored.",
+    "Monday close $52.00: unrealised gain 10,000 × ($52 − $50) = +$20,000. Day’s P&L +$20,000.",
+    "Tuesday close $49.00: position value $490,000. Day’s P&L 10,000 × ($49 − $52) = −$30,000. Cumulative P&L − $10,000, all unrealised.",
+    "Wednesday: the fund sells all 10,000 shares at $51.00. Day’s P&L 10,000 × ($51 − $49) = +$20,000.",
+    "Total P&L is +$20,000 − $30,000 + $20,000 = +$10,000, now entirely realised. Check: (51 − 50) × 10,000 = $10,000."
+   ],
+   "src": "Primer ch. 1, 1.4 Profit and loss"
+  },
+  {
+   "t": "A bank built from $100 of deposits",
+   "tag": "Illustrative, Primer ch. 1, 1.6 What a bank is",
+   "lines": [
+    "**Set-up.** Shareholders put $10 of equity into a new bank, Bank Alpha, and depositors place $100. The bank keeps $10 as reserves (its own deposit at the central bank), buys $20 of government bonds and lends $80. All numbers are illustrative.",
+    "Balance sheet: assets $10 + $20 + $80 = $110; liabilities $100 of deposits; equity $10. Check: $110 = $100 + $10.",
+    "Equity as a share of assets is $10 ÷ $110 = 9.1%. Leverage, assets ÷ equity, is 11 times.",
+    "Bad loans: 5% of the loans go bad and nothing is recovered. The loss is 5% × $80 = $4. Loans fall to $76 and assets to $106.",
+    "Depositors are still owed $100, so the whole $4 falls on equity, which drops to $6. Equity is now $6 ÷ $106 = 5.7% of assets. A 5% loss on loans has destroyed 40% of the bank’s equity.",
+    "If 12.5% of loans had gone bad, the loss would have been $10, equal to all the equity. Any more and the bank’s assets would be worth less than its deposits: it would be insolvent, and depositors would lose money."
+   ],
+   "src": "Primer ch. 1, 1.6 What a bank is"
+  }
+ ],
+ "table": {
+  "t": "Three balance sheets (illustrative)",
+  "h": [
+   "Entity",
+   "Assets",
+   "Liabilities",
+   "Equity"
+  ],
+  "r": [
+   [
+    "Household",
+    "House $500,000; savings $50,000",
+    "Mortgage $400,000",
+    "$150,000"
+   ],
+   [
+    "Company",
+    "Factory, stock and cash $10m",
+    "Bank loan $6m; bills $1m",
+    "$3m"
+   ],
+   [
+    "Fund",
+    "Shares $100m",
+    "Nothing borrowed",
+    "$100m"
+   ],
+   [
+    "Bank Alpha",
+    "$110",
+    "Deposits $100",
+    "$10"
+   ]
+  ],
+  "cap": "Primer ch. 1, Table 1.1 and Section 1.6."
+ },
+ "desk": [
+  "A percentage point is a plain difference (4% to 5% is one point); the same move is 25% in relative terms. A 50% fall needs a 100% rise to recover.",
+  "When bond prices rise, yields fall: a bank holding long bonds loses when rates rise, which is how Bank Alpha’s bonds fetch only $19 in the run.",
+  "Secured with a 20% haircut, a $1m loan is backed by $1.25m of shares; a 15% fall still leaves $62,500 for the borrower’s estate. A 30% fall leaves a $125,000 shortfall, claimable unsecured.",
+  "In the run, Bank Alpha pays $10 from reserves, sells $20 of bonds for $19 and $1.43 of loans at 70 cents: equity falls from $6 to about $4.57 in one day.",
+  "On a prime floor ‘balance sheet’ is a verb: “can we balance-sheet this?” asks whether the bank will lend its scarce capacity to the trade.",
+  "‘Rates are up 15bp’ means yields rose 0.15 points and bond prices fell. ‘What’s the carry?’ asks what a position earns or costs to hold. ‘PV it’ means discount it to today. ‘Can we balance-sheet this?’ asks whether the bank will commit its scarce capacity and the capital behind it.",
+  "**How experts say it.** ‘Rates are up 15bp on the day’ means yields have risen by 0.15 percentage points, so bond prices have fallen. ‘What’s the carry?’ asks what a position earns or costs to hold over time, mostly interest; the idea is developed in Chapter 6. ‘PV it’ means discount a future amount back to today. (Primer ch. 1)",
+  "**On the desk.** Large prime brokers typically see the relationship from both sides of one balance sheet. To the fund, the prime broker is financing, securities and plumbing. To the bank, the fund is a borrower whose collateral is marked daily, whose equity is the first loss-absorbing layer and whose balances consume the bank’s own capital and funding. Most hard conversations in prime brokerage, over margin, pricing and capacity, come from those two views. (Primer ch. 1)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking an unrealised loss is not a loss. Marked to market, it is in today’s P&L and today’s equity, and margin is called on it today.",
+  "An unrealised loss is still a loss: under mark-to-market it is in today’s P&L, today’s equity and today’s margin call. And a liquidity problem is not ‘only’ liquidity: forced sales at fire-sale prices turn it into a solvency problem."
+ ],
+ "links": [
+  "MK2",
+  "MK9",
+  "MK18",
+  "BS1"
+ ],
+ "recall": [
+  [
+   "1bp a year on $10bn?",
+   "$1m."
+  ],
+  [
+   "PV of $1m in a year at 4%?",
+   "$961,538."
+  ],
+  [
+   "Why do losses fall on equity first?",
+   "Liabilities are owed in full; equity is the residual gap."
+  ],
+  [
+   "Expected loss formula?",
+   "PD × LGD × EAD."
+  ],
+  [
+   "Bank Alpha equity after the run’s first day?",
+   "About $4.57, from $6."
+  ]
+ ],
+ "mem": {
+  "cue": "Equity is the gap, so equity takes the hit",
+  "idea": "Every loss in finance lands on the thin cushion of equity first.",
+  "pic": "shield"
+ }
+}

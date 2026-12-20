@@ -1,0 +1,245 @@
+{
+ "why": "Stat arb and risk premia are the systematic end of hedge funds. This chapter defines the **z-score** and **half-life**, follows a CCB–ICBC round trip, lists the main **alternative risk premia** and shows why combining them helps, covers bank **QIS**, drawdowns and capacity.\n\n**Why it matters.** Statistical arbitrage and risk-premia funds are among the largest users of a prime broker’s balance sheet relative to their capital. They run gross books of four to six times equity, trade thousands of names, short hundreds of them every day and buy much of their exposure through swaps. They pay well, in financing spreads, borrow fees and execution, but they also move together: when one large quantitative book sells, its neighbours lose, and the prime broker sees every account fall at once. Understanding how these strategies make money, and how they fail, is the only way to price, margin and protect that business. (Primer ch. 40)",
+ "flow": {
+  "h": "Running a pairs rule",
+  "s": [
+   [
+    "Spread",
+    "Log price gap, hedged."
+   ],
+   [
+    "z-score",
+    "Against 60-day mean and sd."
+   ],
+   [
+    "Enter",
+    "|z| above band (e.g. 2)."
+   ],
+   [
+    "Exit",
+    "z back near zero."
+   ],
+   [
+    "Check",
+    "Half-life and costs."
+   ],
+   [
+    "Limit",
+    "Capacity and crowding."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "z-score",
+   "tex": "z_t=\\frac{s_t-m_t}{\\sigma_t}",
+   "say": "Distance of the spread from its rolling mean.",
+   "vars": [
+    [
+     "z_{entry}",
+     "+2.16"
+    ],
+    [
+     "z_{exit}",
+     "+0.36"
+    ]
+   ],
+   "der": [
+    [
+     "Trade.",
+     "sell CCB, buy ICBC"
+    ]
+   ]
+  },
+  {
+   "n": "Half-life",
+   "tex": "\\Delta s_t=a+b\\,s_{t-1}+\\varepsilon,\\quad h=\\frac{-\\ln2}{\\ln(1+b)}",
+   "say": "Speed of reversion from a regression.",
+   "vars": [
+    [
+     "b",
+     "-0.034"
+    ]
+   ],
+   "der": [
+    [
+     "Half-life.",
+     "\\approx20\\ \\text{days}"
+    ]
+   ]
+  },
+  {
+   "n": "Blending premia",
+   "tex": "\\sigma_p^2=\\sum_i\\sum_jw_iw_j\\sigma_i\\sigma_j\\rho_{ij}",
+   "say": "Negative correlation cuts volatility.",
+   "vars": [
+    [
+     "w",
+     "1/3"
+    ],
+    [
+     "\\sigma",
+     "10%"
+    ],
+    [
+     "\\rho",
+     "-0.5, 0.1, 0.2"
+    ]
+   ],
+   "der": [
+    [
+     "Variance.",
+     "0.00289"
+    ],
+    [
+     "Vol.",
+     "5.37\\%"
+    ],
+    [
+     "Sharpe.",
+     "4.67/5.37=0.87"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "CCB–ICBC round trip",
+   "tag": "Illustrative (primer ch. 40)",
+   "lines": [
+    "Short **$471,220** CCB at HK$9.755; long **$528,780** ICBC at HK$7.58.",
+    "CCB **−0.82%**, ICBC **+1.65%** by exit.",
+    "z from +2.16 to +0.36 in a week."
+   ],
+   "r": "Both legs gained as the gap closed."
+  },
+  {
+   "t": "Bank QIS",
+   "tag": "Primer ch. 40",
+   "lines": [
+    "Rules-based indices on value, momentum, carry, volatility.",
+    "Sold by swap; bank hedges and earns a fee.",
+    "Same premia, different wrapper."
+   ],
+   "r": "QIS competes with risk-premia funds."
+  },
+  {
+   "t": "Why three premia beat one",
+   "tag": "Illustrative, Primer ch. 40, 40.2 Alternative risk premia",
+   "lines": [
+    "**Set-up.** Take three premia, each run at 10% annual volatility, with Sharpe ratios of 0.4 for value, 0.5 for momentum and 0.5 for carry, and correlations informed by the AQR data: value–momentum −0.5, value–carry 0.1, momentum–carry 0.2. All numbers are illustrative inputs, not forecasts. The calculation was run in Python.",
+    "Equal weights of one-third: expected excess return = (4% + 5% + 5%) ÷ 3 = 4.67% a year.",
+    "Portfolio variance = Σi Σj wi wj σi σj ρij = (1 ÷ 9) × [3 × 0.01 + 2 × 0.01 × (−0.5 + 0.1 + 0.2)] = 0.026 ÷ 9 = 0.00289.",
+    "Portfolio volatility = √0.00289 = 5.37%, well below the 10% of each component.",
+    "Portfolio Sharpe ratio = 4.67% ÷ 5.37% = 0.87, against an average of 0.47 for the components.",
+    "To run the portfolio at 10% volatility the manager levers it 10% ÷ 5.37% = 1.86 times, for an expected excess return of 8.7% a year.",
+    "Risk contributions: value 23%, momentum 27%, carry 50%. Carry contributes half the risk because nothing hedges it.",
+    "If crowding pushed all three correlations to 0.5, volatility would rise to 8.16% and the Sharpe ratio fall to 0.57: the benefit of diversification shrinks just when it is needed."
+   ],
+   "src": "Primer ch. 40, 40.2 Alternative risk premia"
+  },
+  {
+   "t": "Capacity of a stat arb book",
+   "tag": "Illustrative, Primer ch. 40, 40.5 Capacity, decay and crowding",
+   "lines": [
+    "Universe: 2,000 stocks with an average daily traded value of $50m, or $100bn a day in total.",
+    "The fund caps its trading at 5% of daily volume in each name to keep market impact small: $5bn a day across the universe.",
+    "Holding period five days, so the book turns over 20% of its gross every day (counting each position once, a simplification).",
+    "Maximum gross book = $5bn ÷ 0.20 = $25bn; at 500% gross that is $5bn of equity.",
+    "Halve the holding period to 2.5 days and capacity halves to $12.5bn gross. Restrict the book to the 500 most liquid names and it falls further."
+   ],
+   "src": "Primer ch. 40, 40.5 Capacity, decay and crowding"
+  },
+  {
+   "t": "What Larch pays",
+   "tag": "Illustrative, Primer ch. 40, 40.6 What the fund needs from its prime broker",
+   "lines": [
+    "**Set-up.** Northbridge in a year (illustrative; Chapter 33) Chapter 33 builds Larch Systematic’s account at Northbridge, which carries 60% of Larch’s gross market value (GMV): $6bn (US cash longs and shorts of $1.5bn each, plus a $1.5bn/$1.5bn portfolio swap), against $1.2bn of Larch’s equity. SOFR 3.92%; all spreads illustrative.",
+    "Margin debit: $0.75bn (cash longs $1.5bn less $0.75bn of equity in the cash account) at SOFR + 35bp: $2.625m.",
+    "General-collateral lending: $1.5bn of cash shorts at a 25bp fee, less a blended 3.2bp cost of borrowing 40% of them from agent lenders: $3.270m.",
+    "Swap spreads: about 30bp on the $1.5bn of swap longs and 30bp on the $1.5bn of swap shorts: $9.000m.",
+    "Commissions on the 30% of Larch’s $126bn a year of trading that Northbridge executes, at 0.75bp: $2.835m; spread on $0.45bn of swap margin cash at 20bp: $0.900m.",
+    "Total revenue $18.63m a year: 31bp of the $6bn of GMV Northbridge carries, or 1.55 cents a year per dollar of the $1.2bn of client equity there."
+   ],
+   "src": "Primer ch. 40, 40.6 What the fund needs from its prime broker"
+  }
+ ],
+ "table": {
+  "t": "Main alternative risk premia",
+  "h": [
+   "Premium",
+   "Buys",
+   "Sells"
+  ],
+  "r": [
+   [
+    "Value",
+    "Cheap on fundamentals",
+    "Expensive"
+   ],
+   [
+    "Momentum",
+    "12-month winners",
+    "Losers"
+   ],
+   [
+    "Carry",
+    "High yielders",
+    "Low yielders"
+   ],
+   [
+    "Defensive",
+    "Low beta, quality",
+    "High beta"
+   ],
+   [
+    "Volatility",
+    "Sells options",
+    "—"
+   ]
+  ],
+  "cap": "Primer ch. 40, Table 40.3."
+ },
+ "desk": [
+  "Value buys cheap on fundamentals; momentum buys 12-month winners skipping the last month (Asness, Moskowitz and Pedersen 2013).",
+  "Carry buys high-yielding assets; defensive buys low-beta; volatility sells options.",
+  "Bank QIS: rules-based indices delivered by swap; the bank hedges and earns a fee.",
+  "Drawdowns come when many funds hold the same factors and de-gross together.",
+  "Quant clients ask primes for swap capacity, borrow at scale and cheap financing; they de-gross fast in factor drawdowns.",
+  "**On the desk.** The prime desk covering a quantitative fund watches four numbers daily: the fund’s gross and net against its stated ranges, its intraday profit and loss against the momentum and value factors, its share of the bank’s total borrow in each name, and the overlap of its top positions with other systematic clients. A day when the momentum factor falls by three standard deviations and the fund’s gross does not fall is the day the credit officer calls. (Primer ch. 40)",
+  "**How experts say it.** ‘We’re at two sigma on the pair’ means the spread’s z-score has reached the entry threshold. ‘The half-life’s blown out’ means mean reversion has slowed, so positions are held longer and may need cutting. ‘It’s a crowded factor’ means many funds hold the same tilt, so an exit will be correlated. ‘Momentum just had a three-sigma day’ means a factor crash; expect de-grossing calls. ‘What’s the live track?’ asks for a QIS index’s performance since launch, not the back-test. ‘That’s a GC name’ means the stock is GC, cheap and easy to borrow, so the short leg costs little. ‘They’re running it at ten vol’ means the strategy is levered to a 10% annual volatility target. (Primer ch. 40)"
+ ],
+ "wrong": [
+  "**Trap.** Trading any pair whose z-score is high. Without a negative, stable b the spread is a random walk and the z-score means nothing.",
+  "Trading high z-scores on spreads that do not revert."
+ ],
+ "links": [
+  "ST3",
+  "ST8",
+  "ST10",
+  "SY4"
+ ],
+ "recall": [
+  [
+   "Entry z?",
+   "+2.16."
+  ],
+  [
+   "Half-life at b −0.034?",
+   "≈20 days."
+  ],
+  [
+   "Blend Sharpe?",
+   "0.87."
+  ],
+  [
+   "Stat arb gross?",
+   "400–600%."
+  ]
+ ],
+ "mem": {
+  "cue": "z for distance, half-life for speed",
+  "idea": "z-score says how far the spread is from its mean, half-life how fast it returns; trade only spreads that revert.",
+  "pic": "rope"
+ }
+}

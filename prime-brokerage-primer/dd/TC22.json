@@ -1,0 +1,165 @@
+{
+ "why": "Low latency is engineering against distance and code. This chapter defines **latency**, the **four delays**, runs a **race** and builds a **tick-to-trade budget**.\n\n**Why it matters.** A prime broker sits in the path of its clients’ orders. Every order that leaves a fund’s execution management system passes through the broker’s gateway and pre-trade risk checks before it reaches an exchange, so the broker’s own delay is added to the client’s. For a fundamental fund such as Kestrel the delay is invisible; for a market maker such as Avocet it decides whether the business works at all, and whether Avocet keeps its clearing and sponsored access at Northbridge or moves them to a broker whose checks are faster. A prime broker that cannot explain its latency budget, its tail and how it measures both cannot price low-latency access, cannot defend its risk controls to a regulator and cannot keep the most active clients, who also bring the most clearing revenue and the most intraday risk. (Primer ch. 127)",
+ "flow": {
+  "h": "Race",
+  "s": [
+   [
+    "Hear",
+    "Data reaches you."
+   ],
+   [
+    "Decide",
+    "Software or FPGA."
+   ],
+   [
+    "Send",
+    "Fibre or microwave."
+   ],
+   [
+    "Arrive",
+    "At venue."
+   ],
+   [
+    "Win",
+    "First in queue."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Propagation",
+   "tex": "t=\\frac{d\\,n}{c}",
+   "say": "Distance delay.",
+   "vars": [
+    [
+     "n_{fibre}",
+     "1.468"
+    ],
+    [
+     "n_{air}",
+     "1.0"
+    ]
+   ],
+   "der": [
+    [
+     "Fibre.",
+     "4.897\\ \\mu s/km"
+    ],
+    [
+     "Air.",
+     "3.336\\ \\mu s/km"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Carteret to Secaucus",
+   "tag": "Illustrative (primer ch. 127)",
+   "lines": [
+    "The clock starts when Nasdaq publishes the trade in Carteret.",
+    "Fibre costs 4.897 µs a kilometre and air 3.336 µs, figures derived under ‘Propagation delay’ below.",
+    "A decision takes 1,240 ns in software, the software core of Avocet’s loop in Section 127.3, or 13.9 ns in an FPGA, the hardware record in Section 127.7.",
+    "A nanosecond (ns) is a thousandth of a microsecond (µs).",
+    "Stages that cost every racer the same, such as the broker’s risk checks, are left out, and so are the short cables to and from the radio dishes.",
+    "A co-located racer receives Nasdaq’s data over a 60m cable inside the data centre: 60 × 4.897 = 293.8 ns, about 0.3 µs.",
+    "Firm O keeps its computers in its own office, 20km of fibre away, and hears nothing for 20 × 4.897 = 97.9 µs."
+   ],
+   "r": "Avocet has sold 500 shares 2 cents too cheaply, a loss of about $10; at the 0.04 cents a share it keeps on ordinary trading (Chapter 49), it must trade 25,000 shares to earn that back."
+  },
+  {
+   "t": "Avocet’s tick-to-trade loop at Carteret, one way",
+   "tag": "Illustrative, Primer ch. 127, 127.3 The latency budget",
+   "lines": [
+    "**Set-up.** Cable lengths and software stage times are illustrative; Northbridge’s FPGA gateway adds under 1 µs, so 1,000 ns is used as an upper bound. Fibre costs 4.897 ns a metre; frames carry 20 bytes of overhead at 10Gb/s.",
+    "Market-data frame on the wire: a 128-byte frame is (128 + 20) × 8 = 1,184 bits, which takes 118.4 ns at 10Gb/s.",
+    "Exchange cross-connect, 60m: 60 × 4.897 = 293.8 ns.",
+    "Layer-1 fan-out to Avocet’s server: 4.0 ns (the vendor-stated port-to-port figure in Section 127.5).",
+    "Network card receive and kernel-bypass stack: 295 ns, an illustrative half of the 590 ns half-round-trip ef_vi figure in Section 127.4.",
+    "Feed decode and order-book update: 250 ns. Strategy decision: 300 ns. Order build: 100 ns.",
+    "Network card send: 295 ns. The software core (steps 4 to 6) totals 295 + 250 + 300 + 100 + 295 = 1,240 ns.",
+    "Order frame on the wire: a 96-byte frame is (96 + 20) × 8 = 928 bits, 92.8 ns.",
+    "Cable to Northbridge’s gateway, 10m: 49.0 ns. FPGA risk gateway: 1,000 ns. Cross-connect to the exchange, 60m: 293.8 ns.",
+    "Total: 118.4 + 293.8 + 4.0 + 1,240 + 92.8 + 49.0 + 1,000 + 293.8 = 3,091.8 ns, about 3.1 µs one way."
+   ],
+   "src": "Primer ch. 127, 127.3 The latency budget"
+  },
+  {
+   "t": "Why the median hides the tail (illustrative synthetic data)",
+   "tag": "Illustrative, Primer ch. 127, 127.7 Measuring latency",
+   "lines": [
+    "**Set-up.** A gateway’s round trips are simulated in Python (seed 7): 99,000 messages drawn from a normal distribution with a mean of 1,000 ns and a standard deviation of 38 ns, plus 1,000 outliers spread evenly between 2,000 and 9,000 ns, perhaps messages caught behind a burst.",
+    "The median is 1,001 ns. Half the messages are faster than that.",
+    "The mean is 1,044 ns. A rough check: 0.99 × 1,000 + 0.01 × 5,500 = 1,045 ns, since the outliers average 5,500 ns.",
+    "The 99th percentile is 1,177 ns: the 1,000 outliers sit just above it, so it still describes the normal path.",
+    "The 99.9th percentile is 8,258 ns, about eight times the median. One message in a thousand takes longer than that.",
+    "The 1% of slow messages moves the mean by only about 4%, but sets the 99.9th percentile. A report that gave only the mean would describe a system with no problem."
+   ],
+   "src": "Primer ch. 127, 127.7 Measuring latency"
+  }
+ ],
+ "table": {
+  "t": "Four delays",
+  "h": [
+   "Delay",
+   "Driver"
+  ],
+  "r": [
+   [
+    "Propagation",
+    "Distance"
+   ],
+   [
+    "Serialisation",
+    "Size ÷ rate"
+   ],
+   [
+    "Processing",
+    "Code, hardware"
+   ],
+   [
+    "Queuing",
+    "Congestion"
+   ]
+  ],
+  "cap": "Primer ch. 127, Table 127.1."
+ },
+ "desk": [
+  "Air is faster than fibre because light travels at nearly c.",
+  "Firm F: 0.3 µs to hear, 1.24 µs to decide, 200.8 µs on 41 km fibre.",
+  "Co-location removes the largest delay.",
+  "Primes provide co-location access and low-latency DMA to PTF clients.",
+  "Desk shorthand: ‘Tick to trade’.",
+  "**On the desk.** An electronic-trading head reviewing a latency budget asks three questions of every line: is it measured or estimated, is it the median or the tail, and who owns it. The answers sort the budget into what the firm can change (its code, its servers, its cable choices), what it can buy (network cards, switches, a better cabinet location) and what it can only negotiate (the broker’s gateway, the venue’s gateway). Budgets are kept per venue and per strategy and re-measured after every change, because a single software release can add 100 ns without anyone noticing. (Primer ch. 127)",
+  "**On the desk.** The techniques are cheap individually and expensive together. Busy-spinning cores cannot be shared, so servers are bought for a single strategy; isolated cores need operating-system settings that differ from the bank’s standard build, so they need their own patching and security approvals; and every change has to be re-measured. At a prime broker the same discipline applies to the client-facing gateway: Northbridge’s FIX gateway and software risk gateway use kernel bypass and pinned cores, which is how a software gateway gets down to a median of 15 µs at all (illustrative). (Primer ch. 127)",
+  "**On the desk.** Low-latency servers are tuned once, measured, and then frozen: the same BIOS settings, kernel version and card firmware are pinned across every machine in a strategy, and any upgrade goes through a latency regression test before it reaches production. Teams keep a ‘golden’ configuration and compare every live server against it each morning, because a firmware update applied by a data-centre technician can quietly re-enable a power-saving state and add microseconds of jitter. (Primer ch. 127)"
+ ],
+ "wrong": [
+  "**Trap.** Quoting latency without qualifiers. A median one-way number and a 99th-percentile round trip can differ tenfold.",
+  "**Counting only the fast firm’s gain.** The loser in a latency race is the market maker whose quote was stale, and that cost is passed on through wider spreads."
+ ],
+ "links": [
+  "TC7",
+  "TC10",
+  "MP23"
+ ],
+ "recall": [
+  [
+   "Fibre?",
+   "4.897 µs/km."
+  ],
+  [
+   "FPGA?",
+   "13.9 ns."
+  ],
+  [
+   "Qualifiers?",
+   "Direction, path, statistic."
+  ]
+ ],
+ "mem": {
+  "cue": "Path, direction, percentile",
+  "idea": "A stale quote goes to the first order that reaches it, and distance beats code in that race.",
+  "pic": "bolt"
+ }
+}

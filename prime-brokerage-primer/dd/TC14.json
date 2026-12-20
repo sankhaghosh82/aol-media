@@ -1,0 +1,188 @@
+{
+ "why": "FIX is how orders and fills travel. This chapter covers **tags**, the **frame**, session messages, the **quantity rule**, **AvgPx** and binary protocols, using Kestrel’s order.\n\n**Why it matters.** Every order a hedge fund sends to its prime broker, and every fill that comes back, travels as a message in an agreed language. When the language is spoken correctly, nobody notices it; when it is not, an order is rejected, a fill is booked twice, a cancel arrives after the order has traded or a drop copy never reaches the risk desk. A prime broker’s electronic-trading business is, at bottom, a translation service: it accepts its clients’ orders in FIX, the industry’s common text protocol, checks them, and re-sends them to each exchange in that exchange’s own binary protocol. Knowing the languages shows where money and risk sit in each message. (Primer ch. 122)",
+ "flow": {
+  "h": "A FIX message",
+  "s": [
+   [
+    "8, 9",
+    "Version, length."
+   ],
+   [
+    "35",
+    "MsgType."
+   ],
+   [
+    "49/56/34",
+    "Sender, target, sequence."
+   ],
+   [
+    "Body",
+    "Order fields."
+   ],
+   [
+    "10",
+    "Checksum."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Quantity rule",
+   "tex": "CumQty+LeavesQty=OrderQty",
+   "say": "Every execution report reconciles.",
+   "vars": [
+    [
+     "14",
+     "cum"
+    ],
+    [
+     "151",
+     "leaves"
+    ]
+   ],
+   "der": [
+    [
+     "Fill 2.",
+     "9{,}200+800"
+    ]
+   ]
+  },
+  {
+   "n": "AvgPx",
+   "tex": "\\bar p=\\frac{\\sum q_i p_i}{\\sum q_i}",
+   "say": "Volume-weighted fill price.",
+   "vars": [
+    [
+     "q_1p_1",
+     "8,000×50.01"
+    ],
+    [
+     "q_2p_2",
+     "1,200×50.02"
+    ]
+   ],
+   "der": [
+    [
+     "\\bar p.",
+     "50.0113"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s reports",
+   "tag": "Primer ch. 122, Table 122.2",
+   "lines": [
+    "0/0 new; F/1 partial; F/2 filled.",
+    "8,000 @ 50.01; 1,200 @ 50.02; 800 @ 50.02.",
+    "Rule holds each step."
+   ],
+   "r": "Reconcile 14 + 151."
+  },
+  {
+   "t": "Binary",
+   "tag": "Primer ch. 122",
+   "lines": [
+    "Exchanges’ native order protocols are binary: Nasdaq **OUCH**, Cboe **BOE** and Eurex **ETI**.",
+    "Fields sit at fixed offsets with fixed widths, so there is nothing to search or convert from text.",
+    "That makes messages smaller and faster to parse than FIX’s tag=value text.",
+    "Brokers often take FIX from clients and speak binary to the exchange."
+   ],
+   "r": "Exchanges prefer binary for speed; FIX remains the lingua franca between firms."
+  },
+  {
+   "t": "Checking AvgPx and the quantity rule",
+   "tag": "Primer ch. 122, 122.2 Message flow",
+   "lines": [
+    "After fill 2: (8,000 × $50.01 + 1,200 × $50.02) ÷ 9,200 = ($400,080.00 + $60,024.00) ÷ 9,200 = $460,104.00 ÷ 9,200 = $50.011304. Northbridge sends four decimals: 6=50.0113.",
+    "After fill 3: ($460,104.00 + 800 × $50.02) ÷ 10,000 = $500,120.00 ÷ 10,000 = $50.012, sent as 6=50.012. The gross consideration is $500,120.00.",
+    "Quantity: 0 + 10,000, 8,000 + 2,000, 9,200 + 800 and 10,000 + 0 all equal OrderQty 10,000. A report that broke this rule would be stopped by Kestrel’s OMS before it touched a position.",
+    "Commission at Chapter 5’s low-touch rate of 1.7 cents a share is 10,000 × $0.017 = $170.00, which appears on the confirmations, not the execution reports (Section 122.6)."
+   ],
+   "src": "Primer ch. 122, 122.2 Message flow"
+  },
+  {
+   "t": "Allocating the block to the cent",
+   "tag": "Primer ch. 122, 122.6 FIX after the trade",
+   "lines": [
+    "Master: 8,961 × $50.012 = $448,157.532, which rounds to $448,157.53. SMA: 1,039 × $50.012 = $51,962.468, which rounds to $51,962.47. Together: $500,120.00, the block’s gross consideration, with no cent left over.",
+    "Commission: $170.00 × 8,961 ÷ 10,000 = $152.34 and $170.00 × 1,039 ÷ 10,000 = $17.66, which add back to $170.00. Chapter 124 owns the commission economics.",
+    "Net money on a buy is gross plus commission: $448,157.53 + $152.34 = $448,309.87 and $51,962.47 + $17.66 = $51,980.13, a total of $500,290.00.",
+    "Had AvgPx been rounded to $50.01, the allocations would total $500,100.00, leaving $20.00 unexplained against the fills; both sides therefore agree in advance how many decimals AvgPx carries."
+   ],
+   "src": "Primer ch. 122, 122.6 FIX after the trade"
+  }
+ ],
+ "table": {
+  "t": "Frame",
+  "h": [
+   "Tag",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "8",
+    "BeginString"
+   ],
+   [
+    "9",
+    "BodyLength"
+   ],
+   [
+    "35",
+    "MsgType"
+   ],
+   [
+    "49/56",
+    "Sender/Target"
+   ],
+   [
+    "34",
+    "MsgSeqNum"
+   ],
+   [
+    "10",
+    "CheckSum"
+   ]
+  ],
+  "cap": "Primer ch. 122, Table 122.1."
+ },
+ "desk": [
+  "Tag values from FIX Latest, Extension Pack 312.",
+  "Side 6 = SellShortExempt.",
+  "Allocations (35=J) split the block across accounts.",
+  "Binary protocols cut parsing time to nanoseconds.",
+  "Desk shorthand: Ops say ‘the 8s’ for execution reports.",
+  "**How experts say it.** ‘We got a 35=9 on the cancel; it had already filled’ means the cancel crossed with a fill and lost. ‘Check your 150 against your 39’ means ‘you are reading an event code as a status code’. ‘The session’s out of sequence; we’re gap-filling’ means one side has asked for a resend and the other is replaying or skipping numbers. ‘Leaves plus cum doesn’t tie’ means a report breaks the quantity rule, so something upstream is wrong. (Primer ch. 122)",
+  "**On the desk.** Drop copies break in dull ways. A new account is added to the trading session but not to the drop-copy filter; a drop-copy session is down at the open and nobody notices because trading is fine; a downstream system books both an original and a resent copy marked PossDupFlag = Y. Northbridge’s support team therefore monitors drop-copy sessions as closely as trading sessions, reconciles fills by ExecID between them during the day, and treats a mismatch as an incident. (Primer ch. 122)"
+ ],
+ "wrong": [
+  "**Trap.** Summing 32 (LastQty) across reports without checking 14. Duplicate or corrected reports make 14 the authority.",
+  "**Ignoring sequence gaps.** Each direction numbers its messages (34); a gap triggers a ResendRequest (35=2), and replays are marked PossDupFlag so they are not booked twice."
+ ],
+ "links": [
+  "TC3",
+  "TC11",
+  "TC15"
+ ],
+ "recall": [
+  [
+   "Rule?",
+   "14 + 151 = 38."
+  ],
+  [
+   "AvgPx?",
+   "50.0113."
+  ],
+  [
+   "Side 5?",
+   "SellShort."
+  ]
+ ],
+ "mem": {
+  "cue": "Tag = value",
+  "idea": "FIX is tag=value; for an order, CumQty (14) plus LeavesQty (151) equals OrderQty (38).",
+  "pic": "key"
+ }
+}

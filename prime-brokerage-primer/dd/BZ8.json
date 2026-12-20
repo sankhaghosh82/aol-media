@@ -1,1 +1,168 @@
-{"why": "A **client P&L** runs: gross client payments − funds transfer pricing (FTP) and sourcing = **net revenue**; − operating cost = **pre-tax**; − the **64bp hurdle** and the G-SIB cost = **economic profit (EP)**. Northbridge's net revenue of **$3,000m** is **$1,940m booked** plus a **$1,060m wallet credit** (50% of the $2,120m that Equities books from prime clients). **Booked-only pre-tax is $740m: 30.8bp of LE, below the 64bp hurdle** (RoE 5.8%). With the credit it is **$1,800m, 75bp, RoE 14.1%**. A third of the reported number is a transfer. Harbour Point: $150.0m booked, **78.6bp** of $14.0bn LE, RoE 14.7%, EP **+$4.1m**.", "flow": {"h": "From payments to economic profit", "s": [["Gross", "Client payments."], ["FTP / sourcing", "Funding, borrow."], ["Net revenue", "Booked."], ["Op cost", "Pre-tax."], ["Hurdle", "64bp of LE."], ["EP", "What's left."]]}, "maths": [{"n": "Hurdle on LE", "tex": "h=\\frac{4\\%\\times12\\%}{1-25\\%}", "say": "Capital ratio times required return, grossed up for tax.", "vars": [], "der": [["Hurdle.", "64\\text{bp}"]]}, {"n": "Return with and without credit", "tex": "RoE=\\frac{(1-t)(Rev-C)}{K}", "say": "Same cost and capital, two revenue bases.", "vars": [["C", "\\$1{,}200m"], ["K", "\\$9.6bn"]], "der": [["Booked.", "555/9{,}600=5.8\\%"], ["With credit.", "1{,}350/9{,}600=14.1\\%"], ["Credit share.", "1{,}060/3{,}000=35.3\\%"]]}], "ex": [{"t": "How much of the return is a transfer?", "tag": "Illustrative (primer ch. 163)", "lines": ["LE $240bn; capital $9.6bn; cost $1,200m; tax 25%.", "Booked only: pre-tax **$740m** = 30.8bp; RoE **5.8%**.", "With wallet credit: **$1,800m** = 75bp; RoE **14.1%** vs 12%.", "Credit = 35.3% of net revenue."], "r": "The credit isn't wrong, but the board should see both."}, {"t": "Harbour Point's year", "tag": "Illustrative (primer ch. 157)", "lines": ["Client payments $201.9m across 11 lines (HTB fees $53.2m the largest).", "Less funding and sourcing → **$150.0m** booked.", "78.6bp of $14.0bn LE; RoE 14.7%; EP **+$4.1m**."], "r": "A big client barely clears the hurdle."}], "desk": ["Show booked and credited P&L side by side.", "Each memo credit sits once in the official P&L.", "EP decides growth, not revenue."], "wrong": ["**Summing memo credits across units.** Each dollar sits once in the official P&L.", "**Calling 75bp the prime's own return.** 30.8bp is booked."], "links": ["BZ6", "BZ9", "BS5", "BZ14"], "recall": [["Hurdle on LE?", "64bp pre-tax."], ["Booked vs credited RoE?", "5.8% vs 14.1%."], ["Harbour Point EP?", "+$4.1m."]], "mem": {"cue": "A third is a transfer", "idea": "Prime's reported return leans on wallet credit.", "pic": "waterfall"}}
+{
+ "why": "A **client P&L** runs: gross client payments − funds transfer pricing (FTP) and sourcing = **net revenue**; − operating cost = **pre-tax**; − the **64bp hurdle** and the G-SIB cost = **economic profit (EP)**. Northbridge's net revenue of **$3,000m** is **$1,940m booked** plus a **$1,060m wallet credit** (50% of the $2,120m that Equities books from prime clients). **Booked-only pre-tax is $740m: 30.8bp of LE, below the 64bp hurdle** (RoE 5.8%). With the credit it is **$1,800m, 75bp, RoE 14.1%**. A third of the reported number is a transfer. Harbour Point: $150.0m booked, **78.6bp** of $14.0bn LE, RoE 14.7%, EP **+$4.1m**.",
+ "flow": {
+  "h": "From payments to economic profit",
+  "s": [
+   [
+    "Gross",
+    "Client payments."
+   ],
+   [
+    "FTP / sourcing",
+    "Funding, borrow."
+   ],
+   [
+    "Net revenue",
+    "Booked."
+   ],
+   [
+    "Op cost",
+    "Pre-tax."
+   ],
+   [
+    "Hurdle",
+    "64bp of LE."
+   ],
+   [
+    "EP",
+    "What's left."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Hurdle on LE",
+   "tex": "h=\\frac{4\\%\\times12\\%}{1-25\\%}",
+   "say": "Capital ratio times required return, grossed up for tax.",
+   "vars": [],
+   "der": [
+    [
+     "Hurdle.",
+     "64\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Return with and without credit",
+   "tex": "RoE=\\frac{(1-t)(Rev-C)}{K}",
+   "say": "Same cost and capital, two revenue bases.",
+   "vars": [
+    [
+     "C",
+     "$1,200m"
+    ],
+    [
+     "K",
+     "$9.6bn"
+    ]
+   ],
+   "der": [
+    [
+     "Booked.",
+     "555/9{,}600=5.8\\%"
+    ],
+    [
+     "With credit.",
+     "1{,}350/9{,}600=14.1\\%"
+    ],
+    [
+     "Credit share.",
+     "1{,}060/3{,}000=35.3\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "How much of the return is a transfer?",
+   "tag": "Illustrative (primer ch. 163)",
+   "lines": [
+    "LE $240bn; capital $9.6bn; cost $1,200m; tax 25%.",
+    "Booked only: pre-tax **$740m** = 30.8bp; RoE **5.8%**.",
+    "With wallet credit: **$1,800m** = 75bp; RoE **14.1%** vs 12%.",
+    "Credit = 35.3% of net revenue."
+   ],
+   "r": "The credit isn't wrong, but the board should see both."
+  },
+  {
+   "t": "Harbour Point's year",
+   "tag": "Illustrative (primer ch. 157)",
+   "lines": [
+    "Client payments $201.9m across 11 lines (HTB fees $53.2m the largest).",
+    "Less funding and sourcing → **$150.0m** booked.",
+    "78.6bp of $14.0bn LE; RoE 14.7%; EP **+$4.1m**."
+   ],
+   "r": "A big client barely clears the hurdle."
+  }
+ ],
+ "desk": [
+  "Show booked and credited P&L side by side.",
+  "Each memo credit sits once in the official P&L.",
+  "EP decides growth, not revenue."
+ ],
+ "wrong": [
+  "**Summing memo credits across units.** Each dollar sits once in the official P&L.",
+  "**Calling 75bp the prime's own return.** 30.8bp is booked."
+ ],
+ "links": [
+  "BZ6",
+  "BZ9",
+  "BS5",
+  "BZ14"
+ ],
+ "recall": [
+  [
+   "Hurdle on LE?",
+   "64bp pre-tax."
+  ],
+  [
+   "Booked vs credited RoE?",
+   "5.8% vs 14.1%."
+  ],
+  [
+   "Harbour Point EP?",
+   "+$4.1m."
+  ]
+ ],
+ "mem": {
+  "cue": "A third is a transfer",
+  "idea": "Prime's reported return leans on wallet credit.",
+  "pic": "waterfall"
+ },
+ "table": {
+  "t": "The five resources Harbour Point uses at Northbridge (illustrative; Chapters 47, 83, 104)",
+  "h": [
+   "Resource",
+   "Harbour Point at Northbridge",
+   "What prices it"
+  ],
+  "r": [
+   [
+    "LE",
+    "$22bn gross, $14bn netted",
+    "Hurdle, 64bp; G-SIB size cost"
+   ],
+   [
+    "RWA",
+    "$1.6bn",
+    "Does not bind (13% × 1.6 = $208m)"
+   ],
+   [
+    "Funding",
+    "About $7bn of debits; $6.0bn boxfunded; $10bn of Treasury repo",
+    "FTP; matched-term FTP; G-SIB STWF cost"
+   ],
+   [
+    "Scarce inventory",
+    "About $1bn of hard-to-borrow shorts, two-thirds covered internally",
+    "Sourcing cost; internal allocation"
+   ],
+   [
+    "Operating capacity",
+    "Margin of $3.70bn held; about pods",
+    "$40.0m operating cost"
+   ]
+  ],
+  "cap": "Primer ch. 157, Table 157.3."
+ }
+}

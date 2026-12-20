@@ -1,0 +1,135 @@
+{
+ "why": "Experts carry key numbers. This chapter collects **industry numbers** and **market cards**.\n\n**Why it matters.** This chapter is the primer on one desk. Section 202.1 gives the market-wide figures, Section 202.2 the markets one card at a time, and Section 202.3 the hundred things an expert knows. Nothing here is new: every value is copied from the chapter that owns it, with its period and section, and that chapter is the place to go for the explanation, the source and the caveats. Northbridge’s figures are illustrative. Most of these numbers move every quarter, so quote the date with the number and check the owning chapter before relying on one in front of a client. (Primer ch. 202)",
+ "flow": {
+  "h": "Reference",
+  "s": [
+   [
+    "Capital",
+    "$5.64tn."
+   ],
+   [
+    "Revenue",
+    "$47.9bn."
+   ],
+   [
+    "Lending",
+    "$5,354m."
+   ],
+   [
+    "Share",
+    "Form ADV."
+   ],
+   [
+    "Cards",
+    "Every market."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Share",
+   "tex": "s=\\frac{n_i}{N}",
+   "say": "Funds naming a prime.",
+   "vars": [
+    [
+     "n_{GS}",
+     "2,025"
+    ],
+    [
+     "N",
+     "5,913"
+    ]
+   ],
+   "der": [
+    [
+     "s.",
+     "34.2\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Industry",
+   "tag": "Observed (primer ch. 202)",
+   "lines": [
+    "Pods each inside tight limits can add up to large platform bets: the ten-pod example is long $210m of technology and $154m of momentum with no breach. [45.1] 29.",
+    "Multi-strategy funds hold about $900bn of the industry’s $5.64tn but use far more prime resources, through high gross per dollar of capital. [47.1] 30.",
+    "A position is crowded when much of it is held by investors likely to sell for the same reasons at the same time. [48.1]"
+   ],
+   "r": "HFR."
+  },
+  {
+   "t": "Cards",
+   "tag": "Primer ch. 202",
+   "lines": [
+    "Section 202.2 gives each market one card.",
+    "Each card covers size, trading hours and the settlement cycle.",
+    "Then tax, short-selling rules and lending: who lends, through what system and at what cost.",
+    "Every value is copied from its owning chapter, with its period and source."
+   ],
+   "r": "One page per market: check the card before the first trade, and the owning chapter before relying on a number."
+  }
+ ],
+ "table": {
+  "t": "Numbers",
+  "h": [
+   "Item",
+   "Value"
+  ],
+  "r": [
+   [
+    "HF capital",
+    "$5.64tn"
+   ],
+   [
+    "Prime pool",
+    "$47.9bn"
+   ],
+   [
+    "Lending",
+    "$5,354m"
+   ],
+   [
+    "Basis trade",
+    "≈$1.2tn"
+   ]
+  ],
+  "cap": "Primer ch. 202."
+ },
+ "desk": [
+  "Net inflows Q1–Q3 2026: $124.1bn.",
+  "Lendable $55.76tn, utilisation 6.0%, fee 0.50%.",
+  "FICC cleared more than $12tn a day.",
+  "Prime share of banks’ equities ≈38% against 10% in 2005.",
+  "Desk shorthand: ‘Back of envelope’."
+ ],
+ "wrong": [
+  "**Trap.** Quoting a number without its date. Industry figures move every quarter.",
+  "**Using a card number without its caveats.** Every value belongs to a section elsewhere in the primer, which carries the period, source and limits."
+ ],
+ "links": [
+  "PR5",
+  "BZ16",
+  "PR14"
+ ],
+ "recall": [
+  [
+   "Capital?",
+   "$5.64tn."
+  ],
+  [
+   "Pool?",
+   "$47.9bn."
+  ],
+  [
+   "GS?",
+   "34.2%."
+  ]
+ ],
+ "mem": {
+  "cue": "Big numbers, dated",
+  "idea": "Every key number carries its date and source, and belongs to a section elsewhere in the primer.",
+  "pic": "layers"
+ }
+}

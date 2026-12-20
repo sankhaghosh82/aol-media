@@ -1,0 +1,159 @@
+{
+ "why": "Fast signals come from the **book**. This chapter builds **order-flow imbalance**, tests it, uses **queue imbalance** as a forecast and defines the **micro-price**.\n\n**Why it matters.** Every firm in this book that trades electronically reads the order book for clues about the next price move. Avocet uses them to decide which quotes to keep and which to cancel (Chapter 49F). Larch Systematic’s models forecast a few minutes ahead, but its orders are placed by algorithms that read the book second by second. Kestrel’s orders are worked by Northbridge’s algorithms, which must decide at every moment whether to wait in a queue or to cross the spread (Chapter 126). The clues are much the same for all of them: the orders that have just arrived, the queues at the best prices, and a price that combines the two. They are small, they last seconds, and they are worth having only to a firm that can act on them quickly and cheaply. For anyone heading into high-frequency trading they are the everyday tools of the trade. For a prime broker they explain much of what its fastest clients do, and why its other clients’ orders are seen, and traded against, by firms reading the same book. (Primer ch. 49G)",
+ "flow": {
+  "h": "Signals",
+  "s": [
+   [
+    "OFI",
+    "Net adds bid − offer."
+   ],
+   [
+    "Impact",
+    "Δmid ≈ OFI/2D."
+   ],
+   [
+    "Queue imbalance",
+    "I = b/(a + b)."
+   ],
+   [
+    "Micro-price",
+    "Mid adjusted."
+   ],
+   [
+    "Use",
+    "Skew quotes."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "OFI impact",
+   "tex": "\\Delta m\\approx\\frac{OFI}{2D}",
+   "say": "Mid change in ticks.",
+   "vars": [
+    [
+     "D",
+     "depth"
+    ]
+   ],
+   "der": [
+    [
+     "R² MSFT.",
+     "0.86"
+    ]
+   ]
+  },
+  {
+   "n": "Weighted mid",
+   "tex": "m_w=m+\\big(I-\\tfrac12\\big)S",
+   "say": "Lean toward the thin side.",
+   "vars": [
+    [
+     "I",
+     "b/(a+b)"
+    ],
+    [
+     "S",
+     "spread"
+    ]
+   ],
+   "der": [
+    [
+     "I = 0.75.",
+     "m+0.25S"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "OFI in data",
+   "tag": "Observed (primer ch. 49G, Table 49G.2)",
+   "lines": [
+    "Order-flow imbalance explains the contemporaneous price change with R² of **0.41, 0.53, 0.86 and 0.83** for Google, Amazon, Microsoft and Intel.",
+    "Trade imbalance explains less.",
+    "Used to forecast the **next** interval, OFI’s R² falls to about **0.01**.",
+    "In US shares in 2010 OFI explained 65% of ten-second changes against 32% for trade imbalance."
+   ],
+   "r": "OFI explains the move that is happening; it barely forecasts the next one."
+  },
+  {
+   "t": "Queue imbalance",
+   "tag": "Observed (primer ch. 49G, Table 49G.3)",
+   "lines": [
+    "Queue imbalance compares the shares at the best bid with those at the best offer: I = (bid − offer) ÷ (bid + offer).",
+    "When the offer queue is thin relative to the bid, the next mid-price move is more likely up.",
+    "It forecasts the **direction** of the next tick, not its size.",
+    "Market makers use it to decide which quotes to keep and which to cancel, and Stoikov’s micro-price builds it into fair value."
+   ],
+   "r": "Imbalance is the forecast: a fast quoting engine leans its fair value towards the thin side."
+  }
+ ],
+ "table": {
+  "t": "OFI R²",
+  "h": [
+   "Share",
+   "OFI",
+   "Trade imb."
+  ],
+  "r": [
+   [
+    "Google",
+    "0.41",
+    "0.34"
+   ],
+   [
+    "Amazon",
+    "0.53",
+    "0.36"
+   ],
+   [
+    "Microsoft",
+    "0.86",
+    "0.48"
+   ],
+   [
+    "Intel",
+    "0.83",
+    "0.52"
+   ]
+  ],
+  "cap": "Primer ch. 49G, Table 49G.2."
+ },
+ "desk": [
+  "OFI counts all book events, not just trades, so it beats trade imbalance.",
+  "Signals decay in seconds; only fast firms can use them.",
+  "Book state transitions follow a Markov pattern.",
+  "Data: this book’s calculations from LOBSTER sample data.",
+  "‘Book pressure’ and ‘imbalance’ on the desk.",
+  "**On the desk.** Northbridge’s head of execution research asks five questions before a new signal goes into its algorithms. Is it known in time? Every input must have arrived before the decision it informs. A test that uses the book a millisecond late, or counts the effect of the algorithm’s own order, flatters the signal, as the gap between explaining and forecasting in Table 49G.2 shows. Does it work out of sample? On months it was not built on, in each half-hour of the day and in each kind of share, one-tick and wide-spread alike (Sections 49G.4 and 49G.6). Does it pay after costs? Against the half-spread, the fee and the rebate, as in Table 49G.6, and again with the half-cent tick and the lower fee cap due in November 2027. How fast does it fade? Its value with delays of 1, 10 and 100 ms, and the delay through Northbridge’s own systems, measured rather than assumed. Can it be faked? Whether a few large orders, placed and cancelled, could trigger it, and how it treats orders that appear and vanish within milliseconds (Section 3G.9). (Primer ch. 49G)"
+ ],
+ "wrong": [
+  "**Trap.** Using OFI as a forecast. It explains the current move, not the next one; queue imbalance is the forecasting signal.",
+  "**Using contemporaneous OFI as a forecast.** OFI explains up to 0.86 of the same-interval price change, but its R² for the next interval falls to about 0.01."
+ ],
+ "links": [
+  "MP19",
+  "MP21",
+  "MP23"
+ ],
+ "recall": [
+  [
+   "MSFT R²?",
+   "0.86."
+  ],
+  [
+   "Weighted mid?",
+   "m + (I − ½)S."
+  ],
+  [
+   "Forecast?",
+   "Queue imbalance."
+  ]
+ ],
+ "mem": {
+  "cue": "Thin side moves first",
+  "idea": "The thin side of the book moves first, so queue imbalance forecasts the next tick.",
+  "pic": "scale"
+ }
+}

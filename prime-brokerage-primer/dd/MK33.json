@@ -1,0 +1,219 @@
+{
+ "why": "Prime brokerage sits on the **post-trade plumbing**. This chapter follows a trade from execution to **clearing** (confirmation, novation to a CCP, multilateral netting) to **settlement** (DVP at a CSD) and **custody** (chains of custodians and nominees). It names the CCPs a prime meets, compares the three DVP models and global settlement cycles, prices **CSDR fail penalties** and shows why US T+1 forced same-day affirmation.\n\n**Why it matters.** A prime broker’s promises are only as good as the plumbing beneath them. Every share it lends, every dollar it finances and every position it reports has to be cleared, settled and held somewhere, usually through several layers of intermediaries in several time zones. When that plumbing works, nobody notices it. When it fails, as it did for clients of Lehman Brothers in 2008, the question of who holds what, in whose name and under which law becomes the only question that matters. This chapter gives you the map. (Primer ch. 4)",
+ "flow": {
+  "h": "Lifecycle of a US equity trade under T+1",
+  "s": [
+   [
+    "T, execution",
+    "Executing broker fills the order."
+   ],
+   [
+    "T, allocation",
+    "Block allocated to funds."
+   ],
+   [
+    "T by 9pm",
+    "Confirm and affirm (Rule 15c6-2)."
+   ],
+   [
+    "T, clearing",
+    "NSCC novates and nets."
+   ],
+   [
+    "T+1, settle",
+    "DTC moves shares against cash."
+   ],
+   [
+    "Custody",
+    "Shares held for the prime’s client; reconciled daily."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Multilateral net position",
+   "tex": "N_i=\\sum B_i-\\sum S_i,\\quad\\sum_i N_i=0",
+   "say": "Each member’s buys minus sells; the CCP is always flat.",
+   "vars": [
+    [
+     "N_{NB}",
+     "130,000-80,000"
+    ],
+    [
+     "N_B",
+     "60,000-100,000"
+    ],
+    [
+     "N_C",
+     "80,000-90,000"
+    ]
+   ],
+   "der": [
+    [
+     "Positions.",
+     "+50{,}000,\\ -40{,}000,\\ -10{,}000"
+    ],
+    [
+     "Saving.",
+     "1-50/270=81\\%"
+    ]
+   ]
+  },
+  {
+   "n": "CSDR cash penalty",
+   "tex": "\\text{Pen}=V_{ref}\\times r\\times d",
+   "say": "Reference value times daily rate times days failed.",
+   "vars": [
+    [
+     "V_{ref}",
+     "€2,000,000"
+    ],
+    [
+     "r",
+     "1.0bp"
+    ],
+    [
+     "d",
+     "3"
+    ]
+   ],
+   "der": [
+    [
+     "Daily.",
+     "€200"
+    ],
+    [
+     "Total.",
+     "€600"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Netting four trades into three positions",
+   "tag": "Illustrative (primer ch. 4, Table 4.1)",
+   "lines": [
+    "Gross: four trades, **270,000** shares, **$13.5m** at $50.",
+    "Northbridge **+50,000** (pays $2.5m); Broker B **−40,000** (receives $2.0m); Broker C **−10,000** (receives $0.5m).",
+    "Shares to move: 270,000 → **50,000** (−81%)."
+   ],
+   "r": "Netting is why CCPs make settlement cheap."
+  },
+  {
+   "t": "T+1 in the US, May 2024",
+   "tag": "Observed (primer ch. 4 case study)",
+   "lines": [
+    "Switched over Memorial Day weekend 2024.",
+    "Affirmed by 9pm on T: **95%**, from **69%** in December 2023.",
+    "Prime-affirmed trades: **98%**."
+   ],
+   "r": "Shorter cycles push stock borrows and FX earlier."
+  },
+  {
+   "t": "A three-day fail in a liquid EU share",
+   "tag": "Illustrative, Primer ch. 4, 4.4 Delivery versus payment and settlement cycles",
+   "lines": [
+    "**Set-up.** Kestrel sells 50,000 shares of a liquid German company to settle on T+2. Its stock borrow is late and the delivery fails for three business days. The reference price is €40 throughout.",
+    "Reference value: 50,000 × €40 = €2,000,000.",
+    "Daily penalty at 1.0bp: €2,000,000 × 0.0001 = €200.",
+    "Three days: 3 × €200 = €600, charged by the CSD to the failing participant and passed on through the chain to Kestrel under its prime brokerage agreement.",
+    "The penalty is small against the trade, but on thousands of fails a month it adds up, and it is reported to regulators."
+   ],
+   "src": "Primer ch. 4, 4.4 Delivery versus payment and settlement cycles"
+  },
+  {
+   "t": "Kestrel buys Japanese shares through three intermediaries",
+   "tag": "Illustrative, Primer ch. 4, 4.5 Custody chains",
+   "lines": [
+    "**Set-up.** On Tuesday 13 October 2026, Kestrel Capital buys 200,000 shares of a Tokyo-listed manufacturer at ¥3,150 through a Tokyo executing broker, giving the trade up to Northbridge Prime. Northbridge holds Japanese securities through a global custodian, which uses a Tokyo bank as sub-custodian; the sub-custodian is a JASDEC participant. Japan settles at T+2, so settlement is due on Thursday 15 October. Prices, commission and the exchange rate are illustrative; taxes are ignored.",
+    "Consideration: 200,000 × ¥3,150 = ¥630,000,000. Commission at 5bp: ¥630,000,000 × 0.0005 = ¥315,000. Total payable: ¥630,315,000.",
+    "T, Tokyo trading hours (Monday evening in New York): Kestrel’s trader allocates the block to its main fund’s account at Northbridge. The executing broker confirms; Northbridge affirms the terms and sends a receive-versus-payment instruction to its global custodian, which instructs the sub-custodian.",
+    "T: Kestrel’s base currency is US dollars, so Northbridge books a foreign exchange (FX) trade: it buys ¥630,315,000 at 150.00 yen per dollar for value on October: ¥630,315,000 ÷ 150.00 = $4,202,100.",
+    "T+1, Wednesday: the sub-custodian matches its instruction against the executing broker’s delivery instruction. On the street side, JSCC finalises the executing broker’s net obligations from all its trades that day.",
+    "T+2, Thursday: the executing broker receives its net shares from JSCC at JASDEC, then delivers 200,000 shares to the sub-custodian’s account at JASDEC against ¥630,315,000. The foreign exchange trade settles the same day, funding Northbridge’s yen account.",
+    "T+2, after settlement: the sub-custodian credits 200,000 shares to the global custodian’s account; the global custodian credits Northbridge’s account; Northbridge credits Kestrel’s account with 200,000 shares and debits $4,202,100, which Kestrel finances with a margin loan (Chapter 8).",
+    "Check: three intermediaries stand between Kestrel and JASDEC (Northbridge, the global custodian, the sub-custodian), and each reconciles its record of 200,000 shares against the statement of the layer below."
+   ],
+   "src": "Primer ch. 4, 4.5 Custody chains"
+  }
+ ],
+ "table": {
+  "t": "Equity settlement cycles, November 2026",
+  "h": [
+   "Market",
+   "Cycle",
+   "Change"
+  ],
+  "r": [
+   [
+    "US, Canada, Mexico",
+    "T+1",
+    "Since 27–28 May 2024"
+   ],
+   [
+    "India",
+    "T+1; optional T+0",
+    "T+0 optional since 28 Mar 2024"
+   ],
+   [
+    "China A-shares",
+    "Shares T, cash T+1",
+    "Long-standing"
+   ],
+   [
+    "EU, UK, Switzerland",
+    "T+2",
+    "T+1 from 11 Oct 2027"
+   ],
+   [
+    "Hong Kong",
+    "T+2",
+    "T+1 targeted 2H 2028"
+   ]
+  ],
+  "cap": "Primer ch. 4, Table 4.4."
+ },
+ "desk": [
+  "DVP model 1: gross securities and gross cash simultaneously (T2S, CREST); model 2: gross securities, net cash (Korean institutional); model 3: both net (JSCC).",
+  "China A-shares: shares settle on T, cash on T+1; India offers optional T+0 since 28 March 2024; Hong Kong targets T+1 in the second half of 2028.",
+  "T+1 in the US went live over Memorial Day weekend 2024; affirmation by 9pm on T rose from 69% to about 95%.",
+  "A Japanese share bought by Kestrel sits at JASDEC, held by a sub-custodian, for the prime’s global custodian, in an omnibus account for Kestrel.",
+  "‘Is it affirmed?’ by the cut-off is the T+1 question; ‘who’s failing?’ the T+2 one. A prime’s settlements desk chases late borrows because penalties and buy-ins flow down the chain to the client.",
+  "**On the desk.** Operations teams speak of two sides of every hedge fund trade. The ‘street side’ is the executing broker’s trade with the market, netted and settled through the CCP. The ‘client side’ is the executing broker’s delivery to the prime broker for the fund. The two settle separately, and a trade can settle cleanly on one side while failing on the other. (Primer ch. 4)",
+  "**How experts say it.** ‘Is it affirmed?’ asks whether the client side has been agreed and will settle automatically. ‘They’ve DK’d the trade’ means the counterparty has replied ‘don’t know’: it does not recognise the details. ‘We’re failing to deliver on the Siemens’ means the firm has not delivered shares due today. ‘It’s sitting in the omnibus’ means the asset is pooled with other clients’ holdings at the next layer down. ‘Shape the trade’ means split a large delivery into smaller pieces so that part can settle if not all of it can. (Primer ch. 4)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking the CCP removes all risk. It replaces many bilateral exposures with one concentrated one, backed by margin, default funds and its own capital, which is why CCP resilience is regulated so closely.",
+  "A CCP does not make risk disappear; it concentrates it in one well-capitalised, heavily margined node whose failure would be systemic."
+ ],
+ "links": [
+  "MK7",
+  "OP1",
+  "FX5",
+  "OP3"
+ ],
+ "recall": [
+  [
+   "NSCC netting reduction?",
+   "About 98% of payments."
+  ],
+  [
+   "Three DVP models?",
+   "Gross/gross, gross/net, net/net."
+  ],
+  [
+   "EU T+1 date?",
+   "11 October 2027."
+  ],
+  [
+   "Penalty on liquid shares?",
+   "1bp a day."
+  ]
+ ],
+ "mem": {
+  "cue": "Novate, net, deliver, reconcile",
+  "idea": "Plumbing turns trades into ownership.",
+  "pic": "pipe"
+ }
+}

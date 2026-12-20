@@ -1,0 +1,181 @@
+{
+ "why": "Management information must not flatter. This chapter separates **booked** from **credited**, eliminates **double counts** and builds the **KPI pack**.\n\n**Why it matters.** A head of prime is judged on one number, the division’s return against its hurdle, and almost every argument inside the business is about how that number is put together. Which desk gets the revenue from a short covered out of the box? Does the prime business get credit for the commissions its clients pay the cash desk? Is Asia 20% of the business or 16%? The answers move bonuses, budgets and the allocation of balance sheet (Chapter 162), and a chief financial officer, a bank analyst or a consultant benchmarking primes will ask exactly these questions. This chapter builds Northbridge Prime’s profit and loss line by line, shows which parts are booked and which are transfers, sets out the dashboard that runs the business and ends with what outsiders can and cannot see. (Primer ch. 163)",
+ "flow": {
+  "h": "MI pack",
+  "s": [
+   [
+    "Booked",
+    "Own ledger."
+   ],
+   [
+    "Credit",
+    "Wallet."
+   ],
+   [
+    "Eliminate",
+    "Internal."
+   ],
+   [
+    "Return",
+    "On LE, RoE."
+   ],
+   [
+    "Compare",
+    "Year on year."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Return on LE",
+   "tex": "r=\\frac{R-C}{LE}",
+   "say": "Pre-tax bp.",
+   "vars": [
+    [
+     "R",
+     "$3,000m"
+    ],
+    [
+     "C",
+     "$1,200m"
+    ],
+    [
+     "LE",
+     "$240bn"
+    ]
+   ],
+   "der": [
+    [
+     "r.",
+     "75\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Transfer",
+   "tag": "Illustrative (primer ch. 163)",
+   "lines": [
+    "How much of the return is a transfer?",
+    "(illustrative, FY2026) Northbridge Prime’s leverage exposure (LE), the balance-sheet measure that binds its capital, is $240bn; capital is $9.6bn; operating cost is $1,200m; tax is 25%.",
+    "The hurdle is 64bp of LE before tax (4% × 12% ÷ 0.75, Section 97.4).",
+    "Booked only: pre-tax $1,940m − $1,200m = $740m, which is $740m ÷ $240bn = 30.8bp of LE.",
+    "After tax, $555m ÷ $9.6bn = 5.8% return on equity (RoE).",
+    "With the wallet credit: pre-tax $3,000m − $1,200m = $1,800m = 75bp of LE; after tax $1,350m ÷ $9.6bn = 14.1% RoE, against a 12% hurdle.",
+    "The credit is $1,060m ÷ $3,000m = 35.3% of net revenue."
+   ],
+   "r": "A third of the reported number is a transfer."
+  },
+  {
+   "t": "Elimination",
+   "tag": "Illustrative (primer ch. 163)",
+   "lines": [
+    "Lending desk P&L with its funding credit: $652.8m + $85.0m = $737.8m.",
+    "Moving the credit from the financing desk to lending changes the desks’ numbers;",
+    "Prime’s total does not move (Chapter 64’s ‘stated transfer-pricing choice’).",
+    "Synthetic desk P&L: $306.54m, of which $28.24m + $11.0m = $39.24m are internal credits for value already in step 1.",
+    "Sum of the two desks: $737.8m + $306.54m = $1,044.34m.",
+    "Prime counts the saving once: $1,044.34m − $39.24m = $1,005.10m."
+   ],
+   "r": "The −$39.24m is row 4 of Table 163.1."
+  },
+  {
+   "t": "The FY2026 KPI pack (illustrative; years to 30 September)",
+   "tag": "Illustrative, Primer ch. 163, 163.3 Management information packs",
+   "lines": [
+    "Net revenue $3,000m against $2,330m: +$670m, +28.8%.",
+    "LE $240bn against $205bn, +17%. Revenue per LE 125bp against $2,330m ÷ $205bn = 113.7bp.",
+    "Pre-tax return on LE: ($3,000m − $1,200m) ÷ $240bn = 75.0bp against ($2,330m − $1,050m) ÷ $205bn = 62.4bp. FY2025 was below the 64bp hurdle; FY2026 is above it.",
+    "RoE: 14.1% against $1,280m × 0.75 ÷ ($205bn × 4%) = $960m ÷ $8.2bn = 11.7%, below the 12% hurdle.",
+    "Cost-income: 40.0% against $1,050m ÷ $2,330m = 45.1%.",
+    "Clients 900 against 840; top-ten share 35% against 37%."
+   ],
+   "src": "Primer ch. 163, 163.3 Management information packs"
+  },
+  {
+   "t": "A margin-financing bridge (illustrative toy)",
+   "tag": "Illustrative, Primer ch. 163, 163.3 Management information packs",
+   "lines": [
+    "**Set-up.** Debits rise from $100bn to $105bn at the canonical net 38bp; then the net spread falls 1bp to 37bp.",
+    "Volume: +$5bn × 38bp = +$19.0m a year.",
+    "Spread: −1bp × $105bn = −$10.5m.",
+    "Net: +$8.5m. Check: $105bn × 37bp − $100bn × 38bp = $388.5m − $380.0m = +$8.5m."
+   ],
+   "src": "Primer ch. 163, 163.3 Management information packs"
+  },
+  {
+   "t": "Northbridge against the Coalition pool",
+   "tag": "Illustrative, Primer ch. 163, 163.4 Benchmarking against peers",
+   "lines": [
+    "Net revenue: $3,000m ÷ $34,500m = 8.7%.",
+    "Equity line only: $2,880m ÷ $34,500m = 8.3%.",
+    "Booked revenue only: $1,940m ÷ $34,500m = 5.6%. All three are our calculation and illustrative: Northbridge is invented and is not one of the 12 banks."
+   ],
+   "src": "Primer ch. 163, 163.4 Benchmarking against peers"
+  }
+ ],
+ "table": {
+  "t": "KPIs",
+  "h": [
+   "KPI",
+   "FY26 vs FY25"
+  ],
+  "r": [
+   [
+    "Revenue",
+    "$3,000m vs $2,330m"
+   ],
+   [
+    "Return on LE",
+    "75.0 vs 62.4bp"
+   ],
+   [
+    "RoE",
+    "14.1% vs 11.7%"
+   ],
+   [
+    "Cost-income",
+    "40.0% vs 45.1%"
+   ]
+  ],
+  "cap": "Primer ch. 163."
+ },
+ "desk": [
+  "LE $240bn; capital $9.6bn; cost $1,200m; tax 25%.",
+  "Top-ten client share 35% against 37%.",
+  "Lending desk with funding credit $737.8m.",
+  "Synthetic desk $306.54m.",
+  "Desk shorthand: ‘MI pack’.",
+  "**How experts say it.** ‘What’s that on a booked basis?’ asks for the number without wallet credit. ‘Net of FTP’ means after treasury’s funding charge; ‘net-net’ usually means after sourcing as well. ‘We’re running hot’ means utilisation near 100%; ‘there’s no room into year-end’ is the same thing in December. ‘Specials are carrying the desk’ is a warning, not a compliment. ‘The bridge doesn’t close’ means the volume, spread and mix effects do not add up to the reported change, usually because of a definitional break. (Primer ch. 163)",
+  "**On the desk.** The monthly pack opens with the bridge, not the P&L. A typical page shows plan, actual and prior year for each product, then bars for volume, spread, mix, specials, wallet credit and one-offs. The chief operating officer reads it in two minutes: if the specials and wallet-credit bars explain most of a good month, the month was less good than it looks. (Primer ch. 163)"
+ ],
+ "wrong": [
+  "**Trap.** Presenting the credited figure alone. A third is a transfer from other desks.",
+  "**Summing memo credits across desks.** Each dollar sits in one place in the official P&L; the −$39.24m inter-desk elimination removes a saving that two chapters both credit."
+ ],
+ "links": [
+  "BZ17",
+  "BS12",
+  "BZ8"
+ ],
+ "recall": [
+  [
+   "Revenue?",
+   "$3,000m."
+  ],
+  [
+   "Credit?",
+   "35.3%."
+  ],
+  [
+   "RoE booked?",
+   "5.8%."
+  ]
+ ],
+ "mem": {
+  "cue": "Booked and credited",
+  "idea": "Show booked and credited side by side: a third of Northbridge’s reported prime revenue is a transfer.",
+  "pic": "waterfall"
+ }
+}

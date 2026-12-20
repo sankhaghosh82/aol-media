@@ -1,1 +1,156 @@
-{"why": "A multi-manager platform gives capital to **dozens or hundreds of independent pods** under central limits, pays each on its own P&L, and cuts capital mechanically on drawdowns. The investor buys a **steady, low-beta return from many uncorrelated bets, levered five to seven times**. Multi-strategy assets hit a record **$900bn** at end-Q3 2026 (HFR); multi-manager assets were **$536bn** in H1 2026. Fees combine a management fee, **pass-through of costs** (now **90%** of multi-managers, averaging ~6% of assets) and a performance fee. Because payouts are not netted, **investors bear netting risk**.", "flow": {"h": "From pod P&L to investor return", "s": [["Pods", "Trading P&L 22%."], ["Trading costs", "4%, mostly prime."], ["Payouts", "Winners paid."], ["Pass-through", "Central costs."], ["Performance fee", "On the rest."], ["Investor", "Net 9.6%."]]}, "maths": [{"n": "Platform volatility", "tex": "\\sigma_P=\\sigma_{pod}\\sqrt{\\frac{1+(N-1)\\rho}{N}}", "say": "Diversification across pods depends on their correlation.", "vars": [["N", "100"], ["\\sigma_{pod}", "8%"], ["\\rho", "0.10 or 0.5"]], "der": [["\\rho=0.1.", "2.6\\%"], ["\\rho=0.5.", "5.7\\%"]]}, {"n": "Investor net", "tex": "\\pi_{inv}=\\sum\\pi_i-\\sum_{\\text{winners}}r\\pi_i-X-F", "say": "Payouts to winners, central costs and fees come off.", "vars": [], "der": []}], "ex": [{"t": "Harbour Point: pods to investor", "tag": "Illustrative (primer ch. 43)", "lines": ["$20bn NAV; pods' P&L $4.4bn (22.0%).", "Trading costs $0.8bn (4.0%), ~$0.56bn to primes: gross 18.0%.", "PM payouts $0.8bn (4.0%): 18% of each pod's P&L.", "Pass-through and fees bring the investor to **9.6%** net."], "r": "The primes' wallet ($562m) is a cost line in the investor's return."}], "table": {"t": "Platform markers", "h": ["Marker", "Value"], "r": [["Multi-strategy assets, Q3 2026", "$900bn"], ["Multi-manager assets, H1 2026", "$536bn"], ["Using pass-through", "90%"], ["Average pass-through", "~6% of assets"]], "cap": "Primer ch. 43, 46, 202."}, "desk": ["Platforms pay primes ~$562m a year in this example.", "Watch correlation: crowding doubles platform vol.", "Pass-through means investors pay prime costs directly."], "wrong": ["**Assuming pod diversification holds in stress.**", "**Ignoring netting risk.**"], "links": ["MP4", "MP5", "MP6", "HF2"], "recall": [["Platform vol at ρ 0.1, 100 pods of 8%?", "2.6%."], ["Harbour Point net?", "9.6%."], ["Share using pass-through?", "90%."]], "mem": {"cue": "Many pods, one master", "idea": "Diversified pods levered five to seven times.", "pic": "layers"}}
+{
+ "why": "A multi-manager platform gives capital to **dozens or hundreds of independent pods** under central limits, pays each on its own P&L, and cuts capital mechanically on drawdowns. The investor buys a **steady, low-beta return from many uncorrelated bets, levered five to seven times**. Multi-strategy assets hit a record **$900bn** at end-Q3 2026 (HFR); multi-manager assets were **$536bn** in H1 2026. Fees combine a management fee, **pass-through of costs** (now **90%** of multi-managers, averaging ~6% of assets) and a performance fee. Because payouts are not netted, **investors bear netting risk**.",
+ "flow": {
+  "h": "From pod P&L to investor return",
+  "s": [
+   [
+    "Pods",
+    "Trading P&L 22%."
+   ],
+   [
+    "Trading costs",
+    "4%, mostly prime."
+   ],
+   [
+    "Payouts",
+    "Winners paid."
+   ],
+   [
+    "Pass-through",
+    "Central costs."
+   ],
+   [
+    "Performance fee",
+    "On the rest."
+   ],
+   [
+    "Investor",
+    "Net 9.6%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Platform volatility",
+   "tex": "\\sigma_P=\\sigma_{pod}\\sqrt{\\frac{1+(N-1)\\rho}{N}}",
+   "say": "Diversification across pods depends on their correlation.",
+   "vars": [
+    [
+     "N",
+     "100"
+    ],
+    [
+     "\\sigma_{pod}",
+     "8%"
+    ],
+    [
+     "\\rho",
+     "0.10 or 0.5"
+    ]
+   ],
+   "der": [
+    [
+     "\\rho=0.1.",
+     "2.6\\%"
+    ],
+    [
+     "\\rho=0.5.",
+     "5.7\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Investor net",
+   "tex": "\\pi_{inv}=\\sum\\pi_i-\\sum_{\\text{winners}}r\\pi_i-X-F",
+   "say": "Payouts to winners, central costs and fees come off.",
+   "vars": [],
+   "der": [
+    [
+     "Pods make +$300m and −$100m; payout 20% on winners.",
+     "\\sum\\pi_i=\\$200\\text{m},\\ r\\pi_{win}=\\$60\\text{m}"
+    ],
+    [
+     "Pass-through central costs and fund fees (illustrative).",
+     "X=\\$50\\text{m},\\ F=\\$10\\text{m}"
+    ],
+    [
+     "Investor net.",
+     "\\pi_{inv}=200-60-50-10=\\$80\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Harbour Point: pods to investor",
+   "tag": "Illustrative (primer ch. 43)",
+   "lines": [
+    "$20bn NAV; pods' P&L $4.4bn (22.0%).",
+    "Trading costs $0.8bn (4.0%), ~$0.56bn to primes: gross 18.0%.",
+    "PM payouts $0.8bn (4.0%): 18% of each pod's P&L.",
+    "Pass-through and fees bring the investor to **9.6%** net."
+   ],
+   "r": "The primes' wallet ($562m) is a cost line in the investor's return."
+  }
+ ],
+ "table": {
+  "t": "Platform markers",
+  "h": [
+   "Marker",
+   "Value"
+  ],
+  "r": [
+   [
+    "Multi-strategy assets, Q3 2026",
+    "$900bn"
+   ],
+   [
+    "Multi-manager assets, H1 2026",
+    "$536bn"
+   ],
+   [
+    "Using pass-through",
+    "90%"
+   ],
+   [
+    "Average pass-through",
+    "~6% of assets"
+   ]
+  ],
+  "cap": "Primer ch. 43, 46, 202."
+ },
+ "desk": [
+  "Platforms pay primes ~$562m a year in this example.",
+  "Watch correlation: crowding doubles platform vol.",
+  "Pass-through means investors pay prime costs directly."
+ ],
+ "wrong": [
+  "**Assuming pod diversification holds in stress.**",
+  "**Ignoring netting risk.**"
+ ],
+ "links": [
+  "MP4",
+  "MP5",
+  "MP6",
+  "HF2"
+ ],
+ "recall": [
+  [
+   "Platform vol at ρ 0.1, 100 pods of 8%?",
+   "2.6%."
+  ],
+  [
+   "Harbour Point net?",
+   "9.6%."
+  ],
+  [
+   "Share using pass-through?",
+   "90%."
+  ]
+ ],
+ "mem": {
+  "cue": "Many pods, one master",
+  "idea": "Diversified pods levered five to seven times.",
+  "pic": "layers"
+ }
+}

@@ -1,1 +1,171 @@
-{"why": "**Lending internalisation** covers client shorts from the box (client longs) and from inventory before borrowing outside. Northbridge covers $170bn of shorts with **$68bn from the box, $17bn from inventory and $85bn outside**, so the self-funding ratio is 50%. That saves **about $198m** of outside fees and earns an **$85m funding credit**. The Fed estimated that about **40%** of equity customer shorts were covered internally at the average dealer (2016–19). **Synthetic internalisation**: of $40bn long and $30bn short client swaps, **$29bn offsets**, worth **$94.91m** a year. Access markets add caps: China allows 10% single and 30% aggregate foreign ownership.", "flow": {"h": "Covering a client short", "s": [["Box", "Client longs."], ["Inventory", "Hedges."], ["Outside", "Agent lenders."], ["Fee", "Avoided."], ["Funding", "Cash stays."], ["Swaps", "Offset long vs short."]]}, "maths": [{"n": "Self-funding ratio", "tex": "\\frac{Box+Inv}{Shorts}", "say": "Share of shorts covered internally.", "vars": [["Box", "\\$68bn"], ["Inv", "\\$17bn"], ["Shorts", "\\$170bn"]], "der": [["Ratio.", "85/170=50\\%"]]}, {"n": "Fee on borrowed portion", "tex": "f_{ext}=\\bar f\\times\\frac{17}{14}", "say": "Gross up blended cost for the part actually borrowed.", "vars": [["\\bar f", "0.25\\%,4.0\\%,18.5\\%"]], "der": [["Warm.", "0.3036\\%"], ["HTB.", "4.8571\\%"], ["Special.", "22.4643\\%"]]}], "ex": [{"t": "Value of internalising $10bn of shorts", "tag": "Illustrative (primer ch. 143)", "lines": ["GC: $10bn × 0.086% = **$8.6m** a year.", "Warm **$30.36m**; HTB **$485.71m**; special **$2,246.43m**.", "A special is worth about **260×** GC."], "r": "Internalising scarce names is where the value is."}, {"t": "One short covered from the hedge", "tag": "Illustrative (primer ch. 144)", "lines": ["Kestrel shorts $20m of a GC Japanese exporter; Northbridge's Asia hedge book holds it against client long swaps.", "Kestrel pays its usual 30bp GC fee whatever the source.", "Hedge recycling: Asia $1bn hedge earns $2.567m lending + $1.0m funding = 25.7bp from lending, same as the whole book."], "r": "Hedges against swaps become lendable supply."}], "desk": ["Track box supply by client: a departure can remove it overnight.", "Value internalisation bucket by bucket, not on average.", "Mind ownership caps in access markets."], "wrong": ["**Assuming internal coverage is stable.** A long client leaving removes supply exactly when shorts are crowded.", "**Averaging fee value across buckets.** Specials dominate."], "links": ["SL1", "SL4", "IN6", "SY2"], "recall": [["Northbridge's internal coverage?", "$68bn box + $17bn inventory of $170bn."], ["Fed's internal coverage estimate?", "About 40%."], ["Value of swap offsets?", "$94.91m a year."]], "mem": {"cue": "The box lends first", "idea": "Client longs and hedges cover shorts before the street.", "pic": "vault"}}
+{
+ "why": "**Lending internalisation** covers client shorts from the box (client longs) and from inventory before borrowing outside. Northbridge covers $170bn of shorts with **$68bn from the box, $17bn from inventory and $85bn outside**, so the self-funding ratio is 50%. That saves **about $198m** of outside fees and earns an **$85m funding credit**. The Fed estimated that about **40%** of equity customer shorts were covered internally at the average dealer (2016–19). **Synthetic internalisation**: of $40bn long and $30bn short client swaps, **$29bn offsets**, worth **$94.91m** a year. Access markets add caps: China allows 10% single and 30% aggregate foreign ownership.",
+ "flow": {
+  "h": "Covering a client short",
+  "s": [
+   [
+    "Box",
+    "Client longs."
+   ],
+   [
+    "Inventory",
+    "Hedges."
+   ],
+   [
+    "Outside",
+    "Agent lenders."
+   ],
+   [
+    "Fee",
+    "Avoided."
+   ],
+   [
+    "Funding",
+    "Cash stays."
+   ],
+   [
+    "Swaps",
+    "Offset long vs short."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Self-funding ratio",
+   "tex": "\\frac{Box+Inv}{Shorts}",
+   "say": "Share of shorts covered internally.",
+   "vars": [
+    [
+     "Box",
+     "$68bn"
+    ],
+    [
+     "Inv",
+     "$17bn"
+    ],
+    [
+     "Shorts",
+     "$170bn"
+    ]
+   ],
+   "der": [
+    [
+     "Ratio.",
+     "85/170=50\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Fee on borrowed portion",
+   "tex": "f_{ext}=\\bar f\\times\\frac{17}{14}",
+   "say": "Gross up blended cost for the part actually borrowed.",
+   "vars": [
+    [
+     "\\bar f",
+     "0.25%,4.0%,18.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Warm.",
+     "0.3036\\%"
+    ],
+    [
+     "HTB.",
+     "4.8571\\%"
+    ],
+    [
+     "Special.",
+     "22.4643\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Value of internalising $10bn of shorts",
+   "tag": "Illustrative (primer ch. 143)",
+   "lines": [
+    "GC: $10bn × 0.086% = **$8.6m** a year.",
+    "Warm **$30.36m**; HTB **$485.71m**; special **$2,246.43m**.",
+    "A special is worth about **260×** GC."
+   ],
+   "r": "Internalising scarce names is where the value is."
+  },
+  {
+   "t": "One short covered from the hedge",
+   "tag": "Illustrative (primer ch. 144)",
+   "lines": [
+    "Kestrel shorts $20m of a GC Japanese exporter; Northbridge's Asia hedge book holds it against client long swaps.",
+    "Kestrel pays its usual 30bp GC fee whatever the source.",
+    "Hedge recycling: Asia $1bn hedge earns $2.567m lending + $1.0m funding = 25.7bp from lending, same as the whole book."
+   ],
+   "r": "Hedges against swaps become lendable supply."
+  }
+ ],
+ "desk": [
+  "Track box supply by client: a departure can remove it overnight.",
+  "Value internalisation bucket by bucket, not on average.",
+  "Mind ownership caps in access markets."
+ ],
+ "wrong": [
+  "**Assuming internal coverage is stable.** A long client leaving removes supply exactly when shorts are crowded.",
+  "**Averaging fee value across buckets.** Specials dominate."
+ ],
+ "links": [
+  "SL1",
+  "SL4",
+  "IN6",
+  "SY2"
+ ],
+ "recall": [
+  [
+   "Northbridge's internal coverage?",
+   "$68bn box + $17bn inventory of $170bn."
+  ],
+  [
+   "Fed's internal coverage estimate?",
+   "About 40%."
+  ],
+  [
+   "Value of swap offsets?",
+   "$94.91m a year."
+  ]
+ ],
+ "mem": {
+  "cue": "The box lends first",
+  "idea": "Client longs and hedges cover shorts before the street.",
+  "pic": "vault"
+ },
+ "table": {
+  "t": "Chance that at least one long client holds a given stock (illustrative; 1 − (1 − p)n)",
+  "h": [
+   "Long clients at the prime",
+   "Stock held by 5% of funds",
+   "Stock held by 1% of funds"
+  ],
+  "r": [
+   [
+    "10",
+    "40.1%",
+    "9.6%"
+   ],
+   [
+    "20",
+    "64.2%",
+    "18.2%"
+   ],
+   [
+    "50",
+    "92.3%",
+    "39.5%"
+   ],
+   [
+    "200",
+    "99.996%",
+    "86.6%"
+   ]
+  ],
+  "cap": "Primer ch. 143, Table 143.3."
+ }
+}

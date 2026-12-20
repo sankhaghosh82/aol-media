@@ -1,1 +1,185 @@
-{"why": "**Time-weighted return** measures the manager; **money-weighted return** measures investors' dollar outcome, and the two can have **opposite signs**. Risk-adjusted measures (Sharpe, Sortino, maximum drawdown, Calmar) depend on the period chosen. **Factor attribution** regresses excess return on market, size, value and momentum: what is left is **alpha**. Leverage has at least three measures, and a prime must always ask **which one**: US qualifying funds (NAV of **$500m** or more) ran **2.5×** gross assets to net assets but **8.2×** gross notional to net assets in Q2 2026.", "flow": {"h": "Measuring a fund", "s": [["Return", "TWR vs MWR."], ["Risk", "Volatility, drawdown."], ["Ratio", "Sharpe, Sortino, Calmar."], ["Attribution", "Factors vs alpha."], ["Leverage", "Which definition?"], ["Compare", "Same basis only."]]}, "maths": [{"n": "TWR vs MWR", "tex": "TWR=\\prod(1+r_t)-1,\\quad \\sum CF_t(1+i)^{T-t}=V_T", "say": "Chain-link period returns for the manager; solve the IRR for the investor.", "vars": [["r", "+20%, −10%"], ["CF", "$100m start, $100m mid-year"]], "der": [["TWR.", "1.2\\times0.9-1=+8.0\\%"], ["MWR.", "i=-1.33\\%"]]}, {"n": "Carhart four-factor model", "tex": "R-R_f=\\alpha+\\beta_M(R_M-R_f)+\\beta_S\\,SMB+\\beta_H\\,HML+\\beta_U\\,MOM+\\varepsilon", "say": "Alpha is what the factors do not explain.", "vars": [["SMB", "size"], ["HML", "value"], ["MOM", "momentum"]], "der": []}, {"n": "Sharpe and long market value", "tex": "S=\\frac{R-R_f}{\\sigma},\\quad LMV=\\frac{GMV+NMV}{2}", "say": "Excess return per unit of volatility; recover the long side from gross and net.", "vars": [], "der": []}], "ex": [{"t": "A good manager and a bad year for investors", "tag": "Illustrative (primer ch. 28)", "lines": ["$100m; +20% in H1 → $120m; investors add $100m: $220m.", "H2 −10%: $198m.", "TWR: **+8.0%**. MWR: **−1.33%**.", "Investors put in $200m and hold $198m."], "r": "Both are right: GIPS uses TWR because flow timing is the investors' decision."}], "table": {"t": "Leverage, US qualifying funds, Q2 2026", "h": ["Measure", "Value"], "r": [["Gross assets ÷ net assets", "2.5×"], ["Gross notional ÷ net assets", "8.2×"], ["Qualifying threshold", "$500m NAV"]], "cap": "Primer ch. 28 (Form PF)."}, "desk": ["Always ask which leverage definition a client or a peer prime is quoting.", "Monthly Sharpe on smoothed marks overstates quality.", "Use LMV = (GMV + NMV)/2 to recover each side."], "wrong": ["**Comparing a smoothed monthly Sharpe with a daily one.**", "**Comparing two primes' 'gross leverage' without checking definitions.**"], "links": ["HF6", "HF8", "RK1", "MG2"], "recall": [["TWR and MWR in the example?", "+8.0% and −1.33%."], ["Gross notional leverage, Q2 2026?", "8.2×."], ["LMV formula?", "(GMV + NMV)/2."]], "mem": {"cue": "Manager's return, investor's dollars", "idea": "Measure on a stated basis or the answer is noise.", "pic": "lens"}}
+{
+ "why": "**Time-weighted return** measures the manager; **money-weighted return** measures investors' dollar outcome, and the two can have **opposite signs**. Risk-adjusted measures (Sharpe, Sortino, maximum drawdown, Calmar) depend on the period chosen. **Factor attribution** regresses excess return on market, size, value and momentum: what is left is **alpha**. Leverage has at least three measures, and a prime must always ask **which one**: US qualifying funds (NAV of **$500m** or more) ran **2.5×** gross assets to net assets but **8.2×** gross notional to net assets in Q2 2026.",
+ "flow": {
+  "h": "Measuring a fund",
+  "s": [
+   [
+    "Return",
+    "TWR vs MWR."
+   ],
+   [
+    "Risk",
+    "Volatility, drawdown."
+   ],
+   [
+    "Ratio",
+    "Sharpe, Sortino, Calmar."
+   ],
+   [
+    "Attribution",
+    "Factors vs alpha."
+   ],
+   [
+    "Leverage",
+    "Which definition?"
+   ],
+   [
+    "Compare",
+    "Same basis only."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "TWR vs MWR",
+   "tex": "TWR=\\prod(1+r_t)-1,\\quad \\sum CF_t(1+i)^{T-t}=V_T",
+   "say": "Chain-link period returns for the manager; solve the IRR for the investor.",
+   "vars": [
+    [
+     "r",
+     "+20%, −10%"
+    ],
+    [
+     "CF",
+     "$100m start, $100m mid-year"
+    ]
+   ],
+   "der": [
+    [
+     "TWR.",
+     "1.2\\times0.9-1=+8.0\\%"
+    ],
+    [
+     "MWR.",
+     "i=-1.33\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Carhart four-factor model",
+   "tex": "R-R_f=\\alpha+\\beta_M(R_M-R_f)+\\beta_S\\,SMB+\\beta_H\\,HML+\\beta_U\\,MOM+\\varepsilon",
+   "say": "Alpha is what the factors do not explain.",
+   "vars": [
+    [
+     "SMB",
+     "size"
+    ],
+    [
+     "HML",
+     "value"
+    ],
+    [
+     "MOM",
+     "momentum"
+    ]
+   ],
+   "der": [
+    [
+     "Regress the fund’s monthly excess return on the four factor returns.",
+     "R-R_f\\sim R_M-R_f,\\ SMB,\\ HML,\\ MOM"
+    ],
+    [
+     "Example: excess return 8%, market beta 0.5 on a 6% market excess, other loadings zero.",
+     "\\beta_M(R_M-R_f)=0.5\\times6\\%=3\\%"
+    ],
+    [
+     "The intercept is what the factors do not explain.",
+     "\\alpha=8\\%-3\\%=5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Sharpe and long market value",
+   "tex": "S=\\frac{R-R_f}{\\sigma},\\quad LMV=\\frac{GMV+NMV}{2}",
+   "say": "Excess return per unit of volatility; recover the long side from gross and net.",
+   "vars": [],
+   "der": [
+    [
+     "Kestrel: $1bn NAV, 300% gross, 70% net.",
+     "GMV=\\$3.0\\text{bn},\\ NMV=\\$0.7\\text{bn}"
+    ],
+    [
+     "Longs plus shorts is GMV; longs minus shorts is NMV, so add and halve.",
+     "LMV=\\frac{3.0+0.7}{2}=\\$1.85\\text{bn}"
+    ],
+    [
+     "Shorts are the rest.",
+     "SMV=3.0-1.85=\\$1.15\\text{bn}"
+    ],
+    [
+     "Sharpe: excess return over volatility, e.g. 6% over 8%.",
+     "S=6\\div8=0.75"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A good manager and a bad year for investors",
+   "tag": "Illustrative (primer ch. 28)",
+   "lines": [
+    "$100m; +20% in H1 → $120m; investors add $100m: $220m.",
+    "H2 −10%: $198m.",
+    "TWR: **+8.0%**. MWR: **−1.33%**.",
+    "Investors put in $200m and hold $198m."
+   ],
+   "r": "Both are right: GIPS uses TWR because flow timing is the investors' decision."
+  }
+ ],
+ "table": {
+  "t": "Leverage, US qualifying funds, Q2 2026",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "Gross assets ÷ net assets",
+    "2.5×"
+   ],
+   [
+    "Gross notional ÷ net assets",
+    "8.2×"
+   ],
+   [
+    "Qualifying threshold",
+    "$500m NAV"
+   ]
+  ],
+  "cap": "Primer ch. 28 (Form PF)."
+ },
+ "desk": [
+  "Always ask which leverage definition a client or a peer prime is quoting.",
+  "Monthly Sharpe on smoothed marks overstates quality.",
+  "Use LMV = (GMV + NMV)/2 to recover each side."
+ ],
+ "wrong": [
+  "**Comparing a smoothed monthly Sharpe with a daily one.**",
+  "**Comparing two primes' 'gross leverage' without checking definitions.**"
+ ],
+ "links": [
+  "HF6",
+  "HF8",
+  "RK1",
+  "MG2"
+ ],
+ "recall": [
+  [
+   "TWR and MWR in the example?",
+   "+8.0% and −1.33%."
+  ],
+  [
+   "Gross notional leverage, Q2 2026?",
+   "8.2×."
+  ],
+  [
+   "LMV formula?",
+   "(GMV + NMV)/2."
+  ]
+ ],
+ "mem": {
+  "cue": "Manager's return, investor's dollars",
+  "idea": "Measure on a stated basis or the answer is noise.",
+  "pic": "lens"
+ }
+}

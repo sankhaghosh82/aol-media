@@ -1,0 +1,197 @@
+{
+ "why": "Platform fees are mostly **expenses**. This chapter compares **fee models**, works a **minimum fee**, lists what is **passed through** with reported ratios, and quantifies **netting risk** in a losing year under four regimes.\n\n**Why it matters.** A multi-manager platform is a machine for buying talent with other people’s money. The investor supplies the capital, the platform hires portfolio managers to trade it, and under the pass-through model most of what those managers are paid is charged to the fund before the investor sees a return. Whether that is a good bargain depends on three things this chapter measures: how large the bill is, who pays it in a bad year, and how hard it is to leave. A prime broker cares too. The platform’s cost base, its liquidity terms and its investors’ patience set how much risk it can carry through a drawdown, and therefore how much financing it will use. (Primer ch. 46)",
+ "flow": {
+  "h": "A losing year at Harbour Point",
+  "s": [
+   [
+    "Winners",
+    "60 pods, $750m net."
+   ],
+   [
+    "Payouts",
+    "18% = $135m."
+   ],
+   [
+    "Losers",
+    "60 pods, −$615m net."
+   ],
+   [
+    "Costs",
+    "Central expenses passed through."
+   ],
+   [
+    "Fund",
+    "−2.0% (−$400m)."
+   ],
+   [
+    "Who pays",
+    "Investors bear the $135m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Minimum fee",
+   "tex": "F=\\max(m\\,NAV,\\ p\\,R)",
+   "say": "Floor on the platform fee.",
+   "vars": [
+    [
+     "m",
+     "1%"
+    ],
+    [
+     "NAV",
+     "$10bn"
+    ],
+    [
+     "pR",
+     "20%×$300m"
+    ]
+   ],
+   "der": [
+    [
+     "Fee.",
+     "\\$100\\text{m}"
+    ],
+    [
+     "Investor.",
+     "2.0\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Netting cost",
+   "tex": "N=\\rho\\sum_i\\max(0,P_i)",
+   "say": "Payouts owed to winners.",
+   "vars": [
+    [
+     "\\rho",
+     "18%"
+    ],
+    [
+     "\\sum P^+",
+     "$750m"
+    ]
+   ],
+   "der": [
+    [
+     "Cost.",
+     "\\$135\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Reported pass-through",
+   "tag": "Observed (primer ch. 46, Table 46.3)",
+   "lines": [
+    "Cambridge Associates 2025: mean **6.27%**, median 5.83%, range 1.25–12.70%.",
+    "Blackstone via Bloomberg: ~**6.5%**, high teens at the top.",
+    "Barclays via Bloomberg: **6.2%**."
+   ],
+   "r": "Six per cent is the centre of gravity."
+  },
+  {
+   "t": "Four regimes",
+   "tag": "Illustrative (primer ch. 46, Table 46.4)",
+   "lines": [
+    "Full pass-through: investors **−$400m**.",
+    "Capped at 2.5%: investors −$365m; manager −$35m.",
+    "Fund-level netting: investors **−$265m**; manager −$135m or payouts deferred."
+   ],
+   "r": "Regime decides who funds the winners."
+  },
+  {
+   "t": "How a 1% minimum fee works over two years",
+   "tag": "Illustrative, Primer ch. 46, 46.1 Fee models",
+   "lines": [
+    "**Set-up.** An illustrative platform, not a cast member, has $10bn of NAV and charges the greater of 1% of assets or 20% of the return after pass-through expenses, with any minimum fee recovered before the next performance fee.",
+    "Year 1: the return after expenses is 3%, or $300m. Twenty per cent of that is $60m, below the floor of 1% × $10bn = $100m, so the fee is $100m and the investor keeps $200m, 2.0%.",
+    "Year 2: the NAV starts at $10.2bn, ignoring flows, and the return after expenses is 12%, or $1,224m. Before any performance fee, the fund must first make back the $100m minimum fee charged in Year",
+    "The performance fee is 20% × ($1,224m − $100m) = $224.8m, against $244.8m without the recovery rule. The floor has moved $100m of fee into the bad year, but the recovery rule stops it being charged twice."
+   ],
+   "src": "Primer ch. 46, 46.1 Fee models"
+  },
+  {
+   "t": "Harbour Point in a year when the fund loses 2%",
+   "tag": "Illustrative, Primer ch. 46, 46.3 Netting risk",
+   "lines": [
+    "**Set-up.** Harbour Point starts the year at a high-water mark with $20bn of NAV, $18bn allocated to about 120 pods and $2bn unallocated. Each pod is paid 18% of its positive net profit and loss (P&L) after trading costs (Chapter 23). All numbers are illustrative; interest on unallocated cash is ignored.",
+    "Sixty winning pods make $990m gross. After $240m of trading costs (financing and borrow spreads passed on by the treasury, commissions and other charges paid to brokers and venues; Chapters 22 and 43) their net P&L is $750m, an average of $12.5m a pod.",
+    "Sixty losing pods lose $435m gross and pay $180m of trading costs, a net loss of $615m, about 6.8% of their capital on average. Some are closed (Chapter 44).",
+    "Together the pods make $990m − $435m − $420m = $135m net. On their own numbers the pods were profitable.",
+    "Payouts go to winners only: 18% × $750m = $135m. Losers receive nothing and carry their $615m forward.",
+    "Central costs passed through, including salaries, technology, data, risk, operations and rent, are $400m, 2.0% of NAV, the same as in a normal year (Chapter 43), because they are largely fixed.",
+    "Investors’ result: $135m − $135m − $400m = −$400m, or −2.0% of $20bn. The pods’ entire net profit went to the winners, and investors bore all the central costs. Total pass-through was $535m, 2.7% of NAV.",
+    "No performance fee is charged, because the fund is below its high-water mark. The manager earns nothing at fund level, but under full pass-through it has also paid nothing: every cost, including the $135m paid to winners, fell on investors.",
+    "To regain the high-water mark next year, the fund must earn $400m on $19.6bn, about 2.04% after costs, before Harbour Point earns a performance fee. The winners start next year being paid on new profits from the first dollar."
+   ],
+   "src": "Primer ch. 46, 46.3 Netting risk"
+  }
+ ],
+ "table": {
+  "t": "Fee models",
+  "h": [
+   "Model",
+   "Who pays winners when the fund loses"
+  ],
+  "r": [
+   [
+    "Full pass-through",
+    "Investors"
+   ],
+   [
+    "Capped pass-through",
+    "Investors to the cap, then manager"
+   ],
+   [
+    "Traditional / fund-level netting",
+    "Manager, or winners via deferral"
+   ]
+  ],
+  "cap": "Primer ch. 46, Table 46.1."
+ },
+ "desk": [
+  "Minimum fee year 2: NAV $10.2bn, return 12% ($1,224m); the $100m minimum must be recovered before any performance fee.",
+  "Blackstone (via Bloomberg, 2025): about 6.5% average across ~100 funds, high teens at the top.",
+  "Citadel (Reuters 2017): 6.3% in 2014, 5.3% in 2015, typically 5–10%.",
+  "Pass-through items: PM payouts, salaries, hiring, technology, data, rent, travel.",
+  "Allocators ask ‘what’s your expense ratio and is it capped?’; primes see the costs as financing spreads passed down.",
+  "**On the desk.** On an allocator’s desk the first question about a platform’s bad year is not ‘what did you lose?’ but ‘what did you pay?’. The allocator asks for the gross pod P&L split into winners and losers, the payout accrual, the central cost line and the number of pods closed, and checks whether the winners’ payouts exceeded the fund’s net loss. A platform that lost 2% while paying out more than that to winners has a dispersion problem, and possibly a risk-allocation problem, not just a bad market. (Primer ch. 46)",
+  "**How experts say it.** ‘What’s the all-in?’ asks for management fee, pass-through and performance fee together as a share of NAV. ‘How much of the gross do we keep?’ asks for the investor’s share, the number platforms compete on. ‘What did the winners cost you?’ asks for payouts in a losing year, the cost of netting risk. ‘They intercepted him’ means a rival hired a PM who had accepted another offer, during the notice period. (Primer ch. 46)"
+ ],
+ "wrong": [
+  "**Trap.** Treating pass-through as a fee for performance. Expenses are paid whatever the fund returns, and include payouts to winners in losing years.",
+  "**Assuming a minimum fee is only charged in good years.** Millennium’s minimum fee charges about 1% of assets in weak years, recovered before the next performance fee."
+ ],
+ "links": [
+  "MP3",
+  "MP10",
+  "HF13",
+  "MP12"
+ ],
+ "recall": [
+  [
+   "Mean ratio 2025?",
+   "6.27%."
+  ],
+  [
+   "Netting cost?",
+   "$135m."
+  ],
+  [
+   "Minimum fee year 1?",
+   "$100m."
+  ],
+  [
+   "Investor loss with fund netting?",
+   "−1.3%."
+  ]
+ ],
+ "mem": {
+  "cue": "Fund pays for the mismatch",
+  "idea": "Netting risk belongs to someone.",
+  "pic": "pie"
+ }
+}

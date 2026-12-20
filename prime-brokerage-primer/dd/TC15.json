@@ -1,0 +1,167 @@
+{
+ "why": "Market data is the input to every trading system. This chapter covers **feeds**, **MBO/MBP**, **A/B arbitration**, consolidated vs direct and **clock rules**.\n\n**Why it matters.** Every decision on a trading floor starts from a price. The smart order router that sends Kestrel Capital’s order to Nasdaq, the price collar that stops a fat-fingered limit, the margin engine that values a hedge fund’s book at the close and the credit officer’s stress test all consume the same market data, and all of them fail if it is late, wrong or incomplete. For a prime broker, market data is a cost line in the millions, a licensing and audit exposure, and a competitive weapon: its execution quality, its risk controls and the portal its clients log into every morning are only as good as the feeds behind them. (Primer ch. 123)",
+ "flow": {
+  "h": "Feed handling",
+  "s": [
+   [
+    "Receive",
+    "A and B multicast."
+   ],
+   [
+    "Arbitrate",
+    "By sequence."
+   ],
+   [
+    "Recover",
+    "Re-request or snapshot."
+   ],
+   [
+    "Build",
+    "Order book."
+   ],
+   [
+    "Timestamp",
+    "UTC-synced."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Arbitration",
+   "tex": "S=\\{\\min_t(A_n,B_n)\\}_n",
+   "say": "First arrival per sequence number.",
+   "vars": [
+    [
+     "A",
+     "1001,1002,1003,1005,1006"
+    ],
+    [
+     "B",
+     "1001,1003,1004,1005,1007"
+    ]
+   ],
+   "der": [
+    [
+     "S.",
+     "1001-1007"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Venues",
+   "tag": "Primer ch. 123, Table 123.1",
+   "lines": [
+    "**Nasdaq ITCH 5.0** is a market-by-order feed: every add, execute and cancel.",
+    "**Cboe PITCH** is Cboe’s equivalent order-level feed.",
+    "**Eurex EOBI** gives Eurex’s full order book by order.",
+    "Each has its own message formats and recovery, so each needs its own handler."
+   ],
+   "r": "Each venue needs a handler: market data is many feeds, not one."
+  },
+  {
+   "t": "Asia",
+   "tag": "Primer ch. 123, Table 123.2",
+   "lines": [
+    "**HKEX OMD-C** publishes the Hong Kong cash market with ten price levels.",
+    "**JPX FLEX** distributes Tokyo data with latency of roughly 0.5 ms.",
+    "Asian feeds also run duplicate **lines A and B** with arbitration by sequence number.",
+    "The handler design is the same; only the formats and depth differ."
+   ],
+   "r": "Same design worldwide: duplicate lines, sequence numbers and gap recovery."
+  },
+  {
+   "t": "Arbitrating Line A and Line B",
+   "tag": "Illustrative, Primer ch. 123, 123.3 Feed handlers and normalisation",
+   "lines": [
+    "Line A delivers sequence numbers 1001, 1002, 1003, 1005 and 1006. Line B delivers 1001, 1003, 1004, 1005 and 1007.",
+    "The handler takes each number from whichever line delivers it first: 1001 to 1003 from either, 1004 from B, 1005 from either, 1006 from A and 1007 from B. The arbitrated stream 1001–1007 is complete although each line alone missed messages.",
+    "Had both lines missed 1004, the handler would stop applying messages to the affected books at 1003, mark them stale and ask for a retransmission of 1004, or take a snapshot and rebuild.",
+    "How often? Assume, illustratively, that each line independently loses one packet in 1,000,000. The chance that both lose the same packet is (1 ÷ 1,000,000)2 = 1 in 1012. At 500 million packets a day, single losses run at about 500 a day on each line, but double losses at 500,000,000 ÷ 1012 = 0.0005 a day, roughly one every 2,000 trading days, or about eight years.",
+    "Independence is the weak point: losses on lines that share a switch or cable are correlated, which is why A and B are routed separately."
+   ],
+   "src": "Primer ch. 123, 123.3 Feed handlers and normalisation"
+  },
+  {
+   "t": "A clock check against three rulebooks",
+   "tag": "Primer ch. 123, 123.4 Time-stamping and clock synchronisation",
+   "lines": [
+    "**Set-up.** A firm’s monitoring shows that one server’s clock is 2 ms from UTC. 2 ms from UTC.",
+    "Under the CAT, the limit is 50 ms. 2 ms is inside it, with 48 ms to spare: 50 ÷ 2 = 25 times inside the tolerance.",
+    "Under RTS 25 for ‘any other trading activity’, the limit is 1 ms. 2 ms is twice the limit, so the firm is in breach for any EU or UK venue activity time-stamped by that server.",
+    "If the server time-stamps high-frequency algorithmic trading, the limit is 100 µs. 2 ms = 2,000 µs, which is 2,000 ÷ 100 = 20 times over.",
+    "Scale: GPS time transfer at 30 ns is 100,000 ns ÷ 30 ns ≈ 3,333 times tighter than 100 µs. The US industry-member tolerance of 50 ms is 50,000 µs ÷ 100 µs = 500 times looser than the EU tolerance for high-frequency trading.",
+    "In distance terms, 100 µs is the time a signal takes through 100 ÷ 4.897 ≈ 20.4 km of fibre: a clock error that size can reverse the apparent order of two events in different data centres in the same New Jersey cluster."
+   ],
+   "src": "Primer ch. 123, 123.4 Time-stamping and clock synchronisation"
+  },
+  {
+   "t": "Pricing one exchange’s depth data for a desk",
+   "tag": "Illustrative, Primer ch. 123, 123.5 Costs and licensing",
+   "lines": [
+    "**Set-up.** List prices from Table 123.4; the quantities are illustrative.",
+    "Fifty professional users of TotalView cost 50 × $76 = $3,800 a month.",
+    "Adding the firm’s internal distribution fee gives $3,800 + $1,500 = $5,300 a month, or $5,300 × 12 = $63,600 a year.",
+    "Taking the feed directly from Nasdaq adds the $3,000 direct-access fee: $5,300 + $3,000 = $8,300 a month, or $99,600 a year.",
+    "That is before non-display and external-distribution licences, other exchanges’ and the SIPs’ fees, vendors’ charges and the cost of receiving the data."
+   ],
+   "src": "Primer ch. 123, 123.5 Costs and licensing"
+  }
+ ],
+ "table": {
+  "t": "Views",
+  "h": [
+   "View",
+   "Detail"
+  ],
+  "r": [
+   [
+    "MBO",
+    "Every order"
+   ],
+   [
+    "MBP",
+    "Aggregated levels"
+   ]
+  ],
+  "cap": "Primer ch. 123."
+ },
+ "desk": [
+  "HKEX OMD-C SF is MBO but has no full book in auctions.",
+  "RTS 25: venues with >1 ms gateway latency have looser limits.",
+  "Feed handlers normalise each venue to one book format.",
+  "Primes need market data for margin, not speed.",
+  "Desk shorthand: ‘Gap fill’ and ‘line arb’.",
+  "**On the desk.** A prime broker’s electronic-trading desk runs both feeds and watches the difference. Direct feeds drive the router and the algorithms, where microseconds change fills; the SIP is the referee, used for regulatory reference prices, for clients’ displays and as a sanity check. An alert fires when the firm’s own NBBO and the SIP’s disagree for longer than a set tolerance, because a persistent gap usually means one of the firm’s feeds has stalled, not that the SIP is wrong. (Primer ch. 123)",
+  "**On the desk.** Feed-handler engineers measure two things above all: how long the handler takes from a packet arriving at the network card to the book being updated (one way, often quoted as a median and p99 in microseconds), and how many gaps it saw. A rising gap count on one line is the earliest sign of a failing cable, switch or network card. A handler whose p99 balloons when message rates triple gives the router a stale book exactly when prices move fastest. Chapter 127 covers how firms measure and cut that tail. (Primer ch. 123)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the consolidated feed shows the current market. Direct feeds lead it by microseconds to milliseconds.",
+  "**Assuming there is one NBBO everyone sees.** Direct feeds skip the SIP’s hop, so a co-located firm sees each change first; the CTA states a median latency of about 230 µs and the tail matters more."
+ ],
+ "links": [
+  "TC14",
+  "TC10",
+  "TC22"
+ ],
+ "recall": [
+  [
+   "MBO?",
+   "Every order."
+  ],
+  [
+   "Why A/B?",
+   "Redundancy."
+  ],
+  [
+   "EU rule?",
+   "RTS 25."
+  ]
+ ],
+ "mem": {
+  "cue": "Two lines, one sequence",
+  "idea": "Each feed is sent on two lines, A and B, with one sequence; the handler takes whichever copy arrives first.",
+  "pic": "pipe"
+ }
+}

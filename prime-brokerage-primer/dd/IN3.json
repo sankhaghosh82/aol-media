@@ -1,1 +1,187 @@
-{"why": "A **risk trade** gives a client a **guaranteed price now**; the bank owns the unwind and is paid through the price. A **principal bid** does the same for a basket against a benchmark. **Guaranteed VWAP** promises full size at VWAP; a **VWAP cross** only matches. **Riskless principal** (US) and **matched principal** (EU/UK) are principal in form, agency in risk. A **central risk book (CRB)** pools the bank's flow (client trades, swap hedges, ETF creations, facilitation) and hedges only the **net residual**: **92.5%** internalised in the primer's example, from $2bn gross to a $150m residual. Large dealers internalise **up to 90%** of client FX. The Volcker Rule's **RENTD** test (reasonably expected near-term demand) applies.", "flow": {"h": "CRB netting a day", "s": [["Facilitation", "Blocks."], ["Programmes", "Risk bids."], ["ETFs", "Creations."], ["Swap hedges", "Long and short."], ["Net", "$150m residual."], ["Hedge", "Futures / names."]]}, "maths": [{"n": "Internalisation rate", "tex": "\\iota=1-\\frac{|Net|}{Gross}", "say": "Share of gross flow offset inside the book.", "vars": [["Gross", "\\$2bn"], ["Net", "\\$150m"]], "der": [["Rate.", "1-150/2{,}000=92.5\\%"]]}, {"n": "Risk trade premium", "tex": "\\pi=(P_{risk}-P_{screen})\\times Q", "say": "What the client pays for certainty.", "vars": [["Q", "10{,}000"]], "der": [["Risk trade.", "0.02\\times10{,}000=\\$200"], ["Riskless principal.", "\\$170"], ["Difference.", "\\$30"]]}], "ex": [{"t": "Riskless principal vs risk trade in Company F", "tag": "Illustrative (primer ch. 140)", "lines": ["Buy 10,000 at $25.00, one-cent spread.", "Riskless principal: bank buys on exchange, fills at $25.00 + 1.7¢ mark-up = **$170** (6.8bp); no risk.", "Risk trade: bank sells from inventory at a guaranteed $25.02 = **$200** (8.0bp); filled at once.", "The client pays $30 more for certainty."], "r": "Risk trades sell certainty; riskless principal sells access."}, {"t": "Netting a day's flows", "tag": "Illustrative (primer ch. 141)", "lines": ["Facilitation: clients sell $122m (incl. Bittern's $120m block of Company G), buy $82m.", "Programmes: a $363m risk bid; other clients buy $213m.", "ETFs: $150m delivered into creations, $90m from redemptions.", "Swap hedges: $130m long needed, $140m released.", "Gross ~$2bn nets to **$150m**: **92.5%** internalised; hedge ratio 103% in dollars, 100% in beta dollars."], "r": "Hedge only what's left."}], "desk": ["Price the risk trade off the expected unwind cost.", "Hedge the residual in beta dollars, not raw dollars.", "Document RENTD for every inventory limit."], "wrong": ["**Counting CRB netting as profit.** It saves hedging cost but holds inventory risk that depends on flow staying.", "**Calling riskless principal a risk trade.** The bank takes no price risk."], "links": ["IN1", "IN5", "IN7", "RK4"], "recall": [["CRB internalisation in the example?", "92.5%."], ["Risk trade premium over riskless principal on Company F?", "$30."], ["Volcker test for market making?", "RENTD."]], "mem": {"cue": "Pool, net, hedge the rest", "idea": "The CRB owns the residual, not the gross.", "pic": "funnel"}}
+{
+ "why": "A **risk trade** gives a client a **guaranteed price now**; the bank owns the unwind and is paid through the price. A **principal bid** does the same for a basket against a benchmark. **Guaranteed VWAP** promises full size at VWAP; a **VWAP cross** only matches. **Riskless principal** (US) and **matched principal** (EU/UK) are principal in form, agency in risk. A **central risk book (CRB)** pools the bank's flow (client trades, swap hedges, ETF creations, facilitation) and hedges only the **net residual**: **92.5%** internalised in the primer's example, from $2bn gross to a $150m residual. Large dealers internalise **up to 90%** of client FX. The Volcker Rule's **RENTD** test (reasonably expected near-term demand) applies.",
+ "flow": {
+  "h": "CRB netting a day",
+  "s": [
+   [
+    "Facilitation",
+    "Blocks."
+   ],
+   [
+    "Programmes",
+    "Risk bids."
+   ],
+   [
+    "ETFs",
+    "Creations."
+   ],
+   [
+    "Swap hedges",
+    "Long and short."
+   ],
+   [
+    "Net",
+    "$150m residual."
+   ],
+   [
+    "Hedge",
+    "Futures / names."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Internalisation rate",
+   "tex": "\\iota=1-\\frac{|Net|}{Gross}",
+   "say": "Share of gross flow offset inside the book.",
+   "vars": [
+    [
+     "Gross",
+     "$2bn"
+    ],
+    [
+     "Net",
+     "$150m"
+    ]
+   ],
+   "der": [
+    [
+     "Rate.",
+     "1-150/2{,}000=92.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Risk trade premium",
+   "tex": "\\pi=(P_{risk}-P_{screen})\\times Q",
+   "say": "What the client pays for certainty.",
+   "vars": [
+    [
+     "Q",
+     "10,000"
+    ]
+   ],
+   "der": [
+    [
+     "Risk trade.",
+     "0.02\\times10{,}000=\\$200"
+    ],
+    [
+     "Riskless principal.",
+     "\\$170"
+    ],
+    [
+     "Difference.",
+     "\\$30"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Riskless principal vs risk trade in Company F",
+   "tag": "Illustrative (primer ch. 140)",
+   "lines": [
+    "Buy 10,000 at $25.00, one-cent spread.",
+    "Riskless principal: bank buys on exchange, fills at $25.00 + 1.7¢ mark-up = **$170** (6.8bp); no risk.",
+    "Risk trade: bank sells from inventory at a guaranteed $25.02 = **$200** (8.0bp); filled at once.",
+    "The client pays $30 more for certainty."
+   ],
+   "r": "Risk trades sell certainty; riskless principal sells access."
+  },
+  {
+   "t": "Netting a day's flows",
+   "tag": "Illustrative (primer ch. 141)",
+   "lines": [
+    "Facilitation: clients sell $122m (incl. Bittern's $120m block of Company G), buy $82m.",
+    "Programmes: a $363m risk bid; other clients buy $213m.",
+    "ETFs: $150m delivered into creations, $90m from redemptions.",
+    "Swap hedges: $130m long needed, $140m released.",
+    "Gross ~$2bn nets to **$150m**: **92.5%** internalised; hedge ratio 103% in dollars, 100% in beta dollars."
+   ],
+   "r": "Hedge only what's left."
+  }
+ ],
+ "desk": [
+  "Price the risk trade off the expected unwind cost.",
+  "Hedge the residual in beta dollars, not raw dollars.",
+  "Document RENTD for every inventory limit."
+ ],
+ "wrong": [
+  "**Counting CRB netting as profit.** It saves hedging cost but holds inventory risk that depends on flow staying.",
+  "**Calling riskless principal a risk trade.** The bank takes no price risk."
+ ],
+ "links": [
+  "IN1",
+  "IN5",
+  "IN7",
+  "RK4"
+ ],
+ "recall": [
+  [
+   "CRB internalisation in the example?",
+   "92.5%."
+  ],
+  [
+   "Risk trade premium over riskless principal on Company F?",
+   "$30."
+  ],
+  [
+   "Volcker test for market making?",
+   "RENTD."
+  ]
+ ],
+ "mem": {
+  "cue": "Pool, net, hedge the rest",
+  "idea": "The CRB owns the residual, not the gross.",
+  "pic": "funnel"
+ },
+ "table": {
+  "t": "The same flows by type (illustrative)",
+  "h": [
+   "Flow type",
+   "Gross, $m",
+   "Net, $m",
+   "Netted within type"
+  ],
+  "r": [
+   [
+    "Facilitation",
+    "344",
+    "+80",
+    "76.7%"
+   ],
+   [
+    "Programme trades",
+    "796",
+    "+180",
+    "77.4%"
+   ],
+   [
+    "ETF creations and redemptions",
+    "290",
+    "−70",
+    "75.9%"
+   ],
+   [
+    "Swap hedges",
+    "405",
+    "−5",
+    "98.8%"
+   ],
+   [
+    "Prime flows",
+    "165",
+    "−35",
+    "78.8%"
+   ],
+   [
+    "Total",
+    "2,000",
+    "+150",
+    "92.5%"
+   ]
+  ],
+  "cap": "Primer ch. 141, Table 141.2."
+ }
+}

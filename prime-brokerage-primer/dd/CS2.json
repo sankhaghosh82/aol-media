@@ -1,1 +1,127 @@
-{"why": "After the Asian crisis and **Russia's default**, **LTCM** lost **44% in August 1998**. With **$4.8bn** of equity and **more than $125bn** of assets, its convergence trades were also everyone else's. The New York Fed brokered a rescue: **14 banks put in $3.625bn for 90%** of the fund. The legacy: counterparty due diligence, **PFE measured on whole relationships**, and the Counterparty Risk Management Policy Group.", "flow": {"h": "How it unfolded", "s": [["Asia 1997", "Spreads widen."], ["Russia 1998", "Default."], ["LTCM −44%", "August."], ["Fed brokers", "14 banks."], ["Legacy", "Whole-relationship PFE."]]}, "maths": [{"n": "Balance-sheet leverage", "tex": "\\lambda=\\frac{A}{E}", "say": "Assets per dollar of equity.", "vars": [["A", "\\$125bn"], ["E", "\\$4.8bn"]], "der": [["LTCM.", "125/4.8\\approx26\\times"]]}], "ex": [{"t": "LTCM in numbers", "tag": "Primer ch. 91; leverage our calculation", "lines": ["Equity **$4.8bn**; assets **>$125bn**: about 26× (our calculation).", "Lost **44%** in August 1998.", "Recapitalisation: **14 banks, $3.625bn for 90%**."], "r": "Its trades were the street's trades."}], "desk": ["Measure exposure across the whole relationship.", "Ask who else holds the same trades.", "Due diligence beats reputation."], "wrong": ["**Trusting a famous fund's models.**", "**Measuring exposure trade by trade.**"], "links": ["CS3", "RK3", "HF5", "CS11"], "recall": [["LTCM August 1998 loss?", "44%."], ["Rescue?", "14 banks, $3.625bn for 90%."], ["Legacy?", "PFE on whole relationships."]], "mem": {"cue": "Everyone's trade", "idea": "Crowded convergence trades fail together.", "pic": "chain"}}
+{
+ "why": "After the Asian crisis and **Russia's default**, **LTCM** lost **44% in August 1998**. With **$4.8bn** of equity and **more than $125bn** of assets, its convergence trades were also everyone else's. The New York Fed brokered a rescue: **14 banks put in $3.625bn for 90%** of the fund. The legacy: counterparty due diligence, **PFE measured on whole relationships**, and the Counterparty Risk Management Policy Group.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Asia 1997",
+    "Spreads widen."
+   ],
+   [
+    "Russia 1998",
+    "Default."
+   ],
+   [
+    "LTCM −44%",
+    "August."
+   ],
+   [
+    "Fed brokers",
+    "14 banks."
+   ],
+   [
+    "Legacy",
+    "Whole-relationship PFE."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Balance-sheet leverage",
+   "tex": "\\lambda=\\frac{A}{E}",
+   "say": "Assets per dollar of equity.",
+   "vars": [
+    [
+     "A",
+     "$125bn"
+    ],
+    [
+     "E",
+     "$4.8bn"
+    ]
+   ],
+   "der": [
+    [
+     "LTCM.",
+     "125/4.8\\approx26\\times"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "LTCM in numbers",
+   "tag": "Primer ch. 91; leverage our calculation",
+   "lines": [
+    "Equity **$4.8bn**; assets **>$125bn**: about 26× (our calculation).",
+    "Lost **44%** in August 1998.",
+    "Recapitalisation: **14 banks, $3.625bn for 90%**."
+   ],
+   "r": "Its trades were the street's trades."
+  }
+ ],
+ "desk": [
+  "Measure exposure across the whole relationship.",
+  "Ask who else holds the same trades.",
+  "Due diligence beats reputation."
+ ],
+ "wrong": [
+  "**Trusting a famous fund's models.**",
+  "**Measuring exposure trade by trade.**"
+ ],
+ "links": [
+  "CS3",
+  "RK3",
+  "HF5",
+  "CS11"
+ ],
+ "recall": [
+  [
+   "LTCM August 1998 loss?",
+   "44%."
+  ],
+  [
+   "Rescue?",
+   "14 banks, $3.625bn for 90%."
+  ],
+  [
+   "Legacy?",
+   "PFE on whole relationships."
+  ]
+ ],
+ "mem": {
+  "cue": "Everyone's trade",
+  "idea": "Crowded convergence trades fail together.",
+  "pic": "chain"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "Long-Term Capital Management (LTCM) lost 44% in August 1998, after Russia’s default."
+   ],
+   [
+    "Where dealers nearly lost",
+    "Had LTCM defaulted, its 17 largest counterparties could have lost $3bn–5bn in total, and some consortium members $300m–500m each."
+   ],
+   [
+    "What failed",
+    "Credit given on reputation; haircuts that competition had reduced or eliminated, with banks sometimes providing 100% financing; about 75 repo and 50 derivative counterparties, each seeing only its slice; and correlations that held until everyone exited at once."
+   ],
+   [
+    "What changed",
+    "The first supervisory guidance on dealings with highly leveraged institutions: in January 1999 the Basel Committee called for due diligence and credit analysis specific to such funds, more accurate measures of exposure from trading and derivatives, meaningful overall credit limits, and collateral and early-termination terms suited to them."
+   ],
+   [
+    "Northbridge today",
+    "The rates leg (±100bp with swap-spread and basis widening) would put a 25-times-levered book far beyond even an HF-1 limit."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: August–September 1998: Long-Term Capital Management."
+ }
+}

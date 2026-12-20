@@ -1,1 +1,188 @@
-{"why": "Swaps run under a stack of documents: the **ISDA Master Agreement**; a negotiated **Schedule** (credit terms, additional termination events); a **Credit Support Annex (CSA)** for variation margin; a **master confirmation or portfolio swap annex** for the economics; and **trade confirmations**. Where they conflict, **the most specific document wins**. The **2002 form** gives payment grace until the **first** Local Business Day after notice (the 1992 form gives three). The **independent amount (IA)** is a percentage of notional or a **portfolio risk-based amount recomputed daily**. Kestrel's is **18% base plus liquidity add-ons = $360m**, against **$390m** of house margin in cash. ISDA holds netting opinions in **89** jurisdictions and collateral opinions in **65**. Uncleared margin rules (UMR) phase 6 applies at **€8bn** of average aggregate notional amount (AANA), with a **€50m IM threshold** and a **€500k minimum transfer amount (MTA)**.", "flow": {"h": "The swap document stack", "s": [["Master", "ISDA 1992 or 2002."], ["Schedule", "Credit terms, ATEs."], ["CSA", "VM, MTA, rounding."], ["Master confirm", "Portfolio economics."], ["Trade confirm", "Each trade."], ["Hierarchy", "Most specific wins."]]}, "maths": [{"n": "Delivery amount", "tex": "DA=\\big\\lceil (\\Delta MTM-\\Delta IA)/10{,}000\\big\\rceil\\times10{,}000\\ \\text{if}>MTA", "say": "Net the MTM move with the IA change, test against MTA, round up.", "vars": [["MTA", "\\$250k"]], "der": [["MTM move.", "-5{,}625{,}000"], ["IA change.", "-731{,}250"], ["Net.", "\\$4{,}893{,}750\\to\\$4{,}900{,}000"]]}, {"n": "Swap IA with liquidity add-ons", "tex": "IA=b\\,GMV+5\\%\\,V_{5\\text{-}10}+10\\%\\,V_{>10}", "say": "Base on gross plus add-ons for slices beyond 5 and 10 days of ADTV.", "vars": [["V_{5-10}", "\\$420m"], ["V_{>10}", "\\$150m"]], "der": [["IA.", "324+21+15=\\$360\\text{m}"], ["Ratio.", "360/1{,}800=20\\%"]]}], "ex": [{"t": "Larch's VM and IA call", "tag": "Illustrative (primer ch. 106)", "lines": ["Longs fall 0.35% on $1.5bn: −$5,250,000. Shorts rise 0.025%: −$375,000. Swap moves **−$5,625,000**.", "GMV falls $4,875,000 to $2,995,125,000. The IA at 15% falls by **$731,250**.", "Net due $4,893,750 > $250,000 MTA; rounded up to **$4,900,000**.", "Demand reaches Larch at 09:00 London, before the 10:00 notification time: cash due that day."], "r": "VM and IA move together; the rounded figure is what's demanded."}, {"t": "Kestrel's swap IA by entity", "tag": "Illustrative (primer ch. 110)", "lines": ["18% × $1,800m = $324m; + 5% × $420m = $21m; + 10% × $150m = $15m → **$360m** (20%).", "N.A.: 20% × $1,080m US GMV = **$216m**; plc: 20% × $720m = **$144m**.", "Cash account: **$390m**. The swap is $30m lower because short-borrow risk sits in pricing and the Loss of Stock Borrow clause."], "r": "Same book, two wrappers, $30m apart."}], "desk": ["Check which form, 1992 or 2002, before quoting grace periods.", "Confirm netting-opinion coverage for the client's jurisdiction.", "Track UMR phase-in: below €50m of IM, no exchange is needed.", "Most-specific-wins means the trade confirm can override the Schedule."], "wrong": ["**Forgetting the Schedule overrides the printed form.** Most economic credit terms live there.", "**Treating the IA as fixed.** A risk-based IA is recomputed daily."], "links": ["LG1", "LG5", "SY1", "MG2"], "recall": [["Payment grace, 2002 vs 1992?", "First vs third Local Business Day after notice."], ["Kestrel's swap IA?", "$360m (20% of GMV)."], ["UMR phase 6 thresholds?", "€8bn AANA, €50m IM threshold, €500k MTA."]], "mem": {"cue": "Most specific wins", "idea": "Read the stack from the trade confirm upwards.", "pic": "layers"}}
+{
+ "why": "Swaps run under a stack of documents: the **ISDA Master Agreement**; a negotiated **Schedule** (credit terms, additional termination events); a **Credit Support Annex (CSA)** for variation margin; a **master confirmation or portfolio swap annex** for the economics; and **trade confirmations**. Where they conflict, **the most specific document wins**. The **2002 form** gives payment grace until the **first** Local Business Day after notice (the 1992 form gives three). The **independent amount (IA)** is a percentage of notional or a **portfolio risk-based amount recomputed daily**. Kestrel's is **18% base plus liquidity add-ons = $360m**, against **$390m** of house margin in cash. ISDA holds netting opinions in **89** jurisdictions and collateral opinions in **65**. Uncleared margin rules (UMR) phase 6 applies at **€8bn** of average aggregate notional amount (AANA), with a **€50m IM threshold** and a **€500k minimum transfer amount (MTA)**.",
+ "flow": {
+  "h": "The swap document stack",
+  "s": [
+   [
+    "Master",
+    "ISDA 1992 or 2002."
+   ],
+   [
+    "Schedule",
+    "Credit terms, ATEs."
+   ],
+   [
+    "CSA",
+    "VM, MTA, rounding."
+   ],
+   [
+    "Master confirm",
+    "Portfolio economics."
+   ],
+   [
+    "Trade confirm",
+    "Each trade."
+   ],
+   [
+    "Hierarchy",
+    "Most specific wins."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Delivery amount",
+   "tex": "DA=\\big\\lceil (\\Delta MTM-\\Delta IA)/10{,}000\\big\\rceil\\times10{,}000\\ \\text{if}>MTA",
+   "say": "Net the MTM move with the IA change, test against MTA, round up.",
+   "vars": [
+    [
+     "MTA",
+     "$250k"
+    ]
+   ],
+   "der": [
+    [
+     "MTM move.",
+     "-5{,}625{,}000"
+    ],
+    [
+     "IA change.",
+     "-731{,}250"
+    ],
+    [
+     "Net.",
+     "\\$4{,}893{,}750\\to\\$4{,}900{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Swap IA with liquidity add-ons",
+   "tex": "IA=b\\,GMV+5\\%\\,V_{5\\text{-}10}+10\\%\\,V_{>10}",
+   "say": "Base on gross plus add-ons for slices beyond 5 and 10 days of ADTV.",
+   "vars": [
+    [
+     "V_{5-10}",
+     "$420m"
+    ],
+    [
+     "V_{>10}",
+     "$150m"
+    ]
+   ],
+   "der": [
+    [
+     "IA.",
+     "324+21+15=\\$360\\text{m}"
+    ],
+    [
+     "Ratio.",
+     "360/1{,}800=20\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Larch's VM and IA call",
+   "tag": "Illustrative (primer ch. 106)",
+   "lines": [
+    "Longs fall 0.35% on $1.5bn: −$5,250,000. Shorts rise 0.025%: −$375,000. Swap moves **−$5,625,000**.",
+    "GMV falls $4,875,000 to $2,995,125,000. The IA at 15% falls by **$731,250**.",
+    "Net due $4,893,750 > $250,000 MTA; rounded up to **$4,900,000**.",
+    "Demand reaches Larch at 09:00 London, before the 10:00 notification time: cash due that day."
+   ],
+   "r": "VM and IA move together; the rounded figure is what's demanded."
+  },
+  {
+   "t": "Kestrel's swap IA by entity",
+   "tag": "Illustrative (primer ch. 110)",
+   "lines": [
+    "18% × $1,800m = $324m; + 5% × $420m = $21m; + 10% × $150m = $15m → **$360m** (20%).",
+    "N.A.: 20% × $1,080m US GMV = **$216m**; plc: 20% × $720m = **$144m**.",
+    "Cash account: **$390m**. The swap is $30m lower because short-borrow risk sits in pricing and the Loss of Stock Borrow clause."
+   ],
+   "r": "Same book, two wrappers, $30m apart."
+  }
+ ],
+ "desk": [
+  "Check which form, 1992 or 2002, before quoting grace periods.",
+  "Confirm netting-opinion coverage for the client's jurisdiction.",
+  "Track UMR phase-in: below €50m of IM, no exchange is needed.",
+  "Most-specific-wins means the trade confirm can override the Schedule."
+ ],
+ "wrong": [
+  "**Forgetting the Schedule overrides the printed form.** Most economic credit terms live there.",
+  "**Treating the IA as fixed.** A risk-based IA is recomputed daily."
+ ],
+ "links": [
+  "LG1",
+  "LG5",
+  "SY1",
+  "MG2"
+ ],
+ "recall": [
+  [
+   "Payment grace, 2002 vs 1992?",
+   "First vs third Local Business Day after notice."
+  ],
+  [
+   "Kestrel's swap IA?",
+   "$360m (20% of GMV)."
+  ],
+  [
+   "UMR phase 6 thresholds?",
+   "€8bn AANA, €50m IM threshold, €500k MTA."
+  ]
+ ],
+ "mem": {
+  "cue": "Most specific wins",
+  "idea": "Read the stack from the trade confirm upwards.",
+  "pic": "layers"
+ },
+ "table": {
+  "t": "The terms a fund and its prime broker negotiate",
+  "h": [
+   "Point",
+   "Fund asks for",
+   "Bank asks for"
+  ],
+  "r": [
+   [
+    "NAV triggers",
+    "Wider declines, longer periods, flows excluded",
+    "Tighter declines, one-month test, NAV floor"
+   ],
+   [
+    "Cross-default",
+    "High threshold; Specified Indebtedness only",
+    "Low threshold; DUST across the group"
+   ],
+   [
+    "Bank’s own triggers",
+    "Bank cross-default and credit rating ATE",
+    "None, or bank threshold as % of equity"
+   ],
+   [
+    "IA",
+    "Fixed % in the master, change only on notice",
+    "Discretion to change IA, possibly daily"
+   ],
+   [
+    "CSA timing",
+    "Next-day transfers, generous dispute time",
+    "Same-day transfers, short Resolution Time"
+   ],
+   [
+    "Set-off",
+    "Bilateral only",
+    "Group-wide via a master netting agreement"
+   ],
+   [
+    "Termination of shorts",
+    "Notice period, longs and shorts unwound together",
+    "Right to terminate on Loss of Stock Borrow"
+   ]
+  ],
+  "cap": "Primer ch. 106, Table 106.7."
+ }
+}

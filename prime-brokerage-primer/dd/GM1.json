@@ -1,1 +1,142 @@
-{"why": "**Market capitalisation, value traded, velocity and index weight** rank markets differently. **Free float**, foreign-inclusion factors and **retail trading** explain the gaps. WFE puts world capitalisation at **$151.94tn** at end-2025, and its regions add to **$169.10tn** at end-September 2026; SIFMA puts the US at **43.7% of $157.8tn**. Totals differ by method. The US is **64.63%** of MSCI ACWI, while Shanghai plus Shenzhen are 10.2% of world capitalisation but about **2.2%** of ACWI. For a prime, **financeable and lendable** size matters more than headline capitalisation.", "flow": {"h": "Why cap share and index weight differ", "s": [["Cap", "Where equity sits."], ["Free float", "State, founders."], ["Inclusion", "Partial A-shares."], ["Access", "Quotas, limits."], ["Index weight", "Where money flows."]]}, "maths": [{"n": "Capitalisation share", "tex": "s_i=\\frac{Cap_i}{\\sum Cap}", "say": "Share of WFE world cap.", "vars": [["\\sum Cap", "\\$169.10tn"]], "der": [["US.", "78.71/169.10=46.5\\%"], ["China.", "17.31/169.10=10.2\\%"], ["Japan.", "8.87/169.10=5.2\\%"]]}, {"n": "China's ACWI weight", "tex": "w=w_{EM}\\times w_{China|EM}", "say": "Nested index weights.", "vars": [], "der": [["Weight.", "20.00\\%\\times11.2\\%=2.24\\%"]]}], "ex": [{"t": "Cap share against index weight", "tag": "WFE, MSCI; our calculation (primer ch. 166)", "lines": ["US: **46.5%** of WFE cap but **64.63%** of ACWI: high float, no foreign limits.", "China: **10.2%** of cap but ~**2.24%** of ACWI (including HK- and US-listed Chinese companies).", "Japan: 5.2% of cap and 5.08% of ACWI: open markets track their cap share."], "r": "Capitalisation says where equity sits; index weight says where money goes."}], "desk": ["Size a market by lendable and financeable value.", "Retail-heavy markets show high velocity but thin lending.", "State the method behind any world total."], "wrong": ["**Ranking a market for prime by market cap alone.**", "**Mixing WFE and SIFMA totals.** Methods differ."], "links": ["GM2", "AS1", "SL1"], "recall": [["US weight in ACWI?", "64.63%."], ["China cap share vs ACWI weight?", "10.2% vs ~2.2%."], ["Why do they differ?", "Free float, inclusion factors, access."]], "mem": {"cue": "Cap is not weight", "idea": "Float and access decide how much of a market a prime can use.", "pic": "pie"}}
+{
+ "why": "**Market capitalisation, value traded, velocity and index weight** rank markets differently. **Free float**, foreign-inclusion factors and **retail trading** explain the gaps. WFE puts world capitalisation at **$151.94tn** at end-2025, and its regions add to **$169.10tn** at end-September 2026; SIFMA puts the US at **43.7% of $157.8tn**. Totals differ by method. The US is **64.63%** of MSCI ACWI, while Shanghai plus Shenzhen are 10.2% of world capitalisation but about **2.2%** of ACWI. For a prime, **financeable and lendable** size matters more than headline capitalisation.",
+ "flow": {
+  "h": "Why cap share and index weight differ",
+  "s": [
+   [
+    "Cap",
+    "Where equity sits."
+   ],
+   [
+    "Free float",
+    "State, founders."
+   ],
+   [
+    "Inclusion",
+    "Partial A-shares."
+   ],
+   [
+    "Access",
+    "Quotas, limits."
+   ],
+   [
+    "Index weight",
+    "Where money flows."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Capitalisation share",
+   "tex": "s_i=\\frac{Cap_i}{\\sum Cap}",
+   "say": "Share of WFE world cap.",
+   "vars": [
+    [
+     "\\sum Cap",
+     "$169.10tn"
+    ]
+   ],
+   "der": [
+    [
+     "US.",
+     "78.71/169.10=46.5\\%"
+    ],
+    [
+     "China.",
+     "17.31/169.10=10.2\\%"
+    ],
+    [
+     "Japan.",
+     "8.87/169.10=5.2\\%"
+    ]
+   ]
+  },
+  {
+   "n": "China's ACWI weight",
+   "tex": "w=w_{EM}\\times w_{China|EM}",
+   "say": "Nested index weights.",
+   "vars": [],
+   "der": [
+    [
+     "Weight.",
+     "20.00\\%\\times11.2\\%=2.24\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Cap share against index weight",
+   "tag": "WFE, MSCI; our calculation (primer ch. 166)",
+   "lines": [
+    "US: **46.5%** of WFE cap but **64.63%** of ACWI: high float, no foreign limits.",
+    "China: **10.2%** of cap but ~**2.24%** of ACWI (including HK- and US-listed Chinese companies).",
+    "Japan: 5.2% of cap and 5.08% of ACWI: open markets track their cap share."
+   ],
+   "r": "Capitalisation says where equity sits; index weight says where money goes."
+  }
+ ],
+ "desk": [
+  "Size a market by lendable and financeable value.",
+  "Retail-heavy markets show high velocity but thin lending.",
+  "State the method behind any world total."
+ ],
+ "wrong": [
+  "**Ranking a market for prime by market cap alone.**",
+  "**Mixing WFE and SIFMA totals.** Methods differ."
+ ],
+ "links": [
+  "GM2",
+  "AS1",
+  "SL1"
+ ],
+ "recall": [
+  [
+   "US weight in ACWI?",
+   "64.63%."
+  ],
+  [
+   "China cap share vs ACWI weight?",
+   "10.2% vs ~2.2%."
+  ],
+  [
+   "Why do they differ?",
+   "Free float, inclusion factors, access."
+  ]
+ ],
+ "mem": {
+  "cue": "Cap is not weight",
+  "idea": "Float and access decide how much of a market a prime can use.",
+  "pic": "pie"
+ },
+ "table": {
+  "t": "Equity lending by region, third quarter and October 2026 (S&P Global Market Intelligence and EquiLend; changes are year on year)",
+  "h": [
+   "Measure, Q3 2026",
+   "Asia-Pacific equities",
+   "Americas equities",
+   "EMEA equities"
+  ],
+  "r": [
+   [
+    "S&P revenue",
+    "$1,902m (+90%)",
+    "$1,197m (−38%)",
+    "$392m (+61%)"
+   ],
+   [
+    "S&P average balances",
+    "$449bn",
+    "$1,042bn",
+    "$260bn"
+   ],
+   [
+    "S&P average fee",
+    "1.66%",
+    "0.45%",
+    "0.59%"
+   ]
+  ],
+  "cap": "Primer ch. 166, Table 166.3."
+ }
+}

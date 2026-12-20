@@ -1,0 +1,152 @@
+{
+ "why": "Futures clients clear through **FCMs**. This chapter defines them, the **customer origins**, protection failures and **margin**.\n\n**Why it matters.** Every futures position a hedge fund holds is guaranteed to the clearing house by a clearing broker, and every dollar of its futures margin sits with that broker. For a macro fund, a commodity trading adviser (CTA) or a basis fund, the FCM is as important as the prime broker: it decides how much margin to call, how fast, and whether to keep carrying the positions in a stress. For the bank, futures clearing is a scale business with thin fees, large customer balances and a capital charge that grows with risk. A senior person in prime services must be able to explain where the client’s margin is, who could lose it, and why the bank wants the business at all. (Primer ch. 77)",
+ "flow": {
+  "h": "Customer money",
+  "s": [
+   [
+    "Order",
+    "Client trades via FCM."
+   ],
+   [
+    "Margin",
+    "Posted to FCM."
+   ],
+   [
+    "Segregate",
+    "By origin."
+   ],
+   [
+    "Clear",
+    "FCM to CCP."
+   ],
+   [
+    "Report",
+    "Daily seg statements."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Initial floor",
+   "tex": "IM=1.1\\times MM",
+   "say": "Speculative initial margin.",
+   "vars": [
+    [
+     "MM",
+     "$74m"
+    ]
+   ],
+   "der": [
+    [
+     "IM.",
+     "\\approx\\$81\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "MF Global",
+   "tag": "Observed (primer ch. 77 case)",
+   "lines": [
+    "MF Global, October 2011 MF Global Inc., a broker-dealer and FCM that was the ninth largest holder of customer funds in September 2008, filed for bankruptcy protection on 31 October 2011 after losses on a large position in European sovereign debt.",
+    "Customer accounts were short by about $1.6bn: about $900m in the US futures pool and about $700m in the foreign futures pool.",
+    "The CFTC found that the firm had used customer funds to meet its own liquidity needs in its final days; a consent order of November 2013 required $1.212bn of restitution and a $100m penalty.",
+    "Because the firm was also a broker-dealer, a trustee appointed under the Securities Investor Protection Act ran the liquidation.",
+    "A final distribution from April 2014 completed the return of 100% of allowed claims to about 26,000 former securities and commodity customers, $6.7bn in all; when the estate closed in February 2016, $8.1bn had been distributed, including $6.9bn to customers."
+   ],
+   "r": "Customers were made whole, but only after more than two years without part of their money."
+  },
+  {
+   "t": "Peregrine",
+   "tag": "Observed (primer ch. 77 case)",
+   "lines": [
+    "Peregrine Financial Group, July 2012 Peregrine Financial Group, an FCM in Cedar Falls, Iowa, collapsed in July 2012 when its owner and chief executive, Russell Wasendorf, attempted suicide and left a note confessing fraud.",
+    "The CFTC’s complaint said the firm had reported more than $220m of customer funds when its segregated account held about $5.1m.",
+    "For nearly 20 years Wasendorf had withdrawn customer money and covered the gap with forged bank statements, intercepting regulators’ confirmation requests through a post office box he had put on the forged statements.",
+    "He was sentenced on 31 January 2013 to 50 years in prison, with restitution of $215.5m to more than 13,000 victims."
+   ],
+   "r": "Led to bank confirmation of balances."
+  },
+  {
+   "t": "Northbridge’s FCM profit and loss for one year",
+   "tag": "Illustrative, Primer ch. 77, 77.5 Economics",
+   "lines": [
+    "**Set-up.** Inputs: customer funds $45bn, of which $26bn is cash and $19bn is securities, mostly Treasury bills; 240 million contract sides cleared a year; risk margin $33bn.",
+    "Interest on customer cash. Northbridge invests the $26bn under Rule 1.25 (reverse repo, Treasury bills and government money market funds) at a blended 3.88%, earning $1,008.8m, and pays clients a blended 3.53%, $917.8m. The spread is 35bp × $26bn = $91.0m.",
+    "Clearing commissions, net of passed-through fees: 240m sides × $0.45 = $108.0m.",
+    "Exchange and clearing fees: 240m sides × $0.60 = $144.0m collected from clients and paid to exchanges and CCPs. Net zero.",
+    "Other fees (currency conversion, give-in processing, reports): $16.0m.",
+    "Net revenue: $91.0m + $108.0m + $16.0m = $215.0m.",
+    "Costs: operations, technology and staff $85m (about $60m of it fixed); memberships and market data $10m; carrying $1.2bn of default-fund contributions at a net cost of 1.0% a year, $12m; credit losses on client deficits $8m. Total $115m.",
+    "Pre-tax profit: $215m − $115m = $100m.",
+    "Rule 1.17 capital: 8% × $33bn = $2.64bn. Pre-tax return on that capital: $100m ÷ $2,640m = 3.8%.",
+    "Rates sensitivity: at zero interest rates line 1 disappears, revenue falls to $124m and pre-tax profit to $9m."
+   ],
+   "src": "Primer ch. 77, 77.5 Economics"
+  }
+ ],
+ "table": {
+  "t": "Origins",
+  "h": [
+   "Origin",
+   "Basis",
+   "Required"
+  ],
+  "r": [
+   [
+    "Futures",
+    "CEA 4d",
+    "$366.7bn"
+   ],
+   [
+    "Foreign futures",
+    "Part 30",
+    "$71.0bn"
+   ],
+   [
+    "Cleared swaps",
+    "Part 22",
+    "$199.2bn"
+   ]
+  ],
+  "cap": "Primer ch. 77, Table 77.1."
+ },
+ "desk": [
+  "61 of the 76 firms on the CFTC list held customer funds.",
+  "Peregrine reported more than $220m of customer funds that did not exist.",
+  "LSOC protects each cleared-swaps customer individually.",
+  "A prime’s FCM affiliate clears CTAs and platforms’ futures.",
+  "Desk shorthand: ‘Seg’ and ‘secured’ are FCM terms.",
+  "**On the desk.** The seg box is run by the FCM’s regulatory treasury. Each morning it receives the overnight balances from the CCPs and banks, computes the three pools, and decides whether to top up residual interest before the 6:00pm deadline. A large margin call that a client will meet only tomorrow is funded today from the firm’s own cash, which is why treasury watches client payment habits as closely as the credit team does. (Primer ch. 77)",
+  "**How experts say it.** ‘We’ll give it up to you’ means the trade is executed elsewhere and the clearing FCM will receive it. ‘The give-in didn’t claim’ means the clearing FCM has not accepted an allocation, usually because of a limit or a wrong account, and the executing broker is still carrying the trade. ‘What’s your clearing rate all in?’ asks for the FCM’s fee per contract including passed-through exchange and clearing fees. ‘Seg is tight tonight’ means residual interest is close to target and treasury may need to add firm money before the deadline. (Primer ch. 77)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming customer funds at an FCM are protected like bank deposits. Protection depends on segregation being real.",
+  "**Assuming residual interest is a buffer that can be drawn freely.** Withdrawing more than 25% of it in a day needs CEO or CFO approval, and it must be in place by the 6:00pm Eastern deadline."
+ ],
+ "links": [
+  "FX5",
+  "FX9",
+  "MP9"
+ ],
+ "recall": [
+  [
+   "US futures?",
+   "$366.7bn."
+  ],
+  [
+   "MF Global?",
+   "$1.6bn."
+  ],
+  [
+   "Floor?",
+   "110%."
+  ]
+ ],
+ "mem": {
+  "cue": "Segregate by origin",
+  "idea": "An FCM guarantees its customers to the CCP and must keep their money segregated by origin.",
+  "pic": "vault"
+ }
+}

@@ -1,1 +1,117 @@
-{"why": "On **5 February 2018** the **VIX rose 115.6%**, and **XIV fell 96.3%** and was terminated. Leveraged and inverse VIX products had to **buy VIX futures into the close**: the same feedback as 1987. The legacy: stress tests on **short-volatility crowding** and on product rebalancing flows.", "flow": {"h": "How it unfolded", "s": [["Short vol", "Crowded."], ["VIX +115.6%", "One day."], ["Rebalance", "Buy futures at close."], ["XIV −96.3%", "Terminated."], ["Legacy", "Short-vol stress."]]}, "maths": [{"n": "Inverse product loss", "tex": "r\\approx-\\Delta VIXF", "say": "A −1× daily product loses the futures' rise.", "vars": [], "der": [["XIV.", "-96.3\\%"]]}], "ex": [{"t": "Volmageddon", "tag": "Primer ch. 91", "lines": ["VIX **+115.6%** on 5 Feb 2018.", "XIV **−96.3%**; terminated.", "Products bought VIX futures into the close, pushing them higher."], "r": "Rebalancing flows are predictable and crowded."}], "desk": ["Stress short-vol books for rebalancing flows.", "Know product AUM in each vol future.", "Feedback, not fundamentals, drove the day."], "wrong": ["**Treating short vol as carry.** It is crowded gap risk.", "**Ignoring product rebalancing flows.**"], "links": ["CS1", "TC6", "RK4"], "recall": [["VIX on 5 Feb 2018?", "+115.6%."], ["XIV?", "−96.3%, terminated."], ["Mechanism?", "Products buying futures into the close."]], "mem": {"cue": "1987 in volatility", "idea": "Rebalancing products amplify volatility spikes.", "pic": "bolt"}}
+{
+ "why": "On **5 February 2018** the **VIX rose 115.6%**, and **XIV fell 96.3%** and was terminated. Leveraged and inverse VIX products had to **buy VIX futures into the close**: the same feedback as 1987. The legacy: stress tests on **short-volatility crowding** and on product rebalancing flows.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Short vol",
+    "Crowded."
+   ],
+   [
+    "VIX +115.6%",
+    "One day."
+   ],
+   [
+    "Rebalance",
+    "Buy futures at close."
+   ],
+   [
+    "XIV −96.3%",
+    "Terminated."
+   ],
+   [
+    "Legacy",
+    "Short-vol stress."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Inverse product loss",
+   "tex": "r\\approx-\\Delta VIXF",
+   "say": "A −1× daily product loses the futures' rise.",
+   "vars": [],
+   "der": [
+    [
+     "XIV.",
+     "-96.3\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Volmageddon",
+   "tag": "Primer ch. 91",
+   "lines": [
+    "VIX **+115.6%** on 5 Feb 2018.",
+    "XIV **−96.3%**; terminated.",
+    "Products bought VIX futures into the close, pushing them higher."
+   ],
+   "r": "Rebalancing flows are predictable and crowded."
+  }
+ ],
+ "desk": [
+  "Stress short-vol books for rebalancing flows.",
+  "Know product AUM in each vol future.",
+  "Feedback, not fundamentals, drove the day."
+ ],
+ "wrong": [
+  "**Treating short vol as carry.** It is crowded gap risk.",
+  "**Ignoring product rebalancing flows.**"
+ ],
+ "links": [
+  "CS1",
+  "TC6",
+  "RK4"
+ ],
+ "recall": [
+  [
+   "VIX on 5 Feb 2018?",
+   "+115.6%."
+  ],
+  [
+   "XIV?",
+   "−96.3%, terminated."
+  ],
+  [
+   "Mechanism?",
+   "Products buying futures into the close."
+  ]
+ ],
+ "mem": {
+  "cue": "1987 in volatility",
+  "idea": "Rebalancing products amplify volatility spikes.",
+  "pic": "bolt"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "The Cboe Volatility Index (VIX) rose 115.6%. Exchange-traded notes paying the inverse of VIX futures collapsed: XIV, with $1.9bn of assets, lost 96.3% and closed on 20 February. Their end-of-day hedging bought volatility as it rose."
+   ],
+   [
+    "Where primes nearly lost",
+    "Issuers had hedged and investors took the losses, but short-volatility option books faced sharply higher margin overnight."
+   ],
+   [
+    "What failed",
+    "Risk measures based on the distribution of daily VIX changes, when the products’ own structure made a jump likely."
+   ],
+   [
+    "What changed",
+    "The largest note was shut rather than rebuilt (XIV stopped trading on 20 February), and short-volatility exposure came to be treated as a gap risk rather than a distribution."
+   ],
+   [
+    "Northbridge today",
+    "Full revaluation of option books under the −20% shock produces the volatility jump, provided the implied-volatility shock is large enough for short-dated options; model validation (Chapter 92) tests that."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: 5 February 2018: ‘Volmageddon’."
+ }
+}

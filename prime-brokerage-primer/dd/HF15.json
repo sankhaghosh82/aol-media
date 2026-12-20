@@ -1,0 +1,191 @@
+{
+ "why": "New funds are where primes plant for future revenue. This chapter follows **Wren Point Capital** from business plan and team to **seed deal**, structure and providers, **choosing primes** on expected wallet, and the month-by-month **operational build** before an October 2027 launch.\n\n**Why it matters.** Every hedge fund that a prime broker finances was once a start-up, and the prime broker is usually in the room long before the first trade. It helps shape the business plan, introduces lawyers and administrators, competes in the manager’s request for proposal, onboards the fund, opens the accounts and produces the first statement the morning after day one. Its decision to take on a new fund is a credit decision and a commercial bet: most launches are small, many close within five years, and the few that grow into large clients pay for all the others. Understanding the launch from the manager’s side explains why primes price, margin and court start-ups the way they do. (Primer ch. 25)",
+ "flow": {
+  "h": "Launch path",
+  "s": [
+   [
+    "M−9",
+    "Plan, team, track record evidence."
+   ],
+   [
+    "Seed",
+    "$150m locked three years for 20% of revenues."
+   ],
+   [
+    "Structure",
+    "Kestrel-style master–feeder; Cayman directors."
+   ],
+   [
+    "Providers",
+    "Counsel, administrator, auditor, technology, brokers."
+   ],
+   [
+    "Primes",
+    "Chosen on service, cap intro and wallet."
+   ],
+   [
+    "M0",
+    "Launch with $250m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Seeder’s revenue share",
+   "tex": "S=\\sigma\\,(f_mA+f_p\\,r\\,A)",
+   "say": "A share of the manager’s gross fees.",
+   "vars": [
+    [
+     "\\sigma",
+     "20%"
+    ],
+    [
+     "A",
+     "$250m"
+    ],
+    [
+     "f_m,f_p",
+     "1.25%, 17.5%"
+    ],
+    [
+     "r",
+     "10%"
+    ]
+   ],
+   "der": [
+    [
+     "Mgmt part.",
+     "\\$0.625\\text{m}"
+    ],
+    [
+     "Perf part.",
+     "\\$0.875\\text{m}"
+    ],
+    [
+     "Total.",
+     "\\$1.5\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Prime wallet",
+   "tex": "W=s_dD+\\lambda f_bSMV+s_pSMV",
+   "say": "Debit spread, kept share of borrow fees and short-proceeds spread.",
+   "vars": [
+    [
+     "D",
+     "$25m"
+    ],
+    [
+     "SMV",
+     "$175m"
+    ]
+   ],
+   "der": [
+    [
+     "Wallet.",
+     "0.125+0.35+0.525\\approx\\$1.0\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Seed deal terms",
+   "tag": "Illustrative (primer ch. 25)",
+   "lines": [
+    "$150m in a founders’ class, **1.25% / 17.5%**, locked three years.",
+    "Seeder takes **20%** of gross revenues and may add **$100m** on the same terms.",
+    "Manager keeps $2.50m of the $3.125m management fee."
+   ],
+   "r": "Seed money is expensive but buys survival."
+  },
+  {
+   "t": "Service providers at launch",
+   "tag": "Primer ch. 25, Table 25.1",
+   "lines": [
+    "**Counsel:** offering documents, seed agreement; negotiates PBA and ISDA.",
+    "**Administrator:** NAV, register, AML; daily prime files.",
+    "**Directors:** approve primes and accounts.",
+    "**Technology and brokers:** feed testing and give-ups."
+   ],
+   "r": "Every provider connects to the prime before day one."
+  }
+ ],
+ "table": {
+  "t": "Wren Point’s book",
+  "h": [
+   "Item",
+   "Value"
+  ],
+  "r": [
+   [
+    "Equity",
+    "$250m"
+   ],
+   [
+    "LMV / SMV",
+    "$275m / $175m"
+   ],
+   [
+    "GMV / gross",
+    "$450m / 180%"
+   ],
+   [
+    "Net",
+    "40%"
+   ],
+   [
+    "Debit",
+    "$25m"
+   ],
+   [
+    "Wallet",
+    "≈$1.0m a year"
+   ]
+  ],
+  "cap": "Primer ch. 25."
+ },
+ "desk": [
+  "Wren Point: founded by a PM leaving a large platform; launch October 2027; structure mirrors Kestrel’s.",
+  "Fund counsel, administrator, auditor, directors, technology and executing brokers each touch the prime: PBA and ISDA, daily files, audit confirms, board approvals, trade feed tests.",
+  "Organisational expenses (counsel, CIMA fees, offering documents) are usually charged to the fund up to an agreed cap.",
+  "Acceleration capital helps an existing small manager grow, on similar revenue-share terms.",
+  "Primes run ‘emerging manager’ programmes: lower minimums, cap intro, ops help, in return for staying lead prime as the fund grows.",
+  "**How experts say it.** ‘We’re taking 20 on the gross, three-year hard lock, capacity of a hundred.’ ‘The seeder wants transparency; the other investors want to know what that means for them.’ ‘Day-one capital is the capital that’s actually wired on the launch date, not the soft circles.’ ‘We’d rather launch at two-fifty with a seeder than at eighty without one.’ (Primer ch. 25)",
+  "**On the desk.** On the desk, start-up onboarding is run as a project with a weekly call between the prime’s client onboarding lead, the founder’s COO and the fund counsel. The tracker has five lines that always slip: the KYC pack for the founder’s personal holding company, the ISDA schedule, the give-up agreements, the administrator’s file format sign-off, and the bank account at the administrator for subscriptions. Experienced COOs start all five in the first week. (Primer ch. 25)"
+ ],
+ "wrong": [
+  "**Trap.** Pitching a new fund to a prime on AUM alone. A prime prices the wallet, and a $250m long-biased fund with a small debit earns it little until it grows.",
+  "**Ignoring the seeder’s share in the budget.** Seeders typically take 20–25% of gross revenues plus lock-ups and capacity rights, which pushes the break-even asset level higher."
+ ],
+ "links": [
+  "HF3",
+  "HF10",
+  "BZ4",
+  "HF18"
+ ],
+ "recall": [
+  [
+   "Day-one capital?",
+   "$250m."
+  ],
+  [
+   "Seeder’s revenue share?",
+   "20%."
+  ],
+  [
+   "Wren Point wallet?",
+   "About $1.0m."
+  ],
+  [
+   "Debit?",
+   "$25m."
+  ]
+ ],
+ "mem": {
+  "cue": "Seed buys time, the prime buys the future",
+  "idea": "Primes invest in launches for later wallet.",
+  "pic": "tree"
+ }
+}

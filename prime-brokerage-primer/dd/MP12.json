@@ -1,0 +1,212 @@
+{
+ "why": "The pod is the unit of a platform. This chapter covers its **team and costs**, **mandate**, **notional and risk capital**, **volatility scaling**, the **internal cost** charged for financing, borrow, margin and capital, and its **limits**.\n\n**Why it matters.** A prime broker’s largest clients are now multi-manager platforms, and each platform is a federation of small teams with their own capital, limits and stop-loss rules. When a platform de-grosses, it is usually hundreds of pods cutting risk because their own limits or drawdown rules force them to. A prime broker salesperson, risk officer or margin analyst who understands what one pod may and may not do can predict how its flows behave in calm and in stress: when it will add gross, when it will sell, and why it so often sells the same names as its neighbours. (Primer ch. 44)",
+ "flow": {
+  "h": "Charging a $500m pod",
+  "s": [
+   [
+    "Financing",
+    "$0.8bn × 35bp = $2.8m."
+   ],
+   [
+    "Borrow",
+    "$0.8bn × 25bp = $2.0m."
+   ],
+   [
+    "Margin",
+    "$192m × 2.0% = $3.84m."
+   ],
+   [
+    "Capital",
+    "$500m × 0.25% = $1.25m."
+   ],
+   [
+    "People",
+    "$2.15m + $1.0m data."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Capital measures",
+   "tex": "K_{risk}=K\\,\\delta,\\quad L=\\frac{GMV}{K}",
+   "say": "Risk capital and gross leverage.",
+   "vars": [
+    [
+     "K",
+     "$500m"
+    ],
+    [
+     "GMV",
+     "$1.6bn"
+    ]
+   ],
+   "der": [
+    [
+     "Leverage.",
+     "3.2\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Volatility scaling",
+   "tex": "GMV'=GMV\\,\\frac{\\sigma^*}{\\sigma}",
+   "say": "Hold risk at target.",
+   "vars": [
+    [
+     "\\sigma^*",
+     "7%"
+    ],
+    [
+     "\\sigma",
+     "10%"
+    ]
+   ],
+   "der": [
+    [
+     "New GMV.",
+     "\\$1.12\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Margin charge",
+   "tex": "C_m=m\\,GMV\\,\\lambda",
+   "say": "Prime margin used at a shadow price.",
+   "vars": [
+    [
+     "m",
+     "12%"
+    ],
+    [
+     "\\lambda",
+     "2.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Charge.",
+     "\\$3.84\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Asia technology pod",
+   "tag": "Illustrative (primer ch. 44, Table 44.1)",
+   "lines": [
+    "PM $0.50m; senior analysts 2 × $0.35m; juniors 2 × $0.20m.",
+    "Quant $0.30m; trader $0.25m.",
+    "Base **$2.15m**; data and tech **$1.00m**."
+   ],
+   "r": "People are a fixed cost the P&L must clear."
+  },
+  {
+   "t": "Volatility scaling between reviews",
+   "tag": "Illustrative, Primer ch. 44, 44.3 Capital allocation",
+   "lines": [
+    "**Set-up.** The pod targets 7% annual volatility, or $35m on $500m, at $1.6bn of GMV, which implies risk of about 2.2% a year per dollar of GMV ($35m ÷ $1.6bn).",
+    "In a quarter of market stress, the realised volatility of the book at the same positions rises to 10% of capital, $50m a year.",
+    "To return to the target the PM must scale gross by 7 ÷ 10 = 0.7, from $1.6bn to $1.12bn, selling $240m of longs and buying back $240m of shorts.",
+    "The allocation has not changed; only the gross has. Across a hundred pods doing the same in the same week, the platform’s GMV falls by 30% without any decision by the centre.",
+    "When volatility falls back to 5%, the same rule lets the pod gross up to $1.6bn × 7 ÷ 5 = $2.24bn, which the $2.0bn hard gross limit stops (Section 44.4)."
+   ],
+   "src": "Primer ch. 44, 44.3 Capital allocation"
+  },
+  {
+   "t": "The internal cost of running the $500m pod",
+   "tag": "Illustrative, Primer ch. 44, 44.3 Capital allocation",
+   "lines": [
+    "**Set-up.** All numbers illustrative. The pod runs $0.8bn long and $0.8bn short, $1.6bn of GMV.",
+    "Financing of longs, passed through at the platform’s swap and cash spread of 35bp over the benchmark: $0.8bn × 0.35% = $2.8m.",
+    "Borrow on shorts, averaging 25 basis points (bp) across general-collateral and harder-to-borrow names: $0.8bn × 0.25% = $2.0m.",
+    "Margin: the primes require about 12% of GMV after portfolio netting, so the pod uses $1.6bn × 12% = $192m of margin. At the 2.0% shadow price the margin charge is $192m × 2.0% = $3.84m.",
+    "Capital charge at the same 0.25% rate as Chapter 23’s pod: $500m × 0.25% = $1.25m.",
+    "Total: $2.8m + $2.0m + $3.84m + $1.25m = $9.89m, or 1.98% of the allocation, before salaries, data and commissions."
+   ],
+   "src": "Primer ch. 44, 44.3 Capital allocation"
+  },
+  {
+   "t": "Decomposing one month of the pod’s P&L",
+   "tag": "Illustrative, Primer ch. 44, 44.5 Factor neutrality and idiosyncratic return",
+   "lines": [
+    "**Set-up.** All exposures and factor returns illustrative. The market falls 4.0% in the month and momentum reverses.",
+    "Market: beta-adjusted net +$15m × −4.0% = −$0.60m.",
+    "Sectors (returns relative to the market): semiconductors net +$25m × −3.0% = −$0.75m; industrials net −$10m × +1.0% = −$0.10m. Sector total −$0.85m.",
+    "Styles: momentum +$40m × −4.0% = −$1.60m; growth +$25m × −2.5% = −$0.625m; size −$10m × +0.5% = − $0.05m; value −$20m × +1.5% = −$0.30m. Style total −$2.575m.",
+    "Factor P&L: −$0.60m − $0.85m − $2.575m = −$4.025m.",
+    "The pod’s total P&L is −$1.525m (−0.31% of capital), so idiosyncratic P&L is −$1.525m + $4.025m = +$2.50m.",
+    "Verdict: the PM picked stocks well (+0.5% of capital from idiosyncratic return) but lost 0.8% to factors, 0.3% to momentum alone, while within every limit. The risk manager will ask the PM to cut momentum exposure, not to change the stock selection."
+   ],
+   "src": "Primer ch. 44, 44.5 Factor neutrality and idiosyncratic return"
+  }
+ ],
+ "table": {
+  "t": "Pod limits (selection)",
+  "h": [
+   "Limit",
+   "Soft",
+   "Hard"
+  ],
+  "r": [
+   [
+    "Gross",
+    "$1.75bn (3.5×)",
+    "$2.0bn (4.0×)"
+   ],
+   [
+    "Net",
+    "±$40m",
+    "±$50m (10%)"
+   ],
+   [
+    "Beta-adjusted",
+    "±$20m",
+    "±$25m (5%)"
+   ]
+  ],
+  "cap": "Primer ch. 44, Table 44.2."
+ },
+ "desk": [
+  "Net limit ±$40m soft, ±$50m (10%) hard: the pod is paid for stock picking, not market timing.",
+  "Beta-adjusted net ±$20m soft, ±$25m (5%) hard.",
+  "Drawdown rules typically halve capital at one threshold and stop the pod out at another.",
+  "Team: PM $0.50m, two senior analysts $0.35m each, two juniors $0.20m, a quant $0.30m, a trader $0.25m.",
+  "PMs speak of ‘my capital’ and ‘my stop’; primes see pods only through the platform’s aggregate account.",
+  "**On the desk.** ‘Is she ticketed for Japan?’ asks whether a new hire has the permissions, the swap lines and, where needed, the local registration to trade there. Days lost to a missing permission are days the pod’s capital earns nothing. (Primer ch. 44)",
+  "**How experts say it.** ‘Cross it in-house first’ means check the internal crossing engine before sending the order to the market. ‘What’s the ADV on that?’ means how many days of normal trading it would take to exit. ‘Give it to central’ means hand the order to the central execution desk. ‘Put a risk bid out’ means ask dealers for a single price to take the whole position. (Primer ch. 44)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming a pod’s capital is cash it holds. It is a notional allocation; the platform’s treasury holds the margin and charges the pod for it.",
+  "**Assuming a PM keeps its seat through a bad patch.** Drawdown rules cut capital mechanically, and turnover can reach 15–20% a year at the large platforms."
+ ],
+ "links": [
+  "MP4",
+  "MP13",
+  "MP14",
+  "HF13"
+ ],
+ "recall": [
+  [
+   "Scale factor?",
+   "0.7."
+  ],
+  [
+   "Margin charge?",
+   "$3.84m."
+  ],
+  [
+   "Hard gross?",
+   "$2.0bn."
+  ],
+  [
+   "Base salaries?",
+   "$2.15m."
+  ]
+ ],
+ "mem": {
+  "cue": "A bill for the margin you use",
+  "idea": "Pods pay for prime resources internally.",
+  "pic": "gear"
+ }
+}

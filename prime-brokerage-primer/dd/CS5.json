@@ -1,1 +1,113 @@
-{"why": "**AIG** sold CDS protection and reinvested securities-lending cash in long mortgage assets. Rating downgrades triggered **CSA collateral calls**: about **$24bn** was demanded on a **$76bn** lending pool. The legacy: rating triggers watched in ISDAs, **initial margin for uncleared derivatives (UMR)**, and limits on cash-collateral reinvestment.", "flow": {"h": "How it unfolded", "s": [["Sell CDS", "Protection."], ["Reinvest", "Lending cash in MBS."], ["Downgrade", "Rating triggers."], ["Calls", "~$24bn."], ["Legacy", "UMR, reinvestment limits."]]}, "maths": [{"n": "Call as share of pool", "tex": "c=\\frac{24}{76}", "say": "Collateral demanded relative to the lending pool.", "vars": [], "der": [["Share.", "31.6\\%"]]}], "ex": [{"t": "AIG's collateral calls", "tag": "Primer ch. 91; share our calculation", "lines": ["Securities-lending pool **$76bn**, reinvested long.", "Downgrades triggered CSA calls of about **$24bn** (31.6% of the pool).", "Illiquid reinvestments could not meet them."], "r": "Liquidity mismatches hide in collateral reinvestment."}], "desk": ["Track rating triggers in every ISDA.", "Limit cash-collateral reinvestment tenor.", "Model calls on downgrade."], "wrong": ["**Treating lending cash as free funding.**", "**Ignoring rating triggers.**"], "links": ["SL5", "LG4", "RK3"], "recall": [["AIG lending pool?", "$76bn."], ["Collateral demanded?", "About $24bn."], ["Legacy?", "UMR, rating triggers, reinvestment limits."]], "mem": {"cue": "Triggers pull cash", "idea": "Downgrade clauses turn credit into liquidity calls.", "pic": "rope"}}
+{
+ "why": "**AIG** sold CDS protection and reinvested securities-lending cash in long mortgage assets. Rating downgrades triggered **CSA collateral calls**: about **$24bn** was demanded on a **$76bn** lending pool. The legacy: rating triggers watched in ISDAs, **initial margin for uncleared derivatives (UMR)**, and limits on cash-collateral reinvestment.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Sell CDS",
+    "Protection."
+   ],
+   [
+    "Reinvest",
+    "Lending cash in MBS."
+   ],
+   [
+    "Downgrade",
+    "Rating triggers."
+   ],
+   [
+    "Calls",
+    "~$24bn."
+   ],
+   [
+    "Legacy",
+    "UMR, reinvestment limits."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Call as share of pool",
+   "tex": "c=\\frac{24}{76}",
+   "say": "Collateral demanded relative to the lending pool.",
+   "vars": [],
+   "der": [
+    [
+     "Share.",
+     "31.6\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "AIG's collateral calls",
+   "tag": "Primer ch. 91; share our calculation",
+   "lines": [
+    "Securities-lending pool **$76bn**, reinvested long.",
+    "Downgrades triggered CSA calls of about **$24bn** (31.6% of the pool).",
+    "Illiquid reinvestments could not meet them."
+   ],
+   "r": "Liquidity mismatches hide in collateral reinvestment."
+  }
+ ],
+ "desk": [
+  "Track rating triggers in every ISDA.",
+  "Limit cash-collateral reinvestment tenor.",
+  "Model calls on downgrade."
+ ],
+ "wrong": [
+  "**Treating lending cash as free funding.**",
+  "**Ignoring rating triggers.**"
+ ],
+ "links": [
+  "SL5",
+  "LG4",
+  "RK3"
+ ],
+ "recall": [
+  [
+   "AIG lending pool?",
+   "$76bn."
+  ],
+  [
+   "Collateral demanded?",
+   "About $24bn."
+  ],
+  [
+   "Legacy?",
+   "UMR, rating triggers, reinvestment limits."
+  ]
+ ],
+ "mem": {
+  "cue": "Triggers pull cash",
+  "idea": "Downgrade clauses turn credit into liquidity calls.",
+  "pic": "rope"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "American International Group (AIG) lost not on lending securities but on reinvesting the cash collateral: at its 2007 height its US pool held $76bn, 60% of it in residential mortgage-backed securities (RMBS), long-dated assets funding loans that could be returned at short notice."
+   ],
+   [
+    "What failed",
+    "Reinvestment guidelines that allowed long, illiquid paper, and a liquidity measure that assumed loans would roll."
+   ],
+   [
+    "What changed",
+    "Agent lenders restricted reinvestment to short, liquid assets (Chapter 58)."
+   ],
+   [
+    "Northbridge today",
+    "The credit framework measures client exposure, not the bank’s own reinvestment, which sits with treasury and the lending desk’s liquidity limits."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: September 2008: American International Group’s securities lending."
+ }
+}

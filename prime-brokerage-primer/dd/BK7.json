@@ -1,1 +1,139 @@
-{"why": "**Shearwater** has **$3bn of NAV** and runs the **Treasury cash–futures basis**: **$25bn** of notes in cleared repo at **2%** margin, against **2%** futures margin. It repos a **$1bn** slice in FICC-sponsored repo for one month. Stress exposure is **$70m of $120m** (HF-4). Watch Treasury clearing (**30 June 2027** for repo), haircut floors and the March 2020 pattern.", "flow": {"h": "The basis trade", "s": [["Long cash", "$25bn notes."], ["Repo", "2% margin."], ["Short futures", "2% margin."], ["Notional", "8.3× NAV a leg."], ["Risk", "Margin spikes."]]}, "maths": [{"n": "Margin on the trade", "tex": "M=2\\%\\times N+2\\%\\times N", "say": "Margin on both legs.", "vars": [["N", "\\$25bn"]], "der": [["Margin.", "\\$1.0\\text{bn}"], ["Share of NAV.", "1.0/3=33\\%"]]}], "ex": [{"t": "Shearwater's basis book", "tag": "Illustrative (primer ch. 74)", "lines": ["$25bn notes long in cleared repo at 2%; $25bn futures short at 2%.", "Total margin about **$1.0bn** on $3bn NAV (our calculation).", "A $1bn slice in FICC-sponsored repo for one month.", "Stress exposure $70m of $120m."], "r": "Small margins on large notional: a doubling of haircuts halves capacity."}], "desk": ["Model margin doubling, as in March 2020.", "Plan for repo clearing on 30 Jun 2027.", "Haircut floors would change the economics."], "wrong": ["**Treating the basis as riskless.** Margin and funding can spike.", "**Ignoring the clearing mandate's dates.**"], "links": ["CS9", "MK10", "RG2", "IN5"], "recall": [["Shearwater notional each side?", "$25bn."], ["Margin rates?", "2% repo, 2% futures."], ["Repo clearing date?", "30 Jun 2027."]], "mem": {"cue": "Thin margin, big notional", "idea": "The basis trade lives on cheap repo and stable margin.", "pic": "rope"}}
+{
+ "why": "**Shearwater** has **$3bn of NAV** and runs the **Treasury cash–futures basis**: **$25bn** of notes in cleared repo at **2%** margin, against **2%** futures margin. It repos a **$1bn** slice in FICC-sponsored repo for one month. Stress exposure is **$70m of $120m** (HF-4). Watch Treasury clearing (**30 June 2027** for repo), haircut floors and the March 2020 pattern.",
+ "flow": {
+  "h": "The basis trade",
+  "s": [
+   [
+    "Long cash",
+    "$25bn notes."
+   ],
+   [
+    "Repo",
+    "2% margin."
+   ],
+   [
+    "Short futures",
+    "2% margin."
+   ],
+   [
+    "Notional",
+    "8.3× NAV a leg."
+   ],
+   [
+    "Risk",
+    "Margin spikes."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Margin on the trade",
+   "tex": "M=2\\%\\times N+2\\%\\times N",
+   "say": "Margin on both legs.",
+   "vars": [
+    [
+     "N",
+     "$25bn"
+    ]
+   ],
+   "der": [
+    [
+     "Margin.",
+     "\\$1.0\\text{bn}"
+    ],
+    [
+     "Share of NAV.",
+     "1.0/3=33\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Shearwater's basis book",
+   "tag": "Illustrative (primer ch. 74)",
+   "lines": [
+    "$25bn notes long in cleared repo at 2%; $25bn futures short at 2%.",
+    "Total margin about **$1.0bn** on $3bn NAV (our calculation).",
+    "A $1bn slice in FICC-sponsored repo for one month.",
+    "Stress exposure $70m of $120m."
+   ],
+   "r": "Small margins on large notional: a doubling of haircuts halves capacity."
+  }
+ ],
+ "desk": [
+  "Model margin doubling, as in March 2020.",
+  "Plan for repo clearing on 30 Jun 2027.",
+  "Haircut floors would change the economics."
+ ],
+ "wrong": [
+  "**Treating the basis as riskless.** Margin and funding can spike.",
+  "**Ignoring the clearing mandate's dates.**"
+ ],
+ "links": [
+  "CS9",
+  "MK10",
+  "RG2",
+  "IN5"
+ ],
+ "recall": [
+  [
+   "Shearwater notional each side?",
+   "$25bn."
+  ],
+  [
+   "Margin rates?",
+   "2% repo, 2% futures."
+  ],
+  [
+   "Repo clearing date?",
+   "30 Jun 2027."
+  ]
+ ],
+ "mem": {
+  "cue": "Thin margin, big notional",
+  "idea": "The basis trade lives on cheap repo and stable margin.",
+  "pic": "rope"
+ },
+ "table": {
+  "t": "Northbridge’s illustrative rate card for the $1bn credit book (spreads over SOFR)",
+  "h": [
+   "Bucket ($m)",
+   "Repo: haircut, spread",
+   "TRS: IA, spread",
+   "Margin loan",
+   "Capacity and choice"
+  ],
+  "r": [
+   [
+    "IG corporates (400)",
+    "8%, + 40bp",
+    "10%, + 50bp",
+    "15%, + 60bp",
+    "Ample; repo"
+   ],
+   [
+    "High yield (300)",
+    "15%, + 85bp",
+    "20%, + 95bp",
+    "25%, + 110bp",
+    "Repo capped at 150; rest TRS"
+   ],
+   [
+    "EM sovereigns (200)",
+    "12%, + 70bp",
+    "15%, + 80bp",
+    "20%, + 100bp",
+    "Ample; repo"
+   ],
+   [
+    "Leveraged loans (100)",
+    "Not available",
+    "25%, + 175bp",
+    "Not available",
+    "TRS only"
+   ]
+  ],
+  "cap": "Primer ch. 74, Table 74.2."
+ }
+}

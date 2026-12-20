@@ -1,1 +1,208 @@
-{"why": "A derivative's value comes from an underlying. **Futures fair value** is spot plus financing minus dividends; reversing it gives the **implied financing rate**, the number a delta-one desk really trades. If the index is 6,000 and financing is 4.32% for 91 days with 17.95 of dividends, fair value is **6,047.57**; a future at 6,052 implies **4.61%**, 29bp over cash, because the market is paying up for synthetic longs. **Options** are priced as the cost of a continuously rebalanced hedge, with volatility the unobservable input; a delta-hedged option seller **loses when realised volatility exceeds implied**, whatever the direction. **Delta-one** products move one-for-one with the underlying; their economics are financing, dividends, borrow and counterparty.", "flow": {"h": "Derivatives a prime touches", "s": [["Futures", "Exchange-traded, margined daily."], ["Forwards", "OTC, bilateral credit."], ["Swaps", "Total return and portfolio swaps."], ["Options", "Hedged by delta; priced on vol."], ["Delta-one", "Financing, dividends, borrow."], ["Margin", "Initial and variation, by product."]]}, "maths": [{"n": "Futures fair value", "tex": "F=S\\left(1+r\\frac{d}{360}\\right)-D", "say": "Spot plus financing to expiry minus expected dividends.", "vars": [["S", "6,000"], ["r", "4.32%"], ["d", "91"], ["D", "17.95"]], "der": [["Financing.", "6{,}000\\times4.32\\%\\times91/360=65.52"], ["Fair value.", "6{,}047.57"]]}, {"n": "Implied financing", "tex": "r^{*}=\\left(\\frac{F+D}{S}-1\\right)\\frac{360}{d}", "say": "Reverse the fair-value formula to read the rate the market charges.", "vars": [["F", "6,052"]], "der": [["Implied.", "4.61\\%"], ["Over cash.", "+29\\text{bp: futures rich}"]]}, {"n": "Gamma P&L", "tex": "\\Pi\\approx\\tfrac12\\Gamma S^2(\\sigma_r^2-\\sigma_i^2)\\,dt", "say": "A hedged option holder gains when realised variance beats implied.", "vars": [["\\Gamma", "gamma"]], "der": [["Seller.", "\\text{loses if }\\sigma_r>\\sigma_i"]]}, {"n": "Put–call parity", "tex": "C-P=S-Ke^{-rT}", "say": "A call minus a put is a forward.", "vars": [["K", "strike"]], "der": []}], "ex": [{"t": "Fair value and basis of an index future", "tag": "Illustrative (primer ch. 9)", "lines": ["Index 6,000; financing 4.0%; dividend yield 1.5%; 90 days.", "Net carry 2.5%: fair value 6,000 × 1.00625 = **6,037.50**.", "Basis 37.50 points: $1,875 a contract at $50 a point ($300,000 notional).", "Basis shrinks to 25.00 (60 days), 12.50 (30), 4.17 (10), zero at expiry."], "r": "At expiry a future is the index; before it, the basis moves with rates, dividends and demand for leverage."}], "table": {"t": "Delta-one economics", "h": ["Product", "Financing", "Who bears borrow"], "r": [["Cash + prime debit", "SOFR + spread", "Fund (shorts)"], ["Futures", "Implied in price", "Embedded"], ["Total return swap", "Benchmark + spread", "Dealer hedges"], ["ETF", "Fund costs", "Creation/redemption"]], "cap": "Primer ch. 9, 201."}, "desk": ["Futures rich vs fair value signals scarce bank balance sheet.", "Compare implied financing with the prime's swap spread before choosing.", "Option desks sell gamma; big-move markets hurt them."], "wrong": ["**Thinking a future is free leverage.** The financing is in the price.", "**Thinking a hedged option is riskless.** It is a bet on realised vs implied vol."], "links": ["SY5", "SY1", "MK9", "FX1"], "recall": [["Fair value at 6,000, 4.32%, 91 days, 17.95 dividends?", "6,047.57."], ["Implied financing at 6,052?", "4.61%."], ["When does a hedged option seller lose?", "Realised vol > implied."]], "mem": {"cue": "Fair value is spot plus carry minus dividends", "idea": "Derivatives price financing; options price volatility.", "pic": "seesaw"}}
+{
+ "why": "A derivative's value comes from an underlying. **Futures fair value** is spot plus financing minus dividends; reversing it gives the **implied financing rate**, the number a delta-one desk really trades. If the index is 6,000 and financing is 4.32% for 91 days with 17.95 of dividends, fair value is **6,047.57**; a future at 6,052 implies **4.61%**, 29bp over cash, because the market is paying up for synthetic longs. **Options** are priced as the cost of a continuously rebalanced hedge, with volatility the unobservable input; a delta-hedged option seller **loses when realised volatility exceeds implied**, whatever the direction. **Delta-one** products move one-for-one with the underlying; their economics are financing, dividends, borrow and counterparty.",
+ "flow": {
+  "h": "Derivatives a prime touches",
+  "s": [
+   [
+    "Futures",
+    "Exchange-traded, margined daily."
+   ],
+   [
+    "Forwards",
+    "OTC, bilateral credit."
+   ],
+   [
+    "Swaps",
+    "Total return and portfolio swaps."
+   ],
+   [
+    "Options",
+    "Hedged by delta; priced on vol."
+   ],
+   [
+    "Delta-one",
+    "Financing, dividends, borrow."
+   ],
+   [
+    "Margin",
+    "Initial and variation, by product."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Futures fair value",
+   "tex": "F=S\\left(1+r\\frac{d}{360}\\right)-D",
+   "say": "Spot plus financing to expiry minus expected dividends.",
+   "vars": [
+    [
+     "S",
+     "6,000"
+    ],
+    [
+     "r",
+     "4.32%"
+    ],
+    [
+     "d",
+     "91"
+    ],
+    [
+     "D",
+     "17.95"
+    ]
+   ],
+   "der": [
+    [
+     "Financing.",
+     "6{,}000\\times4.32\\%\\times91/360=65.52"
+    ],
+    [
+     "Fair value.",
+     "6{,}047.57"
+    ]
+   ]
+  },
+  {
+   "n": "Implied financing",
+   "tex": "r^{*}=\\left(\\frac{F+D}{S}-1\\right)\\frac{360}{d}",
+   "say": "Reverse the fair-value formula to read the rate the market charges.",
+   "vars": [
+    [
+     "F",
+     "6,052"
+    ]
+   ],
+   "der": [
+    [
+     "Implied.",
+     "4.61\\%"
+    ],
+    [
+     "Over cash.",
+     "+29\\text{bp: futures rich}"
+    ]
+   ]
+  },
+  {
+   "n": "Gamma P&L",
+   "tex": "\\Pi\\approx\\tfrac12\\Gamma S^2(\\sigma_r^2-\\sigma_i^2)\\,dt",
+   "say": "A hedged option holder gains when realised variance beats implied.",
+   "vars": [
+    [
+     "\\Gamma",
+     "gamma"
+    ]
+   ],
+   "der": [
+    [
+     "Seller.",
+     "\\text{loses if }\\sigma_r>\\sigma_i"
+    ]
+   ]
+  },
+  {
+   "n": "Put–call parity",
+   "tex": "C-P=S-Ke^{-rT}",
+   "say": "A call minus a put is a forward.",
+   "vars": [
+    [
+     "K",
+     "strike"
+    ]
+   ],
+   "der": [
+    [
+     "Long a call and short a put at the same strike pays S − K at expiry whatever happens: a forward.",
+     "\\max(S_T-K,0)-\\max(K-S_T,0)=S_T-K"
+    ],
+    [
+     "Today’s value of that payoff.",
+     "C-P=S-Ke^{-rT}"
+    ],
+    [
+     "S = K = 100, r = 4%, T = 1.",
+     "C-P=100-100e^{-0.04}=3.92"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Fair value and basis of an index future",
+   "tag": "Illustrative (primer ch. 9)",
+   "lines": [
+    "Index 6,000; financing 4.0%; dividend yield 1.5%; 90 days.",
+    "Net carry 2.5%: fair value 6,000 × 1.00625 = **6,037.50**.",
+    "Basis 37.50 points: $1,875 a contract at $50 a point ($300,000 notional).",
+    "Basis shrinks to 25.00 (60 days), 12.50 (30), 4.17 (10), zero at expiry."
+   ],
+   "r": "At expiry a future is the index; before it, the basis moves with rates, dividends and demand for leverage."
+  }
+ ],
+ "table": {
+  "t": "Delta-one economics",
+  "h": [
+   "Product",
+   "Financing",
+   "Who bears borrow"
+  ],
+  "r": [
+   [
+    "Cash + prime debit",
+    "SOFR + spread",
+    "Fund (shorts)"
+   ],
+   [
+    "Futures",
+    "Implied in price",
+    "Embedded"
+   ],
+   [
+    "Total return swap",
+    "Benchmark + spread",
+    "Dealer hedges"
+   ],
+   [
+    "ETF",
+    "Fund costs",
+    "Creation/redemption"
+   ]
+  ],
+  "cap": "Primer ch. 9, 201."
+ },
+ "desk": [
+  "Futures rich vs fair value signals scarce bank balance sheet.",
+  "Compare implied financing with the prime's swap spread before choosing.",
+  "Option desks sell gamma; big-move markets hurt them."
+ ],
+ "wrong": [
+  "**Thinking a future is free leverage.** The financing is in the price.",
+  "**Thinking a hedged option is riskless.** It is a bet on realised vs implied vol."
+ ],
+ "links": [
+  "SY5",
+  "SY1",
+  "MK9",
+  "FX1"
+ ],
+ "recall": [
+  [
+   "Fair value at 6,000, 4.32%, 91 days, 17.95 dividends?",
+   "6,047.57."
+  ],
+  [
+   "Implied financing at 6,052?",
+   "4.61%."
+  ],
+  [
+   "When does a hedged option seller lose?",
+   "Realised vol > implied."
+  ]
+ ],
+ "mem": {
+  "cue": "Fair value is spot plus carry minus dividends",
+  "idea": "Derivatives price financing; options price volatility.",
+  "pic": "seesaw"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "why": "How are futures and options margined? This chapter covers **three layers**, **SPAN**, **VaR/ES** models, Asia and **client multipliers**.\n\n**Why it matters.** Futures and options margin is the largest single call on a macro fund’s or commodity trading adviser’s liquidity and one of the most negotiable. Alder Macro posts about $360m of futures and options initial margin across three clearing brokers; Harbour Point posts about $2.5bn. The fund’s treasurer wants that number as low as the risk allows; the clearing broker wants it high enough that it never funds a client’s loss; the prime broker wants the whole relationship priced on net risk. A professional who can take a margin statement apart line by line, from the clearing house’s model to the broker’s multiplier to the idle excess, can usually find tens of millions of dollars of collateral without changing a single position. (Primer ch. 78)",
+ "flow": {
+  "h": "Margin layers",
+  "s": [
+   [
+    "CCP",
+    "Model margin."
+   ],
+   [
+    "Exchange",
+    "Client multiplier."
+   ],
+   [
+    "Broker",
+    "House add-ons."
+   ],
+   [
+    "Options",
+    "Net option value."
+   ],
+   [
+    "Optimise",
+    "Cross-margin."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "SPAN",
+   "tex": "\\max(\\text{scan}+\\text{intra}+\\text{deliv}-\\text{inter},\\ \\text{SOM})",
+   "say": "Per combined commodity.",
+   "vars": [
+    [
+     "SOM",
+     "short option min"
+    ]
+   ],
+   "der": [
+    [
+     "Sum.",
+     "across commodities"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "CCP models",
+   "tag": "Primer ch. 78, Table 78.1",
+   "lines": [
+    "Eurex Prisma: FHS, 99%, MPOR 2–5 days.",
+    "OCC STANS: Monte Carlo, **99% ES 2 days**.",
+    "LCH PAIRS: ES."
+   ],
+   "r": "Models moved from SPAN to VaR/ES."
+  },
+  {
+   "t": "HKEX multiplier",
+   "tag": "Illustrative (primer ch. 78)",
+   "lines": [
+    "What HKEX’s new multiplier does to a client’s call (illustrative HK$100m of clearing-house margin) 1.",
+    "Before September 2026: client initial margin HK$100m × 1.33 = HK$133m; maintenance 80% × HK$133m = HK$106.4m.",
+    "The client could lose HK$26.6m before a call.",
+    "Phase 1: initial HK$100m × 1.2 = HK$120m; maintenance 1.0 × HK$100m = HK$100m.",
+    "The client posts HK$13m less and can lose HK$20m before a call.",
+    "Phase (targeted March 2027): initial HK$110m, maintenance HK$100m.",
+    "The client posts HK$23m less than before but is called after a HK$10m loss.",
+    "Brokers that think a client needs the old cushion will keep it through their own add-ons."
+   ],
+   "r": "The lesson: a lower multiplier frees collateral but shrinks the cushion, so calls come sooner and more often."
+  },
+  {
+   "t": "Shearwater’s basis book and CME–FICC cross-margining",
+   "tag": "Illustrative, Primer ch. 78, 78.6 Cross-margining",
+   "lines": [
+    "Shearwater Rates Partners is long $30bn of cash Treasuries and short $30bn of futures at CME through Northbridge, with $600m of futures initial margin (2%) and $10bn of FICC-sponsored repo with a $200m (2%) haircut (Chapter 38).",
+    "Only the sponsored slice can cross-margin: $10bn of Treasuries at FICC against $10bn of the short futures. Its stand-alone margin is $200m of futures margin plus $200m at FICC = $400m.",
+    "If the arrangement cut that pair’s requirement by 70%, close to CME’s 73% example, it would fall to $120m, freeing $280m, or 9.3% of Shearwater’s $3bn of NAV. The 80% cap means it can never fall below $80m.",
+    "The $15bn of bilateral and $5bn of tri-party repo cannot join: the Treasuries are not at FICC. Chapter 75 works the case after the US repo clearing mandate from 30 June 2027, when the newly cleared $15bn joins the eligible pair."
+   ],
+   "src": "Primer ch. 78, 78.6 Cross-margining"
+  },
+  {
+   "t": "The same futures and options book under SPAN, a VaR model and portfolio margin",
+   "tag": "Illustrative, Primer ch. 78, 78.8 Optimisation for the client",
+   "lines": [
+    "SPAN, rates. Outright scan (Chapter 41’s illustrative rates): 12,821 × $1,000 + 7,576 × $2,200 = $29.49m. The inter-commodity credit at a 5:3 ratio and 70%: 2,525 spreads × (5 × $1,000 + 3 × $2,200) × 70% = $20.50m. Net $8.99m.",
+    "SPAN, equity. The futures and both put legs are revalued in the sixteen scenarios with a 440-point price scan and a 5-point volatility scan, pricing the options with the Black model for options on futures and discounting at SOFR of 3.92%. The worst is scenario (price up 440, volatility down 5): the short futures lose 816 × 440 × $50 = $17.95m, the long puts lose $7.41m and the short puts gain $2.45m, a loss of $22.91m. Scan risk is $22.91m. The short option minimum, at an illustrative $500 per short option, is 1,000 × $500 = $0.5m, far below scan risk, so it does not bind.",
+    "SPAN, SOFR spread. Scanning sees the two months as one, so scan risk is close to zero; an illustrative intra-commodity spread charge of $150 per spread gives 2,000 × $150 = $0.30m.",
+    "SPAN total: $8.99m + $22.91m + $0.30m = $32.20m. No inter-commodity credit applies between equity and rates.",
+    "VaR model. A filtered historical-simulation ES model in the style of Table 78.1: 1,250 two-day scenarios, volatility-scaled to today’s levels (equity 1.6% a day, two- and ten-year yields 6.0bp and 6.5bp a day, correlation 0.8), 97.5% ES, blended 75% with 25% on a stressed window, plus a liquidity add-on. Stand-alone blended ES: equity $27.59m, rates $10.84m, SOFR spread $0.52m, a sum of $38.95m. On the whole portfolio, where equity and rates are allowed to diversify, ES is $28.57m. Adding a bid–ask liquidity charge of $0.24m gives $28.81m.",
+    "Comparison. The VaR model charges $3.39m (11%) less than SPAN, because it measures diversification between equity and rates that SPAN’s fixed credits ignore, but its stressed weighting makes each stand-alone charge larger than SPAN’s. In practice CME has margined equity products under SPAN 2 since October 2024, so the equity leg is already charged on the VaR-style logic; the rates legs remain on SPAN.",
+    "Portfolio margin at Northbridge. Add the positions Northbridge also holds: $500m face of ten-year Treasuries in repo at a 2% haircut ($10.0m) and the $100m receive-fixed five-year SOFR swap with an illustrative CCP margin of $3.0m. In silos Alder posts SPAN $32.20m × 1.10 (Northbridge’s multiplier) + $10.0m + $3.0m × 1.10 = $48.72m.",
+    "The house model sees that the long cash ten-year (DV01 about $415,000) offsets most of the short TY leg; on the same engine as step 5 the combined book’s requirement is $28.68m, almost no more than the futures alone. But the floors are CME’s $32.20m plus the swap CCP’s $3.0m = $35.20m, so Northbridge charges $35.20m. The saving is $48.72m − $35.20m = $13.52m: the repo haircut and the multipliers, not CCP margin."
+   ],
+   "src": "Primer ch. 78, 78.8 Optimisation for the client"
+  },
+  {
+   "t": "The saving from consolidating clearing brokers",
+   "tag": "Illustrative, Primer ch. 78, 78.8 Optimisation for the client",
+   "lines": [
+    "Decompose today’s $360m. Northbridge: CCP margin $150m (CME), multiplier 1.10 adds $15m, add-ons $10m, excess buffer $25m = $200m. FCM B: CCP margin $70m (JSCC for TOPIX and Japanese government bond futures), multiplier 1.20 adds $14m, add-ons $6m, buffer $10m = $100m. FCM C: CCP margin $40m (Intercontinental Exchange’s ICE Clear Europe for Brent, CME for COMEX gold and copper), multiplier 1.25 adds $10m, add-ons $2m, buffer $8m = $60m.",
+    "Totals: CCP $260m, multipliers $39m, add-ons $18m, buffers $43m = $360m.",
+    "Move everything to Northbridge, which clears JSCC and ICE Clear Europe directly or through its own affiliates. CCP margin is unchanged at $260m: JSCC and ICE Clear Europe never net with CME or with each other, and Alder’s COMEX metals have no offset against its CME rates and equity positions.",
+    "The house layers shrink. One multiplier of 1.10 on $260m = $26m (saving $13m); one portfolio add-on of $14m instead of three totalling $18m (saving $4m); one excess buffer of $30m instead of three totalling $43m (saving $13m).",
+    "After: $260m + $26m + $14m + $30m = $330m. Saving $30m, 8.3% of the F&O margin, none of it at the CCP layer. At Chapter 22’s 2.0% shadow price of margin that is worth about $0.6m a year.",
+    "Where the CCP layer does save: had Alder executed the steepener’s TU leg through Northbridge and its TY leg through FCM B, both at CME, no inter-commodity credit could be given across the two FCMs; CME would charge $29.49m instead of $8.99m. Consolidation recovers that $20.50m of CCP margin, about $22.55m once a 1.10 multiplier is applied."
+   ],
+   "src": "Primer ch. 78, 78.8 Optimisation for the client"
+  }
+ ],
+ "table": {
+  "t": "Asia-Pacific",
+  "h": [
+   "Market",
+   "Model"
+  ],
+  "r": [
+   [
+    "SGX",
+    "SPAN with FHS rates; 1.1× client"
+   ],
+   [
+    "KRX",
+    "Maximum net loss + credit amount"
+   ]
+  ],
+  "cap": "Primer ch. 78, Table 78.2."
+ },
+ "desk": [
+  "SPAN 2 moves CME towards a VaR-style model.",
+  "Korea KRX: maximum net loss plus a credit-risk amount, twice a day.",
+  "SGX margins three times intraday and at end of day.",
+  "Cross-margining between futures and options cuts total margin.",
+  "Desk shorthand: ‘Scan risk’ and ‘inter-month credit’.",
+  "**How experts say it.** ‘What’s the scan on TY?’ What is the price scan range, the outright margin per contract, for ten-year Treasury note futures. ‘You’re getting the inter-commodity on the curve.’ The two legs of a curve trade receive SPAN’s spread credit. ‘The SOM is biting.’ The short option minimum, not the scan, sets the requirement on a short-options book. ‘Is that product in the pod yet?’ Has CME migrated this product into a SPAN 2 risk pod, or is it still on SPAN. (Primer ch. 78)",
+  "**On the desk.** In a stress, a clearing broker’s margin desk watches three numbers before the clearing house’s calls arrive: each client’s intraday variation margin estimate, the gap between house margin and CCP margin, and which clients hold excess at other brokers. Large clearing brokers typically pre-fund the CCP’s intraday call and collect from the client later, so the broker’s liquidity bridges the gap. Clients that keep a buffer of Treasury bills, as Alder does with $2.78bn unencumbered (Chapter 41), can meet the call without selling positions. Chapter 88 builds the stress tests; Chapter 90 covers what happens when a client cannot pay. (Primer ch. 78)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking the CCP’s margin is what the client pays. Exchange multipliers and broker add-ons sit on top.",
+  "**Assuming SPAN offsets survive the move to SPAN 2.** Fixed spread credits are replaced by VaR with liquidity and concentration charges, so curve and inter-commodity credits can shrink as products migrate."
+ ],
+ "links": [
+  "FX8",
+  "MG6",
+  "FX5"
+ ],
+ "recall": [
+  [
+   "OCC?",
+   "STANS."
+  ],
+  [
+   "SGX multiplier?",
+   "1.1×."
+  ],
+  [
+   "SPAN floor?",
+   "Short option minimum."
+  ]
+ ],
+ "mem": {
+  "cue": "Scan, credit, multiply",
+  "idea": "Margin is three layers: the CCP’s scan or VaR, the broker’s multiplier and add-ons, and the prime’s cross-product view.",
+  "pic": "layers"
+ }
+}

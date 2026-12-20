@@ -1,1 +1,147 @@
-{"why": "Internalisation needs client knowledge, and **that knowledge creates every conflict**. A prime sees **positions, leverage, shorts, borrow demand, swaps and FX hedges**; SEC staff say prime positions, including large shorts, **may be material**. There are four misuses: **front running, trading ahead of research, block leaks, and using financing data for pricing or trading**. The controls are **information barriers** (training, restrictions, separation, wall-crossing and surveillance) run by the **control room** with watch and restricted lists. **FINRA Rule 5270** bars trading ahead of imminent blocks (generally 10,000 shares or more).", "flow": {"h": "A block and a short", "s": [["Block request", "2m X after close."], ["Wall-cross", "Log insiders."], ["Watch list", "X added."], ["Restricted", "CRB, delta one, research."], ["Prime desk", "Wigeon short continues."], ["Surveillance", "Check patterns."]]}, "maths": [{"n": "Block size test", "tex": "\\frac{Q}{S_{out}},\\ Q\\ge10{,}000", "say": "Size against shares outstanding and the 5270 benchmark.", "vars": [["Q", "2m"], ["S_{out}", "125m"]], "der": [["Value.", "\\$50.0\\text{m}"], ["Share.", "1.6\\%"]]}], "ex": [{"t": "Company X: $50m block and a client short", "tag": "Illustrative (primer ch. 148)", "lines": ["16:30 NY: a holder asks syndicate to bid for 2m X after a $25.00 close: **$50.0m**, 1.6% of the company.", "Far above 5270's 10,000-share benchmark: MNPI about the market for X.", "Control room logs syndicate, capital committee and the selling trader; X goes on the **watch list**.", "When accepted: **restricted** for the CRB, delta one and research until complete and reported.", "Wigeon, short 300,000 through prime, is not told; the prime desk may not use the block or tip Wigeon."], "r": "Barriers keep one side's knowledge from the other's trading."}], "desk": ["Log every wall-crossing.", "Keep financing data away from pricing and trading desks.", "Surveil for trading ahead of blocks and research."], "wrong": ["**Using financing data to price a client's swap.** Using what positions reveal against the client is a misuse.", "**Assuming barriers end at the desk.** They cover systems and data access too."], "links": ["IN1", "IN3", "HF6"], "recall": [["Four misuses?", "Front running, ahead of research, block leaks, financing data used for trading or pricing."], ["5270 benchmark?", "Generally 10,000 shares."], ["Company X block value?", "$50.0m (1.6%)."]], "mem": {"cue": "Knowledge is the conflict", "idea": "What the prime sees must not reach those who trade.", "pic": "shield"}}
+{
+ "why": "Internalisation needs client knowledge, and **that knowledge creates every conflict**. A prime sees **positions, leverage, shorts, borrow demand, swaps and FX hedges**; SEC staff say prime positions, including large shorts, **may be material**. There are four misuses: **front running, trading ahead of research, block leaks, and using financing data for pricing or trading**. The controls are **information barriers** (training, restrictions, separation, wall-crossing and surveillance) run by the **control room** with watch and restricted lists. **FINRA Rule 5270** bars trading ahead of imminent blocks (generally 10,000 shares or more).",
+ "flow": {
+  "h": "A block and a short",
+  "s": [
+   [
+    "Block request",
+    "2m X after close."
+   ],
+   [
+    "Wall-cross",
+    "Log insiders."
+   ],
+   [
+    "Watch list",
+    "X added."
+   ],
+   [
+    "Restricted",
+    "CRB, delta one, research."
+   ],
+   [
+    "Prime desk",
+    "Wigeon short continues."
+   ],
+   [
+    "Surveillance",
+    "Check patterns."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Block size test",
+   "tex": "\\frac{Q}{S_{out}},\\ Q\\ge10{,}000",
+   "say": "Size against shares outstanding and the 5270 benchmark.",
+   "vars": [
+    [
+     "Q",
+     "2m"
+    ],
+    [
+     "S_{out}",
+     "125m"
+    ]
+   ],
+   "der": [
+    [
+     "Value.",
+     "\\$50.0\\text{m}"
+    ],
+    [
+     "Share.",
+     "1.6\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company X: $50m block and a client short",
+   "tag": "Illustrative (primer ch. 148)",
+   "lines": [
+    "16:30 NY: a holder asks syndicate to bid for 2m X after a $25.00 close: **$50.0m**, 1.6% of the company.",
+    "Far above 5270's 10,000-share benchmark: MNPI about the market for X.",
+    "Control room logs syndicate, capital committee and the selling trader; X goes on the **watch list**.",
+    "When accepted: **restricted** for the CRB, delta one and research until complete and reported.",
+    "Wigeon, short 300,000 through prime, is not told; the prime desk may not use the block or tip Wigeon."
+   ],
+   "r": "Barriers keep one side's knowledge from the other's trading."
+  }
+ ],
+ "desk": [
+  "Log every wall-crossing.",
+  "Keep financing data away from pricing and trading desks.",
+  "Surveil for trading ahead of blocks and research."
+ ],
+ "wrong": [
+  "**Using financing data to price a client's swap.** Using what positions reveal against the client is a misuse.",
+  "**Assuming barriers end at the desk.** They cover systems and data access too."
+ ],
+ "links": [
+  "IN1",
+  "IN3",
+  "HF6"
+ ],
+ "recall": [
+  [
+   "Four misuses?",
+   "Front running, ahead of research, block leaks, financing data used for trading or pricing."
+  ],
+  [
+   "5270 benchmark?",
+   "Generally 10,000 shares."
+  ],
+  [
+   "Company X block value?",
+   "$50.0m (1.6%)."
+  ]
+ ],
+ "mem": {
+  "cue": "Knowledge is the conflict",
+  "idea": "What the prime sees must not reach those who trade.",
+  "pic": "shield"
+ },
+ "table": {
+  "t": "What each internalising desk sees, and how it could be misused",
+  "h": [
+   "Desk",
+   "What it sees",
+   "How the view could be misused"
+  ],
+  "r": [
+   [
+    "Central risk book (CRB)",
+    "Client orders and risk requests",
+    "Trading ahead of a client’s order; pricing against a known need"
+   ],
+   [
+    "Syndicate (blocks)",
+    "Imminent block sales",
+    "Tipping investors who pre-position"
+   ],
+   [
+    "Securities lending",
+    "Borrow demand, recalls, short build-up",
+    "Raising fees on a known squeeze; tipping other clients"
+   ],
+   [
+    "Swap and delta-one",
+    "Client swap positions by name",
+    "Hedging ahead; trading with knowledge of crowding"
+   ],
+   [
+    "Prime and margin",
+    "Positions, leverage, margin excess",
+    "Trading ahead of a forced sale; sharing a client’s book"
+   ],
+   [
+    "FX pricing engine",
+    "Client streaming and risk requests",
+    "Pre-hedging during last look; skewing to a known flow"
+   ]
+  ],
+  "cap": "Primer ch. 148, Table 148.1."
+ }
+}

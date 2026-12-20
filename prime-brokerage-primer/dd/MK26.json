@@ -1,0 +1,210 @@
+{
+ "why": "Prices become informative because **informed traders trade** and everyone else learns from their orders. The chapter separates **value** (never observed) from **price** and **noise**, sorts informed traders by how long their information lasts, follows Halden’s price absorbing its results in milliseconds, explains the **Grossman–Stiglitz** paradox, puts **Kyle’s model** in words (hide among noise traders, trade only half the gap) and splits volatility into **fundamental** and **transitory** parts that matter for anyone financing a position.\n\n**Why it matters.** A prime broker’s clients make their living, or lose it, from information. Kestrel researches companies; Larch’s models search prices for patterns; Avocet must judge, order by order, whether the trader on the other side knows something that it does not. How information gets into prices decides whether those strategies can work, how much they cost to run and how quickly they can turn into losses. It also decides what the bank’s own desks risk. Northbridge’s market makers and its central risk book, the desk that nets the bank’s client orders against one another, trade with clients all day, and lose money to the clients who are better informed (Chapters 141 and 144A). The prime broker sees every position its clients hold and must never let that knowledge reach anyone who could trade on it (Section 27.6 and Chapter 148). And volatility, the second subject of this chapter, sets the margin that Northbridge charges on every position it finances (Chapter 84). A prime broker that understands how prices learn can tell which clients’ profits are likely to last, which of its own trades are likely to lose, and how much a position can move before the client’s collateral runs out. (Primer ch. 3F)",
+ "flow": {
+  "h": "Halden absorbs its results",
+  "s": [
+   [
+    "Mon 16:00",
+    "Close $39.80."
+   ],
+   [
+    "Tue 07:00:00.000",
+    "EPS $0.68 vs $0.60 forecast."
+   ],
+   [
+    "07:00:00.004",
+    "News traders’ computers lift thin pre-market offers: $40.20."
+   ],
+   [
+    "07:00–09:30",
+    "60,000 shares trade, $40.20 to $40.90."
+   ],
+   [
+    "09:30",
+    "Opening auction $40.48."
+   ],
+   [
+    "Wednesday",
+    "Value traders’ research continues; price drifts to about $40.40."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Kyle’s informed profit",
+   "tex": "\\Pi(q)=q\\,(V-P_0-\\lambda q)",
+   "say": "Each share bought pushes the price up by λ, so profit peaks at half the gap.",
+   "vars": [
+    [
+     "V",
+     "$41.00"
+    ],
+    [
+     "P_0",
+     "$40.00"
+    ],
+    [
+     "\\lambda",
+     "$0.50 per 100,000"
+    ]
+   ],
+   "der": [
+    [
+     "Optimum.",
+     "q^*=\\frac{V-P_0}{2\\lambda}=100{,}000"
+    ],
+    [
+     "Profit.",
+     "100{,}000\\times0.50=\\$50{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Random-walk volatility",
+   "tex": "\\sigma_T=\\sigma_1\\sqrt{T}",
+   "say": "Uncertainty grows with the square root of time.",
+   "vars": [
+    [
+     "\\sigma_1",
+     "1.5% a day"
+    ],
+    [
+     "T",
+     "25"
+    ]
+   ],
+   "der": [
+    [
+     "Over 25 days.",
+     "1.5\\%\\times5=7.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Speed against impact",
+   "tex": "C=Q\\,\\bar{\\Delta P}",
+   "say": "Expected cost against the arrival price for each schedule.",
+   "vars": [
+    [
+     "Q",
+     "500,000"
+    ],
+    [
+     "\\bar{\\Delta P}_{fast}",
+     "20c"
+    ],
+    [
+     "\\bar{\\Delta P}_{slow}",
+     "5c"
+    ]
+   ],
+   "der": [
+    [
+     "Fast.",
+     "\\$100{,}000"
+    ],
+    [
+     "Slow.",
+     "\\$25{,}000;\\ \\text{saving}\\ \\$75{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel: fast or slow?",
+   "tag": "Illustrative (primer ch. 3F)",
+   "lines": [
+    "Wants **500,000 Halden** (10% of a day) at $40.40.",
+    "**Fast** (half an hour): about **20¢** above, **$100,000**, and everyone sees a big buyer.",
+    "**Slow** (five days at 2%): about **5¢**, **$25,000**.",
+    "If on day three others discover the same information, the price runs and the slow plan costs more."
+   ],
+   "r": "Information decays; impact falls with patience."
+  },
+  {
+   "t": "Kyle’s four auctions",
+   "tag": "Illustrative (primer ch. 3F, Table 3F.4)",
+   "lines": [
+    "Noise sells 100,000: price $40.00; informed **+$100,000**.",
+    "No noise: price $40.50; informed **+$50,000**; makers −$50,000.",
+    "Noise buys 100,000: price $41.00; all zero.",
+    "Noise buys 200,000: price $41.50; informed −$50,000; makers +$150,000."
+   ],
+   "r": "Market makers break even on average; noise traders pay the informed."
+  }
+ ],
+ "table": {
+  "t": "Four kinds of informed trader",
+  "h": [
+   "Kind",
+   "Knows",
+   "Lasts"
+  ],
+  "r": [
+   [
+    "Value traders",
+    "What a company is worth",
+    "Months or years"
+   ],
+   [
+    "News traders",
+    "What news means, first",
+    "Milliseconds to minutes"
+   ],
+   [
+    "Information technical",
+    "Where prices lag or overshoot",
+    "Days to weeks"
+   ],
+   [
+    "Arbitrageurs",
+    "How prices should relate",
+    "Milliseconds to months"
+   ]
+  ],
+  "cap": "Primer ch. 3F, Table 3F.1."
+ },
+ "desk": [
+  "Halden: closes $39.80 Monday; results at 07:00 Tuesday; pre-market $40.20–$40.90 on 60,000 shares; opening auction $40.48.",
+  "Kestrel’s choice: fast (20¢ above $40.40, about $100,000) or slow (5¢, about $25,000) at the risk that news arrives first.",
+  "Most would-be informed traders lose: they pay costs, trade on stale or wrong information, and meet better-informed traders.",
+  "A price that overreacts to a liquidity sale and then reverts shows transitory volatility; the patient buyer is paid to absorb it.",
+  "Desks separate ‘information’ from ‘flow’: a price move with no news that reverses by the close was flow, and a patient liquidity supplier was paid for it.",
+  "**On the desk.** Northbridge’s prime brokerage desk sees more of its clients’ information than anyone outside the funds themselves: every position it finances, every trade it clears and every short sale it arranges. After Halden’s results it can see that Kestrel has bought 400,000 shares and Larch 150,000. In a trader’s hands that knowledge would be valuable, which is why the bank keeps it behind information barriers, the rules, systems and physical separation that stop it from reaching the bank’s own traders or other clients, and why the prime broker may use clients’ financing data only to serve those clients (Section 27.6 and Chapter 148). Inside information can also be given on purpose. Before a large share sale or a new issue, a bank may wall-cross a fund: tell it about the deal in confidence, with its consent, after which the fund may not trade the shares until the information is public (Section 27.6). Informed trading matters to the bank’s own desks as well. Northbridge’s central risk book takes the other side of many clients’ orders and swaps, and it measures each client’s flow by its markouts, how the mid moves in the minutes after each trade (Chapters 141 and 144A). Flow that is consistently followed by moves in the client’s favour is informed, and whoever takes the other side of it loses, as Kyle’s market makers do; the bank prices such flow differently, or sends it to the market rather than into its own book. Volatility, finally, sets margin. Chapter 84’s base rate for a share is z × σ × √MPOR, where z is 2.326 for 99% confidence, σ is the daily volatility and MPOR is the margin period of risk in days. For Halden, with daily volatility of 1.5% and a margin period of risk of two days, the base rate is 2.326 × 1.5% × √2, about 4.9% of the position, or about $0.8m on Kestrel’s 400,000 shares at $40.35. That rule assumes the bell curve. Because tails are fat and volatility clusters, Northbridge adds stress tests and charges for gaps in the price that the bell curve would call almost impossible (Chapter 52). (Primer ch. 3F)",
+  "**How experts say it.** ‘Alpha decay’ is the fall in a signal’s returns as other traders find and use it, as in ‘that signal has decayed’. ‘Price discovery is happening in the futures’ means that the futures move first and other markets follow. ‘Informed’ or ‘toxic’ flow is order flow that tends to be followed by a move against whoever took the other side; markouts measure it (Section 3E.8). ‘Lambda’ or ‘impact’ is how far the price moves for each share or dollar traded. A ‘deep’ share is one in which large orders move the price little. ‘Noise’ means price moves or orders that carry no information, as in ‘that move is just noise’. To ‘fade’ a move is to trade against it, expecting it to reverse. ‘Mean reversion’ is the tendency of moves to reverse; ‘momentum’ and ‘drift’ are the tendency of moves to continue. ‘Vol’ is volatility. ‘Realised vol’ is measured from past prices and ‘implied vol’ from option prices; ‘vol begets vol’ describes volatility clustering. ‘Sigma’ is the standard deviation. A ‘five-sigma move’ is a move five standard deviations in size, which the bell curve says should almost never happen and which fat tails make far more common. ‘Tail risk’ is the risk of such moves. ‘Over the wall’, ‘wall-crossed’ or ‘restricted’ means that a trader or fund has received inside information and may not trade the share; ‘MNPI’ is material non-public information (Section 27.6). ‘Alt data’ is alternative data. A ‘signal’ is any quantity that helps to predict returns. A ‘crowded’ trade or signal is one that many funds are using, so that their selling can move prices together when they all leave at once (Chapter 52). A ‘martingale’ is a price whose best forecast is today’s price. Economists use the word for what this chapter calls a random walk. (Primer ch. 3F)"
+ ],
+ "wrong": [
+  "**Trap.** Calling all price moves news. Large orders move prices temporarily even when nothing about value has changed; that transitory part is what liquidity suppliers earn.",
+  "Every price move is not news. Transitory volatility from liquidity demand reverts; treating it as fundamental leads to chasing."
+ ],
+ "links": [
+  "MK4",
+  "MK25",
+  "MK29",
+  "TC6"
+ ],
+ "recall": [
+  [
+   "What is noise?",
+   "The gap between price and fundamental value."
+  ],
+  [
+   "Grossman–Stiglitz?",
+   "Some mispricing must remain to pay for information."
+  ],
+  [
+   "Kyle optimum?",
+   "Trade half the gap: 100,000 shares, $50,000."
+  ],
+  [
+   "Volatility scaling?",
+   "Square root of time."
+  ]
+ ],
+ "mem": {
+  "cue": "Informed traders move price halfway to value",
+  "idea": "Hiding among noise means trading less than you know.",
+  "pic": "lens"
+ }
+}

@@ -1,1 +1,110 @@
-{"why": "**Linnet Asia** has **$1bn of equity** and a GMV cap of **$1.4bn** at Northbridge, including **$0.4bn of Korean, Taiwanese, Indian and China A swaps**; its manager is licensed for SFC Type 9. Its binding constraints are **liquidity caps** in days to liquidate: the Korea soft cap is **$8.4m**, **95%** used. Stress exposure is **$45m of $75m**. The lesson: in Asia, the limit is access and liquidity, not leverage.", "flow": {"h": "Company K across the firm", "s": [["Linnet", "+$8m."], ["Plover", "−$5m."], ["HP Korea pod", "+$12m."], ["Hedge", "$15m."], ["Firm count", "$29m."]]}, "maths": [{"n": "Internalised hedge", "tex": "H=\\sum L-\\sum S", "say": "Client shorts offset client longs before buying hedges.", "vars": [], "der": [["Hedge.", "20-5=\\$15\\text{m}"]]}], "ex": [{"t": "Company K across Northbridge", "tag": "Illustrative (primer ch. 86)", "lines": ["Linnet long $8m and Plover short $5m on the Asia synthetic book; Harbour Point Korea pod long $12m.", "Northbridge internalises the $5m short: buys only **$15m** of hedge.", "Central risk book +$3m, pledged collateral: firm count **$29m**.", "Linnet's Korea soft cap $8.4m is **95%** used."], "r": "Liquidity caps count the firm's whole position."}], "desk": ["Measure Asia in days to liquidate.", "Count client, hedge and inventory together.", "Check SFC licensing of the manager."], "wrong": ["**Managing Asian clients on leverage alone.** Liquidity binds.", "**Counting only the client's own position.**"], "links": ["AS5", "AS6", "SY4", "RK3"], "recall": [["Linnet's Asian swaps?", "$0.4bn."], ["Korea soft cap usage?", "95% of $8.4m."], ["Stress exposure?", "$45m of $75m."]], "mem": {"cue": "Days, not leverage", "idea": "In Asia, liquidity caps bind before leverage.", "pic": "hourglass"}}
+{
+ "why": "**Linnet Asia** has **$1bn of equity** and a GMV cap of **$1.4bn** at Northbridge, including **$0.4bn of Korean, Taiwanese, Indian and China A swaps**; its manager is licensed for SFC Type 9. Its binding constraints are **liquidity caps** in days to liquidate: the Korea soft cap is **$8.4m**, **95%** used. Stress exposure is **$45m of $75m**. The lesson: in Asia, the limit is access and liquidity, not leverage.",
+ "flow": {
+  "h": "Company K across the firm",
+  "s": [
+   [
+    "Linnet",
+    "+$8m."
+   ],
+   [
+    "Plover",
+    "−$5m."
+   ],
+   [
+    "HP Korea pod",
+    "+$12m."
+   ],
+   [
+    "Hedge",
+    "$15m."
+   ],
+   [
+    "Firm count",
+    "$29m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Internalised hedge",
+   "tex": "H=\\sum L-\\sum S",
+   "say": "Client shorts offset client longs before buying hedges.",
+   "vars": [],
+   "der": [
+    [
+     "Hedge.",
+     "20-5=\\$15\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company K across Northbridge",
+   "tag": "Illustrative (primer ch. 86)",
+   "lines": [
+    "Linnet long $8m and Plover short $5m on the Asia synthetic book; Harbour Point Korea pod long $12m.",
+    "Northbridge internalises the $5m short: buys only **$15m** of hedge.",
+    "Central risk book +$3m, pledged collateral: firm count **$29m**.",
+    "Linnet's Korea soft cap $8.4m is **95%** used."
+   ],
+   "r": "Liquidity caps count the firm's whole position."
+  }
+ ],
+ "desk": [
+  "Measure Asia in days to liquidate.",
+  "Count client, hedge and inventory together.",
+  "Check SFC licensing of the manager."
+ ],
+ "wrong": [
+  "**Managing Asian clients on leverage alone.** Liquidity binds.",
+  "**Counting only the client's own position.**"
+ ],
+ "links": [
+  "AS5",
+  "AS6",
+  "SY4",
+  "RK3"
+ ],
+ "recall": [
+  [
+   "Linnet's Asian swaps?",
+   "$0.4bn."
+  ],
+  [
+   "Korea soft cap usage?",
+   "95% of $8.4m."
+  ],
+  [
+   "Stress exposure?",
+   "$45m of $75m."
+  ]
+ ],
+ "mem": {
+  "cue": "Days, not leverage",
+  "idea": "In Asia, liquidity caps bind before leverage.",
+  "pic": "hourglass"
+ },
+ "table": {
+  "t": "Northbridge’s approval matrix for market risk limits (illustrative)",
+  "h": [
+   "Limit",
+   "Set by",
+   "Temporary excess approved by"
+  ],
+  "r": [
+   [
+    "Desk sensitivities and single-name net",
+    "Head of market risk for the region",
+    "Senior market risk manager up to 10% for business days"
+   ],
+   [
+    "Desk VaR and stress",
+    "Global head of market risk",
+    "Head of market risk for the region up to 25% or business days"
+   ]
+  ],
+  "cap": "Primer ch. 86, Table 86.8."
+ }
+}

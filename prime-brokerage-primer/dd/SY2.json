@@ -1,1 +1,134 @@
-{"why": "A **portfolio swap** puts a whole book of single-name long and short swaps under one master confirmation, with daily or monthly resets and margin across the book. **Synthetic prime** is a portfolio swap with prime-style service. Funds choose **cash or synthetic** on cost, access, tax, balance sheet and disclosure. Synthetic is **highest in Asia's access markets**, high in Europe (stamp duty, CFDs) and lowest in the US (871(m) removed the tax reason, and portfolio margin makes cash efficient). Synthetic was **54%** of PB financing revenue in H1 2020, and **46%** of revenue at Hong Kong prime services firms (SFC). US dealers lent against **about $2tn** of equity collateral synthetically in June 2025. For Kestrel's book, cash costs **84bp** of GMV all-in and a swap **115bp**.", "flow": {"h": "Cash vs swap for one book", "s": [["Debit / long", "+40bp vs +45bp."], ["GC shorts", "−30bp vs −60bp."], ["HTB", "5.0% vs 5.30%."], ["Margin", "$390m vs $360m IA."], ["All-in", "84bp vs 115bp."]]}, "maths": [{"n": "All-in cost", "tex": "AIC=\\sum N_i s_i+\\lambda\\,M", "say": "Spreads on each leg plus the shadow price of margin.", "vars": [["\\lambda", "2.0\\%"]], "der": [["Cash.", "7.353+7.800=\\$15.153\\text{m}"], ["Swap.", "13.458+7.200=\\$20.658\\text{m}"], ["Gap.", "\\$5.505\\text{m}"]]}], "ex": [{"t": "Kestrel's book in cash and on swap", "tag": "Illustrative (primer ch. 68)", "lines": ["LMV $1.11bn, SMV $0.69bn, GMV $1.8bn, equity $600m; SOFR 3.92%.", "Cash: debit $510m at +40bp ($2.040m); GC shorts $621m at −30bp ($1.863m); HTB $69m at 5.0% ($3.450m); margin $390m × 2% = $7.8m → **$15.153m**.", "Swap: longs +45bp ($4.995m); shorts −60bp ($4.140m); HTB excess $3.243m; IA $360m at −30bp ($1.080m) + $7.2m → **$20.658m**.", "Both leave $180m net cash at SOFR, so the **$5.505m** gap is real: **84bp vs 115bp**."], "r": "In the US, cash usually wins for a large fund."}, {"t": "One month on an SDU", "tag": "Illustrative (primer ch. 66)", "lines": ["Greenshank's UCITS fund takes a $100m long TRS on a 50-name notional portfolio at SOFR + 30bp.", "IA 15% = $15m; 5bp synthetic transaction charge on each notional trade.", "The allocator swaps names inside the notional; Northbridge re-hedges."], "r": "Synthetic gives a UCITS fund exposure it can't borrow for."}], "table": {"t": "Synthetic share", "h": ["Measure", "Value"], "r": [["PB financing revenue, H1 2020", "54%"], ["HK prime services revenue (SFC)", "46%"], ["US dealers' synthetic equity collateral, Jun 2025", "~$2tn"]], "cap": "Primer ch. 66, 68."}, "desk": ["Compare all-in cost including margin, not headline spreads.", "Asia access markets push to synthetic.", "Disclosure differs: swaps don't show on the register."], "wrong": ["**Assuming synthetic is always cheaper.** With 871(m), portfolio margin and SA-CCR, US cash can beat swap.", "**Ignoring IA earnings.** The rate on IA cash is negotiated."], "links": ["SY1", "SY4", "BS2", "MP2"], "recall": [["Kestrel all-in, cash vs swap?", "84bp vs 115bp of GMV."], ["Synthetic share of PB financing revenue, H1 2020?", "54%."], ["Where is synthetic highest?", "Asia's access markets."]], "mem": {"cue": "Same book, two wrappers", "idea": "Choose cash or swap on all-in cost, access and tax.", "pic": "scale"}}
+{
+ "why": "A **portfolio swap** puts a whole book of single-name long and short swaps under one master confirmation, with daily or monthly resets and margin across the book. **Synthetic prime** is a portfolio swap with prime-style service. Funds choose **cash or synthetic** on cost, access, tax, balance sheet and disclosure. Synthetic is **highest in Asia's access markets**, high in Europe (stamp duty, CFDs) and lowest in the US (871(m) removed the tax reason, and portfolio margin makes cash efficient). Synthetic was **54%** of PB financing revenue in H1 2020, and **46%** of revenue at Hong Kong prime services firms (SFC). US dealers lent against **about $2tn** of equity collateral synthetically in June 2025. For Kestrel's book, cash costs **84bp** of GMV all-in and a swap **115bp**.",
+ "flow": {
+  "h": "Cash vs swap for one book",
+  "s": [
+   [
+    "Debit / long",
+    "+40bp vs +45bp."
+   ],
+   [
+    "GC shorts",
+    "−30bp vs −60bp."
+   ],
+   [
+    "HTB",
+    "5.0% vs 5.30%."
+   ],
+   [
+    "Margin",
+    "$390m vs $360m IA."
+   ],
+   [
+    "All-in",
+    "84bp vs 115bp."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "All-in cost",
+   "tex": "AIC=\\sum N_i s_i+\\lambda\\,M",
+   "say": "Spreads on each leg plus the shadow price of margin.",
+   "vars": [
+    [
+     "\\lambda",
+     "2.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Cash.",
+     "7.353+7.800=\\$15.153\\text{m}"
+    ],
+    [
+     "Swap.",
+     "13.458+7.200=\\$20.658\\text{m}"
+    ],
+    [
+     "Gap.",
+     "\\$5.505\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel's book in cash and on swap",
+   "tag": "Illustrative (primer ch. 68)",
+   "lines": [
+    "LMV $1.11bn, SMV $0.69bn, GMV $1.8bn, equity $600m; SOFR 3.92%.",
+    "Cash: debit $510m at +40bp ($2.040m); GC shorts $621m at −30bp ($1.863m); HTB $69m at 5.0% ($3.450m); margin $390m × 2% = $7.8m → **$15.153m**.",
+    "Swap: longs +45bp ($4.995m); shorts −60bp ($4.140m); HTB excess $3.243m; IA $360m at −30bp ($1.080m) + $7.2m → **$20.658m**.",
+    "Both leave $180m net cash at SOFR, so the **$5.505m** gap is real: **84bp vs 115bp**."
+   ],
+   "r": "In the US, cash usually wins for a large fund."
+  },
+  {
+   "t": "One month on an SDU",
+   "tag": "Illustrative (primer ch. 66)",
+   "lines": [
+    "Greenshank's UCITS fund takes a $100m long TRS on a 50-name notional portfolio at SOFR + 30bp.",
+    "IA 15% = $15m; 5bp synthetic transaction charge on each notional trade.",
+    "The allocator swaps names inside the notional; Northbridge re-hedges."
+   ],
+   "r": "Synthetic gives a UCITS fund exposure it can't borrow for."
+  }
+ ],
+ "table": {
+  "t": "Synthetic share",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "PB financing revenue, H1 2020",
+    "54%"
+   ],
+   [
+    "HK prime services revenue (SFC)",
+    "46%"
+   ],
+   [
+    "US dealers' synthetic equity collateral, Jun 2025",
+    "~$2tn"
+   ]
+  ],
+  "cap": "Primer ch. 66, 68."
+ },
+ "desk": [
+  "Compare all-in cost including margin, not headline spreads.",
+  "Asia access markets push to synthetic.",
+  "Disclosure differs: swaps don't show on the register."
+ ],
+ "wrong": [
+  "**Assuming synthetic is always cheaper.** With 871(m), portfolio margin and SA-CCR, US cash can beat swap.",
+  "**Ignoring IA earnings.** The rate on IA cash is negotiated."
+ ],
+ "links": [
+  "SY1",
+  "SY4",
+  "BS2",
+  "MP2"
+ ],
+ "recall": [
+  [
+   "Kestrel all-in, cash vs swap?",
+   "84bp vs 115bp of GMV."
+  ],
+  [
+   "Synthetic share of PB financing revenue, H1 2020?",
+   "54%."
+  ],
+  [
+   "Where is synthetic highest?",
+   "Asia's access markets."
+  ]
+ ],
+ "mem": {
+  "cue": "Same book, two wrappers",
+  "idea": "Choose cash or swap on all-in cost, access and tax.",
+  "pic": "scale"
+ }
+}

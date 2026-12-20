@@ -1,0 +1,190 @@
+{
+ "why": "In an order-driven market the **rules decide who trades**, so knowing them is worth money. **Price priority** always comes first; the **secondary rule** (time, display, category, parity or pro rata) decides among orders at the same price and changes who is filled. Three **pricing rules** decide what each trade pays: uniform in auctions, discriminatory in continuous books, derivative in crossing networks. Queue position is an asset, and the book itself can be rebuilt from the exchange’s **message feed**.\n\n**Why it matters.** Every order that a prime broker’s clients send to an exchange is turned into trades by the rules in this chapter. When Kestrel sends an order through Northbridge’s direct market access (DMA) gateway, the order book decides whether it trades, at what prices and in how many pieces. Each piece comes back as a separate execution report, and Kestrel’s executing broker adds them up into one trade at the average price, which it gives up to Northbridge: it passes the trade to Northbridge, which settles it (Chapter 107). Northbridge’s checks on orders before they reach the market (Chapter 125) must understand auction orders and their deadlines, because an order that can trade only in the opening auction behaves quite differently from one that rests in the book. Auctions also set prices that Northbridge relies on. The closing auction fixes the official closing price at which it values its clients’ positions and works out their margin, the collateral each must hold against its borrowing and its positions (Chapter 8; Section 3C.8), and when trading in a share is paused, nobody can sell it until the auction that restarts trading. Market makers whose trades Northbridge clears, such as Avocet, live on their place in the queue and on the spread, so the rules of the book decide whether their strategies make money, and with it how much risk Northbridge carries for them. Finally, the depth of the book, the number of shares that can be sold quickly near the current price, is what Northbridge’s margin models are really measuring when they charge more for positions that are large compared with a share’s daily trading (Chapters 86 and 87). (Primer ch. 3C)",
+ "flow": {
+  "h": "Harbour Point sells 5,000 into the $40.40 bid",
+  "s": [
+   [
+    "Queue",
+    "Avocet 2,000 shown (09:49:58), Larch 6,000 hidden, Kestrel 2,000 shown (09:49:59)."
+   ],
+   [
+    "Screen",
+    "Shows 4,000 bid; 10,000 actually there."
+   ],
+   [
+    "09:50:00",
+    "Harbour Point sends sell 5,000 limit $40.40."
+   ],
+   [
+    "Time only",
+    "Avocet 2,000, Larch 3,000, Kestrel 0."
+   ],
+   [
+    "Display then time",
+    "Avocet 2,000, Kestrel 2,000, Larch 1,000."
+   ],
+   [
+    "Pro rata",
+    "Avocet 1,000, Larch 3,000, Kestrel 1,000."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Pro-rata allocation",
+   "tex": "f_i=Q\\,\\frac{q_i}{\\sum_j q_j}",
+   "say": "Each resting order gets a share of the incoming size in proportion to its own.",
+   "vars": [
+    [
+     "Q",
+     "5,000"
+    ],
+    [
+     "q",
+     "2,000; 6,000; 2,000"
+    ]
+   ],
+   "der": [
+    [
+     "Larch.",
+     "5{,}000\\times0.6=3{,}000"
+    ],
+    [
+     "Each 2,000 order.",
+     "5{,}000\\times0.2=1{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Mid-cross saving",
+   "tex": "\\text{saving}=Q\\,\\frac{A-B}{2}",
+   "say": "Each side avoids half the spread by crossing at the mid.",
+   "vars": [
+    [
+     "Q",
+     "50,000"
+    ],
+    [
+     "A-B",
+     "$0.01"
+    ]
+   ],
+   "der": [
+    [
+     "Each side.",
+     "50{,}000\\times0.005=\\$250"
+    ],
+    [
+     "In bp.",
+     "0.005/39.985\\approx1.25\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Saltmarsh and Kestrel cross in a dark pool",
+   "tag": "Illustrative (primer ch. 3C)",
+   "lines": [
+    "13:00 Halden **$39.98 × $39.99**, mid $39.985.",
+    "Saltmarsh sells 50,000; Kestrel’s algorithm buys 50,000, mid only.",
+    "Pool matches **50,000 at $39.985**.",
+    "Each saves **$250 (1.25bp)**, and neither showed its order."
+   ],
+   "r": "Derivative pricing trades price discovery for hidden size."
+  },
+  {
+   "t": "Message feed at Halden’s best bid",
+   "tag": "Illustrative (primer ch. 3C, Table 3C.5)",
+   "lines": [
+    "10:15:00.000104 add 501 buy 1,500 @ $40.30 → queue 1,500.",
+    "10:15:00.003870 add 502 buy 2,000 → 1,500 · 2,000.",
+    "10:15:01.020009 cancel 1,000 of 502 → 1,500 · 1,000 (502 keeps its place)."
+   ],
+   "r": "The book is the running sum of adds, cancels and executions."
+  },
+  {
+   "t": "Who buys Harbour Point’s 5,000 shares?",
+   "tag": "Illustrative, Primer ch. 3C, 3C.2 Matching by rule: who trades first",
+   "lines": [
+    "**Set-up.** At 09:50 the best bid for Halden on Nasdaq is $40.40. Three orders rest at that price, in this order of arrival:",
+    "Avocet: 2,000 shares, displayed, entered at 09:49:58.",
+    "Larch: 6,000 shares, hidden. Larch does not want the market to see how much it wants to buy.",
+    "Kestrel: 2,000 shares, displayed, entered at 09:49:59. Anyone reading the book sees 4,000 shares bid at $40.40; Larch’s 6,000 are there but invisible. At 09:50:00 a trader at Harbour Point sends a limit order to sell 5,000 shares at $40.40. For simplicity, suppose no other venue is bidding $40.40 or more. Who buys the 5,000 shares depends on the secondary rule. Time only. If the exchange ranked orders purely by arrival, Avocet would buy 2,000 and Larch the other 3,000. Kestrel, third in line, would buy nothing. Display, then time. Under Nasdaq’s actual rule, displayed orders come first. Avocet buys 2,000, Kestrel 2,000 and Larch only the last 1,000, although it arrived before Kestrel. Larch has paid for hiding its order with its place in the queue. Pro rata. If the 5,000 shares were shared by size, each of the three orders, which total 10,000 shares, would receive half its size: Avocet 1,000, Larch 3,000 and Kestrel 1,000. Table 3C.2 sets the three answers side by side."
+   ],
+   "src": "Primer ch. 3C, 3C.2 Matching by rule: who trades first"
+  }
+ ],
+ "table": {
+  "t": "Three pricing rules",
+  "h": [
+   "Rule",
+   "Where",
+   "Price of each trade",
+   "Weakness"
+  ],
+  "r": [
+   [
+    "Uniform",
+    "Call auctions",
+    "One price for all",
+    "Must wait for the auction"
+   ],
+   [
+    "Discriminatory",
+    "Continuous books",
+    "Each resting order’s price",
+    "Large orders pay more per slice"
+   ],
+   [
+    "Derivative",
+    "Crossing networks",
+    "Borrowed mid or close",
+    "No price discovery"
+   ]
+  ],
+  "cap": "Primer ch. 3C, Table 3C.4."
+ },
+ "desk": [
+  "Uniform pricing gives everyone the auction price; discriminatory pricing makes a large arriving order pay more for each slice.",
+  "Crossing networks avoid the spread and hide orders, but cannot discover price: they borrow it.",
+  "HKEX ranks by time; in its auctions orders without a limit come first, then price, then time.",
+  "A message feed shows add, cancel and execute messages with microsecond timestamps; the queue at each price is the sum of what remains.",
+  "Traders guard queue position: ‘don’t cancel-replace, just reduce’. On pro-rata futures books, size is posted larger than wanted to win allocation, which is why those books look deeper than they are.",
+  "**On the desk.** ‘Eight prints, one ticket.’ On the prime brokerage desk, a client’s order that walked the book arrives as many fills on the executing broker’s side but should be booked as one trade at the average price. When the fills of one order are given up separately, or the average price is rounded differently by the broker and the client, the trade breaks: the two sides’ records disagree, and the operations team must find the difference before settlement. (Primer ch. 3C)",
+  "**How experts say it.** ‘Join the bid’ means bidding at the best bid; ‘improve’ or ‘step up’ means bidding a tick higher. ‘Hit the bid’ means selling to the best bid; ‘lift the offer’ means buying from the best offer. ‘Sweep the book’ means taking several price levels at once. ‘The book is thin’ means little is displayed near the touch; ‘deep’ means a lot is. ‘One tick wide’ describes a share whose spread is a single tick, as most large-tick shares are most of the time. ‘Top of the queue’ means first in line at a price. ‘Fading’ describes resting orders that are cancelled as a large order arrives. ‘MOO’ and ‘LOO’ are market-on-open and limit-on-open orders; ‘MOC’ and ‘LOC’ are their closing equivalents. ‘The imbalance is to buy’ means buyers want more shares than sellers offer at the indicative price of an auction. ‘Paired’ shares in an auction are those that would trade if the auction ran now. ‘A race’ is a contest between fast firms to trade with, or cancel, an order at a price that has just become stale. ‘In a limit state’ or ‘paused’ describes a share whose trading LULD has restricted or stopped. ‘The close’ means the official closing price, or the closing auction that sets it; ‘trading the close’ means sending orders to that auction. ‘The MOC imbalance’ is the imbalance published before a closing auction. ‘Expiry’ or ‘expiry day’ is the day on which futures and options stop trading and settle. ‘SQ’ in Tokyo and ‘EDSP’, the exchange delivery settlement price, in London are the names of the settlement prices of Nikkei 225 and FTSE 100 contracts. (Primer ch. 3C)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming hidden orders always lose priority. Under time-only rules hidden Larch beats displayed Kestrel; it is the exchange’s secondary rule that rewards display.",
+  "**Assuming size at the best price fills in full.** A large order walks the book once the displayed queue at the touch is exhausted, and hidden liquidity may or may not be there."
+ ],
+ "links": [
+  "MK3",
+  "MK21",
+  "MP8",
+  "TC8"
+ ],
+ "recall": [
+  [
+   "What comes before every secondary rule?",
+   "Price priority."
+  ],
+  [
+   "Nasdaq’s secondary rule?",
+   "Display, then time."
+  ],
+  [
+   "Pricing rule of a continuous book?",
+   "Discriminatory."
+  ],
+  [
+   "Cancelling part of an order?",
+   "Keeps queue position."
+  ]
+ ],
+ "mem": {
+  "cue": "Price first, then the house rule",
+  "idea": "Who trades is decided by the rulebook, not by who shouts.",
+  "pic": "queue"
+ }
+}

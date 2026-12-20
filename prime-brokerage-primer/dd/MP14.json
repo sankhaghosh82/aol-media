@@ -1,0 +1,192 @@
+{
+ "why": "Platforms can be hurt by each other. This chapter defines **crowding** and its measures, models the **feedback loop** with square-root impact, reviews five **episodes**, explains why **diversification fails**, runs a **three-platform stress test**, and asks whether a platform can fail.\n\n**Why it matters.** A multi-manager platform is diversified by design, and in normal markets it behaves that way. Its weakness is that its competitors are built the same way: pods paid on the same formula, cut at the same drawdown, hedged with the same factor models and financed by the same few banks. When a crowded position turns, these platforms sell together, and the selling deepens the losses that caused it. For a prime broker the platforms are the largest and most profitable clients, and they are also the clients whose positions most resemble each other’s. A prime broker that measures only each client alone will miss the risk that matters: several of its largest clients trying to sell the same names on the same day. (Primer ch. 48)",
+ "flow": {
+  "h": "Cascade",
+  "s": [
+   [
+    "Shock",
+    "Factor move."
+   ],
+   [
+    "Round 1",
+    "Stop-outs and vol scaling."
+   ],
+   [
+    "Selling",
+    "Common names."
+   ],
+   [
+    "Impact",
+    "Prices move further."
+   ],
+   [
+    "Round 2",
+    "More pods hit limits."
+   ],
+   [
+    "End",
+    "Liquidity returns or capital is gated."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Square-root impact",
+   "tex": "\\Delta P/P\\approx Y\\,\\sigma\\sqrt{Q/V}",
+   "say": "Impact grows with the square root of size relative to volume.",
+   "vars": [
+    [
+     "Y",
+     "~1"
+    ],
+    [
+     "\\sigma",
+     "2.5%-4.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Joint selling.",
+     "Q=\\sum\\ \\text{platforms}"
+    ]
+   ]
+  },
+  {
+   "n": "Days to liquidate",
+   "tex": "D=\\frac{Q}{\\phi V}",
+   "say": "Position over an assumed share of volume.",
+   "vars": [
+    [
+     "Q",
+     "$15.8bn"
+    ],
+    [
+     "V",
+     "$7.88bn/day"
+    ],
+    [
+     "\\phi",
+     "20%"
+    ]
+   ],
+   "der": [
+    [
+     "Days.",
+     "\\approx10"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Five episodes",
+   "tag": "Observed (primer ch. 48, Table 48.2)",
+   "lines": [
+    "**Aug 2007:** ≈11% a day at 8:1; +5.92% on 10 Aug.",
+    "**Aug 2024 yen carry:** Japan funds −3.7%, −7.6% in three sessions; Nikkei −12.4%.",
+    "**Apr 2025 tariffs:** record one-day net selling since 2010."
+   ],
+   "r": "Recoveries come after the forced sellers finish."
+  },
+  {
+   "t": "Citadel, 2008",
+   "tag": "Observed (primer ch. 48 case study)",
+   "lines": [
+    "Citadel came close in 2008: its Kensington and Wellington funds, with about **$10bn**, were down **49.5%** by 5 December.",
+    "It suspended withdrawals rather than meet **$1.2bn** of redemption requests, and survived.",
+    "Two years earlier Amaranth, with $9.2bn at its August 2006 peak, lost about 65% in a month on concentrated natural gas positions and its energy book went to J.P. Morgan and Citadel.",
+    "Platforms now lock capital with gates, long notice periods and investor-level redemption limits."
+   ],
+   "r": "A platform fails through funding and redemptions, not one trade: sticky capital is the defence, and a prime should know each client’s notice terms."
+  },
+  {
+   "t": "Stress test: three platforms holding the same 50 names",
+   "tag": "Illustrative, Primer ch. 48, 48.5 What it means for prime brokers",
+   "lines": [
+    "**Set-up.** Harbour Point’s equity pods have $12.6bn of allocated capital and hold $5.0bn of longs in a basket of 50 mid-cap names. Platform B, a larger illustrative platform, has $12.0bn in pods holding $9.0bn of the same names; Platform C, a smaller one, has $4.0bn in pods holding $1.8bn. Each platform’s holdings are spread across the names in proportion to the square root of ADV. The 50 names trade between $40m and $400m a day, $7.88bn in total (median $127m), with daily volatility from 4.5% in the smallest to 2.5% in the largest. Each platform is treated as one representative pod on a ‘2.5 and 5’ rule. Impact follows the square-root law with Y = 1, an illustrative calibration consistent with the ‘order one’ found in the literature, applied to cumulative selling.",
+    "Positions as a share of ADV. Combined, the three platforms hold a median of 2.36 days of ADV per name (range 1.33–4.20). Alone, Harbour Point holds a median of 0.75 days, Platform B 1.34 and Platform C 0.27. No platform looks crowded on its own figures.",
+    "Initial shock. The basket falls 5% relative to the platforms’ hedges. Losses: Harbour Point $250m (1.98% of pod capital), Platform B $450m (3.75%), Platform C $90m (2.25%). Only Platform B passes 2.5%, so its capital is halved and it sells half its positions, $4.5bn.",
+    "Impact of the first stop-out. Take a name near the median with ADV of $123.6m and volatility of 3.52%. Platform B sells $84.0m of it, 0.68 days of volume, so the price falls a further 3.52% × √0.68 = 2.90%. Across the basket the extra fall averages 2.99%.",
+    "Second-round losses. On positions still held, Harbour Point loses $134m (now 3.04% of capital), Platform C $48m (3.45%) and Platform B $120m on its remaining half (4.75%). Harbour Point and Platform C have both passed 2.5% and halve, selling $2.5bn and $0.9bn.",
+    "Third round. Cumulative selling is now $7.9bn, the extra fall averages 0.97%, and Platform B’s loss reaches 5.08%: its pod is closed and it sells its last $4.5bn. That adds a further fall of 1.00% on average; Harbour Point ends at 3.39% and Platform C at 3.85%, both short of 5%, and the cascade stops.",
+    "Totals. The basket falls about 10% on average: 5% from the shock and 4.97% from the platforms’ own selling (2.55% in the largest name, 8.17% in the smallest). Losses total $1,191m, of which $790m is the shock and $401m the second round. Harbour Point loses $428m, 2.1% of its $20bn NAV. At a prudent 20% of ADV, the $12.4bn sold would take about eight trading days.",
+    "The prime’s view. Northbridge Prime finances 35% of Harbour Point’s basket ($1,750m), 20% of Platform B’s ($1,800m) and 30% of Platform C’s ($540m), $4,090m in all. At 20% of ADV, each client alone takes a median of 0.40–1.34 days to liquidate; Northbridge’s combined holding takes 3.05 days (5.43 in the least liquid name).",
+    "Margin add-on. Assume, for illustration, that Northbridge charges a liquidity add-on of 2% of the position for each day to liquidate above one at 20% of ADV, capped at 15% (Chapters 86 and 87 set the house conventions). Applied client by client, it raises $21.9m ($10.3m from Harbour Point, $11.5m from Platform B, nothing from Platform C). Applied to the combined holding as a crowding add-on, it raises $154.3m, 3.77% of each client’s position. The second-round fall on the collateral Northbridge finances is $181.4m. The single-client add-on covers about an eighth of it; the crowding add-on covers about 85%."
+   ],
+   "src": "Primer ch. 48, 48.5 What it means for prime brokers"
+  }
+ ],
+ "table": {
+  "t": "Crowding measures",
+  "h": [
+   "Measure",
+   "Shows",
+   "Misses"
+  ],
+  "r": [
+   [
+    "HF share of float",
+    "Leveraged holders",
+    "Who sells first; swaps"
+   ],
+   [
+    "Days to liquidate",
+    "Exit time",
+    "Simultaneous exit"
+   ],
+   [
+    "Holdings overlap",
+    "Similarity",
+    "Leverage, limits"
+   ],
+   [
+    "Factor crowding",
+    "Style concentration",
+    "Name-level detail"
+   ]
+  ],
+  "cap": "Primer ch. 48, Table 48.1."
+ },
+ "desk": [
+  "August 2007: the strategy then gained 5.92% unlevered on 10 August.",
+  "August 2024: Japan-focused funds −3.7% on 5 August, −7.6% in three sessions; hedge funds averaged +1.3% for the month.",
+  "April 2025: record one-day net selling in Goldman Sachs data since 2010 after the 2 April tariff announcement.",
+  "Citadel in 2008 suspended withdrawals; a platform can fail through funding and redemptions, not just losses.",
+  "Primes run cross-client concentration reports: ‘how much of this name do all our platforms hold?’",
+  "**On the desk.** How a platform’s chief risk officer reads an unwind morning. First, the overnight prime colour: are other funds selling the same names, and is it longs or shorts? Second, the crowding report: which of the platform’s positions are also top holdings across the industry, and how many days of volume they represent combined. Third, the distance to limits: how many pods are within 1% of their first drawdown threshold. If many are, the centre book (Chapter 45) may take positions from pods at a transfer price rather than let PMs sell the same stock into the open. The platform with spare capital and a centre book can be the buyer of last resort to its competitors; the one without becomes a forced seller. (Primer ch. 48)",
+  "**How experts say it.** ‘The VIP names are trading like one stock.’ Crowded longs have become highly correlated with each other. ‘Pods are de-grossing into the close.’ PMs near their limits are cutting at the end of the day. ‘Who else is in it?’ The first question about any position in a crowded unwind. ‘Our street-wide days to liquidate is three, not one.’ The prime’s combined client holding, not the client’s own. ‘The centre book is a buyer.’ The platform is taking pods’ positions centrally rather than selling into the market. ‘Our phones are exploding with asks for color.’ Clients want prime-book data, or ‘colour’, on what others are doing; John Flood, Goldman Sachs’s head of Americas equities execution services, wrote this in a note to clients reported on 5 November 2026. (Primer ch. 48)"
+ ],
+ "wrong": [
+  "**Trap.** Margining each client on its own liquidity. When several platforms hold the same names, each one’s exit costs depend on the others’.",
+  "**Assuming platforms can redeem capital as fast as they cut pods.** Redemption terms, gates and notice periods govern investor money; pod stop-losses only reallocate risk inside the fund."
+ ],
+ "links": [
+  "MP6",
+  "MP12",
+  "MP13",
+  "RK6"
+ ],
+ "recall": [
+  [
+   "Impact law?",
+   "Y σ √(Q/V)."
+  ],
+  [
+   "Nikkei 5 Aug 2024?",
+   "−12.4%."
+  ],
+  [
+   "2007 recovery day?",
+   "+5.92%."
+  ],
+  [
+   "Platform failure route?",
+   "Funding and redemptions."
+  ]
+ ],
+ "mem": {
+  "cue": "Same names, same day",
+  "idea": "When several platforms own the same names, each one’s selling raises the others’ losses, so crowded exits compound.",
+  "pic": "funnel"
+ }
+}

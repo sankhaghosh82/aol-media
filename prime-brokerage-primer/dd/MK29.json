@@ -1,0 +1,204 @@
+{
+ "why": "The spread is the price of immediacy. This chapter measures it (quoted, half, relative, time-weighted), shows a trader choosing between paying it and earning it, compares a **monopoly dealer** with competing ones, splits it into **order-processing, inventory and adverse-selection** costs, and works **Glosten–Milgrom** step by step: a market maker that learns from every order quotes the expected value given the order’s direction, breaks even overall, and makes uninformed traders pay for informed ones.\n\n**Why it matters.** Every trade a prime broker’s clients make either pays a spread or earns one, and on a single trade the spread is often the largest cost they can see. Northbridge measures what its clients pay, trade by trade, in its transaction-cost analysis (Section 126.4), and the measures it uses, effective spreads, realised spreads and markouts, are the ones this chapter builds. It clears and finances Avocet, whose business is earning the spread, so whether Avocet’s spreads pay for its losses to better-informed traders is a credit question for the bank (Chapter 49). Its risk desks quote spreads of their own and price each client by what its orders reveal (Section 140.7). Spreads enter margin too: a position in a share with a wide spread costs more to sell in a hurry, and the bank’s margin models charge for that (Sections 52.3 and 87.1). For anyone heading into high-frequency trading, this is where the business starts. An electronic market maker’s whole problem is to set a spread that pays for the traders who know more than it does. (Primer ch. 3J)",
+ "flow": {
+  "h": "Avocet learns from buy orders (20% informed)",
+  "s": [
+   [
+    "Prior",
+    "Halden worth $40.30 or $40.50, equally likely."
+   ],
+   [
+    "A buy arrives",
+    "P(high | buy) = 60%."
+   ],
+   [
+    "Offer",
+    "E[V | buy] = $40.42."
+   ],
+   [
+    "Bid",
+    "E[V | sell] = $40.38."
+   ],
+   [
+    "Next buy",
+    "Estimate rises again; quotes step up."
+   ],
+   [
+    "Many buys",
+    "Quotes converge on $40.50 if value is high."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Glosten–Milgrom offer",
+   "tex": "A=E[V\\mid\\text{buy}]=V_L+(V_H-V_L)\\,P(H\\mid\\text{buy})",
+   "say": "The offer is the value the dealer expects given that someone wants to buy.",
+   "vars": [
+    [
+     "P(H|buy)",
+     "½(1 + π)"
+    ],
+    [
+     "\\pi",
+     "20%"
+    ],
+    [
+     "V_L,V_H",
+     "$40.30, $40.50"
+    ]
+   ],
+   "der": [
+    [
+     "Probability.",
+     "60\\%"
+    ],
+    [
+     "Offer.",
+     "40.30+0.20\\times0.6=\\$40.42"
+    ],
+    [
+     "Bid.",
+     "\\$40.38"
+    ]
+   ]
+  },
+  {
+   "n": "Relative spread",
+   "tex": "s_{rel}=\\frac{A-B}{m}\\times10^4",
+   "say": "Comparable across share prices.",
+   "vars": [
+    [
+     "Halden",
+     "0.01/40.405"
+    ],
+    [
+     "Dunlin",
+     "0.06/6.03"
+    ]
+   ],
+   "der": [
+    [
+     "Halden.",
+     "2.5\\text{bp}"
+    ],
+    [
+     "Dunlin.",
+     "\\approx100\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Monopoly dealer’s choice",
+   "tex": "\\Pi(s)=N(s)\\,(\\tfrac{s}{2}-c)\\times100",
+   "say": "Wider spreads earn more per order but lose orders.",
+   "vars": [
+    [
+     "c",
+     "3c"
+    ],
+    [
+     "N(12)",
+     "600"
+    ]
+   ],
+   "der": [
+    [
+     "At 12 cents.",
+     "600\\times(6-3)\\text{c}\\times100=\\$1{,}800"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Saltmarsh chooses",
+   "tag": "Illustrative (primer ch. 3J)",
+   "lines": [
+    "**Market order:** 5,000 at $40.41; **$25** above the mid; certain.",
+    "**Limit at $40.40, 30 minutes:** half the time filled, **$25** better than mid.",
+    "Half the time not filled; at 10:30 buys at **$40.42**, 1.5¢ above the old mid: −$75.",
+    "Expected: ½(+25) + ½(−75) = **−$25**, same as the market order, with more risk."
+   ],
+   "r": "Earning the spread is not free: non-execution costs as much."
+  },
+  {
+   "t": "Halden’s time-weighted spread",
+   "tag": "Illustrative (primer ch. 3J)",
+   "lines": [
+    "2¢ for the first 30 minutes, 1¢ for the remaining 6 hours.",
+    "(0.5 × 2 + 6 × 1) ÷ 6.5 = **1.08¢**.",
+    "Three-month average ~1.1¢ < 1.5¢: qualifies for a **half-cent tick**."
+   ],
+   "r": "Tick-size rules key off time-weighted spreads."
+  }
+ ],
+ "table": {
+  "t": "What a spread pays for (Avocet in Halden)",
+  "h": [
+   "Cost",
+   "Grows with",
+   "Cents a share"
+  ],
+  "r": [
+   [
+    "Order processing",
+    "Low volume, high fixed cost",
+    "0.1"
+   ],
+   [
+    "Inventory risk",
+    "Volatility, large positions",
+    "0.1"
+   ],
+   [
+    "Adverse selection",
+    "More informed traders, bigger news",
+    "0.3"
+   ]
+  ],
+  "cap": "Primer ch. 3J, Table 3J.3."
+ },
+ "desk": [
+  "Saltmarsh: a market buy of 5,000 costs $25 against the mid; a limit at the bid saves $25 half the time and costs more when the price runs.",
+  "Monopoly dealer in Dunlin: 6¢ wide breaks even; 12¢ maximises profit; competition drives the spread back towards the 6¢ cost.",
+  "Avocet’s half-spread in Halden on an ordinary afternoon: 0.1¢ processing, 0.1¢ inventory, 0.3¢ adverse selection.",
+  "Each buy raises Avocet’s estimate of value, so quotes step up order by order: the spread embeds learning.",
+  "Desks talk of ‘toxic’ and ‘benign’ flow: the share of informed orders is the Glosten–Milgrom π, and it sets each client’s price.",
+  "**On the desk.** Northbridge meets the spread in four places. In its transaction-cost analysis (Section 126.4), every child order that a client’s algorithm sends is measured against the mid at arrival: the effective spread it paid, its markouts at horizons from a second to five minutes and, for the parent order, the implementation shortfall. Clients use the results to choose algorithms and venues; Northbridge uses them to tune its smart order router, the program that decides where each child order goes (Section 126.3). On its risk desks, a client who asks for a risk price on 400,000 Halden is charged for inventory risk and for adverse selection. The second charge depends on what the client’s past trades revealed (Section 140.7), and the central risk book skews its prices with its own inventory (Section 141.4). In margin and credit, the spread is part of the cost of selling a client’s positions if the client defaults. A large position in a share like Dunlin, with a spread of about 100bp and thin trading, would cost far more to sell than the same value of Halden, so the margin models add a charge for it (Sections 52.3 and 87.1). When spreads widen in stress, those charges rise just when clients can least afford them. As clearing broker to Avocet, Northbridge finances a firm whose profit is the realised spread. If Avocet’s markouts turn persistently negative, because faster rivals are picking off its quotes or the orders it trades with have become more informed, its capital shrinks, and Northbridge’s credit officers will want to know before Avocet’s losses become the bank’s (Chapter 49). (Primer ch. 3J)",
+  "**How experts say it.** ‘Inside’, ‘the touch’ and ‘top of book’ all mean the best bid and offer. A share that is ‘a penny wide’ has a one-cent spread. To ‘cross the spread’ or ‘pay the spread’ is to trade at once at the other side’s price; to ‘earn the spread’ is to be filled on a resting order. A ‘tick-constrained’ share is one whose spread is held at one tick for most of the day. ‘Spread capture’ is the part of the spread a market maker keeps once the price has moved. ‘Toxic’ flow is followed by negative markouts for whoever trades with it; ‘benign’ flow by flat ones. To be ‘run over’ or ‘picked off’ is to be filled just before the price moves against you. ‘E/Q’ is effective over quoted. ‘Bps’, said ‘bips’, are basis points. ‘Adverse selection’ and ‘the winner’s curse’ are used loosely for the same thing: the fills you get are the ones you would rather not have had. ‘PIN’ is the probability of informed trading; ‘Roll’ is Roll’s estimate of the spread from trade prices alone. (Primer ch. 3J)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking a tight spread means a liquid market for size. The spread measures the cost of a small trade; depth and resilience decide what a block costs.",
+  "**Reading spread in cents across stocks.** A 20-cent spread on an $800 share is 2.5bp, the same as a 1-cent spread on Halden at $40.40; compare in basis points."
+ ],
+ "links": [
+  "MK4",
+  "MK28",
+  "MK30",
+  "MP8"
+ ],
+ "recall": [
+  [
+   "Three spread measures?",
+   "Quoted, half, relative (plus time-weighted)."
+  ],
+  [
+   "Quotes at 20% informed?",
+   "$40.38 × $40.42."
+  ],
+  [
+   "Largest spread cost?",
+   "Adverse selection."
+  ],
+  [
+   "Halden’s TWAS?",
+   "1.08¢."
+  ]
+ ],
+ "mem": {
+  "cue": "The uninformed pay for the informed",
+  "idea": "A spread is insurance against meeting someone who knows more.",
+  "pic": "scale"
+ }
+}

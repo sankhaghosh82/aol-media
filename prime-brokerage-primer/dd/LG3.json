@@ -1,1 +1,149 @@
-{"why": "Securities lending and repo have their own masters. The **GMSLA 2010** uses **title transfer both ways**; the **2018** version **pledges** collateral, usually through a tri-party agent. GMSLA events of default are **notice-based with no cross-default**, so primes add a link to the PBA. On close-out everything is valued at **Default Market Value** and one net balance is paid. The **US MSLA** pledges collateral to the lender. Northbridge **borrows** from agent lenders under the MSLA or GMSLA and **lends to clients under the PBA**, so the law changes with the direction of the loan. The **GMRA 2011** is the current repo master, with netting opinions in **75** jurisdictions and a **Digital Bonds Annex** from April 2026. US equity give-ups rest on the **1994 prime broker letter** and SIFMA Forms 150 and 151.", "flow": {"h": "Which master, which direction", "s": [["Agent lender", "Lends to the prime."], ["MSLA / GMSLA", "Street borrow."], ["Prime", "Intermediates."], ["PBA", "Client short."], ["GMRA", "Repo leg."], ["Give-up", "1994 letter."]]}, "maths": [{"n": "Cash collateral and rebate", "tex": "C=N\\times m,\\quad r_{reb}=OBFR-f", "say": "Collateral at 102%; the rebate is the cash rate less the fee.", "vars": [["N", "\\$50m"], ["m", "102\\%"], ["OBFR", "3.88\\%"], ["f", "0.30\\%"]], "der": [["Collateral.", "\\$51{,}000{,}000"], ["Rebate 30d.", "51\\text{m}\\times3.58\\%\\times30/360=\\$152{,}150"], ["Lender keeps.", "164{,}900-152{,}150=\\$12{,}750"]]}], "ex": [{"t": "Northbridge borrows $50m under an MSLA", "tag": "Illustrative (primer ch. 107)", "lines": ["Borrow $50,000,000 of US shares from Saltmarsh Pension Fund's agent for 30 days; margin 102%, fee 0.30%; OBFR 3.88%.", "Cash collateral **$51,000,000**; rebate 3.58% → **$152,150**.", "Interest on the cash at OBFR: **$164,900**; the lender keeps **$12,750** = the fee.", "Northbridge lends the shares on to Kestrel's short inside the PBA, where Kestrel pays a borrow fee, not an MSLA rebate."], "r": "Two loans, two laws: street under the MSLA, client under the PBA."}], "table": {"t": "Masters compared", "h": ["Master", "Collateral", "Note"], "r": [["GMSLA 2010", "Title transfer", "Notice EoD, no cross-default"], ["GMSLA 2018", "Pledge (tri-party)", "Lender keeps ownership rights"], ["US MSLA", "Pledge to lender", "US street borrow"], ["GMRA 2011", "Title transfer", "75 netting opinions; Digital Bonds Annex Apr 2026"]], "cap": "Primer ch. 107."}, "desk": ["Link GMSLA defaults to the PBA expressly.", "Know which side of the loan the client is on.", "Default Market Value lets the non-defaulter value at a fair price."], "wrong": ["**Assuming the PBA's cross-default covers the GMSLA.** It does not unless expressly linked.", "**Calling the client's borrow fee a rebate.** The client is not under the MSLA."], "links": ["SL1", "SL3", "LG1", "LG2"], "recall": [["GMSLA 2010 vs 2018?", "Title transfer vs pledge."], ["Lender's spread on the $50m borrow?", "$12,750, the 0.30% fee."], ["GMRA netting opinions?", "75 jurisdictions."]], "mem": {"cue": "Direction sets the law", "idea": "Street borrow under MSLA/GMSLA; client loan under the PBA.", "pic": "bridge"}}
+{
+ "why": "Securities lending and repo have their own masters. The **GMSLA 2010** uses **title transfer both ways**; the **2018** version **pledges** collateral, usually through a tri-party agent. GMSLA events of default are **notice-based with no cross-default**, so primes add a link to the PBA. On close-out everything is valued at **Default Market Value** and one net balance is paid. The **US MSLA** pledges collateral to the lender. Northbridge **borrows** from agent lenders under the MSLA or GMSLA and **lends to clients under the PBA**, so the law changes with the direction of the loan. The **GMRA 2011** is the current repo master, with netting opinions in **75** jurisdictions and a **Digital Bonds Annex** from April 2026. US equity give-ups rest on the **1994 prime broker letter** and SIFMA Forms 150 and 151.",
+ "flow": {
+  "h": "Which master, which direction",
+  "s": [
+   [
+    "Agent lender",
+    "Lends to the prime."
+   ],
+   [
+    "MSLA / GMSLA",
+    "Street borrow."
+   ],
+   [
+    "Prime",
+    "Intermediates."
+   ],
+   [
+    "PBA",
+    "Client short."
+   ],
+   [
+    "GMRA",
+    "Repo leg."
+   ],
+   [
+    "Give-up",
+    "1994 letter."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Cash collateral and rebate",
+   "tex": "C=N\\times m,\\quad r_{reb}=OBFR-f",
+   "say": "Collateral at 102%; the rebate is the cash rate less the fee.",
+   "vars": [
+    [
+     "N",
+     "$50m"
+    ],
+    [
+     "m",
+     "102%"
+    ],
+    [
+     "OBFR",
+     "3.88%"
+    ],
+    [
+     "f",
+     "0.30%"
+    ]
+   ],
+   "der": [
+    [
+     "Collateral.",
+     "\\$51{,}000{,}000"
+    ],
+    [
+     "Rebate 30d.",
+     "51\\text{m}\\times3.58\\%\\times30/360=\\$152{,}150"
+    ],
+    [
+     "Lender keeps.",
+     "164{,}900-152{,}150=\\$12{,}750"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Northbridge borrows $50m under an MSLA",
+   "tag": "Illustrative (primer ch. 107)",
+   "lines": [
+    "Borrow $50,000,000 of US shares from Saltmarsh Pension Fund's agent for 30 days; margin 102%, fee 0.30%; OBFR 3.88%.",
+    "Cash collateral **$51,000,000**; rebate 3.58% → **$152,150**.",
+    "Interest on the cash at OBFR: **$164,900**; the lender keeps **$12,750** = the fee.",
+    "Northbridge lends the shares on to Kestrel's short inside the PBA, where Kestrel pays a borrow fee, not an MSLA rebate."
+   ],
+   "r": "Two loans, two laws: street under the MSLA, client under the PBA."
+  }
+ ],
+ "table": {
+  "t": "Masters compared",
+  "h": [
+   "Master",
+   "Collateral",
+   "Note"
+  ],
+  "r": [
+   [
+    "GMSLA 2010",
+    "Title transfer",
+    "Notice EoD, no cross-default"
+   ],
+   [
+    "GMSLA 2018",
+    "Pledge (tri-party)",
+    "Lender keeps ownership rights"
+   ],
+   [
+    "US MSLA",
+    "Pledge to lender",
+    "US street borrow"
+   ],
+   [
+    "GMRA 2011",
+    "Title transfer",
+    "75 netting opinions; Digital Bonds Annex Apr 2026"
+   ]
+  ],
+  "cap": "Primer ch. 107."
+ },
+ "desk": [
+  "Link GMSLA defaults to the PBA expressly.",
+  "Know which side of the loan the client is on.",
+  "Default Market Value lets the non-defaulter value at a fair price."
+ ],
+ "wrong": [
+  "**Assuming the PBA's cross-default covers the GMSLA.** It does not unless expressly linked.",
+  "**Calling the client's borrow fee a rebate.** The client is not under the MSLA."
+ ],
+ "links": [
+  "SL1",
+  "SL3",
+  "LG1",
+  "LG2"
+ ],
+ "recall": [
+  [
+   "GMSLA 2010 vs 2018?",
+   "Title transfer vs pledge."
+  ],
+  [
+   "Lender's spread on the $50m borrow?",
+   "$12,750, the 0.30% fee."
+  ],
+  [
+   "GMRA netting opinions?",
+   "75 jurisdictions."
+  ]
+ ],
+ "mem": {
+  "cue": "Direction sets the law",
+  "idea": "Street borrow under MSLA/GMSLA; client loan under the PBA.",
+  "pic": "bridge"
+ }
+}

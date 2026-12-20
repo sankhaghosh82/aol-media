@@ -1,0 +1,166 @@
+{
+ "why": "Where do lendable shares come from? This chapter maps **beneficial owners**, **agent lenders** and their scale, and the **indemnity**.\n\n**Why it matters.** When Kestrel sells 500,000 shares short, the shares it delivers belong to someone else: very often a pension fund that has never heard of Kestrel. Between the two stand an agent lender, a prime broker’s lending desk and, sometimes, another dealer, a trading platform and a clearing house. Each hop adds a service and takes a slice of the fee. A prime broker that understands the chain knows where its supply comes from, what that supply costs, how quickly it can disappear and where it can earn more than a market spread. This chapter maps the chain hop by hop and puts numbers on each slice. (Primer ch. 57)",
+ "flow": {
+  "h": "Supply chain",
+  "s": [
+   [
+    "Owners",
+    "Pensions, funds, insurers, SWFs."
+   ],
+   [
+    "Agents",
+    "Custodians lend for a fee share."
+   ],
+   [
+    "Primes",
+    "Borrow as principal."
+   ],
+   [
+    "Clients",
+    "Short sellers."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Utilisation",
+   "tex": "u=\\frac{\\text{on loan}}{\\text{lendable}}",
+   "say": "Share of supply on loan.",
+   "vars": [
+    [
+     "BNY",
+     "$630bn/$6.6tn"
+    ]
+   ],
+   "der": [
+    [
+     "u.",
+     "\\approx9.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Indemnity shortfall",
+   "tex": "S=\\max(0,R-C)",
+   "say": "Agent covers default shortfall.",
+   "vars": [
+    [
+     "R",
+     "$21.0m"
+    ],
+    [
+     "C",
+     "$20.4m"
+    ]
+   ],
+   "der": [
+    [
+     "S.",
+     "\\$0.6\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Agent scale",
+   "tag": "Observed (primer ch. 57, Table 57.2)",
+   "lines": [
+    "BNY reports about **$6.6tn** of lendable assets and **$92m** of securities lending revenue in the third quarter of 2026.",
+    "State Street reports **$7.31tn** of lendable assets and **$151m** of revenue.",
+    "Northern Trust reports **$29.4m** of securities lending fees.",
+    "Across the market, S&P Global puts average lendable at $55.76tn and average on loan at $4.19tn in the same quarter."
+   ],
+   "r": "Custodians dominate supply: a few agent lenders control most of the lendable pool a prime sources from."
+  },
+  {
+   "t": "Thornfield’s indemnity when a borrower fails",
+   "tag": "Illustrative, Primer ch. 57, 57.2 Agent lenders",
+   "lines": [
+    "**Set-up.** Saltmarsh has lent 500,000 Pellham Devices shares at $40.00 ($20.0m) to a borrower against 102% cash collateral of $20.4m. The borrower defaults, and by the time Thornfield buys the shares back, Pellham trades at $42.00.",
+    "Cost of replacing the shares: 500,000 × $42.00 = $21.0m.",
+    "Collateral available: $20.4m.",
+    "Shortfall: $21.0m − $20.4m = $0.6m. Under the indemnity, Thornfield pays it; Saltmarsh gets its 500,000 shares back.",
+    "If instead the money market fund holding the cash had lost 1%, the $204,000 loss would fall on Saltmarsh: reinvestment losses are outside the indemnity."
+   ],
+   "src": "Primer ch. 57, 57.2 Agent lenders"
+  },
+  {
+   "t": "Who earns what on the Pellham loan",
+   "tag": "Illustrative, Primer ch. 57, 57.8 Where the value sits along the chain",
+   "lines": [
+    "**Set-up.** Annual amounts on a $20.0m loan, computed on the loan value as in Chapter 56.",
+    "Kestrel pays 2.50%: $20.0m × 2.50% = $500,000.",
+    "Northbridge pays Saltmarsh’s programme 2.00%: $20.0m × 2.00% = $400,000. It keeps $500,000 − $400,000 = $100,000 before costs. Chapter 56 nets off the extra fee on $20.4m of cash ($8,000), the 4bp SOFR–OBFR basis on the cash ($8,160) and the funding of the extra $0.4m of collateral ($400), leaving $83,440, before the capital the loan uses (Chapter 64).",
+    "Thornfield keeps 15% of the $400,000: $60,000.",
+    "Saltmarsh earns 85%: $340,000.",
+    "Cash leg: Saltmarsh’s $20.4m sits in a government money market fund. If the fund earns exactly OBFR, Saltmarsh earns $20.4m × 3.88% = $791,520 and pays a rebate of $20.4m × 1.88% = $383,520, a spread of $408,000: the 2.00% fee on the $20.4m of cash, about $8,000 more than the fee on the loan value.",
+    "If the fund earns 5bp more than OBFR, the programme gains $20.4m × 0.05% = $10,200 a year; if 5bp less, it loses $10,200. Agents usually take their 15% of reinvestment gains, but Saltmarsh bears any loss."
+   ],
+   "src": "Primer ch. 57, 57.8 Where the value sits along the chain"
+  }
+ ],
+ "table": {
+  "t": "Owners",
+  "h": [
+   "Owner",
+   "Why lends",
+   "Holds back"
+  ],
+  "r": [
+   [
+    "Pensions",
+    "Extra return",
+    "Voting, trustees"
+   ],
+   [
+    "Funds/ETFs",
+    "Offset fees",
+    "One-third limit"
+   ],
+   [
+    "Insurers",
+    "Bond income",
+    "Reinvestment rules"
+   ]
+  ],
+  "cap": "Primer ch. 57, Table 57.1."
+ },
+ "desk": [
+  "Pension funds lend broad equities and bonds; voting and trustee scrutiny hold them back.",
+  "US mutual funds are limited to lending one-third of assets.",
+  "Insurers lend bonds; capital rules constrain cash reinvestment.",
+  "J.P. Morgan: five desks, 30+ markets, $457bn indemnified.",
+  "Primes talk of ‘sticky supply’ from index funds.",
+  "**On the desk.** The day starts before the market opens. Agent lenders send ‘availability’ files listing what they can lend and at what indicative rates, and the desk loads them into its inventory engine alongside the box and the firm’s own positions (Chapter 134). Locate requests from clients are answered against that combined supply (Chapter 59). Through the day the desk pre-borrows for expected shorts, re-rates loans, returns stock it no longer needs and answers recalls; at the close it matches loans to client shorts entity by entity. (Primer ch. 57)",
+  "**How experts say it.** ‘We’re long the name in the box’ means client longs can cover the short without borrowing outside. ‘Can you lend me 2 million on the street?’ asks another dealer for supply the caller’s agents do not have. ‘Agents are tapped’ means agent-lender supply in a name has run out. ‘We’ll pay up for term’ means the desk will pay a higher fee for a loan the lender promises not to recall for a fixed period. (Primer ch. 57)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming an indemnity makes lending riskless. Cash reinvestment losses fall on the owner.",
+  "**Assuming every owner lends.** Many funds lend little or nothing, so lendable supply overstates what can actually be borrowed in a name."
+ ],
+ "links": [
+  "SL3",
+  "SL10",
+  "SL11"
+ ],
+ "recall": [
+  [
+   "BNY lendable?",
+   "$6.6tn."
+  ],
+  [
+   "Shortfall?",
+   "$0.6m."
+  ],
+  [
+   "Excluded?",
+   "Reinvestment."
+  ]
+ ],
+ "mem": {
+  "cue": "Owner, agent, prime",
+  "idea": "An owner lends through an agent to a prime; the agent indemnifies borrower default, not cash reinvestment.",
+  "pic": "chain"
+ }
+}

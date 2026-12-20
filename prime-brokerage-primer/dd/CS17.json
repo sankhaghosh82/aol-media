@@ -1,1 +1,119 @@
-{"why": "In **October–November 2026** crowded **AI and technology** longs reversed. Goldman Sachs reported net leverage down **4.2 points to 73.4%**; Morgan Stanley gross **207%** and net **51%**; **HFRI Equity Hedge fell 2.39%** in October. At Northbridge, GMV fell **$23.9bn** in a week, only **$8.0bn** from trades. The lesson: separate **active de-grossing from price moves**, and watch concentrated tech books like Osprey's.", "flow": {"h": "How it unfolded", "s": [["Crowded AI", "Longs reverse."], ["GS net", "73.4% (−4.2)."], ["MS", "207% / 51%."], ["HFRI EH", "−2.39%."], ["Northbridge", "GMV −$23.9bn."]]}, "maths": [{"n": "Active vs passive", "tex": "\\Delta GMV=\\Delta_{trades}+\\Delta_{prices}", "say": "Split the fall before calling it de-grossing.", "vars": [], "der": [["Trades.", "-\\$8.0\\text{bn}"], ["Prices.", "-\\$15.94\\text{bn}"], ["Share from prices.", "\\approx\\tfrac23"]]}], "ex": [{"t": "The autumn 2026 de-gross", "tag": "Tickmill on Goldman Sachs data, HFR, primer ch. 161", "lines": ["GS net leverage **73.4%** (−4.2 pts).", "MS gross **207%**, net **51%**.", "HFRI Equity Hedge **−2.39%** in October.", "Northbridge GMV −$23.9bn in a week: $8.0bn trades, the rest prices."], "r": "Most of the fall was price, not selling."}], "desk": ["Split active from passive every time.", "Run Osprey/Heron Bay joint stress.", "Name the population of every leverage number."], "wrong": ["**Calling a price-driven fall de-grossing.**", "**Chaining different banks' leverage series.**"], "links": ["BZ11", "BK4", "BK3", "RK5"], "recall": [["GS net leverage after the fall?", "73.4%."], ["HFRI Equity Hedge, Oct 2026?", "−2.39%."], ["Northbridge GMV fall from trades?", "$8.0bn of $23.9bn."]], "mem": {"cue": "Price, not panic", "idea": "Most of a gross fall can be prices; measure trades separately.", "pic": "lens"}}
+{
+ "why": "In **October–November 2026** crowded **AI and technology** longs reversed. Goldman Sachs reported net leverage down **4.2 points to 73.4%**; Morgan Stanley gross **207%** and net **51%**; **HFRI Equity Hedge fell 2.39%** in October. At Northbridge, GMV fell **$23.9bn** in a week, only **$8.0bn** from trades. The lesson: separate **active de-grossing from price moves**, and watch concentrated tech books like Osprey's.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Crowded AI",
+    "Longs reverse."
+   ],
+   [
+    "GS net",
+    "73.4% (−4.2)."
+   ],
+   [
+    "MS",
+    "207% / 51%."
+   ],
+   [
+    "HFRI EH",
+    "−2.39%."
+   ],
+   [
+    "Northbridge",
+    "GMV −$23.9bn."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Active vs passive",
+   "tex": "\\Delta GMV=\\Delta_{trades}+\\Delta_{prices}",
+   "say": "Split the fall before calling it de-grossing.",
+   "vars": [],
+   "der": [
+    [
+     "Trades.",
+     "-\\$8.0\\text{bn}"
+    ],
+    [
+     "Prices.",
+     "-\\$15.94\\text{bn}"
+    ],
+    [
+     "Share from prices.",
+     "\\approx\\tfrac23"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The autumn 2026 de-gross",
+   "tag": "Tickmill on Goldman Sachs data, HFR, primer ch. 161",
+   "lines": [
+    "GS net leverage **73.4%** (−4.2 pts).",
+    "MS gross **207%**, net **51%**.",
+    "HFRI Equity Hedge **−2.39%** in October.",
+    "Northbridge GMV −$23.9bn in a week: $8.0bn trades, the rest prices."
+   ],
+   "r": "Most of the fall was price, not selling."
+  }
+ ],
+ "desk": [
+  "Split active from passive every time.",
+  "Run Osprey/Heron Bay joint stress.",
+  "Name the population of every leverage number."
+ ],
+ "wrong": [
+  "**Calling a price-driven fall de-grossing.**",
+  "**Chaining different banks' leverage series.**"
+ ],
+ "links": [
+  "BZ11",
+  "BK4",
+  "BK3",
+  "RK5"
+ ],
+ "recall": [
+  [
+   "GS net leverage after the fall?",
+   "73.4%."
+  ],
+  [
+   "HFRI Equity Hedge, Oct 2026?",
+   "−2.39%."
+  ],
+  [
+   "Northbridge GMV fall from trades?",
+   "$8.0bn of $23.9bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Price, not panic",
+  "idea": "Most of a gross fall can be prices; measure trades separately.",
+  "pic": "lens"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "The crowded artificial intelligence (AI) trade."
+   ],
+   [
+    "What failed",
+    "Nothing yet at Northbridge. Heron Bay’s stress exposure rose from $65m at approval to $95m (79%) on 30 October as its crowding and top-five shares rose while gross fell, and Chapter 89’s monitoring put it on the watch list on 4 November."
+   ],
+   [
+    "Northbridge today",
+    "The crowding and top-five legs caught the change, though crowding measured on Northbridge’s own book understates it when other holders are elsewhere."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: October 2026: technology de-grossing."
+ }
+}

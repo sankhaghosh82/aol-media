@@ -1,1 +1,188 @@
-{"why": "The **crossing rate** counts agency crosses; the **internalisation rate** adds principal fills. Both are fractions of shares executed. For Company D: **24% crossed, 20% principal, 44% internalised**; implementation shortfall **14.2bp**, all-in **21.0bp**, against **35.3bp** had it all gone to exchanges. A **markout** is the later mid move after a fill, signed to help the party named. **Read markouts by venue**. **Rule 606(b)(3)** gives a client the principal share of its not-held orders on request, within seven business days.", "flow": {"h": "Measuring one order", "s": [["Split", "Cross / CRB / external."], ["Rates", "24 / 20 / 44%."], ["Shortfall", "14.2bp."], ["Commission", "6.8bp."], ["All-in", "21.0bp."], ["Markouts", "By venue."]]}, "maths": [{"n": "Implementation shortfall", "tex": "IS=\\frac{Q p_0-\\sum q_i p_i}{Q p_0}", "say": "Proceeds short of the arrival value, for a sale.", "vars": [["p_0", "\\$40.00"]], "der": [["Proceeds.", "2{,}400{,}000+1{,}997{,}000+5{,}588{,}800=\\$9{,}985{,}800"], ["IS.", "\\$14{,}200=14.2\\text{bp}"]]}, {"n": "All-in cost", "tex": "AIC=IS+\\frac{c\\,Q_{agency}}{Q p_0}", "say": "Shortfall plus commission on agency shares.", "vars": [["c", "3.4\\text{ cents}"], ["Q_{agency}", "200{,}000"]], "der": [["Commission.", "\\$6{,}800=6.8\\text{bp}"], ["All-in.", "21.0\\text{bp}"]]}], "ex": [{"t": "Company D: rates, shortfall, markouts", "tag": "Illustrative (primer ch. 147)", "lines": ["60,000 cross at $40.00; 50,000 to the CRB at $39.94; 140,000 external at $39.92 average.", "Crossing 24%, principal 20%, internalisation **44%**.", "Average $39.9432; shortfall **14.2bp**; commission 6.8bp; all-in **21.0bp**; net $9,979,000.", "All on exchanges: **35.3bp**.", "Markouts on the cross: Lapwing +12.5bp, Greenshank −12.5bp."], "r": "Internalisation saved 14.3bp here."}], "desk": ["Report rates with their denominators.", "Split markouts by venue and counterparty tier.", "Answer 606(b)(3) requests within seven business days."], "wrong": ["**Averaging markouts across venues.** A good cross and bad external fills can average to zero and hide both.", "**Quoting internalisation without shortfall.** Rate isn't quality."], "links": ["IN1", "IN2", "IN3", "TC5"], "recall": [["Company D internalisation rate?", "44%."], ["All-in internalised vs all exchange?", "21.0bp vs 35.3bp."], ["Rule 606(b)(3) response time?", "Seven business days."]], "mem": {"cue": "Rate, then markout", "idea": "How much was internalised matters less than how it performed.", "pic": "scale"}}
+{
+ "why": "The **crossing rate** counts agency crosses; the **internalisation rate** adds principal fills. Both are fractions of shares executed. For Company D: **24% crossed, 20% principal, 44% internalised**; implementation shortfall **14.2bp**, all-in **21.0bp**, against **35.3bp** had it all gone to exchanges. A **markout** is the later mid move after a fill, signed to help the party named. **Read markouts by venue**. **Rule 606(b)(3)** gives a client the principal share of its not-held orders on request, within seven business days.",
+ "flow": {
+  "h": "Measuring one order",
+  "s": [
+   [
+    "Split",
+    "Cross / CRB / external."
+   ],
+   [
+    "Rates",
+    "24 / 20 / 44%."
+   ],
+   [
+    "Shortfall",
+    "14.2bp."
+   ],
+   [
+    "Commission",
+    "6.8bp."
+   ],
+   [
+    "All-in",
+    "21.0bp."
+   ],
+   [
+    "Markouts",
+    "By venue."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Implementation shortfall",
+   "tex": "IS=\\frac{Q p_0-\\sum q_i p_i}{Q p_0}",
+   "say": "Proceeds short of the arrival value, for a sale.",
+   "vars": [
+    [
+     "p_0",
+     "$40.00"
+    ]
+   ],
+   "der": [
+    [
+     "Proceeds.",
+     "2{,}400{,}000+1{,}997{,}000+5{,}588{,}800=\\$9{,}985{,}800"
+    ],
+    [
+     "IS.",
+     "\\$14{,}200=14.2\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "All-in cost",
+   "tex": "AIC=IS+\\frac{c\\,Q_{agency}}{Q p_0}",
+   "say": "Shortfall plus commission on agency shares.",
+   "vars": [
+    [
+     "c",
+     "3.4 cents"
+    ],
+    [
+     "Q_{agency}",
+     "200,000"
+    ]
+   ],
+   "der": [
+    [
+     "Commission.",
+     "\\$6{,}800=6.8\\text{bp}"
+    ],
+    [
+     "All-in.",
+     "21.0\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company D: rates, shortfall, markouts",
+   "tag": "Illustrative (primer ch. 147)",
+   "lines": [
+    "60,000 cross at $40.00; 50,000 to the CRB at $39.94; 140,000 external at $39.92 average.",
+    "Crossing 24%, principal 20%, internalisation **44%**.",
+    "Average $39.9432; shortfall **14.2bp**; commission 6.8bp; all-in **21.0bp**; net $9,979,000.",
+    "All on exchanges: **35.3bp**.",
+    "Markouts on the cross: Lapwing +12.5bp, Greenshank −12.5bp."
+   ],
+   "r": "Internalisation saved 14.3bp here."
+  }
+ ],
+ "desk": [
+  "Report rates with their denominators.",
+  "Split markouts by venue and counterparty tier.",
+  "Answer 606(b)(3) requests within seven business days."
+ ],
+ "wrong": [
+  "**Averaging markouts across venues.** A good cross and bad external fills can average to zero and hide both.",
+  "**Quoting internalisation without shortfall.** Rate isn't quality."
+ ],
+ "links": [
+  "IN1",
+  "IN2",
+  "IN3",
+  "TC5"
+ ],
+ "recall": [
+  [
+   "Company D internalisation rate?",
+   "44%."
+  ],
+  [
+   "All-in internalised vs all exchange?",
+   "21.0bp vs 35.3bp."
+  ],
+  [
+   "Rule 606(b)(3) response time?",
+   "Seven business days."
+  ]
+ ],
+ "mem": {
+  "cue": "Rate, then markout",
+  "idea": "How much was internalised matters less than how it performed.",
+  "pic": "scale"
+ },
+ "table": {
+  "t": "Northbridge’s internalisation scorecard, prime and FX (illustrative)",
+  "h": [
+   "Ratio",
+   "Numerator",
+   "Denominator",
+   "Value"
+  ],
+  "r": [
+   [
+    "Self-funding (Ch 64)",
+    "$85bn box and inventory",
+    "$170bn client shorts",
+    "50.0%"
+   ],
+   [
+    "Funding variant (Ch 99)",
+    "$85bn internal proceeds",
+    "$100bn client debits",
+    "85.0%"
+   ],
+   [
+    "GC coverage (Ch 143)",
+    "$82bn",
+    "$153bn GC shorts",
+    "53.6%"
+   ],
+   [
+    "Scarce coverage (Ch 143)",
+    "$3bn",
+    "$17bn scarce shorts",
+    "17.6%"
+   ],
+   [
+    "Box reuse (Ch 143)",
+    "$68bn",
+    "$140bn capacity",
+    "48.6%"
+   ],
+   [
+    "Value-weighted coverage",
+    "$198.0m fees avoided",
+    "$854.1m all-outside fees",
+    "23.2%"
+   ],
+   [
+    "External fee rate",
+    "$656m fees",
+    "$85bn borrowed",
+    "77.2bp"
+   ],
+   [
+    "Swap offset (Ch 69)",
+    "$58bn",
+    "$70bn client swaps",
+    "82.9%"
+   ]
+  ],
+  "cap": "Primer ch. 147, Table 147.3."
+ }
+}

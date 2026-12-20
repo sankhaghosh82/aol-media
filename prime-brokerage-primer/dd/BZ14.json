@@ -1,1 +1,136 @@
-{"why": "The head of prime **answers for revenue, balance sheet and risk**. The first 100 days are **diagnose, meet, decide**. Northbridge's **14.1% RoE** clears 12%, but **a third of revenue is wallet credit**; booked pre-tax is **30.8bp** against 64bp. LE is **99.3% used**, and **+$20bn of budget meets +$35bn of demand**, so every new mandate displaces an old one. The G-SIB score is **27.2 points below 630** (14.6 in the 2026 projection). The annual plan joins a top-down return target and capital rule to a bottom-up client plan. The 2027 plan reaches **$2,044.5m** pre-tax on $260bn: **78.6bp, RoE 14.7%**.", "flow": {"h": "The 2027 plan on one page", "s": [["FY2026", "$1,800m."], ["Exits", "−$47.6m."], ["G-SIB saved", "+$12.1m."], ["Redeploy $15bn", "+$120.0m."], ["New $20bn", "+$160.0m."], ["Plan", "$2,044.5m."]]}, "maths": [{"n": "Plan pre-tax", "tex": "\\Pi_{27}=\\Pi_{26}+\\Delta_{exit}+\\Delta_{GSIB}+m\\,(LE_{redeploy}+LE_{new})", "say": "Start, subtract exits, add redeployment at the marginal margin.", "vars": [["m", "80bp"]], "der": [["Plan.", "1{,}800-47.6+12.1+120+160=\\$2{,}044.5\\text{m}"], ["On LE.", "2{,}044.5/260=78.6\\text{bp}"], ["RoE.", "1{,}533.4/10{,}400=14.7\\%"]]}], "ex": [{"t": "The 2027 plan", "tag": "Illustrative (primer ch. 165)", "lines": ["Exits and repricing: revenue −$66.9m, cost saved $19.3m → **−$47.6m**.", "G-SIB saved on $15bn freed: **+$12.1m**.", "Redeploy $15bn at ~80bp: **+$120.0m**. New $20bn budget at 80bp: **+$160.0m**.", "Plan **$2,044.5m** on $260bn: 78.6bp; capital $10.4bn; RoE **14.7%** vs 14.1%.", "Wallet credit held flat at $1,060m (an assumption)."], "r": "Growth comes from reallocation as much as budget."}], "desk": ["Show the board booked and credited returns.", "Every new mandate needs a displaced one when LE is full.", "Track G-SIB headroom monthly."], "wrong": ["**Reporting RoE without the booked basis.** The board should see both.", "**Planning on demand alone.** Budget is $20bn, demand $35bn."], "links": ["BZ13", "BZ8", "BZ6"], "recall": [["LE utilisation?", "99.3%."], ["Budget vs demand?", "+$20bn vs +$35bn."], ["2027 plan RoE?", "14.7%."]], "mem": {"cue": "Diagnose, meet, decide", "idea": "The head of prime runs on the binding constraint and the booked basis.", "pic": "flag"}}
+{
+ "why": "The head of prime **answers for revenue, balance sheet and risk**. The first 100 days are **diagnose, meet, decide**. Northbridge's **14.1% RoE** clears 12%, but **a third of revenue is wallet credit**; booked pre-tax is **30.8bp** against 64bp. LE is **99.3% used**, and **+$20bn of budget meets +$35bn of demand**, so every new mandate displaces an old one. The G-SIB score is **27.2 points below 630** (14.6 in the 2026 projection). The annual plan joins a top-down return target and capital rule to a bottom-up client plan. The 2027 plan reaches **$2,044.5m** pre-tax on $260bn: **78.6bp, RoE 14.7%**.",
+ "flow": {
+  "h": "The 2027 plan on one page",
+  "s": [
+   [
+    "FY2026",
+    "$1,800m."
+   ],
+   [
+    "Exits",
+    "−$47.6m."
+   ],
+   [
+    "G-SIB saved",
+    "+$12.1m."
+   ],
+   [
+    "Redeploy $15bn",
+    "+$120.0m."
+   ],
+   [
+    "New $20bn",
+    "+$160.0m."
+   ],
+   [
+    "Plan",
+    "$2,044.5m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Plan pre-tax",
+   "tex": "\\Pi_{27}=\\Pi_{26}+\\Delta_{exit}+\\Delta_{GSIB}+m\\,(LE_{redeploy}+LE_{new})",
+   "say": "Start, subtract exits, add redeployment at the marginal margin.",
+   "vars": [
+    [
+     "m",
+     "80bp"
+    ]
+   ],
+   "der": [
+    [
+     "Plan.",
+     "1{,}800-47.6+12.1+120+160=\\$2{,}044.5\\text{m}"
+    ],
+    [
+     "On LE.",
+     "2{,}044.5/260=78.6\\text{bp}"
+    ],
+    [
+     "RoE.",
+     "1{,}533.4/10{,}400=14.7\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The 2027 plan",
+   "tag": "Illustrative (primer ch. 165)",
+   "lines": [
+    "Exits and repricing: revenue −$66.9m, cost saved $19.3m → **−$47.6m**.",
+    "G-SIB saved on $15bn freed: **+$12.1m**.",
+    "Redeploy $15bn at ~80bp: **+$120.0m**. New $20bn budget at 80bp: **+$160.0m**.",
+    "Plan **$2,044.5m** on $260bn: 78.6bp; capital $10.4bn; RoE **14.7%** vs 14.1%.",
+    "Wallet credit held flat at $1,060m (an assumption)."
+   ],
+   "r": "Growth comes from reallocation as much as budget."
+  }
+ ],
+ "desk": [
+  "Show the board booked and credited returns.",
+  "Every new mandate needs a displaced one when LE is full.",
+  "Track G-SIB headroom monthly."
+ ],
+ "wrong": [
+  "**Reporting RoE without the booked basis.** The board should see both.",
+  "**Planning on demand alone.** Budget is $20bn, demand $35bn."
+ ],
+ "links": [
+  "BZ13",
+  "BZ8",
+  "BZ6"
+ ],
+ "recall": [
+  [
+   "LE utilisation?",
+   "99.3%."
+  ],
+  [
+   "Budget vs demand?",
+   "+$20bn vs +$35bn."
+  ],
+  [
+   "2027 plan RoE?",
+   "14.7%."
+  ]
+ ],
+ "mem": {
+  "cue": "Diagnose, meet, decide",
+  "idea": "The head of prime runs on the binding constraint and the booked basis.",
+  "pic": "flag"
+ },
+ "table": {
+  "t": "Checklist: the three audiences",
+  "h": [
+   "Checklist item",
+   "Owner"
+  ],
+  "r": [
+   [
+    "Board pack: return on both bases, appetite, concentration, G-SIB effect",
+    "Chs 103, 163"
+   ],
+   [
+    "Regulators: entity map, resolution, client assets, counterparty risk",
+    "Chs 98, 111, 119"
+   ],
+   [
+    "Clients: capacity, price list, term and lock-ups",
+    "Chs 96, 158"
+   ],
+   [
+    "Asia: entities, licences, stress caps, competitors’ disclosures",
+    "Chs 85, 151, 152, 181"
+   ],
+   [
+    "One message across all three audiences",
+    "this section"
+   ]
+  ],
+  "cap": "Primer ch. 165, Table 165.6."
+ }
+}

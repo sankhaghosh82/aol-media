@@ -1,1 +1,171 @@
-{"why": "A house margin model is a **hierarchy**: the **higher of a risk-model core, a rules floor and any regulatory minimum**, plus **concentration, liquidity, borrow and event add-ons**, with documented overrides. Margin covers an **MPOR move at high confidence**; the **stress-loss limit** covers what lies beyond. The liquidation horizon has two parts, **MPOR and close-out**; a first-principles liquidity add-on combines **√h scaling with square-root impact**: **10.96%** in the primer's example. The same position can draw **70%** more add-on in stress in Korea and Taiwan. Calibrate to **stressed windows and freeze**; back-test by client and portfolio. Model governance follows SR 26-2 (April 2026), which replaced SR 11-7.", "flow": {"h": "Margin hierarchy", "s": [["Core", "Risk model at MPOR."], ["Floor", "Rules-based minimum."], ["Regulatory", "Reg T, local rules."], ["Max", "Highest of three."], ["Add-ons", "Concentration, liquidity, borrow, events."], ["Calibrate", "Stressed window, frozen."]]}, "maths": [{"n": "Hierarchy", "tex": "M=\\max(\\text{core},\\text{floor},\\text{reg})+\\sum\\text{add-ons}", "say": "The binding base plus add-ons.", "vars": [], "der": []}, {"n": "Liquidity add-on", "tex": "A=b\\left(\\sqrt{\\tfrac{h}{MPOR}}-1\\right)+Y\\sigma\\sqrt{Q/V}", "say": "Extra horizon plus impact.", "vars": [["b", "2.326 × 2% × √2 = 6.58%"], ["h", "10 days"], ["Q/V", "2.0"]], "der": [["Horizon.", "6.58\\%\\times1.236=8.13\\%"], ["Impact.", "2\\%\\times\\sqrt2=2.83\\%"], ["Total.", "10.96\\%"]]}], "ex": [{"t": "Calibrating a liquidity add-on", "tag": "Illustrative (primer ch. 84)", "lines": ["Mid-cap, daily vol 2%, MPOR 2 days, 99%, participation 20%.", "Base 2.326 × 2% × √2 = **6.58%**.", "10 days to liquidate = 2.0 days of volume.", "Horizon 8.13% + impact 2.83% = **10.96%**.", "At 3% vol, totals for 0.5–20 days: 0.95%, 1.90%, 8.73%, 16.44%, 27.34%."], "r": "Rule-based schedules fall well short for volatile, large positions."}], "table": {"t": "Schedule vs first principles (3% vol)", "h": ["Days", "First principles", "Schedule"], "r": [["0.5", "0.95%", "0%"], ["2", "1.90%", "0%"], ["5", "8.73%", "3.0%"], ["10", "16.44%", "6.5%"], ["20", "27.34%", "13.25%"]], "cap": "Primer ch. 84."}, "desk": ["Anchor to stressed windows: VaR falls when leverage builds.", "Document every override.", "Stress add-ons can rise 70% in Korea and Taiwan."], "wrong": ["**Calibrating to recent calm data.**", "**Ignoring close-out time** beyond MPOR."], "links": ["MG3", "RK3", "RK6", "MP6"], "recall": [["Liquidity add-on in the example?", "10.96%."], ["Margin hierarchy?", "Max(core, floor, reg) + add-ons."], ["Fed model guidance 2026?", "SR 26-2."]], "mem": {"cue": "Highest base, then add-ons", "idea": "Margin covers the MPOR move; limits cover the rest.", "pic": "stairs"}}
+{
+ "why": "A house margin model is a **hierarchy**: the **higher of a risk-model core, a rules floor and any regulatory minimum**, plus **concentration, liquidity, borrow and event add-ons**, with documented overrides. Margin covers an **MPOR move at high confidence**; the **stress-loss limit** covers what lies beyond. The liquidation horizon has two parts, **MPOR and close-out**; a first-principles liquidity add-on combines **√h scaling with square-root impact**: **10.96%** in the primer's example. The same position can draw **70%** more add-on in stress in Korea and Taiwan. Calibrate to **stressed windows and freeze**; back-test by client and portfolio. Model governance follows SR 26-2 (April 2026), which replaced SR 11-7.",
+ "flow": {
+  "h": "Margin hierarchy",
+  "s": [
+   [
+    "Core",
+    "Risk model at MPOR."
+   ],
+   [
+    "Floor",
+    "Rules-based minimum."
+   ],
+   [
+    "Regulatory",
+    "Reg T, local rules."
+   ],
+   [
+    "Max",
+    "Highest of three."
+   ],
+   [
+    "Add-ons",
+    "Concentration, liquidity, borrow, events."
+   ],
+   [
+    "Calibrate",
+    "Stressed window, frozen."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Hierarchy",
+   "tex": "M=\\max(\\text{core},\\text{floor},\\text{reg})+\\sum\\text{add-ons}",
+   "say": "The binding base plus add-ons.",
+   "vars": [],
+   "der": [
+    [
+     "House risk-model core, house floor and regulatory requirement (illustrative).",
+     "12\\%,\\ 10\\%,\\ 15\\%"
+    ],
+    [
+     "The highest binds.",
+     "\\max(12,10,15)=15\\%"
+    ],
+    [
+     "Add concentration, liquidity and borrow add-ons.",
+     "M=15\\%+3\\%=18\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Liquidity add-on",
+   "tex": "A=b\\left(\\sqrt{\\tfrac{h}{MPOR}}-1\\right)+Y\\sigma\\sqrt{Q/V}",
+   "say": "Extra horizon plus impact.",
+   "vars": [
+    [
+     "b",
+     "2.326 × 2% × √2 = 6.58%"
+    ],
+    [
+     "h",
+     "10 days"
+    ],
+    [
+     "Q/V",
+     "2.0"
+    ]
+   ],
+   "der": [
+    [
+     "Horizon.",
+     "6.58\\%\\times1.236=8.13\\%"
+    ],
+    [
+     "Impact.",
+     "2\\%\\times\\sqrt2=2.83\\%"
+    ],
+    [
+     "Total.",
+     "10.96\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Calibrating a liquidity add-on",
+   "tag": "Illustrative (primer ch. 84)",
+   "lines": [
+    "Mid-cap, daily vol 2%, MPOR 2 days, 99%, participation 20%.",
+    "Base 2.326 × 2% × √2 = **6.58%**.",
+    "10 days to liquidate = 2.0 days of volume.",
+    "Horizon 8.13% + impact 2.83% = **10.96%**.",
+    "At 3% vol, totals for 0.5–20 days: 0.95%, 1.90%, 8.73%, 16.44%, 27.34%."
+   ],
+   "r": "Rule-based schedules fall well short for volatile, large positions."
+  }
+ ],
+ "table": {
+  "t": "Schedule vs first principles (3% vol)",
+  "h": [
+   "Days",
+   "First principles",
+   "Schedule"
+  ],
+  "r": [
+   [
+    "0.5",
+    "0.95%",
+    "0%"
+   ],
+   [
+    "2",
+    "1.90%",
+    "0%"
+   ],
+   [
+    "5",
+    "8.73%",
+    "3.0%"
+   ],
+   [
+    "10",
+    "16.44%",
+    "6.5%"
+   ],
+   [
+    "20",
+    "27.34%",
+    "13.25%"
+   ]
+  ],
+  "cap": "Primer ch. 84."
+ },
+ "desk": [
+  "Anchor to stressed windows: VaR falls when leverage builds.",
+  "Document every override.",
+  "Stress add-ons can rise 70% in Korea and Taiwan."
+ ],
+ "wrong": [
+  "**Calibrating to recent calm data.**",
+  "**Ignoring close-out time** beyond MPOR."
+ ],
+ "links": [
+  "MG3",
+  "RK3",
+  "RK6",
+  "MP6"
+ ],
+ "recall": [
+  [
+   "Liquidity add-on in the example?",
+   "10.96%."
+  ],
+  [
+   "Margin hierarchy?",
+   "Max(core, floor, reg) + add-ons."
+  ],
+  [
+   "Fed model guidance 2026?",
+   "SR 26-2."
+  ]
+ ],
+ "mem": {
+  "cue": "Highest base, then add-ons",
+  "idea": "Margin covers the MPOR move; limits cover the rest.",
+  "pic": "stairs"
+ }
+}

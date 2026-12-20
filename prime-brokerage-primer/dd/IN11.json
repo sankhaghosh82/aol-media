@@ -1,0 +1,125 @@
+{
+ "why": "A shared vocabulary avoids confusion. This chapter indexes the **terms** and defines the **markout**.\n\n**Why it matters.** Internalisation conversations go wrong on words before numbers. A head of electronic trading who says ‘60% internalised’ may mean crossed against other clients; a securities-lending head, shorts covered from the box; a foreign-exchange (FX) e-trading head, client flow never hedged outside. Each is right about their own business and wrong about the others’. This chapter is Volume XI’s reference card: one short definition per term, the meaning that applies, the regulatory text where there is one, and the chapter to read for depth. (Primer ch. 149)",
+ "flow": {
+  "h": "Using the glossary",
+  "s": [
+   [
+    "Term",
+    "Look up."
+   ],
+   [
+    "Meaning",
+    "1–6."
+   ],
+   [
+    "Chapter",
+    "Owner."
+   ],
+   [
+    "Measure",
+    "Markout."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Markout",
+   "tex": "m_{buy}=\\frac{\\bar p_{t+h}-p}{p}",
+   "say": "After-trade move in bp.",
+   "vars": [
+    [
+     "h",
+     "horizon"
+    ]
+   ],
+   "der": [
+    [
+     "Sale.",
+     "sign flips"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Terms",
+   "tag": "Primer ch. 149, Table 149.1",
+   "lines": [
+    "**ALP**: an automated liquidity provider in Hong Kong, defined in paragraph 19 of the SFC Code; meaning 2 (the bank as principal).",
+    "**Axe**: a position the bank wants to offset, shown to clients at a better price; meanings 2 and 3.",
+    "**Box**: clients’ reusable longs and the firm’s inventory, used to cover shorts without borrowing outside; at Northbridge it covers $68bn of $170bn of client shorts.",
+    "**Self-funding ratio**: 50% of client shorts at Northbridge; some desks use the same words for the 85% of debits funded internally.",
+    "Execution (44%), GC lending (53.6%), FX (85%) and swaps (82.9%) internalisation rates measure different things."
+   ],
+   "r": "Map every term to one of the six meanings and say which, or two desks will quote the same word for different numbers."
+  },
+  {
+   "t": "Asia",
+   "tag": "Primer ch. 149",
+   "lines": [
+    "In Hong Kong a client’s securities can feed the box only under a **standing authority**, renewed at least yearly.",
+    "In Japan reuse needs the client’s **comprehensive consent**.",
+    "Hong Kong caps reuse at **140%** of the client’s margin loan, tested across clients.",
+    "Without consent a long client’s shares stay out of the box, and its short demand must be borrowed outside."
+   ],
+   "r": "In Asia consent terms, not the desk’s wishes, decide how much client inventory exists."
+  }
+ ],
+ "table": {
+  "t": "Terms",
+  "h": [
+   "Term",
+   "Chapter"
+  ],
+  "r": [
+   [
+    "ATS",
+    "139"
+   ],
+   [
+    "Axe",
+    "141"
+   ],
+   [
+    "Book transfer",
+    "144A"
+   ]
+  ],
+  "cap": "Primer ch. 149, Table 149.1."
+ },
+ "desk": [
+  "Asia: consent terms for crossing client orders.",
+  "Markout horizon must be stated.",
+  "ATS: most US dark pools.",
+  "Glossary is alphabetical with owners.",
+  "Desk shorthand: ‘What’s the markout at 1 minute?’"
+ ],
+ "wrong": [
+  "**Trap.** Quoting a markout without a horizon. One second and five minutes can tell opposite stories.",
+  "**Assuming every internalisation term has a legal definition.** Only a handful do (actionable IOI, LIS, SI, matched principal, ATS, ALP, last look, locate, rehypothecation, the 140% limits); the rest is industry usage that differs between banks."
+ ],
+ "links": [
+  "IN10",
+  "IN2",
+  "IN12"
+ ],
+ "recall": [
+  [
+   "ALP?",
+   "HK dark pool."
+  ],
+  [
+   "Markout?",
+   "Mid move."
+  ],
+  [
+   "Box?",
+   "Longs."
+  ]
+ ],
+ "mem": {
+  "cue": "Where the mid went",
+  "idea": "A markout measures where the mid went after the trade, signed for the party named, at a stated horizon.",
+  "pic": "compass"
+ }
+}

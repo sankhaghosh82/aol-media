@@ -1,0 +1,134 @@
+{
+ "why": "Problems build fluency. This chapter solves **margin** and **financing** problems.\n\n**Why it matters.** An expert is expected to do the arithmetic in the meeting: what a 10bp move in a debit spread is worth, how much room a fund has before a call, whether a client clears the hurdle. This chapter gives 32 problems in four sections of eight, graded basic (B), intermediate (I) and hard (H). Each states its inputs, marks invented inputs as illustrative and cites the section that teaches the method; the solution follows in a box. Work each problem on paper before reading the solution. The problems are numbered 1 to 32 through the chapter, so that Chapter 200’s question bank and Chapter 201’s mathematics can point to them. Every answer was computed and checked; where a figure is Northbridge’s, it is the primer’s illustrative canon and agrees with the chapter cited. (Primer ch. 199)",
+ "flow": {
+  "h": "Solving",
+  "s": [
+   [
+    "Read",
+    "Inputs."
+   ],
+   [
+    "Formula",
+    "Pick."
+   ],
+   [
+    "Compute",
+    "Step by step."
+   ],
+   [
+    "Check",
+    "House view."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Interest",
+   "tex": "I=B\\,r\\,\\frac{d}{360}",
+   "say": "Accrual.",
+   "vars": [
+    [
+     "B",
+     "$300m"
+    ],
+    [
+     "r",
+     "4.37%"
+    ],
+    [
+     "d",
+     "30"
+    ]
+   ],
+   "der": [
+    [
+     "I.",
+     "\\$1{,}092{,}500"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Solution 1",
+   "tag": "Primer ch. 199",
+   "lines": [
+    "Regulation T initial margin is 50% on a margin equity security: 50% × $200m = $100m on the longs.",
+    "A short must hold 150% of its value, of which the proceeds supply 100%, so 50% × $120m = $60m more.",
+    "Initial requirement: $100m + $60m = $160m.",
+    "FINRA maintenance: longs 25% × $200m = $50m; shorts at $5 or more, the greater of $5.00 a share or 30%.",
+    "Above $16.67 the 30% leg is larger, so 30% × $120m = $36m.",
+    "Check: the same arithmetic on Kestrel’s US slice, with long market value (LMV) of $666m and short market value (SMV) of $414m, gives $540m and $290.7m (Sections 51.1–51.2)."
+   ],
+   "r": "Neither figure is what a hedge fund actually posts: the house requirement is (Section 51.6)."
+  },
+  {
+   "t": "Solution 2",
+   "tag": "Primer ch. 199",
+   "lines": [
+    "Debit rate 3.92% + 0.45% = 4.37%.",
+    "Interest: $300m × 4.37% × 30 ÷ 360 = $1,092,500.",
+    "Rebate rate 3.92% − 0.35% = 3.57%.",
+    "Rebate: $200m × 3.57% × 30 ÷ 360 = $595,000.",
+    "Net cost for the month: $497,500."
+   ],
+   "r": "The two balances are priced apart, not netted: netting them would hand the client the gap between debit rate and rebate on the overlap, which is what pays the prime for financing the longs and lending the shares (Section 53.1)."
+  }
+ ],
+ "table": {
+  "t": "Problems",
+  "h": [
+   "No.",
+   "Topic"
+  ],
+  "r": [
+   [
+    "1",
+    "Reg T and 4210"
+   ],
+   [
+    "2",
+    "Interest and rebate"
+   ]
+  ],
+  "cap": "Primer ch. 199, Table 199.1."
+ },
+ "desk": [
+  "Short maintenance: greater of $5.00 a share or 30% at $5 and above.",
+  "Problems graded B (basic) upward.",
+  "Each solution cites its sections.",
+  "House margin is set in Section 51.6.",
+  "Desk shorthand: ‘Room to call’.",
+  "**On the desk.** The numbers in this section are the ones a desk quotes on the phone. When an agent lender recalled 300,000 shares of Corvid Biotech, worth $12m at $40, Northbridge replaced them at 11% a year instead of 8% (Section 59.5). Three percentage points on $12m is $360,000 a year, about $1,000 a day, and that is the figure the portfolio manager hears first. The second question is whether the add-on moved, and the third how long the new borrow will last. (Primer ch. 199)",
+  "**On the desk.** Small numbers decide large relationships. Kestrel clears the hurdle by $0.20m a year, about 4% of its capital charge; a 5bp cut in its debit rate would cost $510m × 0.05% = $0.255m and take it below, and so would Chapter 53’s shrinking box, which costs $0.32m (Section 97.6). A salesperson who can do that arithmetic in the meeting knows which concession to refuse. (Primer ch. 199)",
+  "**On the desk.** A prime broker that understands the client’s arithmetic prices better. Kestrel’s $15.0m management fee on $1bn covers $8.7m of fixed costs and a normal $3.3m bonus pool, leaving $3.0m before any performance fee (Section 21.7). Against that margin, the relationship’s financing and borrow costs are not a rounding error, and a fund’s request for a lower debit spread is often a request to protect its own break-even. (Primer ch. 199)"
+ ],
+ "wrong": [
+  "**Trap.** Stopping at the regulatory minimum. Primes charge house margin above Reg T and FINRA.",
+  "**Leaving an answer unchecked.** Check every answer by a second route or an identity that must hold, such as OrderQty = CumQty + LeavesQty or rebate = benchmark − fee."
+ ],
+ "links": [
+  "PR7",
+  "MP9",
+  "PR10"
+ ],
+ "recall": [
+  [
+   "Reg T?",
+   "$160m."
+  ],
+  [
+   "Interest?",
+   "$1.09m."
+  ],
+  [
+   "Room?",
+   "Excess ÷ (1 − b)."
+  ]
+ ],
+ "mem": {
+  "cue": "Work, then house",
+  "idea": "Work the regulatory minimum, then the house requirement: for a hedge fund the house number binds.",
+  "pic": "stairs"
+ }
+}

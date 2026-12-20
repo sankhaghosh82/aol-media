@@ -1,1 +1,133 @@
-{"why": "The **FSB** (24 jurisdictions) coordinates. **Basel** (45 members), **IOSCO** (134 ordinary members) and **CPMI** (28 central banks) write minimum standards, but **none can bind**; each jurisdiction legislates. The same standard therefore arrives on different dates. Basel III final applies in the **EU from 1 January 2025** and the **UK from 1 January 2027**; the US proposals of March 2026 are not final. US regulation is **functional**: SEC and FINRA for broker-dealers, CFTC and NFA for FCMs and swap dealers, the Fed for the holding company, plus the OCC and FDIC. In the EU, ESMA writes market standards and the **ECB supervises 109 significant banks**.", "flow": {"h": "From standard to rule", "s": [["FSB", "Coordinates."], ["Basel / IOSCO / CPMI", "Standards."], ["Legislature", "Implements."], ["Regulator", "Rules."], ["Entity", "LLC, plc, N.A."]]}, "maths": [{"n": "Reuse cap", "tex": "H_{max}=1.4\\times D", "say": "US rehypothecation capped at 140% of the debit.", "vars": [["D", "\\$306m"]], "der": [["Reusable.", "\\$428.4\\text{m}"], ["In possession.", "666-428.4=\\$237.6\\text{m}"]]}], "ex": [{"t": "Kestrel's activities across three entities", "tag": "Illustrative (primer ch. 118)", "lines": ["US cash prime, **Northbridge Securities LLC**: debit $306m; portfolio margin under FINRA Rule 4210(g); reuse up to $428.4m under Rule 15c3-3. Regulators: SEC, FINRA, SIPC; futures via the LLC as FCM: CFTC and NFA.", "Non-US cash prime, **Northbridge International plc**: debit $204m; up to $285.6m passes by title transfer; UK PRA and FCA.", "Swaps, **Northbridge Bank, N.A.**: OCC, Fed, CFTC/SEC for swaps."], "r": "One client, three entities, many regulators."}], "table": {"t": "Bodies", "h": ["Body", "Membership", "Role"], "r": [["FSB", "24 jurisdictions", "Coordination"], ["Basel", "45 members", "Bank standards"], ["IOSCO", "134 ordinary", "Securities"], ["CPMI", "28 central banks", "Market infrastructure"], ["ECB", "109 significant banks", "EU supervision"]], "cap": "Primer ch. 118."}, "desk": ["Map every client activity to its booking entity first.", "Track implementation dates by jurisdiction.", "Functional regulation means one trade can have two regulators."], "wrong": ["**Assuming a Basel standard applies everywhere on the same date.** Implementation varies by years.", "**Thinking the FSB binds.** It coordinates."], "links": ["RG2", "BS9", "LG6", "OP3"], "recall": [["UK Basel 3.1 date?", "1 January 2027."], ["ECB significant banks?", "109."], ["Who regulates a US FCM?", "CFTC and NFA."]], "mem": {"cue": "Standards, not laws", "idea": "Global bodies write standards; jurisdictions turn them into law.", "pic": "globe"}}
+{
+ "why": "The **FSB** (24 jurisdictions) coordinates. **Basel** (45 members), **IOSCO** (134 ordinary members) and **CPMI** (28 central banks) write minimum standards, but **none can bind**; each jurisdiction legislates. The same standard therefore arrives on different dates. Basel III final applies in the **EU from 1 January 2025** and the **UK from 1 January 2027**; the US proposals of March 2026 are not final. US regulation is **functional**: SEC and FINRA for broker-dealers, CFTC and NFA for FCMs and swap dealers, the Fed for the holding company, plus the OCC and FDIC. In the EU, ESMA writes market standards and the **ECB supervises 109 significant banks**.",
+ "flow": {
+  "h": "From standard to rule",
+  "s": [
+   [
+    "FSB",
+    "Coordinates."
+   ],
+   [
+    "Basel / IOSCO / CPMI",
+    "Standards."
+   ],
+   [
+    "Legislature",
+    "Implements."
+   ],
+   [
+    "Regulator",
+    "Rules."
+   ],
+   [
+    "Entity",
+    "LLC, plc, N.A."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Reuse cap",
+   "tex": "H_{max}=1.4\\times D",
+   "say": "US rehypothecation capped at 140% of the debit.",
+   "vars": [
+    [
+     "D",
+     "$306m"
+    ]
+   ],
+   "der": [
+    [
+     "Reusable.",
+     "\\$428.4\\text{m}"
+    ],
+    [
+     "In possession.",
+     "666-428.4=\\$237.6\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel's activities across three entities",
+   "tag": "Illustrative (primer ch. 118)",
+   "lines": [
+    "US cash prime, **Northbridge Securities LLC**: debit $306m; portfolio margin under FINRA Rule 4210(g); reuse up to $428.4m under Rule 15c3-3. Regulators: SEC, FINRA, SIPC; futures via the LLC as FCM: CFTC and NFA.",
+    "Non-US cash prime, **Northbridge International plc**: debit $204m; up to $285.6m passes by title transfer; UK PRA and FCA.",
+    "Swaps, **Northbridge Bank, N.A.**: OCC, Fed, CFTC/SEC for swaps."
+   ],
+   "r": "One client, three entities, many regulators."
+  }
+ ],
+ "table": {
+  "t": "Bodies",
+  "h": [
+   "Body",
+   "Membership",
+   "Role"
+  ],
+  "r": [
+   [
+    "FSB",
+    "24 jurisdictions",
+    "Coordination"
+   ],
+   [
+    "Basel",
+    "45 members",
+    "Bank standards"
+   ],
+   [
+    "IOSCO",
+    "134 ordinary",
+    "Securities"
+   ],
+   [
+    "CPMI",
+    "28 central banks",
+    "Market infrastructure"
+   ],
+   [
+    "ECB",
+    "109 significant banks",
+    "EU supervision"
+   ]
+  ],
+  "cap": "Primer ch. 118."
+ },
+ "desk": [
+  "Map every client activity to its booking entity first.",
+  "Track implementation dates by jurisdiction.",
+  "Functional regulation means one trade can have two regulators."
+ ],
+ "wrong": [
+  "**Assuming a Basel standard applies everywhere on the same date.** Implementation varies by years.",
+  "**Thinking the FSB binds.** It coordinates."
+ ],
+ "links": [
+  "RG2",
+  "BS9",
+  "LG6",
+  "OP3"
+ ],
+ "recall": [
+  [
+   "UK Basel 3.1 date?",
+   "1 January 2027."
+  ],
+  [
+   "ECB significant banks?",
+   "109."
+  ],
+  [
+   "Who regulates a US FCM?",
+   "CFTC and NFA."
+  ]
+ ],
+ "mem": {
+  "cue": "Standards, not laws",
+  "idea": "Global bodies write standards; jurisdictions turn them into law.",
+  "pic": "globe"
+ }
+}

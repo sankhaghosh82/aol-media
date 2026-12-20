@@ -1,0 +1,138 @@
+{
+ "why": "A single view of APAC rules prevents errors. This chapter compares **shorting**, **settlement**, **pre-funding** and **tax**.\n\n**Why it matters.** A hedge fund’s Asia book is rarely one market. A Hong Kong manager running a pan-Asian long/ short fund asks its prime broker the same questions in every market: can I short this, can you find the borrow, what must be in place before I trade, what will it cost in tax, and should I take it in cash or on swap. Chapters 182–194 answer those questions one market at a time, against the same sixteen-point template. This chapter puts the answers side by side, so that a reader can see why the region’s prime brokers lean on swaps outside Japan, Hong Kong, Singapore and Australia. (Primer ch. 195)",
+ "flow": {
+  "h": "Before trading",
+  "s": [
+   [
+    "Short rules",
+    "By market."
+   ],
+   [
+    "Cycle",
+    "T+1/T+2."
+   ],
+   [
+    "Pre-fund",
+    "Cash first."
+   ],
+   [
+    "Tax",
+    "By side."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Round-trip tax",
+   "tex": "T=N\\sum_k r_k",
+   "say": "Sum of side rates.",
+   "vars": [
+    [
+     "N",
+     "US$10m"
+    ],
+    [
+     "r",
+     "0.1%+0.1%"
+    ]
+   ],
+   "der": [
+    [
+     "HK.",
+     "US\\$20{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Cut-offs",
+   "tag": "Primer ch. 195",
+   "lines": [
+    "Settlement cut-offs on Hong Kong’s clock, trades of Monday 9 November 2026 1.",
+    "Taiwan, T+2: settlement Wednesday 11 November; shares by 10:00 and cash by 11:00 Taipei time, which is 10:00 and 11:00 Hong Kong (02:00 and 03:00 London).",
+    "A London fund whose broker asks for Taiwan dollars by T+1 must fund on Tuesday 10 November, its Monday night.",
+    "China northbound: shares for any sale must be in the broker’s CCASS account before the 09:15 opening call (09:15 Hong Kong, 01:15 London); shares settle on the trade date, money on Tuesday.",
+    "Japan, T+2: settlement Wednesday 11 November; if the seller fails, JSCC buys in if the delivery is still unfilled on Tuesday 17 November (Chapter 182).",
+    "India, T+1: Tuesday 10 November is an NSE trading and clearing holiday (Diwali-Balipratipada), so settlement is Wednesday 11 November; the 09:15–15:30 session is 11:45–18:00 Hong Kong, so a Hong Kong desk sees India’s close in its own evening."
+   ],
+   "r": "Singapore and Malaysia: the Singapore Exchange (SGX) and Bursa Malaysia are closed on Monday 9 November (Deepavali, observed), so there are no trades of that day to settle."
+  },
+  {
+   "t": "Tax",
+   "tag": "Primer ch. 195",
+   "lines": [
+    "Transaction tax on a US$10m round trip, by market A fund buys and later sells US$10m of a stock (illustrative, before commissions and levies, rates from Table 195.3).",
+    "Taiwan: 0.3% on the sale = US$30,000 (30 basis points (bp)), the highest in the table.",
+    "Hong Kong: 0.1% each side = US$20,000 (20bp).",
+    "Korea: 0.20% on the sale = US$20,000.",
+    "India: 0.1% each side = US$20,000, plus 0.015% stamp duty on the purchase, US$1,500 (Table 5.3).",
+    "Indonesia, the Philippines and Vietnam: 0.1% on the sale = US$10,000.",
+    "China: 0.05% = US$5,000."
+   ],
+   "r": "Turning the same US$10m ten times a year costs US$300,000 in Taiwan and nothing in Tokyo; the prime pays the same tax on its swap hedge and prices it into the swap."
+  }
+ ],
+ "table": {
+  "t": "Tax",
+  "h": [
+   "Market",
+   "Rate"
+  ],
+  "r": [
+   [
+    "Taiwan",
+    "0.3% sale"
+   ],
+   [
+    "HK",
+    "0.1% each"
+   ],
+   [
+    "China",
+    "0.05%"
+   ],
+   [
+    "Japan",
+    "nil"
+   ]
+  ],
+  "cap": "Primer ch. 195, Table 195.3."
+ },
+ "desk": [
+  "India adds 0.015% stamp duty on purchases.",
+  "Malaysia capped at RM 1,000 a contract.",
+  "Pre-funding and pre-validation are twins.",
+  "Japan: JSCC buy-in on fails.",
+  "Desk shorthand: ‘Pre-fund’.",
+  "**On the desk.** An Asia head of prime runs the region on two lists: the four markets where a fund is treated as in London (Japan, Hong Kong, Singapore, Australia), and everywhere else, where the business is the swap and the work is the hedge: registrations, ownership room, rolling Korean borrow every 90 days, Taiwan’s caps. In Northbridge’s illustrative split, of Prime’s $3,000m of net revenue in the year to 30 September 2026 about 20% came from Asia-Pacific exposure by market of the underlying, with Japan ($218.5m) the largest single line (business canon, Chapter 162). (Primer ch. 195)"
+ ],
+ "wrong": [
+  "**Trap.** Applying one region-wide rule. Every market has its own cycle, cut-off and tax.",
+  "**Treating the settlement cycle as the binding constraint.** Pre-funding decides whether a fund can trade cash at all; where it applies, the prime offers a swap instead."
+ ],
+ "links": [
+  "AS12",
+  "AS4",
+  "AS15"
+ ],
+ "recall": [
+  [
+   "Taiwan?",
+   "0.3%."
+  ],
+  [
+   "Cut-off?",
+   "09:15."
+  ],
+  [
+   "Pre-fund?",
+   "Cash first."
+  ]
+ ],
+ "mem": {
+  "cue": "Cut-off, fund, tax",
+  "idea": "Before every Asian trade, check the cut-off, the funding rule and the tax, market by market.",
+  "pic": "clock"
+ }
+}

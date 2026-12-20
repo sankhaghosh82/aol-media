@@ -1,0 +1,138 @@
+{
+ "why": "Mexico and its neighbours add tax and collateral rules. This chapter covers **withholding**, **top-ups** and **economics**.\n\n**Why it matters.** Outside Brazil, Latin America’s equity markets are small in index terms, but they turn up in every emerging-markets book and in many macro funds’ hedges. A prime broker’s Latin America desk is asked the same question each morning: can the client short this name locally, and if not, what is the synthetic route? The answer differs sharply by country. Mexico has a working lending market with a strict pre-borrow rule; Chile, Colombia and Peru have legal frameworks that are rarely used; Argentina has the rules but not the capital-account freedom that index providers want. This chapter gives the desk a country-by-country answer for Monday 9 November 2026. (Primer ch. 172)",
+ "flow": {
+  "h": "Mexico",
+  "s": [
+   [
+    "Tax",
+    "10% final."
+   ],
+   [
+    "Lend",
+    "102%."
+   ],
+   [
+    "Top up",
+    "Same day."
+   ],
+   [
+    "2027",
+    "Breach rule."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Top-up",
+   "tex": "T=1.02\\,V_{new}-C",
+   "say": "Collateral call.",
+   "vars": [
+    [
+     "V_{new}",
+     "52.0m"
+    ],
+    [
+     "C",
+     "51.0m"
+    ]
+   ],
+   "der": [
+    [
+     "T.",
+     "\\text{MXN }2.04\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Pool",
+   "tag": "Illustrative (primer ch. 172)",
+   "lines": [
+    "Inventory economics for a Mexican lending pool Northbridge has MXN 100m of Mexican shares available (I).",
+    "The 1.5% fee is illustrative: it assumes a mix of general-collateral and warmer names, plausible because only liquid, high- and medium-marketability names can be shorted, which caps how special a Mexican borrow can get; the 0.5% cost (funding and capital of the hedge, the local broker’s share) is illustrative too.",
+    "Utilisation u = 60%: fee income 0.60 × MXN 100m × 1.5% = MXN 900,000 a year.",
+    "Cost: 0.5% × MXN 100m = MXN 500,000.",
+    "Net revenue: MXN 400,000 a year.",
+    "Break-even u* = 0.5% ÷ 1.5% = 33.3%."
+   ],
+   "r": "Against the China model of Chapter 186 (break-even 37.5%), Mexico earns far lower fees but pays no uplift to long holders."
+  },
+  {
+   "t": "Mexican tax on a foreign fund’s gain and dividend",
+   "tag": "Illustrative, Primer ch. 172, 172.1 Mexico",
+   "lines": [
+    "**Set-up.** A Cayman master fund (no treaty) sells BMV-listed shares on Monday 9 November 2026 for a gain of MXN 10m and receives a dividend of MXN 1m.",
+    "Gain: the casa de bolsa withholds 10% × MXN 10m = MXN 1.0m, paid over by 17 December 2026; that is the final tax.",
+    "Dividend: the issuer withholds 10% × MXN 1m = MXN 100,000, also final.",
+    "A treaty resident that files the statement pays no Mexican tax on the gain. A swap client pays neither directly, but the dealer’s hedge does, and the swap’s pricing and dividend pass-through reflect it (Chapter 66)."
+   ],
+   "src": "Primer ch. 172, 172.1 Mexico"
+  },
+  {
+   "t": "A collateral top-up on a Mexican loan",
+   "tag": "Illustrative, Primer ch. 172, 172.1 Mexico",
+   "lines": [
+    "**Set-up.** 1,000,000 shares of Company Z (an illustrative BMV-listed retailer) are lent at MXN 50, against collateral of an illustrative 102% (Banxico sets the principle; the factors come from the approved methodology).",
+    "Loan value MXN 50.0m; collateral held 102% × 50.0 = MXN 51.0m.",
+    "The share rises 4% to MXN 52: collateral needed 102% × 52.0 = MXN 53.04m.",
+    "Top-up: 53.04 − 51.0 = MXN 2.04m, called the same day. From January 2027 a missed top-up is a regulatory breach as well as a credit problem, so the call cut-off must sit inside Mexico City hours, which end at 05:00 in Hong Kong."
+   ],
+   "src": "Primer ch. 172, 172.1 Mexico"
+  }
+ ],
+ "table": {
+  "t": "Access",
+  "h": [
+   "Market",
+   "Note"
+  ],
+  "r": [
+   [
+    "Mexico",
+    "BMV, 10% tax"
+   ],
+   [
+    "Others",
+    "Chile, Colombia, Peru, Argentina"
+   ]
+  ],
+  "cap": "Primer ch. 172, Table 172.1."
+ },
+ "desk": [
+  "Cayman master fund: MXN 1.0m tax on MXN 10m gain, paid by 17 December.",
+  "Swap clients pay no Mexican tax directly; the hedge does.",
+  "Net revenue MXN 400,000.",
+  "Chile, Colombia, Peru, Argentina compared in Table 172.1.",
+  "Desk shorthand: ‘Casa de bolsa’.",
+  "**How experts say it.** ‘Is it in Valpre?’: is the Mexican loan registered, so that the short can be entered? ‘Alta o media?’: is the Mexican name high or medium marketability, and so shortable? ‘Swap it against the ADR’: synthetic exposure for the client, hedged in New York. ‘Post-trade is 2027’: nuam has one trading screen but three settlement systems for now. (Primer ch. 172)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming swaps avoid Mexican tax. The dealer’s hedge pays it and the swap price passes it on.",
+  "**Shorting a Mexican name before the loan is in Valpre.** The loan must be agreed and registered first, and only high- or medium-marketability or SIC names can be shorted."
+ ],
+ "links": [
+  "GM13",
+  "SY7",
+  "GM3"
+ ],
+ "recall": [
+  [
+   "Tax?",
+   "10%."
+  ],
+  [
+   "Top-up?",
+   "MXN 2.04m."
+  ],
+  [
+   "u*?",
+   "33.3%."
+  ]
+ ],
+ "mem": {
+  "cue": "10% and 102%",
+  "idea": "Mexico withholds 10% on dividends and gains, and from 2027 collateral must be topped up at all times.",
+  "pic": "flag"
+ }
+}

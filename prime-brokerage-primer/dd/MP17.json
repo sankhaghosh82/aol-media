@@ -1,0 +1,204 @@
+{
+ "why": "HFT changed **where information lives** and **who pays**. This chapter covers order information, volume clocks, kinds of information, old versus new market makers, the economics of 0.04 cents and the speed race.\n\n**Why it matters.** Every client in this book trades in a market that high-frequency trading has reshaped. Northbridge’s algorithms cut Kestrel’s and Larch’s orders into small pieces because each piece tells faster firms something. Avocet’s income depends on how often its quotes are picked off and on what it spends to avoid it. A prime broker that understands who gains and who pays can explain to a client why its trading costs have fallen and why they still rise when it trades in a hurry; can judge the credit risk of a client whose income depends on being fast; and can read each new rule, from a limit on messages to an auction held many times a second, for what it will do to clients’ costs and to the bank’s own systems. The same evidence decides what the rules allow, which is why it matters as much as the arguments. (Primer ch. 49B)",
+ "flow": {
+  "h": "Avocet’s day",
+  "s": [
+   [
+    "Passive",
+    "0.40c on 4/5 of volume."
+   ],
+   [
+    "Aggressive",
+    "−0.10c."
+   ],
+   [
+    "Rebates",
+    "+0.20c."
+   ],
+   [
+    "Fees",
+    "−0.06c."
+   ],
+   [
+    "Positions",
+    "+0.10c."
+   ],
+   [
+    "Net",
+    "≈0.04c after AS and costs."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Daily P&L",
+   "tex": "\\Pi=\\sum_k c_k\\times V",
+   "say": "Cents a share times volume.",
+   "vars": [
+    [
+     "V",
+     "400m"
+    ],
+    [
+     "c_{passive}",
+     "0.40c"
+    ]
+   ],
+   "der": [
+    [
+     "Passive.",
+     "\\$1.6\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Volume clock",
+   "tex": "\\Delta t_{tick}=\\frac{T}{n}",
+   "say": "Clock ticks per 1% of daily volume.",
+   "vars": [
+    [
+     "n",
+     "11 in 30 min"
+    ]
+   ],
+   "der": [
+    [
+     "Interval.",
+     "2.7\\ \\text{min}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three kinds of information",
+   "tag": "Primer ch. 49B, Table 49B.1",
+   "lines": [
+    "Information about the **asset** (earnings, news) is acted on over days to months.",
+    "Information in **related prices** (an index future, an ETF, a correlated share) is acted on in milliseconds.",
+    "Information in the **flow of orders** (who is buying, how urgently) is acted on in seconds.",
+    "Each kind carries its own adverse selection: the slow trader pays when a faster one acts first on the last two."
+   ],
+   "r": "Speed matters for related prices and order flow, which is why fast firms became the new market makers."
+  },
+  {
+   "t": "Market makers then and now",
+   "tag": "Primer ch. 49B, Table 49B.2",
+   "lines": [
+    "The NYSE specialist was **assigned** to its stocks and had an affirmative obligation to trade when needed.",
+    "The electronic market maker studied by Menkveld **chose** its names and had no such obligation.",
+    "Avocet chooses its names too and carries only light exchange obligations; it can stop quoting within microseconds.",
+    "In 2010 the SEC asked whether such quotes were ‘phantom liquidity that disappears when most needed’."
+   ],
+   "r": "Competition replaced obligation: spreads narrowed, but liquidity on bad days became the client’s risk."
+  },
+  {
+   "t": "One day on two clocks",
+   "tag": "Illustrative, Primer ch. 49B, 49B.1 Orders, not trades, now carry the information",
+   "lines": [
+    "**Set-up.** Halden trades about 5 million shares a day. Suppose a volume clock ticks once every 50,000 shares, 1% of a day’s volume.",
+    "The first half hour. Between 09:30 and 10:00 Halden trades about 550,000 shares, 11% of the day’s volume. The volume clock ticks 11 times in 30 minutes, once every 2.7 minutes.",
+    "Lunchtime. Between 12:00 and 12:30 it trades about 250,000 shares, 5% of the day. The clock ticks five times, once every six minutes.",
+    "The last half hour. Between 15:30 and 16:00 it trades about 675,000 shares, 13.5% of the day: a tick every 2.2 minutes.",
+    "The close. The closing auction at 16:00 trades about 500,000 shares, 10% of the day, at one price in one instant (Section 3C.1). Ten ticks pass at once.",
+    "What follows. A market maker that sets its quotes by the volume clock treats a tick at 09:35 and a tick at 12:35 alike, and needs no special rule for the time of day. One that sets them by the clock must allow for each minute at the open holding more than twice the activity of a minute at lunch."
+   ],
+   "src": "Primer ch. 49B, 49B.1 Orders, not trades, now carry the information"
+  },
+  {
+   "t": "What the race costs Kestrel and Larch",
+   "tag": "Illustrative, Primer ch. 49B, 49B.3 Sniping and the speed race",
+   "lines": [
+    "**Set-up.** Suppose the London estimate of a tax of about 0.42bp on all value traded applied to US shares too.",
+    "Kestrel. Its $1bn portfolio turns over about once a year: it buys about $1bn of shares and sells about $1bn, $2bn traded in all. The tax is 0.000042 × $2,000,000,000 = $84,000 a year, about 0.8bp of its capital.",
+    "Larch. It holds positions for about two months, so its $2bn portfolio turns over about six times a year: about $12bn of purchases and $12bn of sales, $24bn in all. The tax is 0.000042 × $24,000,000,000 = $1,008,000 a year, about 5bp of its capital.",
+    "What follows. The faster a fund turns over its portfolio, the more of its return the race takes. Larch pays twelve times as much as Kestrel in dollars and six times as much as a share of its capital. Neither sees the charge on any bill: it is in the spreads they pay."
+   ],
+   "src": "Primer ch. 49B, 49B.3 Sniping and the speed race"
+  },
+  {
+   "t": "What the wider quotes cost Larch",
+   "tag": "Illustrative, Primer ch. 49B, 49B.5 Liquidity on bad days",
+   "lines": [
+    "**Set-up.** Larch’s volatility-targeting strategy must cut its positions on the crash day (Section 3M.9), and one sale is 50,000 Halden shares.",
+    "On a normal day, selling at Avocet’s bid costs half the one-cent spread, 0.5 cents a share: 50,000 × $0.005 = $250, before the cost of moving the price.",
+    "At 09:50 on Thursday, half the spread is 5 cents: 50,000 × $0.05 = $2,500, ten times as much. And Avocet shows only 100 shares at its bid on each exchange, so Larch’s algorithm must reach much further into the book, or wait, and the cost of moving the price grows too.",
+    "Larch’s algorithm therefore slows down. This is the choice of Section 3M.1, between selling into a falling market and selling in pieces as liquidity returns."
+   ],
+   "src": "Primer ch. 49B, 49B.5 Liquidity on bad days"
+  }
+ ],
+ "table": {
+  "t": "Avocet’s cents",
+  "h": [
+   "Item",
+   "c/share",
+   "$/day"
+  ],
+  "r": [
+   [
+    "Passive spread",
+    "0.40",
+    "1,600,000"
+   ],
+   [
+    "Aggressive spread",
+    "−0.10",
+    "−400,000"
+   ],
+   [
+    "Rebates",
+    "0.20",
+    "800,000"
+   ],
+   [
+    "Fees",
+    "−0.06",
+    "−240,000"
+   ],
+   [
+    "Positions",
+    "0.10",
+    "400,000"
+   ]
+  ],
+  "cap": "Primer ch. 49B, Table 49B.3."
+ },
+ "desk": [
+  "Passive spread: half a cent on the four shares in five that others trade against.",
+  "Aggressive: half a cent paid on one in five.",
+  "Rebates 0.25c on passive; fees 0.30c on aggressive.",
+  "Speed race: microwave links and co-location for microseconds.",
+  "Market makers think in ‘mils’ per share.",
+  "**On the desk.** Northbridge meets the changes of this chapter in five places. Message limits. On EU venues the order-to-trade ratio is counted for each member, so the messages that Larch sends through Northbridge’s direct electronic access count towards Northbridge’s ratio. Northbridge therefore sets limits on each client’s messages in its gateway, alongside the limits on size and price (Chapter 125). Fees. Venues’ message fees and CME’s surcharge arrive on Northbridge’s bill when its clients cause them, and its agreements with clients say who pays (Section 132.2). Records. Every rule of Section 49B.6 depends on records: the audit trail, the order-to-trade counts and the taxes on fast cancellations. Northbridge keeps each client’s orders, changes and cancellations, stamped to the microsecond, and can produce them for a regulator or a venue (Section 3B.7). Bad days. Northbridge sets its fast clients’ loss limits, gross and net limits and kill switches for the worst hour, not the average one, because a crash day is when they are tested (Section 3M.9). Credit. Avocet keeps one-fifteenth of what it earns from spreads and rebates, and a tenth rise in its losses on longer-held positions would wipe out its profit (Table 49B.3). The credit officer covering Avocet watches the markouts on its fills, which show how often it is picked off, and its spending on speed (Section 49A.6). (Primer ch. 49B)",
+  "**How experts say it.** ‘Getting sniped’ means having a stale quote traded against just after news. ‘Toxic flow’ means orders from traders who know more, after which the price tends to move against the market maker. ‘Phantom liquidity’ means quotes that seem to be there but vanish before anyone can trade with them, the SEC’s phrase of 2010. ‘Pulling quotes’ means cancelling them, as market makers do when news arrives or conditions turn. ‘Widening out’ means quoting a wider spread. ‘Volume bars’ are price records taken every fixed number of shares traded rather than every fixed number of minutes: the volume clock in practice. ‘The latency tax’ is the cost of races spread over all trading. ‘FBA’ is short for frequent batch auction. ‘RTS 9’ is the EU standard that sets out how a venue counts orders for the order-to-trade ratio. ‘MEP’ is short for CME’s Messaging Efficiency Program, which surcharges firms whose messages are high for the trading they do. (Primer ch. 49B)"
+ ],
+ "wrong": [
+  "**Trap.** Reading narrow spreads as free liquidity. The cost of trading moved into adverse selection against slower traders.",
+  "**Measuring time in minutes.** Activity is better counted in events: Halden’s volume clock ticks every 2.7 minutes at the open, every six at lunchtime and ten times at once in the closing auction."
+ ],
+ "links": [
+  "MP16",
+  "MP21",
+  "MP22"
+ ],
+ "recall": [
+  [
+   "Net c/share?",
+   "≈0.04."
+  ],
+  [
+   "Passive $/day?",
+   "$1.6m."
+  ],
+  [
+   "Why a volume clock?",
+   "Uneven activity."
+  ]
+ ],
+ "mem": {
+  "cue": "Orders speak first",
+  "idea": "In fast markets the order, not the trade, carries the information, and speed wins the reaction to it.",
+  "pic": "clock"
+ }
+}

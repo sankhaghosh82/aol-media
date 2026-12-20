@@ -1,0 +1,160 @@
+{
+ "why": "Before modelling the book, know its **facts**. This chapter covers messages, **stylised facts**, fat tails, arrival memory, intraday patterns, order placement and the **tick**.\n\n**Why it matters.** Every model in Chapters 49D to 49H is judged against the facts in this chapter. Northbridge’s margin models must allow for fat tails and for volatility that comes in storms. Its risk gateway must cope with bursts of messages hundreds of times the average rate. Its execution algorithms follow the shape of the trading day. Larch’s market simulators, which test how its orders would have fared, are only as good as the facts they reproduce, and Avocet’s income depends on the queues, cancellations and fills that this chapter measures. A prime broker that knows what the data look like can tell a sound model from one that assumes away the facts that matter on bad days. (Primer ch. 49C)",
+ "flow": {
+  "h": "From messages to facts",
+  "s": [
+   [
+    "Messages",
+    "Submit, cancel, execute."
+   ],
+   [
+    "Book",
+    "Best quotes after each."
+   ],
+   [
+    "Returns",
+    "Fat tails, clustering."
+   ],
+   [
+    "Arrivals",
+    "Bursty, with memory."
+   ],
+   [
+    "Patterns",
+    "U-shaped day."
+   ],
+   [
+    "Tick",
+    "Sets depth."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Poisson benchmark",
+   "tex": "P(W<L)=1-e^{-L/\\bar w}",
+   "say": "Share of short waits if random.",
+   "vars": [
+    [
+     "\\bar w",
+     "2.81 s"
+    ],
+    [
+     "L",
+     "0.28 s"
+    ]
+   ],
+   "der": [
+    [
+     "Share.",
+     "9.5\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Microsoft’s orders",
+   "tag": "Observed (primer ch. 49C)",
+   "lines": [
+    "Microsoft’s market orders, if they arrived at random On 21 June 2012 Microsoft’s Nasdaq book received 8,334 market orders in the 23,400 seconds from 09:30 to 16:00.",
+    "Dividing 23,400 seconds by 8,334 orders gives 2.81 seconds between market orders.",
+    "In a Poisson process with that average, 9.5% of waits would be shorter than a tenth of the average, 0.28 seconds, and 0.04% shorter than a millisecond.",
+    "About 0.7% of waits would be longer than five times the average, 14 seconds.",
+    "Half the waits would be shorter than 1.95 seconds, which is 0.69 times the average.",
+    "What the data show.",
+    "In fact 62% of waits were shorter than 0.28 seconds, 33% shorter than a millisecond and 5.7% longer than 14 seconds."
+   ],
+   "r": "The standard deviation of the waits was 2.87 times their average, not equal to it."
+  },
+  {
+   "t": "Tick shapes the book",
+   "tag": "Observed (primer ch. 49C, Table 49C.6)",
+   "lines": [
+    "Microsoft on Nasdaq, a large-tick stock: one-tick spreads 99.0% of the time and best queues averaging 11,558 shares; the price rarely moves.",
+    "Amazon and Google, small-tick stocks: thin queues relative to price and frequent price changes.",
+    "The zero-intelligence (Santa Fe) model, with orders arriving, landing and cancelling at random, reproduces the depth of the book reasonably well.",
+    "What it misses is clustering and the response of traders to the book."
+   ],
+   "r": "Large tick, long queue: in large-tick names queue position is the asset; in small-tick names price moves are."
+  },
+  {
+   "t": "Halden in the Santa Fe model",
+   "tag": "Primer ch. 49C, 49C.7 The Santa Fe model: orders at random",
+   "lines": [
+    "**Set-up.** Take lots of 100 shares and three rates. Market orders arrive at μ = 1 lot a second, half purchases and half sales. Limit orders arrive at λ = 1.5 lots a second at each tick on each side. Each waiting lot is cancelled at ν = 0.025 a second, so an order that is never traded waits 40 seconds on average. Halden’s spread is one tick, so no limit order can land inside it.",
+    "Far from the price. At a tick well behind the best bid, orders arrive at 1.5 lots a second and leave only by cancellation. If n lots wait there, they are cancelled at 0.025 × n lots a second. The two balance when 0.025 × n = 1.5, so n = 60 lots, or 6,000 shares.",
+    "At the best bid. The best bid also receives 1.5 lots a second, but it loses lots to market sales, 0.5 a second, as well as to cancellation. The balance is 0.025 × n + 0.5 = 1.5, so n = 40 lots, or 4,000 shares, as in Table 49C.1.",
+    "Fewer at the best. The best queue holds two-thirds as many shares as the ticks behind it, because market orders take from it and from nothing else. That is the shape of Microsoft’s book in Figure 49C.4.",
+    "How often the price moves. Only when a best queue empties. With 40 lots waiting and half a lot a second taken from each side, that hardly ever happens. In a simulation of 50 trading days the spread stayed at one tick and the mid-price never moved. Worked out from the model, one of the two queues would empty about once every 43 years (Chapter 49D shows how)."
+   ],
+   "src": "Primer ch. 49C, 49C.7 The Santa Fe model: orders at random"
+  }
+ ],
+ "table": {
+  "t": "Stylised facts",
+  "h": [
+   "Fact",
+   "Implication"
+  ],
+  "r": [
+   [
+    "Fat tails",
+    "More extreme days"
+   ],
+   [
+    "Clustering",
+    "Volatility persists"
+   ],
+   [
+    "Bursts",
+    "Poisson fails"
+   ],
+   [
+    "U shape",
+    "Open and close busy"
+   ],
+   [
+    "Cancels",
+    "Most orders never trade"
+   ]
+  ],
+  "cap": "Primer ch. 49C."
+ },
+ "desk": [
+  "Data source: LOBSTER sample of Nasdaq messages, 21 June 2012.",
+  "S&P 500 has far more large-move days than the bell curve predicts.",
+  "Next mid move depends on more than the last one.",
+  "Most new limit orders go at or near the best price and are cancelled.",
+  "Desk shorthand: Quants calibrate to LOBSTER-type data.",
+  "**On the desk.** Northbridge meets the facts of this chapter in five places. Margin. Volatility clusters and tails are fat, so Northbridge sets margin for Kestrel and Larch from stressed periods and fat-tailed models, not from a calm year and the bell curve. A margin calibrated to 2017 would have been about a fifth of what 2020 needed (Chapters 52 and 84). Capacity. Messages come in bursts. The busiest second of Microsoft’s day held 45 times the average, so Northbridge sizes its risk gateway, and the message limits it sets for clients, for the busiest second rather than the average one (Chapter 127). Simulators. A zero-intelligence simulator flatters passive strategies. In it a filled limit order is followed by no move against its owner, because no one in the model knows anything, while in real markets fills are followed by adverse moves that show up in the markouts (Section 3J.9). When Larch reports that a strategy made money in simulation, Northbridge’s risk team asks which facts its simulator reproduces: bursts, the memory in order signs, fleeting orders and queues that empty when traders expect the price to move. Execution. Northbridge’s algorithms follow the day’s shape, heavy at the open and the close, and treat large-tick and small-tick shares differently: in the first, a place in a long, stable queue matters; in the second, the book is thin and changes every second (Chapter 126). Credit. Avocet’s income depends on its place in the queues of large-tick shares and on how often its fills are followed by adverse moves. The credit officer covering Avocet watches its markouts and its share of fills at the front of the queue (Section 49A.6). (Primer ch. 49C)"
+ ],
+ "wrong": [
+  "**Trap.** Modelling arrivals as Poisson. Order flow clusters, which matters for queue risk and latency.",
+  "**Using normal-distribution margins.** S&P 500 daily excess kurtosis was 16.1 over ten years, and the ten largest days carried 21.6% of the variance; March 2020’s −11.98% was about 11 standard deviations."
+ ],
+ "links": [
+  "MP19",
+  "MP22",
+  "MP23"
+ ],
+ "recall": [
+  [
+   "Mean wait?",
+   "2.81 s."
+  ],
+  [
+   "Poisson short-wait share?",
+   "9.5%."
+  ],
+  [
+   "Large tick?",
+   "Deep queues."
+  ]
+ ],
+ "mem": {
+  "cue": "Fat tails, bursts, U",
+  "idea": "The tick size shapes the queue: large-tick stocks have deep queues and rare price moves.",
+  "pic": "layers"
+ }
+}

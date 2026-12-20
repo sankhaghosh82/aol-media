@@ -1,0 +1,218 @@
+{
+ "why": "Some traders profit from information about **orders**, not value. Front runners, quote matchers, penny jumpers, flow anticipators and squeezers all make money from the large trader’s price impact or from using its resting order as a free floor. The chapter prices each tactic, shows what tick size does to penny-jumping, walks a short squeeze through recalls, lists the defences large traders use and what each costs, and tells a **bluff** as a story with the surveillance signs that expose manipulation. For a prime broker, squeezes and recalls are where stock loan risk becomes real.\n\n**Why it matters.** A prime broker stands on both sides of this chapter. Its clients’ large orders are what order anticipators look for: every time Kestrel buys or Saltmarsh sells, the trail its orders leave is a cost that its brokers are paid to keep small (Chapter 126). The bank’s own desks see clients’ orders and positions before the market does, which is why using them is forbidden and why the bank keeps information barriers between its businesses (Chapter 148). And Northbridge gives clients direct access to the markets and lends them shares to sell short. If a client uses that access to spoof or to mark the close, the bank that let its orders through can be fined as well; if a client is caught in a squeeze, the bank that lent it the shares and financed its position carries the risk (Chapters 59 and 125). A prime broker that understands anticipators and bluffers can protect its clients’ orders, recognise manipulation in its own clients’ flow, and avoid financing a position that someone else is about to squeeze. (Primer ch. 3G)",
+ "flow": {
+  "h": "A crowded short is squeezed",
+  "s": [
+   [
+    "Float",
+    "10m shares; ADV 300,000."
+   ],
+   [
+    "Shorts",
+    "3m sold short: 30% of float, 10 days to cover."
+   ],
+   [
+    "Accumulate",
+    "A trader buys 6m and lends none."
+   ],
+   [
+    "Recall",
+    "Lenders who sold recall their loans."
+   ],
+   [
+    "Forced",
+    "Shorts must borrow or buy 3m from a market the trader controls."
+   ],
+   [
+    "Exit",
+    "The squeezer sells to them at its price."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Days to cover",
+   "tex": "DTC=\\frac{SI}{ADV}",
+   "say": "How many days of normal volume the shorts need to buy back.",
+   "vars": [
+    [
+     "SI",
+     "3,000,000"
+    ],
+    [
+     "ADV",
+     "300,000"
+    ]
+   ],
+   "der": [
+    [
+     "Days.",
+     "10"
+    ]
+   ]
+  },
+  {
+   "n": "Penny-jump expected value",
+   "tex": "EV=\\tfrac12 q\\,(P_{up}-P_j)-\\tfrac12 q\\,(P_j-P_K)",
+   "say": "Gain if the price rises; small loss selling back to the large bid if it falls.",
+   "vars": [
+    [
+     "q",
+     "5,000"
+    ],
+    [
+     "P_j",
+     "$40.31"
+    ],
+    [
+     "P_K",
+     "$40.30"
+    ],
+    [
+     "P_{up}",
+     "$40.40"
+    ]
+   ],
+   "der": [
+    [
+     "1-cent tick.",
+     "\\tfrac12(450)-\\tfrac12(50)=\\$200"
+    ],
+    [
+     "5-cent tick.",
+     "\\tfrac12(250)-\\tfrac12(250)=0"
+    ]
+   ]
+  },
+  {
+   "n": "Front-running cost",
+   "tex": "\\Delta C=Q\\,(\\bar P_{with}-\\bar P_{without})",
+   "say": "The anticipator’s profit is the large trader’s extra cost.",
+   "vars": [
+    [
+     "Q",
+     "300,000"
+    ],
+    [
+     "\\Delta\\bar P",
+     "4c"
+    ]
+   ],
+   "der": [
+    [
+     "Extra cost.",
+     "\\$12{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Rook’s bluff in Wensum",
+   "tag": "Illustrative (primer ch. 3G, Table 3G.5)",
+   "lines": [
+    "**2–6 Nov:** buys 100,000 quietly at $8.02 ($802,000); volume ~200,000 a day.",
+    "**9–10 Nov:** buys 60,000 aggressively at $8.30; price to $8.60; volume ~600,000.",
+    "**11 Nov:** sells 160,000 at **$8.50** to followers: receives $1,360,000; **+$60,000**.",
+    "**12–13 Nov:** price drifts back; followers hold the loss."
+   ],
+   "r": "Bluffers sell to traders who mistake their buying for information."
+  },
+  {
+   "t": "Harbour Point front-run",
+   "tag": "Illustrative (primer ch. 3G, Table 3G.2)",
+   "lines": [
+    "Arrival **$40.40**; order 300,000.",
+    "Front runner buys 100,000 at **$40.43** 10:00–10:10.",
+    "Harbour Point averages **$40.52** (cost $36,000 vs $24,000).",
+    "Front runner sells 100,000 at **$40.55**: **+$12,000**."
+   ],
+   "r": "The anticipator’s profit is a transfer from the large trader."
+  },
+  {
+   "t": "Spoofing in Halden, Monday November",
+   "tag": "Illustrative, Primer ch. 3G, 3G.9 Spoofing, layering and other forms of manipulation",
+   "lines": [
+    "**Set-up.** At 10:30 Halden is $40.39 bid and $40.41 offered, with a few thousand shares at each price on both sides. A trader at a small firm, trading through a broker’s direct market access, wants to sell 3,000 shares, and wants to sell them at the offer, $40.41, rather than at the bid.",
+    "It rests an order to sell 3,000 shares at $40.41, at the back of the queue at the best offer.",
+    "It then places buy orders for 30,000 shares at $40.38, 40,000 at $40.37 and 50,000 at $40.36: 120,000 shares, many times the usual depth, one, two and three cents below the best bid, where they are easy to see and unlikely to trade.",
+    "Algorithms that read the book now see far more shares bid than offered and expect the price to rise. Within milliseconds they buy everything offered at $40.41, including the trader’s 3,000 shares.",
+    "As soon as its sale is filled, the trader cancels all 120,000 shares of buy orders. The whole sequence takes less than a second. The book looks as it did before, and the buyers who paid $40.41 find that the support they saw has vanished.",
+    "Later the trader buys 3,000 shares back at $40.39, perhaps by running the same trick the other way round, with a bid at $40.39 and large sell orders above the offer. Each cycle earns 2 cents a share, $60. Repeated hundreds of times a day, in many shares, small gains add up: Section 3G.10 describes a trader who made about $1.4m in less than three months."
+   ],
+   "src": "Primer ch. 3G, 3G.9 Spoofing, layering and other forms of manipulation"
+  }
+ ],
+ "table": {
+  "t": "Defences against anticipators",
+  "h": [
+   "Defence",
+   "Helps",
+   "Costs"
+  ],
+  "r": [
+   [
+    "Hidden / iceberg",
+    "Size not seen",
+    "Lower priority; refills reveal it"
+   ],
+   [
+    "Dark pools, minimum quantity",
+    "Small probes can’t trade",
+    "Uncertain fills; operator sees all"
+   ],
+   [
+    "Randomised algorithms",
+    "Trail harder to read",
+    "Some impact remains"
+   ],
+   [
+    "Closing auction",
+    "Hides in index flow",
+    "Price set by everyone; one shot"
+   ]
+  ],
+  "cap": "Primer ch. 3G, Table 3G.4."
+ },
+ "desk": [
+  "Squeeze: a trader buys 6m of a 10m float and lends none; recalls force shorts to buy 3m shares from a market it controls.",
+  "Defences cost something: hidden orders lose priority, dark pools fill uncertainly and the operator sees every order, randomised algorithms still leave impact.",
+  "Rook’s bluff: buys 100,000 quietly at $8.02, 60,000 loudly at $8.30, sells 160,000 at $8.50 into the followers it attracted.",
+  "Surveillance looks for orders cancelled before execution, trades with oneself (wash trades), rumours and patterns before price moves; intent must be proved.",
+  "Stock loan desks watch short interest, days to cover and utilisation for squeeze risk; when a name goes special and lenders recall, prime brokers warn clients of buy-in risk before it becomes a margin event.",
+  "**How experts say it.** ‘Information leakage’ is the price moving against a large order because others have learnt of it; ‘leaky’ brokers and venues are those whose orders show it. ‘Front-running’ means trading ahead of a known client order and is a crime; ‘order anticipation’ means inferring orders from public data and is lawful. ‘Penny jumping’ and ‘stepping ahead’ mean bidding or offering one tick in front of a large order. ‘Getting jumped’ is having it done to you. ‘Pinging’ is sending small orders to find hidden ones. ‘Sniffing out’ an iceberg is spotting one from the way it refills. ‘Back-running’ is following a large order after its first trades have revealed it. To ‘paint the tape’ is to create a false appearance of trading. To ‘bang’ or ‘mark’ the close is to trade at the close to move the closing price. ‘Spoof’ and ‘layer’ are used as verbs; a ‘spoof order’ is one meant to be cancelled before it trades. A ‘squeeze’ forces short sellers to buy back; a ‘short squeeze’ is the common case. ‘Days to cover’ and ‘short interest as a percentage of float’ measure the risk. A ‘STOR’ is a suspicious transaction and order report, filed with a regulator under the Market Abuse Regulation. ‘Pre-hedging’ is a dealer trading for its own account ahead of a client trade it expects, to manage its risk. ‘Toxic’ flow is flow that the other side regrets trading with; ‘predatory’ traders are those that exploit others’ known needs to trade. (Primer ch. 3G)"
+ ],
+ "wrong": [
+  "**Trap.** Treating every trader who trades before you as a front runner. Inferring flow from public data is legal; misusing a client’s confidential order is not.",
+  "**Assuming fast trading is the same as front running.** Reacting to public quotes and trades faster than others is legal; trading ahead of a client’s order using its confidential information is not."
+ ],
+ "links": [
+  "MK4",
+  "MK26",
+  "SL2",
+  "CS10"
+ ],
+ "recall": [
+  [
+   "Three kinds of order anticipator?",
+   "Front runners/quote matchers, sentiment technical traders, squeezers."
+  ],
+  [
+   "Days to cover in the squeeze example?",
+   "10."
+  ],
+  [
+   "Rook’s profit?",
+   "$60,000."
+  ],
+  [
+   "Why does a 5¢ tick kill penny-jumping?",
+   "Stepping ahead costs as much as the gain."
+  ]
+ ],
+ "mem": {
+  "cue": "They trade on your order, not on the company",
+  "idea": "Your order is information others can trade.",
+  "pic": "magnet"
+ }
+}

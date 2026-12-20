@@ -1,0 +1,193 @@
+{
+ "why": "Platforms are the prime’s biggest clients. This chapter covers the **three models**, their **history**, how to measure their **size** from imperfect sources, Harbour Point’s canonical book, the **business model** of pass-through fees and gates, and the **strategy mix**.\n\n**Why it matters.** The multi-manager platforms are the clients a prime broker can least afford to misunderstand. A handful of firms with less than a tenth of hedge fund assets do more than a third of the trading, run five to seven times their capital in gross exposure and spread it across ten or more primes. They pay the largest bills, set the price everyone else is quoted, and in a bad week sell the same positions at the same time. A prime that knows how the model works, what it costs and where the money goes can price these balances, size the risk and tell a passing drawdown from a broken firm. (Primer ch. 43)",
+ "flow": {
+  "h": "How a platform makes money",
+  "s": [
+   [
+    "Raise",
+    "Sticky capital with gates."
+   ],
+   [
+    "Allocate",
+    "$18bn to ≈120 pods."
+   ],
+   [
+    "Limit",
+    "Central risk limits per pod."
+   ],
+   [
+    "Lever",
+    "Small spreads × leverage."
+   ],
+   [
+    "Pay",
+    "Pods on their own P&L."
+   ],
+   [
+    "Charge",
+    "Pass-through ≈6% + 20% perf fee."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Investor net",
+   "tex": "R_{net}=(R-E)(1-p)",
+   "say": "Pass-through then performance fee.",
+   "vars": [
+    [
+     "R",
+     "18%"
+    ],
+    [
+     "E",
+     "6%"
+    ],
+    [
+     "p",
+     "20%"
+    ]
+   ],
+   "der": [
+    [
+     "Net.",
+     "9.6\\%"
+    ],
+    [
+     "Kept.",
+     "53.3\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Gate",
+   "tex": "T=\\frac{1}{g}",
+   "say": "Quarters for a full exit.",
+   "vars": [
+    [
+     "g",
+     "6.25%"
+    ]
+   ],
+   "der": [
+    [
+     "Quarters.",
+     "16"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Measuring size",
+   "tag": "Primer ch. 43, Table 43.3",
+   "lines": [
+    "**Form ADV RAUM:** gross; far above investor capital.",
+    "**13F:** US longs only, 45-day lag.",
+    "**Form PF:** confidential; public only in aggregate."
+   ],
+   "r": "No single public source shows a platform’s size."
+  },
+  {
+   "t": "Three models",
+   "tag": "Primer ch. 43",
+   "lines": [
+    "**Multi-manager:** independent pods paid on own P&L.",
+    "**Multi-strategy:** one integrated team across strategies.",
+    "**Hybrid:** central book plus pods."
+   ],
+   "r": "Model sets netting risk."
+  },
+  {
+   "t": "Harbour Point: from pods’ P&L to the investor’s return",
+   "tag": "Illustrative, Primer ch. 43, 43.7 Platform economics",
+   "lines": [
+    "**Set-up.** All figures are illustrative and per year, on a $20bn NAV. They reproduce Chapter 26’s 18% gross, 6% expenses and 9.6% net.",
+    "Pods’ trading P&L before costs is $4.4bn, or 22.0% of NAV.",
+    "Trading costs are $0.8bn, 4.0% of NAV. About $0.56bn goes to the prime brokers for financing and borrow spreads above benchmark rates, term and access premiums, repo, FX prime brokerage, futures and OTC clearing and ticket fees (Chapter 47’s $562m wallet). The other $0.24bn or so is execution commissions, exchange fees and transaction taxes. Financing at the benchmark rate itself is already in the pods’ P&L, and so is market impact, which shows up in the prices at which pods trade. Data and research are central costs, and the internal capital and margin charges of Chapter 44 net out at fund level. Gross return is $4.4bn − $0.8bn = $3.6bn, or 18.0%.",
+    "PM payouts are $0.8bn, 4.0%. Each pod is paid 18% of its own P&L after trading costs, and a losing pod is paid nothing, so the payout base is the winning pods’ net P&L, not the aggregate. The winning pods make $4.95bn before costs and $4.45bn after their $0.50bn of trading costs; the losing pods lose $0.55bn before costs and $0.85bn after their $0.30bn. Together that is the $4.4bn, $0.8bn and $3.6bn of steps 1 and",
+    "Payouts are 18% × $4.45bn = $801m, about $0.8bn, not 18% of the $3.6bn ($648m), because the losers’ $0.85bn does not reduce the winners’ pay.",
+    "Central costs are $0.4bn, 2.0%. Pass-through expenses total $1.2bn, or 6.0%.",
+    "Return after expenses is $3.6bn − $1.2bn = $2.4bn, or 12.0%.",
+    "The 20% performance fee is $0.48bn, 2.4%. Net to investors is $1.92bn, or 9.6%.",
+    "Investors keep 9.6 ÷ 18.0 = 53.3% of gross return, and 9.6 ÷ 22.0 = 43.6% of trading P&L before costs."
+   ],
+   "src": "Primer ch. 43, 43.7 Platform economics"
+  }
+ ],
+ "table": {
+  "t": "Harbour Point",
+  "h": [
+   "Item",
+   "Value"
+  ],
+  "r": [
+   [
+    "NAV",
+    "$20bn"
+   ],
+   [
+    "Fees",
+    "Pass-through ≈6%, 20% perf"
+   ],
+   [
+    "Typical year",
+    "18% gross, 9.6% net"
+   ],
+   [
+    "Liquidity",
+    "Quarterly, 90 days, 6.25% gate"
+   ],
+   [
+    "Pods",
+    "≈120 + centre book"
+   ],
+   [
+    "Allocated",
+    "$18bn"
+   ]
+  ],
+  "cap": "Primer ch. 43, Table 43.4."
+ },
+ "desk": [
+  "Form ADV RAUM: gross assets including borrowed and synthetic positions, far above investor capital.",
+  "13F: only US 13(f) long positions, 45-day lag; misses shorts, swaps, bonds, futures.",
+  "Strategy mix spans fundamental equity, quant, credit, macro and commodities.",
+  "Platforms use many primes and swap counterparties; their balances are among each prime’s largest.",
+  "Platforms run many primes and swap counterparties and move balances quarterly; ‘wallet share’ reviews are intense.",
+  "**On the desk.** A prime’s view of platform economics starts with three numbers from the client’s monthly letter and the prime’s own data: month-to-date return, gross leverage and unencumbered cash. A platform returning 1% in a quarter is covering its fixed costs but not much more; pods near their stop-losses will cut first. The desk asks how much of the expense base is payouts that fall with P&L and how much is fixed, and whether investor redemptions due next quarter fit inside the gate. Chapter 47 (Section 47.7) and Chapter 48 (Section 48.5) explain what the prime earns from the relationship and what it watches. (Primer ch. 43)"
+ ],
+ "wrong": [
+  "**Trap.** Comparing platform and single-manager fees on the headline rate. Platform investors pay mostly through pass-through expenses.",
+  "**Reading RAUM as a platform’s capital.** Form ADV RAUM measures gross assets; Form PF puts multi-strategy funds at $858bn net against $3.83tn gross."
+ ],
+ "links": [
+  "MP3",
+  "MP11",
+  "MP12",
+  "MP13"
+ ],
+ "recall": [
+  [
+   "Net return?",
+   "9.6%."
+  ],
+  [
+   "Gate exit?",
+   "16 quarters."
+  ],
+  [
+   "Pass-through?",
+   "≈6%."
+  ],
+  [
+   "Pods?",
+   "≈120."
+  ]
+ ],
+ "mem": {
+  "cue": "Many pods, central limits",
+  "idea": "Investors pay costs and wait at the gate.",
+  "pic": "layers"
+ }
+}

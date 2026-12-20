@@ -1,1 +1,173 @@
-{"why": "**Corporate actions** are mandatory, mandatory with options, or voluntary. At the record date the prime splits each client's entitlement into **custody, rehypothecated and borrowed** shares. Only the custody part can be instructed at the depository; the rest must be claimed back from borrowers. A client that misses the prime's deadline bears the cost; a prime that fails to act pays it. **Margin operations** run the daily cycle: batch, checks, calls. Under a **PBA** the house sets margin, so a dispute is only a query and **the call stands**. Under a **CSA** the undisputed amount moves on time.", "flow": {"h": "Rights issue on a reused position", "s": [["Record date", "Entitlement 5m rights."], ["Split", "Custody 1.8m vs lent 3.2m."], ["Instruct", "Client by prime deadline."], ["Custody", "Subscribe at CCASS."], ["Lent", "Claim notices."], ["Fallback", "Buy nil-paid rights."]]}, "maths": [{"n": "TERP", "tex": "TERP=\\frac{n\\,P_{cum}+P_{sub}}{n+1}", "say": "Theoretical ex-rights price for 1-for-n.", "vars": [["n", "2"], ["P_{cum}", "HK\\$20.00"], ["P_{sub}", "HK\\$12.00"]], "der": [["TERP.", "(40+12)/3=HK\\$17.33"], ["Right.", "\\approx HK\\$5.33"]]}, {"n": "Overnight excess", "tex": "X=E'-r\\,GMV'", "say": "Recompute equity and gross after the move.", "vars": [["r", "14.5\\%"]], "der": [["Equity.", "691-21.2+3.75=\\$673.55\\text{m}"], ["Requirement.", "0.145\\times1{,}785.05=\\$258.83\\text{m}"], ["Excess.", "\\$414.72\\text{m}"]]}], "ex": [{"t": "Rights on a 64% rehypothecated position", "tag": "Illustrative (primer ch. 113)", "lines": ["Kestrel holds 10m Lantau Harbour; 6.4m have passed under title transfer, 3.6m in custody.", "1-for-2 at HK$12.00: 5m rights; TERP HK$17.33.", "Custody: subscribe **1.8m**, paying **HK$21.6m** at CCASS.", "Lent: claim **3.2m** new shares and pay **HK$38.4m** on return. Total HK$60.0m ($7.71m); the debit rises from $204m to $211.7m.", "Fallback: buy 3.2m nil-paid rights at HK$5.30 = HK$16.96m."], "r": "Only custody shares can be instructed directly."}, {"t": "Heron Bay's margin cycle", "tag": "Illustrative (primer ch. 114)", "lines": ["5 Nov: equity $691m, GMV $1.81bn, requirement $262m, excess $429m.", "Longs −2.0%, shorts −0.5% → equity **$673.55m**, GMV **$1,785.05m**.", "Requirement **$258.83m**; excess **$414.72m**: no call.", "The longs would have to fall a further ≈46.7% before a deficit appeared."], "r": "A clean run is not a safe client."}], "desk": ["Check prices, stale marks, corporate-action adjustments and the ten largest movers before statements go out.", "Fedwire runs 21:00–19:00 New York.", "Diary the prime's corporate-action deadline, not the market's."], "wrong": ["**Disputing a PBA call and not paying.** Non-payment is a failure to pay; the dispute does not stop the clock.", "**Assuming all shares get rights at the depository.** Lent shares' rights go to the holder at record date."], "links": ["OP1", "MG1", "SL5", "OP4"], "recall": [["Lantau custody subscription?", "1.8m rights, HK$21.6m."], ["Heron Bay excess on 6 November?", "$414.72m."], ["PBA call disputed: pay?", "Yes; the call stands."]], "mem": {"cue": "Custody you can instruct", "idea": "Reused shares turn corporate actions into claims.", "pic": "tree"}}
+{
+ "why": "**Corporate actions** are mandatory, mandatory with options, or voluntary. At the record date the prime splits each client's entitlement into **custody, rehypothecated and borrowed** shares. Only the custody part can be instructed at the depository; the rest must be claimed back from borrowers. A client that misses the prime's deadline bears the cost; a prime that fails to act pays it. **Margin operations** run the daily cycle: batch, checks, calls. Under a **PBA** the house sets margin, so a dispute is only a query and **the call stands**. Under a **CSA** the undisputed amount moves on time.",
+ "flow": {
+  "h": "Rights issue on a reused position",
+  "s": [
+   [
+    "Record date",
+    "Entitlement 5m rights."
+   ],
+   [
+    "Split",
+    "Custody 1.8m vs lent 3.2m."
+   ],
+   [
+    "Instruct",
+    "Client by prime deadline."
+   ],
+   [
+    "Custody",
+    "Subscribe at CCASS."
+   ],
+   [
+    "Lent",
+    "Claim notices."
+   ],
+   [
+    "Fallback",
+    "Buy nil-paid rights."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "TERP",
+   "tex": "TERP=\\frac{n\\,P_{cum}+P_{sub}}{n+1}",
+   "say": "Theoretical ex-rights price for 1-for-n.",
+   "vars": [
+    [
+     "n",
+     "2"
+    ],
+    [
+     "P_{cum}",
+     "HK$20.00"
+    ],
+    [
+     "P_{sub}",
+     "HK$12.00"
+    ]
+   ],
+   "der": [
+    [
+     "TERP.",
+     "(40+12)/3=HK\\$17.33"
+    ],
+    [
+     "Right.",
+     "\\approx HK\\$5.33"
+    ]
+   ]
+  },
+  {
+   "n": "Overnight excess",
+   "tex": "X=E'-r\\,GMV'",
+   "say": "Recompute equity and gross after the move.",
+   "vars": [
+    [
+     "r",
+     "14.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Equity.",
+     "691-21.2+3.75=\\$673.55\\text{m}"
+    ],
+    [
+     "Requirement.",
+     "0.145\\times1{,}785.05=\\$258.83\\text{m}"
+    ],
+    [
+     "Excess.",
+     "\\$414.72\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Rights on a 64% rehypothecated position",
+   "tag": "Illustrative (primer ch. 113)",
+   "lines": [
+    "Kestrel holds 10m Lantau Harbour; 6.4m have passed under title transfer, 3.6m in custody.",
+    "1-for-2 at HK$12.00: 5m rights; TERP HK$17.33.",
+    "Custody: subscribe **1.8m**, paying **HK$21.6m** at CCASS.",
+    "Lent: claim **3.2m** new shares and pay **HK$38.4m** on return. Total HK$60.0m ($7.71m); the debit rises from $204m to $211.7m.",
+    "Fallback: buy 3.2m nil-paid rights at HK$5.30 = HK$16.96m."
+   ],
+   "r": "Only custody shares can be instructed directly."
+  },
+  {
+   "t": "Heron Bay's margin cycle",
+   "tag": "Illustrative (primer ch. 114)",
+   "lines": [
+    "5 Nov: equity $691m, GMV $1.81bn, requirement $262m, excess $429m.",
+    "Longs −2.0%, shorts −0.5% → equity **$673.55m**, GMV **$1,785.05m**.",
+    "Requirement **$258.83m**; excess **$414.72m**: no call.",
+    "The longs would have to fall a further ≈46.7% before a deficit appeared."
+   ],
+   "r": "A clean run is not a safe client."
+  }
+ ],
+ "desk": [
+  "Check prices, stale marks, corporate-action adjustments and the ten largest movers before statements go out.",
+  "Fedwire runs 21:00–19:00 New York.",
+  "Diary the prime's corporate-action deadline, not the market's."
+ ],
+ "wrong": [
+  "**Disputing a PBA call and not paying.** Non-payment is a failure to pay; the dispute does not stop the clock.",
+  "**Assuming all shares get rights at the depository.** Lent shares' rights go to the holder at record date."
+ ],
+ "links": [
+  "OP1",
+  "MG1",
+  "SL5",
+  "OP4"
+ ],
+ "recall": [
+  [
+   "Lantau custody subscription?",
+   "1.8m rights, HK$21.6m."
+  ],
+  [
+   "Heron Bay excess on 6 November?",
+   "$414.72m."
+  ],
+  [
+   "PBA call disputed: pay?",
+   "Yes; the call stands."
+  ]
+ ],
+ "mem": {
+  "cue": "Custody you can instruct",
+  "idea": "Reused shares turn corporate actions into claims.",
+  "pic": "tree"
+ },
+ "table": {
+  "t": "Corporate action types",
+  "h": [
+   "Type",
+   "What the holder does",
+   "Examples"
+  ],
+  "r": [
+   [
+    "Mandatory",
+    "Nothing; the prime computes, collects and credits",
+    "Cash dividend, stock split, redemption"
+   ],
+   [
+    "Mandatory with options",
+    "Makes an election, or a default applies",
+    "Scrip or cash dividend, currency election"
+   ],
+   [
+    "Voluntary",
+    "Chooses whether to take part at all",
+    "Rights issue, tender offer, exchange offer"
+   ]
+  ],
+  "cap": "Primer ch. 113, Table 113.1."
+ }
+}

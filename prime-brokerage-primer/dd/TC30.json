@@ -1,0 +1,144 @@
+{
+ "why": "Data and AI change how primes serve and protect. This chapter covers **data products**, **precision and recall**, a **specials model**, an **AI assistant** and **cloud**.\n\n**Why it matters.** A prime broker is, among other things, a data business. It holds the positions, financing and borrow of hundreds of funds, and its clients now judge it as much by the quality of its data feeds and tools as by its financing rates. The same data feeds the machine-learning models that rank hard-to-borrow names, the language models that answer client queries and the risk systems that set margin. All of it increasingly runs on someone else’s computers. A head of prime technology, a fund chief operating officer and a supervisor will each ask the same three questions: what the model does, who checks it, and where the data lives. This chapter gives the answers, and the rules and dates behind them. (Primer ch. 136)",
+ "flow": {
+  "h": "Using AI safely",
+  "s": [
+   [
+    "Own data",
+    "Books and records."
+   ],
+   [
+    "Model",
+    "Flags or drafts."
+   ],
+   [
+    "Measure",
+    "Precision, recall."
+   ],
+   [
+    "Human",
+    "Signs off figures."
+   ],
+   [
+    "Log",
+    "Audit."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Precision and recall",
+   "tex": "P=\\frac{TP}{TP+FP},\\ R=\\frac{TP}{TP+FN}",
+   "say": "Rare-event metrics.",
+   "vars": [
+    [
+     "TP",
+     "30"
+    ],
+    [
+     "FP",
+     "20"
+    ],
+    [
+     "FN",
+     "10"
+    ]
+   ],
+   "der": [
+    [
+     "P, R.",
+     "60\\%,\\ 75\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Specials",
+   "tag": "Illustrative (primer ch. 136)",
+   "lines": [
+    "Northbridge’s securities-lending desk runs a model each month over the 1,000 names its clients are most short.",
+    "Forty of them go special the next month.",
+    "The model flags 50, of which 30 are right (Table 136.2).",
+    "Precision = 30 ÷ 50 = 60%.",
+    "Six alerts in ten are real.",
+    "Recall = 30 ÷ 40 = 75%.",
+    "The model catches three specials in four; it misses 10."
+   ],
+   "r": "A miss costs 17.5 times a false alarm, so the desk sets the threshold to raise recall and accepts lower precision."
+  },
+  {
+   "t": "Query triage",
+   "tag": "Illustrative (primer ch. 136)",
+   "lines": [
+    "Northbridge’s prime client-service team receives 2,000 queries a day across its clients.",
+    "Routine queries, 60% of the total: 2,000 × 60% = 1,200 a day.",
+    "Typical examples are ‘what is my excess’, ‘where is trade X’ and ‘when does this borrow settle’.",
+    "Each takes a person about 10 minutes to research and answer by hand.",
+    "1,200 × 10 = 12,000 minutes = 200 staff hours a day.",
+    "The model drafts answers from Northbridge’s own books and records only, never from the open internet.",
+    "Any answer with a financial figure (assume half, 600 a day) needs a person’s sign-off at about 1 minute each: 10 hours."
+   ],
+   "r": "Controls: every query and answer is logged; the model sees only the asking client’s data (per-client entitlements); errors found in the sample are fed back into testing."
+  }
+ ],
+ "table": {
+  "t": "Data products",
+  "h": [
+   "Product",
+   "Control"
+  ],
+  "r": [
+   [
+    "Client’s own data",
+    "Entitlements"
+   ],
+   [
+    "Aggregated",
+    "Anonymisation"
+   ],
+   [
+    "Internal",
+    "Ownership"
+   ]
+  ],
+  "cap": "Primer ch. 136, Table 136.1."
+ },
+ "desk": [
+  "Misses cost more than false alarms when client shorts are large.",
+  "The assistant never uses the open internet.",
+  "Every query and answer is logged.",
+  "Crowding models feed concentration add-ons.",
+  "Desk shorthand: ‘Goes special’.",
+  "**How experts say it.** ‘Keep a human on anything with a dollar sign’ means no model output with a financial figure reaches a client without sign-off. ‘It drafts, we send’ describes the human-in-the-loop pattern. ‘What’s the break rate after auto-match?’ asks how many reconciliation exceptions are left for people once the tool has cleared the known ones. (Primer ch. 136)",
+  "**On the desk.** A practical AI governance pack at a prime has five parts: an inventory of every AI use, with an owner; a materiality grade for each; the validation evidence for anything that touches a price, a margin or a client; the data each model may see; and the human checkpoint before any output reaches a client. A supervisor in London, Singapore or New York will ask for the same pack in different words. (Primer ch. 136)"
+ ],
+ "wrong": [
+  "**Trap.** Reporting accuracy for a rare-event model. A model that does nothing can look almost as accurate.",
+  "**Testing on the same period as training.** Test data must come from a later period, and drift means the model must be monitored and retrained under model-risk guidance."
+ ],
+ "links": [
+  "TC29",
+  "SL9",
+  "TC28"
+ ],
+ "recall": [
+  [
+   "Precision?",
+   "60%."
+  ],
+  [
+   "Recall?",
+   "75%."
+  ],
+  [
+   "Saved?",
+   "187 h."
+  ]
+ ],
+ "mem": {
+  "cue": "Precision and recall",
+  "idea": "For rare events judge a model on precision and recall, not accuracy.",
+  "pic": "lens"
+ }
+}

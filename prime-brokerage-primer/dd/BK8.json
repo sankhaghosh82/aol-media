@@ -1,1 +1,177 @@
-{"why": "**Northbridge Prime** uses **$240bn** of LE out of the bank's $1,600bn. Group CET1 is 60/440 = **13.64%**. Net revenue is **$3,000m** (booked $1,940m plus a $1,060m wallet credit); pre-tax is **$1,800m**, and RoE is **14.1%**. **Leverage binds** (99.3% used). The funding blend is **10.12bp**. Top-ten stress exposure is **$593m of $800m**, within an appetite of **$1.2bn**. The G-SIB score is **602.8** against 630.", "flow": {"h": "Northbridge on one page", "s": [["LE", "$240bn."], ["Revenue", "$3,000m."], ["Pre-tax", "$1,800m."], ["RoE", "14.1%."], ["G-SIB", "602.8 / 630."]]}, "maths": [{"n": "CET1 ratio", "tex": "CET1=\\frac{60}{440}", "say": "Group capital over RWA.", "vars": [], "der": [["Ratio.", "13.64\\%"]]}, {"n": "Prime RoE", "tex": "RoE=\\frac{(1-t)\\,\\Pi}{4\\%\\times LE}", "say": "Leverage-bound capital.", "vars": [["\\Pi", "\\$1{,}800m"]], "der": [["Capital.", "\\$9.6\\text{bn}"], ["RoE.", "1{,}350/9{,}600=14.1\\%"]]}], "ex": [{"t": "Northbridge in numbers", "tag": "Illustrative (primer ch. 162–164)", "lines": ["LE $238.4bn of $240bn used (99.3%).", "Booked $1,940m + wallet credit $1,060m = **$3,000m**.", "Pre-tax **$1,800m**; RoE 14.1% (5.8% booked only).", "Funding blend 10.12bp; G-SIB 602.8 vs 630."], "r": "A good business at its limit."}, {"t": "The book's stress table", "tag": "Illustrative (primer ch. 88)", "lines": ["Harbour Point HF-2: $140m of $300m (47%).", "Heron Bay HF-4: $104m of $120m (87%).", "Osprey HF-5: $92m of $75m (**123%**).", "Shearwater HF-4: $70m of $120m. Larch HF-3: $55m of $200m. Linnet HF-5: $45m of $75m.", "Kestrel HF-5: $12m of $75m (16%). Top ten **$593m**, 74% of $800m."], "r": "Top ten use 74% of the $800m."}], "desk": ["Report booked and credited returns.", "Every new mandate displaces an old one.", "Track G-SIB headroom."], "wrong": ["**Reporting RoE without the booked basis.**", "**Growing without checking G-SIB steps.**"], "links": ["BZ6", "BZ8", "BZ13", "BZ14", "BS9"], "recall": [["Prime LE?", "$240bn."], ["RoE?", "14.1%."], ["Top-ten stress?", "$593m of $800m."]], "mem": {"cue": "Good business at its limit", "idea": "Northbridge earns its hurdle with leverage fully used.", "pic": "vault"}}
+{
+ "why": "**Northbridge Prime** uses **$240bn** of LE out of the bank's $1,600bn. Group CET1 is 60/440 = **13.64%**. Net revenue is **$3,000m** (booked $1,940m plus a $1,060m wallet credit); pre-tax is **$1,800m**, and RoE is **14.1%**. **Leverage binds** (99.3% used). The funding blend is **10.12bp**. Top-ten stress exposure is **$593m of $800m**, within an appetite of **$1.2bn**. The G-SIB score is **602.8** against 630.",
+ "flow": {
+  "h": "Northbridge on one page",
+  "s": [
+   [
+    "LE",
+    "$240bn."
+   ],
+   [
+    "Revenue",
+    "$3,000m."
+   ],
+   [
+    "Pre-tax",
+    "$1,800m."
+   ],
+   [
+    "RoE",
+    "14.1%."
+   ],
+   [
+    "G-SIB",
+    "602.8 / 630."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "CET1 ratio",
+   "tex": "CET1=\\frac{60}{440}",
+   "say": "Group capital over RWA.",
+   "vars": [],
+   "der": [
+    [
+     "Ratio.",
+     "13.64\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Prime RoE",
+   "tex": "RoE=\\frac{(1-t)\\,\\Pi}{4\\%\\times LE}",
+   "say": "Leverage-bound capital.",
+   "vars": [
+    [
+     "\\Pi",
+     "$1,800m"
+    ]
+   ],
+   "der": [
+    [
+     "Capital.",
+     "\\$9.6\\text{bn}"
+    ],
+    [
+     "RoE.",
+     "1{,}350/9{,}600=14.1\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Northbridge in numbers",
+   "tag": "Illustrative (primer ch. 162–164)",
+   "lines": [
+    "LE $238.4bn of $240bn used (99.3%).",
+    "Booked $1,940m + wallet credit $1,060m = **$3,000m**.",
+    "Pre-tax **$1,800m**; RoE 14.1% (5.8% booked only).",
+    "Funding blend 10.12bp; G-SIB 602.8 vs 630."
+   ],
+   "r": "A good business at its limit."
+  },
+  {
+   "t": "The book's stress table",
+   "tag": "Illustrative (primer ch. 88)",
+   "lines": [
+    "Harbour Point HF-2: $140m of $300m (47%).",
+    "Heron Bay HF-4: $104m of $120m (87%).",
+    "Osprey HF-5: $92m of $75m (**123%**).",
+    "Shearwater HF-4: $70m of $120m. Larch HF-3: $55m of $200m. Linnet HF-5: $45m of $75m.",
+    "Kestrel HF-5: $12m of $75m (16%). Top ten **$593m**, 74% of $800m."
+   ],
+   "r": "Top ten use 74% of the $800m."
+  }
+ ],
+ "desk": [
+  "Report booked and credited returns.",
+  "Every new mandate displaces an old one.",
+  "Track G-SIB headroom."
+ ],
+ "wrong": [
+  "**Reporting RoE without the booked basis.**",
+  "**Growing without checking G-SIB steps.**"
+ ],
+ "links": [
+  "BZ6",
+  "BZ8",
+  "BZ13",
+  "BZ14",
+  "BS9"
+ ],
+ "recall": [
+  [
+   "Prime LE?",
+   "$240bn."
+  ],
+  [
+   "RoE?",
+   "14.1%."
+  ],
+  [
+   "Top-ten stress?",
+   "$593m of $800m."
+  ]
+ ],
+ "mem": {
+  "cue": "Good business at its limit",
+  "idea": "Northbridge earns its hurdle with leverage fully used.",
+  "pic": "vault"
+ },
+ "table": {
+  "t": "Northbridge Prime heads and staff cost by function (illustrative, year to 30 September 2026)",
+  "h": [
+   "Function",
+   "Heads",
+   "Average loaded cost, $k",
+   "Staff cost, $m"
+  ],
+  "r": [
+   [
+    "Sales and coverage",
+    "170",
+    "650",
+    "110.5"
+   ],
+   [
+    "Financing and lending trading",
+    "190",
+    "500",
+    "95.0"
+   ],
+   [
+    "Synthetic and delta one",
+    "90",
+    "600",
+    "54.0"
+   ],
+   [
+    "Client service and onboarding",
+    "330",
+    "190",
+    "62.7"
+   ],
+   [
+    "Margin and risk",
+    "180",
+    "280",
+    "50.4"
+   ],
+   [
+    "Operations",
+    "900",
+    "105",
+    "94.5"
+   ],
+   [
+    "Technology",
+    "640",
+    "230",
+    "147.2"
+   ]
+  ],
+  "cap": "Primer ch. 162, Table 162.7."
+ }
+}

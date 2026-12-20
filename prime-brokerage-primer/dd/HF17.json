@@ -1,0 +1,235 @@
+{
+ "why": "Administrators, auditors, counsel, directors, custodians, brokers and technology vendors all touch the prime relationship. This chapter shows how the **NAV** is struck from prime data, how **breaks** are classified, what each provider does, how research is paid under FCA rules, and how the prime interacts with each provider.\n\n**Why it matters.** A hedge fund is a small firm surrounded by large ones. Kestrel Capital has about forty staff but relies on three prime brokers, an administrator, an auditor, two law firms, independent directors, a dozen executing brokers and a stack of technology vendors. Each of them depends on data that starts at the prime broker, and each checks the prime broker’s numbers in its own way. A prime broker that knows what each of them needs makes fewer breaks and is harder to replace. (Primer ch. 24)",
+ "flow": {
+  "h": "Striking November’s NAV",
+  "s": [
+   [
+    "Open",
+    "$1,000.00m."
+   ],
+   [
+    "Trading",
+    "+$14.00m."
+   ],
+   [
+    "Financing",
+    "Debit −$3.06m; rebate +$3.47m; specials −$0.21m."
+   ],
+   [
+    "Income",
+    "Dividends net +$0.40m."
+   ],
+   [
+    "Expenses",
+    "−$0.25m."
+   ],
+   [
+    "Close",
+    "$1,014.35m (+1.435%)."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Debit interest",
+   "tex": "I=D\\times(r+s)\\times\\frac{d}{360}",
+   "say": "Charged on the debit at SOFR plus the spread.",
+   "vars": [
+    [
+     "D",
+     "$850m"
+    ],
+    [
+     "r+s",
+     "4.32%"
+    ],
+    [
+     "d",
+     "30"
+    ]
+   ],
+   "der": [
+    [
+     "Interest.",
+     "\\$3.06\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Rate break",
+   "tex": "\\Delta=D\\,(r_{PB}-r_{fund})/360",
+   "say": "Daily difference between charged and accrued rates.",
+   "vars": [
+    [
+     "D",
+     "$510m"
+    ],
+    [
+     "\\Delta r",
+     "5bp"
+    ]
+   ],
+   "der": [
+    [
+     "Daily.",
+     "\\$708.33"
+    ],
+    [
+     "Month.",
+     "\\$21{,}250"
+    ]
+   ]
+  },
+  {
+   "n": "Research budget capacity",
+   "tex": "V^*=\\frac{B}{b_{res}}",
+   "say": "Trading volume that exhausts the research budget.",
+   "vars": [
+    [
+     "B",
+     "£2.4m"
+    ],
+    [
+     "b_{res}",
+     "5bp"
+    ]
+   ],
+   "der": [
+    [
+     "Capacity.",
+     "£4.8\\text{bn}"
+    ],
+    [
+     "Total commissions.",
+     "£4.20\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three breaks",
+   "tag": "Illustrative (primer ch. 24)",
+   "lines": [
+    "**Position:** 40,000 shares at $85 ($3.40m), trade date against settlement date: timing.",
+    "**Cash:** $412,500 manufactured dividend not accrued: genuine; book it.",
+    "**Rate:** 4.32% vs 4.27%: check the rate card; $21,250 a month."
+   ],
+   "r": "Classify before you chase."
+  },
+  {
+   "t": "UK joint payment budget",
+   "tag": "Illustrative (primer ch. 24)",
+   "lines": [
+    "£6bn of trading; 8bp bundled vs 3bp execution-only.",
+    "Research budget **£2.4m** used after **£4.8bn**.",
+    "Remaining £1.2bn execution-only; total **£4.20m**."
+   ],
+   "r": "Research spend must not rise with volume."
+  },
+  {
+   "t": "Kestrel’s master fund NAV for November",
+   "tag": "Illustrative, Primer ch. 24, 24.1 Fund administrators",
+   "lines": [
+    "**Set-up.** Illustrative figures for Kestrel Capital Master Fund Ltd for a 30-day month, before fees, which are charged in the feeders.",
+    "Opening NAV: $1,000.00m. Gross trading P&L on the long and short book: +$14.00m.",
+    "Debit interest on the $0.85bn debit across all three primes at the Secured Overnight Financing Rate (SOFR) plus 40 basis points (bp), 4.32%: $850m × 4.32% × 30 ÷ 360 = $3.06m charged.",
+    "Rebate on $1.15bn of short proceeds at SOFR − 30bp, 3.62%: $1,150m × 3.62% × 30 ÷ 360 = $3.47m earned. Extra borrow fees on special stocks: $0.21m charged.",
+    "Dividends received on longs less manufactured dividends paid on shorts: +$0.40m. Accrued fund expenses (administration, audit, legal, directors): $0.25m.",
+    "Net change = 14.00 − 3.06 + 3.47 − 0.21 + 0.40 − 0.25 = +$14.35m. Closing NAV = $1,014.35m, a return of 1.435%.",
+    "Kestrel’s shadow books show $1,014.62m. The $0.27m difference is traced to one thinly traded stock: Kestrel marked 300,000 shares at $12.40, the administrator’s independent price is $11.50, and 300,000 × $0.90 = $270,000. Under the valuation policy the administrator’s price stands unless the valuation committee approves an override with evidence."
+   ],
+   "src": "Primer ch. 24, 24.1 Fund administrators"
+  }
+ ],
+ "table": {
+  "t": "Largest administrators, Q3 2026",
+  "h": [
+   "Rank",
+   "Administrator",
+   "BDC clients",
+   "Share"
+  ],
+  "r": [
+   [
+    "1",
+    "Citco",
+    "110",
+    "19%"
+   ],
+   [
+    "2",
+    "SS&C GlobeOp",
+    "97",
+    "16%"
+   ],
+   [
+    "3",
+    "Morgan Stanley",
+    "94",
+    "16%"
+   ],
+   [
+    "4",
+    "State Street",
+    "60",
+    "10%"
+   ],
+   [
+    "5",
+    "Northern Trust",
+    "44",
+    "7%"
+   ],
+   [
+    "6",
+    "HedgeServ",
+    "41",
+    "7%"
+   ]
+  ],
+  "cap": "Primer ch. 24, Table 24.1 (With Intelligence)."
+ },
+ "desk": [
+  "Top administrators (BDC clients): Citco 110, SS&C GlobeOp 97, Morgan Stanley 94, State Street 60, Northern Trust 44, HedgeServ 41.",
+  "Research: bundled 8bp vs execution-only 3bp; trading all £6bn bundled would cost £3.0m of research, £0.6m over budget.",
+  "Depositaries under UCITS and AIFMD have liability for lost assets, so prime arrangements must fit.",
+  "Auditors send confirmations directly to the prime at year-end.",
+  "Admins and primes exchange files nightly; ‘the admin has a break with you’ is a daily call.",
+  "**How experts say it.** ‘Has the admin signed off?’ asks whether the administrator has finished reconciling and pricing, so the NAV can be released. ‘It’s a timing break’ means a difference that will clear by itself, usually trade date against settlement date. ‘The board will want to see the terms grid’ means the directors expect a comparison of every prime broker’s negotiated terms. ‘They’re on depositary-lite’ means a non-EU fund marketed in the EU that has appointed someone for cash monitoring, safekeeping and oversight, but not a full depositary. (Primer ch. 24)",
+  "**On the desk.** At a large prime broker, onboarding a new client starts a chain of connections to other providers. Client service asks the fund for its administrator, its OMS and PMS vendors, its depositary or depositary-lite provider and any outsourced middle office. Each gets a file specification, a test feed and a sign-off. The executing brokers get give-up agreements. The commonest cause of a slow launch is not credit approval but a missing mapping between the prime broker’s account codes and the administrator’s. (Primer ch. 24)"
+ ],
+ "wrong": [
+  "**Trap.** Treating every break as an error by the prime. Timing breaks clear themselves; only genuine missing entries and rate breaks change the NAV or need a claim.",
+  "**Releasing the NAV before shadow books agree.** The NAV should go out only when the manager’s shadow accounting and the administrator’s books agree or every difference is explained."
+ ],
+ "links": [
+  "HF5",
+  "HF14",
+  "OP3",
+  "OP1"
+ ],
+ "recall": [
+  [
+   "November return?",
+   "1.435%."
+  ],
+  [
+   "Rate break per month?",
+   "$21,250."
+  ],
+  [
+   "Largest admin?",
+   "Citco."
+  ],
+  [
+   "Research capacity?",
+   "£4.8bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Every provider reconciles to the prime",
+  "idea": "Classify breaks as timing, missing or price.",
+  "pic": "layers"
+ }
+}

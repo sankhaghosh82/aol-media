@@ -1,0 +1,167 @@
+{
+ "why": "Between venues, the medium and the path decide speed. This chapter compares **fibre, microwave, lasers, shortwave and hollow-core**, and values a **microsecond**.\n\n**Why it matters.** Markets are spread across a handful of buildings hundreds or thousands of kilometres apart: futures in Aurora, Illinois; US equities in northern New Jersey; London in Slough and Basildon; Asia in Tokyo, Hong Kong, Shanghai and Singapore. A price that moves in one place changes fair value in all the others, and the firm that learns of it first can trade on the stale quotes elsewhere. For a prime broker this matters three ways. Its fastest clients, the principal trading firms it clears for, spend heavily on these routes and judge their clearing broker partly by whether its risk gateway adds delay at the far end. Its own smart order router and market-data platform depend on the same physics. And its risk systems must reconcile positions built in two cities whose clocks and messages are milliseconds apart. A prime-brokerage professional who can do the distance-to-time arithmetic can tell a credible network claim from a sales line. (Primer ch. 130)",
+ "flow": {
+  "h": "Choosing a route",
+  "s": [
+   [
+    "Geodesic",
+    "Shortest path."
+   ],
+   [
+    "Medium",
+    "Glass or air."
+   ],
+   [
+    "Straightness",
+    "Route vs geodesic."
+   ],
+   [
+    "Weather",
+    "Rain fade."
+   ],
+   [
+    "Bandwidth",
+    "Feed size."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Propagation",
+   "tex": "t=d\\times3.336\\times n_g\\ \\mu s",
+   "say": "Group index sets speed.",
+   "vars": [
+    [
+     "n_g",
+     "1.468 fibre"
+    ]
+   ],
+   "der": [
+    [
+     "1,185.7 km.",
+     "5{,}806\\ \\mu s"
+    ]
+   ]
+  },
+  {
+   "n": "Value of speed",
+   "tex": "V=N\\cdot v\\cdot D\\cdot\\Delta w",
+   "say": "Races × value × days × win gain.",
+   "vars": [
+    [
+     "N",
+     "10,000"
+    ],
+    [
+     "v",
+     "$15"
+    ],
+    [
+     "\\Delta w",
+     "10%"
+    ]
+   ],
+   "der": [
+    [
+     "V.",
+     "\\$3.78\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Chicago–NJ",
+   "tag": "Observed (primer ch. 130)",
+   "lines": [
+    "Chicago–New Jersey by medium 1.",
+    "The speed-of-light bound of 3.955 ms one way implies a geodesic of 3,955 ÷ 3.336 = 1,185.7 km, matching the paper’s 1,186 km.",
+    "Standard fibre laid exactly on that geodesic would take 1,185.7 × 4.897 = 5,806 µs, or 5.806 ms one way.",
+    "No cable can beat this.",
+    "Spread’s 825-mile route took 6.502 ms one way in glass alone (Section 130.1), 0.70 ms worse than perfect fibre because the route is 12% longer than the geodesic (1,327.7 ÷ 1,185.7 = 1.12).",
+    "McKay’s 2014 microwave: half of 8.12 ms is 4.06 ms one way, 105 µs above the bound (4.06 − 3.955), already 1.75 ms better than perfect fibre.",
+    "New Line in 2020: 3.96171 ms, 6.71 µs above the bound."
+   ],
+   "r": "Microwave closed 5.21 ms of the 5.42 ms gap between Spread and the bound (13.33 − 7.910) by 2014; the following six years fought over the last 0.21 ms."
+  },
+  {
+   "t": "Hollow core",
+   "tag": "Illustrative (primer ch. 130)",
+   "lines": [
+    "Standard fibre: 40 × 4.897 = 195.9 µs one way.",
+    "The vacuum floor: 40 × 3.336 = 133.4 µs one way.",
+    "The most hollow-core fibre can save: 40 × 1.561 = 62.4 µs one way (62.44 unrounded; subtracting the rounded figures above gives 62.5), about 125 µs round trip.",
+    "Against microwave on a straighter path, HCF may still lose: if the radio route is 30 km against the 40 km duct, radio takes 30 × 3.336 = 100.1 µs."
+   ],
+   "r": "So HCF wins where a straight radio path is impossible (dense cities, rivers, planning refusals) or where bandwidth and weather immunity matter, which is most of the time for a metro link carrying a full market-data feed."
+  },
+  {
+   "t": "What a microsecond is worth to one firm",
+   "tag": "Illustrative, Primer ch. 130, 130.6 Route economics",
+   "lines": [
+    "**Set-up.** An illustrative trading firm, not one of the book’s cast, competes in 10,000 cross-market races a day between Aurora and New Jersey. Each race it wins is worth $15 on average; there are 252 trading days a year.",
+    "The prize if it won every race: 10,000 × $15 × 252 = $37.8m a year.",
+    "On its current path it wins 40% of races: $15.12m a year.",
+    "A new route saves 10 µs one way and lifts its win rate to 50%: $18.9m a year, a gain of $3.78m.",
+    "Each microsecond is worth $3.78m ÷ 10 = $378,000 a year to this firm, so it would rationally pay up to about that, per microsecond, for the route.",
+    "The value is relative: if a competitor makes the same upgrade, the win rate falls back and the gain disappears. Speed is a tournament, not an asset, which is why the spending never stops."
+   ],
+   "src": "Primer ch. 130, 130.6 Route economics"
+  }
+ ],
+ "table": {
+  "t": "Media",
+  "h": [
+   "Medium",
+   "µs/km"
+  ],
+  "r": [
+   [
+    "Standard fibre",
+    "4.897"
+   ],
+   [
+    "Air / microwave",
+    "3.336"
+   ]
+  ],
+  "cap": "Primer ch. 130."
+ },
+ "desk": [
+  "Dark fibre: customer runs its own optics; lit: carrier sells capacity.",
+  "HCF loses to a straighter radio path: 30 km radio = 100.1 µs.",
+  "Microwave licences are public records.",
+  "Undersea routes link Asia-Pacific venues.",
+  "Desk shorthand: ‘The towers’.",
+  "**On the desk.** Ask any network vendor four questions. Is the figure one way or round trip? Between which two racks or carrier rooms? Measured or calculated, and on what date? And what is the availability over the last twelve months, including weather? A latency without its endpoints and its uptime is a marketing number. Then do the subtraction: the vacuum bound for the geodesic, from Section 130.1, tells you how much room the claim leaves. (Primer ch. 130)",
+  "**How experts say it.** ‘We’re within a few micros of the c-bound’ means the route’s latency is a few microseconds above the speed-of-light minimum for the geodesic. ‘The link faded, we’re on the fibre backup’ means rain has knocked out a microwave hop and traffic has failed over to the slower path. ‘It’s a dark fibre IRU’ means the firm holds a long-term indefeasible right of use (IRU) of an unlit strand and runs its own optics. ‘Only the tick goes over the air’ means only the essential price updates travel by microwave; everything else stays on fibre. ‘Hollow-core buys you a third’ means it can cut glass delay by up to about 32%, or 1.56 µs a km. (Primer ch. 130)"
+ ],
+ "wrong": [
+  "**Trap.** Comparing media by speed ratio alone. The floor is the vacuum time over the actual path; straightness matters as much.",
+  "**Expecting a latency edge to last.** New Line’s 2020 one-way estimate was only 6.71 µs above the physical bound; when everyone is near the bound the edge disappears."
+ ],
+ "links": [
+  "TC22",
+  "TC24",
+  "TC23"
+ ],
+ "recall": [
+  [
+   "Bound?",
+   "3.955 ms."
+  ],
+  [
+   "HCF save?",
+   "62.4 µs."
+  ],
+  [
+   "Per µs?",
+   "$378k."
+  ]
+ ],
+ "mem": {
+  "cue": "Air beats glass",
+  "idea": "Air beats glass: microwave runs near c along the geodesic, but rivals soon erase each gain.",
+  "pic": "bolt"
+ }
+}

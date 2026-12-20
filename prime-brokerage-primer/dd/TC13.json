@@ -1,0 +1,163 @@
+{
+ "why": "Prime architecture is about **golden sources**. This chapter maps systems front to back and traces an order.\n\n**Why it matters.** A hedge fund’s chief operating officer chooses a prime broker partly on price and partly on whether its data can be trusted: whether the margin number on the portal matches the file, whether a trade booked at 10:15 shows up on the statement the next morning, and whether a corporate action lands in the right sub-account. Each of those questions is a question about architecture. A prime broker runs a dozen or more systems that pass a trade from one to the next, and every break between them costs operations time, client confidence and, occasionally, a regulatory finding. This chapter draws the whole map, follows Kestrel Capital’s order through it and shows what the banks build on top for clients. (Primer ch. 133)",
+ "flow": {
+  "h": "Front to back",
+  "s": [
+   [
+    "KYC",
+    "Identity."
+   ],
+   [
+    "Reference",
+    "Masters."
+   ],
+   [
+    "Capture",
+    "Trades."
+   ],
+   [
+    "B&R",
+    "Positions."
+   ],
+   [
+    "Margin",
+    "Requirements."
+   ],
+   [
+    "Reports",
+    "Downstream."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break",
+   "tex": "B=x_{down}-x_{golden}",
+   "say": "Fix downstream to golden.",
+   "vars": [
+    [
+     "x",
+     "field value"
+    ]
+   ],
+   "der": [
+    [
+     "Rule.",
+     "golden wins"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s order",
+   "tag": "Illustrative (primer ch. 133, Table 133.2)",
+   "lines": [
+    "Kestrel’s EMS sends a NewOrderSingle (35=D) from SenderCompID KESTRELEMS to TargetCompID NBSECFIX: ClOrdID 11=KST-PMA-1109-0007, symbol 55=CPYN, side 54=1 (buy), quantity 38=10000, limit 44=50.02.",
+    "The risk gateway checks Kestrel’s limits (Chapter 125), reads the account and instrument from reference data and assigns OrderID 37=NB-1109-000123.",
+    "The router takes 8,000 shares at $50.01 on Nasdaq.",
+    "The remaining 2,000 rest at $50.02 and fill 1,200 at 10:16:40 and 800 at 10:19:05.",
+    "Gross consideration is 8,000 × $50.01 + 2,000 × $50.02 = $400,080 + $100,040 = $500,120.00, so the average price (AvgPx, tag 6) is $500,120 ÷ 10,000 = $50.012.",
+    "Trade capture books each fill as a street trade of Northbridge Securities LLC, cleared at the National Securities Clearing Corporation (NSCC), and sends a drop copy of each execution report (35=8) to Kestrel’s OMS and to Northbridge’s prime middle office.",
+    "At 16:05 Kestrel sends an AllocationInstruction (35=J)."
+   ],
+   "r": "On Tuesday 10 November, settlement day (T+1), the settlement engine settles delivery versus payment (DVP) at the Depository Trust Company (DTC), the location moves to Northbridge’s DTC account, and the master’s debit starts accruing."
+  },
+  {
+   "t": "Golden copies",
+   "tag": "Primer ch. 133, Table 133.1",
+   "lines": [
+    "**KYC** owns identity: who the client is, its LEI and its legal entities.",
+    "**Reference data** owns the masters: the securities master, account hierarchy and SSIs.",
+    "**Books and records** own positions and balances.",
+    "Reference data feeds almost every system, so its errors spread furthest."
+   ],
+   "r": "One owner per fact: fix the golden source and the correction flows everywhere."
+  },
+  {
+   "t": "The stock record for Kestrel’s 10,000 shares",
+   "tag": "Illustrative, Primer ch. 133, 133.3 Trade capture and books and records",
+   "lines": [
+    "Trade date, Monday 9 November, after the 16:05 allocation. Ownership side: KST-MASTER long 8,961 and KST- SALTSMA long 1,039, total 10,000. Location side: ‘pending receipt, NSCC CNS’ 10,000. Difference: zero.",
+    "Settlement date, Tuesday 10 November. NSCC’s net delivery settles at DTC. The ownership side does not change. The location moves from ‘pending, NSCC CNS’ to ‘DTC box’ 10,000. Difference: zero.",
+    "Later, if Northbridge pledges or lends some of the master’s margin shares, the location side splits again, for example between ‘DTC box’ and ‘on loan’. Ownership still shows 8,961 and 1,039. The rules on which shares may move are Chapter 54’s.",
+    "The break. Suppose Kestrel’s 35=J reaches Northbridge with only the master’s line. Ownership shows 8,961; the location shows 10,000. The nightly reconciliation flags 1,039 shares with no owner and books them to a suspense account. Under T+1 the break should be cleared on trade date, before the 21:00 affirmation target (Section 112.2). Missing 21:00 is not itself a fail, but an unaffirmed trade drops into exception handling, and if it is still open on settlement day the SMA’s settlement fails."
+   ],
+   "src": "Primer ch. 133, 133.3 Trade capture and books and records"
+  },
+  {
+   "t": "Harbour Point’s 120 pods: files, polling and streaming",
+   "tag": "Illustrative, Primer ch. 133, 133.5 APIs and data delivery",
+   "lines": [
+    "Nightly files. If each of the 120 pod sub-accounts receives the seven standard reports of Table 116.1, Northbridge delivers 120 × 7 = 840 pod-level files a night, plus master-level files for Harbour Point’s treasury.",
+    "Polling. Suppose each pod’s risk system asks the REST API for positions every 5 seconds through the 6.5-hour US session. That is 6.5 × 3,600 ÷ 5 = 4,680 calls per pod and 120 × 4,680 = 561,600 calls a day, an average of 120 ÷ 5 = 24 requests a second. A rate limit of 20 requests a second per client would throttle Harbour Point all day.",
+    "Streaming. With one streaming subscription per pod, Northbridge sends a message only when a pod’s position changes. A quiet pod generates almost nothing; a busy one gets its updates as they happen.",
+    "The design choice. Files stay the golden end-of-day record, REST answers occasional questions, and streaming carries intraday positions. Which channel holds which data is part of the service schedule, not left to each pod’s engineers."
+   ],
+   "src": "Primer ch. 133, 133.5 APIs and data delivery"
+  }
+ ],
+ "table": {
+  "t": "Systems",
+  "h": [
+   "System",
+   "Golden copy of"
+  ],
+  "r": [
+   [
+    "Onboarding",
+    "Legal identity"
+   ],
+   [
+    "Reference data",
+    "Securities, accounts"
+   ],
+   [
+    "Trade capture",
+    "Trades"
+   ],
+   [
+    "Books and records",
+    "Positions, cash"
+   ]
+  ],
+  "cap": "Primer ch. 133, Table 133.1."
+ },
+ "desk": [
+  "Order: SenderCompID KESTRELEMS to TargetCompID NBSECFIX.",
+  "Symbol 55=CPYN, side 54=1, qty 38=10000, limit 44=50.02.",
+  "Risk gateway reads limits from reference data.",
+  "Overnight batch rebuilds margin from books and records.",
+  "Desk shorthand: ‘Golden source’ and ‘upstream’.",
+  "**On the desk.** Operations teams start the day with the break report, sorted by age and value, and the first question in the morning meeting is usually ‘what’s still open from yesterday?’. An unallocated block, a ‘one-sided’ trade the client booked but the prime did not, or a location that does not match DTC each have an owner and a deadline. Teams talk about being ‘flat’ with the street or with the client when nothing is open; usage differs between firms. (Primer ch. 133)",
+  "**How experts say it.** ‘Who’s the golden source for that?’ asks which system owns a field and should be corrected first. ‘It’s a static issue’ means the error is in reference data, not in the trade. ‘The feed’s stale’ means a file or API is returning old data without saying so. ‘We’re dual running until month-end’ means old and new systems both run and are reconciled before the old one is switched off. ‘That change touches every downstream’ means many systems consume the data, so all of them need retesting. (Primer ch. 133)"
+ ],
+ "wrong": [
+  "**Trap.** Fixing a break in a downstream system. Correct the golden source, or the error returns next batch.",
+  "**Margining a sub-account as if it signed the agreement.** Margin and set-off work at the account that signed; sub-accounts such as Harbour Point’s 120 pods carry P&L, data and entitlements only."
+ ],
+ "links": [
+  "TC12",
+  "OP7",
+  "OP8"
+ ],
+ "recall": [
+  [
+   "Trades golden?",
+   "Capture."
+  ],
+  [
+   "37?",
+   "OrderID."
+  ],
+  [
+   "Street trades?",
+   "3."
+  ]
+ ],
+ "mem": {
+  "cue": "One golden source",
+  "idea": "Each fact has one golden source; every other system consumes it downstream.",
+  "pic": "tree"
+ }
+}

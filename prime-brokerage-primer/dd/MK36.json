@@ -1,0 +1,244 @@
+{
+ "why": "Prime is a **spread business on balances** constrained by **capital**. This chapter lists the six revenue streams with illustrative prices, the cost stack, and the four return metrics, then shows why allocated equity is the **larger** of RWA- and leverage-based requirements and why prime financing is usually **leverage-bound**. It ends with a full-year P&L for a $5bn fund and two ways to lift its return: optimise balance sheet, then reprice.\n\n**Why it matters.** A prime broker is a set of lending businesses wrapped in services, and every price it quotes is an answer to one question: does this use of the bank’s balance sheet earn more than the capital it consumes? Treasurers who understand that question negotiate better terms, and bankers who understand it allocate scarce balance sheet to the right clients. This chapter builds the economics from the ground up, with a full-year P&L of a large fund, and then shows how the same lines appear, partly hidden, in the published results of Goldman Sachs, Morgan Stanley and JPMorgan Chase. (Primer ch. 13)",
+ "flow": {
+  "h": "Building a client P&L",
+  "s": [
+   [
+    "Balances",
+    "Debit, short credits, swap notionals, borrows by bucket."
+   ],
+   [
+    "Revenue",
+    "Spreads × balances, fees, commissions."
+   ],
+   [
+    "Costs",
+    "FTP funding, sourcing, operations, expected loss."
+   ],
+   [
+    "Capital",
+    "max(CET1% × RWA, T1% × LE)."
+   ],
+   [
+    "Return",
+    "Net income ÷ allocated equity vs hurdle."
+   ],
+   [
+    "Act",
+    "Sweep, internalise, net, reprice."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Financing revenue",
+   "tex": "R=D\\,(r_c-r_f)",
+   "say": "Debit times the client rate less funding cost.",
+   "vars": [
+    [
+     "D",
+     "$1bn"
+    ],
+    [
+     "r_c-r_f",
+     "35bp"
+    ]
+   ],
+   "der": [
+    [
+     "Revenue.",
+     "\\$3.5\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Allocated equity",
+   "tex": "K=\\max(\\kappa_{RWA}\\,RWA,\\ \\kappa_{LE}\\,LE)",
+   "say": "The binding constraint sets the capital.",
+   "vars": [
+    [
+     "\\kappa_{RWA}",
+     "13%"
+    ],
+    [
+     "\\kappa_{LE}",
+     "4%"
+    ]
+   ],
+   "der": [
+    [
+     "Business A.",
+     "\\max(195,400)=\\$400\\text{m};\\ RoE\\ 11.25\\%"
+    ],
+    [
+     "Business B.",
+     "\\max(390,120)=\\$390\\text{m};\\ RoE\\ 11.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Return on leverage exposure",
+   "tex": "RoLE=\\frac{NI}{LE}",
+   "say": "Profit per dollar of balance sheet.",
+   "vars": [
+    [
+     "NI",
+     "$45m"
+    ],
+    [
+     "LE",
+     "$10bn"
+    ]
+   ],
+   "der": [
+    [
+     "RoLE.",
+     "0.45\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A $5bn fund running $10bn gross",
+   "tag": "Illustrative (primer ch. 13)",
+   "lines": [
+    "LMV **$6.5bn**, SMV **$3.5bn**, NMV $3.0bn; cash longs $4.2bn, swap longs $2.3bn.",
+    "Cash shorts $2.1bn: **84% GC**, 10% warm, 6% special; debit **$1.2bn**.",
+    "Base revenue **$43.5m**, pre-tax **$33.2m**, net income **$24.9m**."
+   ],
+   "r": "A big client can still be a marginal one."
+  },
+  {
+   "t": "Optimise, then reprice",
+   "tag": "Illustrative (primer ch. 13, Table 13.3)",
+   "lines": [
+    "**Optimised:** sweep credits off balance sheet (keep 5bp); internalise 80% of GC: revenue **$41.6m**, NI $23.5m, less leverage exposure.",
+    "**Repriced:** +10bp on debit and swap spreads: revenue **$46.5m**, NI **$27.2m**."
+   ],
+   "r": "Free the balance sheet first, then price the rest."
+  },
+  {
+   "t": "Two businesses, two binding constraints",
+   "tag": "Primer ch. 13, 13.3 Return metrics",
+   "lines": [
+    "**Set-up.** A bank targets 13% CET1 on RWA and 4% tier 1 on leverage exposure, with a 12% hurdle.",
+    "Business A, prime financing: leverage exposure $10bn, RWA $1.5bn, net income $45m.",
+    "Capital for A: 13% × $1.5bn = $195m by RWA; 4% × $10bn = $400m by leverage. Leverage binds, so A needs $400m. RoE = $45m ÷ $400m = 11.25%, below the hurdle.",
+    "Business B, derivatives trading: leverage exposure $3bn, RWA $3bn, net income $45m.",
+    "Capital for B: 13% × $3bn = $390m by RWA; 4% × $3bn = $120m by leverage. RWA binds, so B needs $390m. RoE = $45m ÷ $390m = 11.5%.",
+    "RoRWA: A earns 3.0%, B earns 1.5%. RoLE: A earns 0.45%, B earns 1.5%. Each business looks better on the measure that is not its binding constraint.",
+    "Both fall short of 12%. Business A can only improve by shrinking leverage exposure or raising price; cutting its RWA would save nothing."
+   ],
+   "src": "Primer ch. 13, 13.3 Return metrics"
+  },
+  {
+   "t": "Break-even spread for a balance-sheet-heavy client",
+   "tag": "Illustrative, Primer ch. 13, 13.4 A full client P&L",
+   "lines": [
+    "**Set-up.** An illustrative quantitative fund asks Northbridge for a $4bn debit balance. Its other business is negligible.",
+    "Leverage exposure: $4.0bn debit plus a $0.2bn add-on for related exposures = $4.2bn. RWA: $0.8bn, low because the collateral is liquid and diversified.",
+    "Capital: 13% × $0.8bn = $104m by RWA; 4% × $4.2bn = $168m by leverage. Leverage binds: $168m.",
+    "Required net income at a 12% hurdle: 12% × $168m = $20.16m. Pre-tax: $20.16m ÷ 0.75 = $26.88m.",
+    "Other costs: liquidity 8bp × $4bn = $3.2m; operating $2.0m; expected loss $0.4m. Total $5.6m.",
+    "Required revenue: $26.88m + $5.6m = $32.48m. Break-even spread: $32.48m ÷ $4bn = 0.812%, or 81bp over funding cost.",
+    "If Northbridge funds at SOFR + 10bp, the client must pay about SOFR + 91bp. If it offers SOFR + 50bp, the spread over funding is 40bp, net income is ($16.0m − $5.6m) × 0.75 = $7.8m and the return is $7.8m ÷ $168m = 4.6%.",
+    "On an RWA basis alone, capital would be $104m and the break-even spread 56bp. Ignoring the binding constraint would underprice the loan by 25bp."
+   ],
+   "src": "Primer ch. 13, 13.4 A full client P&L"
+  },
+  {
+   "t": "Sensitivity of the illustrative client to three shocks",
+   "tag": "Illustrative, Primer ch. 13, 13.7 Revenue drivers",
+   "lines": [
+    "**Set-up.** Start from the base case in section 13.4: revenue $43.5m. 13.4: revenue $43.5m.",
+    "Gross exposure falls 20%, with all balances scaling down. Every revenue line except commissions and other ($8.0m) scales: ($43.511m − $8.000m) × 0.8 = $28.409m, so revenue falls to $36.4m.",
+    "SOFR rises by 100bp. If the client’s rate is a fixed 25bp below SOFR, the credit-balance line is unchanged at $2.9m. If instead the PB leaves the rate it pays unchanged at 3.67%, the spread on $1.155bn widens by 100bp and revenue rises by $11.55m. In practice the outcome lies between the two and depends on bargaining power.",
+    "One special in the book doubles its fee from 12% to 24% while the PB’s sourcing cost rises from 9.5% to 21.5%: the spread stays at 250bp and revenue is unchanged. Specials revenue depends on the spread the PB captures, not the headline fee."
+   ],
+   "src": "Primer ch. 13, 13.7 Revenue drivers"
+  }
+ ],
+ "table": {
+  "t": "Six revenue streams",
+  "h": [
+   "Stream",
+   "Earned on",
+   "Illustrative price"
+  ],
+  "r": [
+   [
+    "Margin financing",
+    "Debit balance",
+    "SOFR + 30–75bp"
+   ],
+   [
+    "Securities lending",
+    "Short market value",
+    "GC 25–40bp; specials 1–30%+"
+   ],
+   [
+    "Synthetic financing",
+    "Swap notional",
+    "Benchmark + spread"
+   ],
+   [
+    "Short proceeds",
+    "Credit balances",
+    "Benchmark − rebate"
+   ],
+   [
+    "Commissions, clearing",
+    "Trades",
+    "Cents a share, fees"
+   ],
+   [
+    "Ancillary",
+    "Services",
+    "Fees"
+   ]
+  ],
+  "cap": "Primer ch. 13, Table 13.1."
+ },
+ "desk": [
+  "Rebate = benchmark − borrow fee; on specials the rebate turns negative and the borrower pays the lender.",
+  "The full client P&L: cash longs $4.2bn, cash shorts $2.1bn, swap longs $2.3bn, swap shorts $1.4bn, debit $1.2bn; cash shorts 84% GC, 10% warm, 6% special.",
+  "Optimisation sweeps credit balances off balance sheet for a 5bp fee and internalises GC borrows against other clients’ longs.",
+  "RoLE (return on leverage exposure) is the metric heads of prime watch most since leverage ratios bind.",
+  "Heads of prime speak in RoLE and ‘balance sheet velocity’; client reviews end in ‘reprice, optimise or exit’.",
+  "**On the desk.** The client P&L review is a monthly ritual on most prime desks. The head of prime financing sits with treasury and the coverage team and goes through the bottom of the league table: clients whose return on allocated capital is below hurdle for two or three quarters. For each, the options are the same as in Table 13.3. Optimise first, by moving credits, internalising, netting swaps or moving positions from cash to synthetic. Then reprice. Only then cut balances, usually by giving notice under the margin agreement. The conversation with the client opens with the data, not the price: ‘Your book uses $4bn of our leverage capacity and generates $8m of revenue; help us close the gap.’ (Primer ch. 13)"
+ ],
+ "wrong": [
+  "**Trap.** Judging a client by revenue. A $43.5m client using $10bn+ of leverage exposure can earn less than its cost of capital; the client P&L must divide by the binding capital.",
+  "**Ignoring the cheapest funding source.** Client shorts, credits and internalised stock fund the book more cheaply than wholesale money, so a client with shorts can be worth more than its revenue suggests."
+ ],
+ "links": [
+  "MK14",
+  "BZ8",
+  "BS1",
+  "BS2"
+ ],
+ "recall": [
+  [
+   "Six streams?",
+   "Financing, lending, synthetic, short proceeds, commissions/clearing, ancillary."
+  ],
+  [
+   "Allocated equity rule?",
+   "Max of RWA and leverage requirements."
+  ],
+  [
+   "Business A RoE?",
+   "11.25%."
+  ],
+  [
+   "Base revenue of the $5bn client?",
+   "$43.5m."
+  ]
+ ],
+ "mem": {
+  "cue": "Spread × balance, ÷ binding capital",
+  "idea": "Prime earns on balances and pays in balance sheet.",
+  "pic": "scale"
+ }
+}

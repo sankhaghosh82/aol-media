@@ -1,0 +1,222 @@
+{
+ "why": "Special situations trade events other than mergers and bankruptcies: **spin-offs, holdco discounts, share classes, index events, capital actions, SPACs, policy** and **tenders**. This chapter works an A/H pair and an index deletion and sets out what such funds need from their prime.\n\n**Why it matters.** Special situations are where corporate events meet the plumbing. A spin-off creates a new share that must be borrowed before it exists; an index deletion concentrates weeks of selling into one closing auction; an A/H trade needs a borrow in Hong Kong and a long through Stock Connect; a Korean preferred-share trade depends on a law passed in Seoul. Each of these is a prime brokerage problem before it is an investment idea: the borrow has to be there on the day, the financing has to survive a gap and the concentration limit has to fit the trade. Prime brokers that understand the event calendar can lend, finance and facilitate at the moment their clients need it most, and can see the crowding before it becomes their problem. (Primer ch. 37)",
+ "flow": {
+  "h": "Index deletion timeline",
+  "s": [
+   [
+    "Friday",
+    "Announced after the close."
+   ],
+   [
+    "Monday",
+    "Pre-position: short 300,000 at $98."
+   ],
+   [
+    "Borrow",
+    "Warm: rebate SOFR − 50bp."
+   ],
+   [
+    "Effective day",
+    "$0.7bn net selling in the auction."
+   ],
+   [
+    "After",
+    "Cover into the flow."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Index flow",
+   "tex": "F=M\\,(o_{out}-o_{in})",
+   "say": "Net shares trackers must trade.",
+   "vars": [
+    [
+     "M",
+     "$10bn"
+    ],
+    [
+     "o",
+     "24%, 17%"
+    ]
+   ],
+   "der": [
+    [
+     "Net selling.",
+     "\\$0.7\\text{bn}"
+    ],
+    [
+     "Days.",
+     "0.7/0.09=7.8"
+    ]
+   ]
+  },
+  {
+   "n": "A/H premium",
+   "tex": "\\pi=\\frac{P_A}{P_H\\,X}-1",
+   "say": "A-share price against H in the same currency.",
+   "vars": [
+    [
+     "P_A",
+     "250"
+    ],
+    [
+     "P_H",
+     "360"
+    ],
+    [
+     "X",
+     "0.835"
+    ]
+   ],
+   "der": [
+    [
+     "Premium.",
+     "-16.8\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Warm borrow cost",
+   "tex": "\\Delta=(r_{usual}-r_{warm})\\,V\\,\\frac{d}{360}",
+   "say": "Rebate lost on a crowded short.",
+   "vars": [
+    [
+     "V",
+     "$29.4m"
+    ],
+    [
+     "\\Delta r",
+     "20bp"
+    ],
+    [
+     "d",
+     "12"
+    ]
+   ],
+   "der": [
+    [
+     "Cost.",
+     "\\approx\\$19{,}600"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A/H pair",
+   "tag": "Illustrative (primer ch. 37)",
+   "lines": [
+    "Kestrel’s Asia team believes a large dual-listed company’s H share is too expensive relative to its A share, and that the gap will narrow over six months as Southbound and foreign demand cools.",
+    "All prices, fees and the exchange rate are illustrative.",
+    "Prices: H share 360.00 Hong Kong dollars (HK$);",
+    "A share CNY 250.00; exchange rate CNY 0.835 per HKD.",
+    "The A share is worth 250 ÷ 0.835 = HK$299.40, so the A/H premium is 250 ÷ (360 × 0.835) − 1 = −16.8%; the H share is 20.2% dearer.",
+    "Trade: buy $40m of A shares through Northbound Stock Connect at Northbridge; borrow and sell short $40m of H shares in Hong Kong.",
+    "Hong Kong stamp duty, 0.1% on each side (Chapter 5): 0.1% × $40m × 2 = $80,000.",
+    "The binding constraints are not in the arithmetic: a recall of the H-share borrow, an H-share placement that adds supply, a Northbound quota or ownership-cap event, a price limit that freezes the A leg, and dividends with different withholding on the two legs (Chapter 70)."
+   ],
+   "r": "Needs Connect access and HK borrow."
+  },
+  {
+   "t": "Special situations profile",
+   "tag": "Primer ch. 37, Table 37.1",
+   "lines": [
+    "HFR counted $1.57tn of capital in event-driven funds at the end of the third quarter of 2026, out of $5.64tn for the industry; event-driven capital fell by $20.5bn in the quarter despite $4.9bn of inflows.",
+    "Funds classified as special situations shrank by $30.3bn, and HFR’s index of such funds (HFRI Event- Driven: Special Situations) fell 4.4% in the quarter against a 1.9% fall for the broad event-driven index.",
+    "The strategy thrives when corporate activity is high and suffers when markets fall together, because most event books are net long."
+   ],
+   "r": "Patient, catalyst-driven books."
+  },
+  {
+   "t": "Kestrel and an index deletion",
+   "tag": "Illustrative, Primer ch. 37, 37.3 Index events",
+   "lines": [
+    "**Set-up.** A stock is to leave a large-cap index for a small-cap index, announced after the close on a Friday and effective before the open two weeks later. All numbers are illustrative.",
+    "Flow: market capitalisation $10.0bn. Large-cap trackers own 24%, so must sell $2.4bn; small-cap trackers will buy 17%, or $1.7bn. Net selling is $0.7bn, about 7.8 days of the $90m average daily traded value (ADTV), most of it in one closing auction.",
+    "Pre-positioning: on the next trading day Kestrel sells short 300,000 shares at $98.00 ($29.4m), borrowed through Northbridge. Because event funds are crowding in, the borrow is ‘warm’ and the rebate is SOFR − 50bp = 3.42% rather than the usual 3.62%; for 12 days Kestrel earns $29.4m × 3.42% × 12 ÷ 360 = $33,516.",
+    "Effective close: the stock prints $93.10 in the closing auction. Kestrel buys 500,000 shares there: 300,000 to cover the short and 200,000 to go long into the expected rebound. Short profit: ($98.00 − $93.10) × 300,000 = $1,470,000.",
+    "Rebound: over the next 14 days the price recovers to $96.40 and Kestrel sells. Long profit: ($96.40 − $93.10) × 200,000 = $660,000. Financing the long at 4.32%: $18.62m × 4.32% × 14 ÷ 360 = $31,282.",
+    "Commissions at 2bp on all three trades: $19,046.",
+    "Net profit: $1,470,000 + $660,000 + $33,516 − $31,282 − $19,046 = $2,113,188, about 0.21% of Kestrel’s $1bn NAV. The risks are a recall of the borrow before the effective date, a reversal if other funds have shorted more than the net index selling, and a price that does not rebound. Kestrel’s buy of 500,000 shares, about $46.6m, is roughly half a day’s ADTV, so it must be placed as a closing-auction order that the prime broker’s execution desk can manage."
+   ],
+   "src": "Primer ch. 37, 37.3 Index events"
+  }
+ ],
+ "table": {
+  "t": "Situations",
+  "h": [
+   "Type",
+   "Edge"
+  ],
+  "r": [
+   [
+    "Spin-offs",
+    "Forced sellers of the new stock"
+   ],
+   [
+    "Holdco discounts",
+    "Complexity, catalysts"
+   ],
+   [
+    "Index events",
+    "Rule-bound trackers"
+   ],
+   [
+    "Capital actions",
+    "Rights, buybacks, converts"
+   ],
+   [
+    "SPACs",
+    "Trust floor, warrants"
+   ],
+   [
+    "Policy",
+    "Rule changes"
+   ]
+  ],
+  "cap": "Primer ch. 37."
+ },
+ "desk": [
+  "Index deletion: Kestrel shorts 300,000 at $98 ($29.4m) pre-positioning; warm borrow cuts the rebate to SOFR − 50bp.",
+  "Spin-offs: parent holders often must sell the spun-off shares; stub trades isolate the parent’s remaining value.",
+  "SPACs: trust value floors the downside before a deal; warrants add optionality.",
+  "Holding period: days for index events to two years for holdco and policy themes.",
+  "Event clients pre-borrow early; ‘it’s going warm’ is the cue to lock term borrow.",
+  "**On the desk.** An event desk at a large prime broker keeps one calendar of record dates, election deadlines, index effective dates, lock-up expiries and offer periods, checked against client positions and stock lent. The first question on any event is ‘who has to do what, by when?’ (Primer ch. 37)",
+  "**How experts say it.** ‘The stub is negative’ means the parent is worth less than its stake in the listed subsidiary. ‘It’s trading when-issued’ means trades in the new shares are conditional on distribution and settle after it. ‘We’ll tender into the odd-lot priority’ means a small account will tender in full to avoid proration. ‘The rights are trading through’ means rights are priced below their theoretical value. ‘The holdco discount is 40% but only 15% is real’ means most of the discount is explained by tax and costs. (Primer ch. 37)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming a known event is priced. Rule-bound flows often move prices further than fundamentals justify, but borrow costs and crowding can take the edge.",
+  "**Treating a holdco discount as a trade by itself.** It is a trade only after tax and costs, and only closes with a catalyst; dual-listed spreads such as Rio Tinto’s persist without one."
+ ],
+ "links": [
+  "ST5",
+  "ST11",
+  "SL3",
+  "SL1"
+ ],
+ "recall": [
+  [
+   "Net deletion selling?",
+   "$0.7bn."
+  ],
+  [
+   "Days of ADTV?",
+   "7.8."
+  ],
+  [
+   "A/H premium?",
+   "−16.8%."
+  ],
+  [
+   "HFR event-driven AUM?",
+   "$1.57tn."
+  ]
+ ],
+ "mem": {
+  "cue": "Stand in front of forced flow",
+  "idea": "Rules create predictable sellers: stand in front of forced flow, net of borrow and crowding.",
+  "pic": "funnel"
+ }
+}

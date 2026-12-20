@@ -1,0 +1,165 @@
+{
+ "why": "Margin is an operational cycle. This chapter covers the **batch**, **excess/deficit**, **cut-offs**, Heron Bay and **disputes**.",
+ "flow": {
+  "h": "Daily cycle",
+  "s": [
+   [
+    "Batch",
+    "19:00 NY."
+   ],
+   [
+    "Compute",
+    "Equity, requirement."
+   ],
+   [
+    "Call",
+    "If deficit."
+   ],
+   [
+    "Pay",
+    "By cut-off."
+   ],
+   [
+    "Dispute",
+    "Pay undisputed."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Excess",
+   "tex": "X=E-R",
+   "say": "Excess over requirement.",
+   "vars": [
+    [
+     "E",
+     "$673.55m"
+    ],
+    [
+     "R",
+     "$258.83m"
+    ]
+   ],
+   "der": [
+    [
+     "X.",
+     "\\$414.72\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Heron Bay",
+   "tag": "Illustrative (primer ch. 114)",
+   "lines": [
+    "From Table 89.1, at the 5 November close: equity at Northbridge $691m, long market value (LMV) $1.06bn, short market value (SMV) $0.75bn, gross market value (GMV) $1.81bn and a requirement of $262m (14.5% of GMV).",
+    "The locked add-on schedule moves that rate with the book (Chapter 108); we hold it at 14.5% for an illustrative November move of longs −2.0% and shorts −0.5%.",
+    "Thursday 5 November, 19:00 New York (08:00 Friday in Hong Kong).",
+    "The batch gives excess = $691m − $262m = $429m.",
+    "The longs lose $1,060m × 2.0% = $21.2m; the shorts gain $750m × 0.5% = $3.75m.",
+    "Equity = $691m − $21.2m + $3.75m = $673.55m.",
+    "The positions become LMV $1,038.8m and SMV $746.25m, so GMV = $1,785.05m and the requirement = 14.5% × $1,785.05m = $258.83m.",
+    "A clean run is not a safe client: Chapter 89 shows Heron Bay’s stress exposure rising while its requirement falls."
+   ],
+   "r": "Well-margined funds carry big cushions."
+  },
+  {
+   "t": "Cut-offs",
+   "tag": "Primer ch. 114, Table 114.1",
+   "lines": [
+    "Northbridge’s batch runs at 19:00 New York (08:00 Hong Kong); calls go out by 10:00 and are due by 15:00.",
+    "**Fedwire** runs from 21:00 the previous evening to 19:00 New York.",
+    "**CHAPS** runs 06:00 to 18:00 London; HKD and USD **CHATS** 08:30 to 18:30 Hong Kong; **BOJ-NET** 08:30 to 21:00 Tokyo.",
+    "A Hong Kong client meeting a New York dollar call at 15:00 New York is paying at 04:00 its own time, overnight."
+   ],
+   "r": "Time zones matter: map every client’s payment window to the system and currency of each call before setting deadlines."
+  },
+  {
+   "t": "Larch disputes a variation margin call",
+   "tag": "Illustrative, Primer ch. 114, 114.2 Disputes and their resolution",
+   "lines": [
+    "**Set-up.** Larch Systematic’s Europe and Japan portfolio swap with Northbridge International plc is long $1.5bn and short $1.5bn, with an Independent Amount (IA) of 15% of GMV and daily VM. Its CSA terms are in Chapter 106 (illustrative): zero threshold; a $250,000 Minimum Transfer Amount (MTA); deliveries and undisputed amounts rounded up to $10,000; a 10:00 London Notification Time; same-day cash transfer; and a 13:00 London Resolution Time on the day after the dispute notice. Northbridge is Valuation Agent. On 6 November Larch’s longs fall 0.35% (− $5.25m) and its shorts rise 0.025% (a $0.375m loss).",
+    "Northbridge’s call. Mark-to-market against Larch = $5,250,000 + $375,000 = $5,625,000. GMV falls from $3,000,000,000 to $2,995,125,000, so the IA falls by 15% × $4,875,000 = $731,250. Net amount = $5,625,000 − $731,250 = $4,893,750 before rounding; it exceeds the MTA, so the Delivery Amount demanded is $4,900,000. Northbridge sends the demand at 09:00 London on Monday 9 November, before the Notification Time.",
+    "Larch’s objection. One long is an illiquid Tokyo small cap worth $8.0m at the previous close (illustrative). Northbridge used the official close, set in the Tokyo Stock Exchange’s closing auction, down 9.0% (−$720,000); Larch took the last trade before the auction, down 3.5% (−$280,000). The difference is $440,000.",
+    "Larch’s own figure. Mark-to-market = $5,625,000 − $440,000 = $5,185,000. Its GMV is $440,000 higher, so its IA falls by 15% × ($4,875,000 − $440,000) = $665,250. Larch’s net amount = $5,185,000 − $665,250 = $4,519,750, which rounds up to $4,520,000.",
+    "The split. Undisputed amount = $4,520,000. Disputed balance = $4,900,000 − $4,520,000 = $380,000: the $374,000 valuation difference ($4,893,750 − $4,519,750, or $440,000 less the $66,000 of IA that goes with it) plus $6,000 of rounding.",
+    "Monday. Larch notifies the dispute that morning and pays $4,520,000 by Fedwire the same day.",
+    "Recalculation. The confirmation names the official closing price on the exchange as the valuation price. Since November 2024 the Tokyo Stock Exchange has closed with an auction: no executions from 3:25 p.m., then an Itayose (single-price auction) at 3:30 p.m. That price is the official close, so Northbridge’s mark stands.",
+    "Tuesday 10 November. The parties agree before the 13:00 London Resolution Time and Larch pays the $380,000, separately from Tuesday’s own VM call. Larch fixes its price feed."
+   ],
+   "src": "Primer ch. 114, 114.2 Disputes and their resolution"
+  },
+  {
+   "t": "Osprey on 5 November 2026: what an intraday call would have needed",
+   "tag": "Illustrative, Primer ch. 114, 114.3 Intraday margin",
+   "lines": [
+    "**Set-up.** Osprey Technology Partners’ figures come from Chapter 81. Its 60-day lock-up fixes a requirement of 16% of GMV. At the 4 November close: LMV $1,250m, SMV $750m, GMV $2,000m, equity $600m, requirement $320m, so excess $280m.",
+    "The day. Longs fell 6% ($75m) and shorts 4% ($30m), so equity fell $45m to $555m. Before the dip-buying, GMV = $1,175m + $720m = $1,895m and the requirement = 16% × $1,895m = $303.2m, leaving excess of $251.8m. After $50m of new longs, GMV = $1,945m, the requirement $311.2m and the excess $243.8m.",
+    "No call. Equity stayed far above the locked requirement at every snapshot, and Chapter 81 records no intraday call. The problem was the stress exposure, $92m against a $75m limit. The lock-up stopped Northbridge raising margin to fix it, so the remedies in Chapter 81 were conditions Osprey agreed to.",
+    "Trigger on the day’s pattern. If longs fall by a and shorts by two-thirds of a, as on 5 November, equity = $600m − $750m × a and GMV = $2,000m − $1,750m × a. Setting equity equal to 16% of GMV gives $600m − $750m × a = $320m − $280m × a, so a = $280m ÷ $470m ≈ 59.6%. On this pattern no plausible day produces a call.",
+    "Trigger on a squeeze. If longs fall by a and shorts rise by a, equity = $600m − $2,000m × a and GMV = $2,000m − $500m × a. Then $600m − $2,000m × a = $320m − $80m × a, so a = $280m ÷ $1,920m ≈ 14.6%. A 14.6% fall in longs with a 14.6% rise in shorts in one session would put Osprey in deficit, a ‘momentum crash’ in crowded technology names (Chapter 87).",
+    "The lock-up’s own trigger. The lock-up ends on a 15% one-month fall in net asset value (NAV). As a rough guide from Northbridge’s book, a 15% loss of equity ($90m) on the 6-to-4 pattern needs longs down $90m ÷ $750m = 12% and shorts down 8%, twice the 5 November move. Ending the lock-up is a credit decision, not an operations one.",
+    "The process. Had equity been below requirement at the 12:30 snapshot, the call would have been decided by 13:00, issued by 13:30 New York and due by 15:30 by Fedwire."
+   ],
+   "src": "Primer ch. 114, 114.3 Intraday margin"
+  }
+ ],
+ "table": {
+  "t": "Cut-offs",
+  "h": [
+   "System",
+   "Local",
+   "HK"
+  ],
+  "r": [
+   [
+    "Fedwire",
+    "21:00–19:00",
+    "10:00–08:00"
+   ],
+   [
+    "CHAPS",
+    "06:00–18:00",
+    "14:00–02:00"
+   ]
+  ],
+  "cap": "Primer ch. 114, Table 114.1."
+ },
+ "desk": [
+  "Fedwire customer transfers close 18:45 New York.",
+  "Hong Kong clients meet New York calls overnight.",
+  "Undisputed amount must move on time.",
+  "Locked add-on schedules move the rate with the book.",
+  "Desk shorthand: ‘Excess’ and ‘call’.",
+  "**On the desk.** ‘The batch is late’: the run was restarted and calls will be compressed. ‘Price challenge’: a client query on a mark. ‘Exceptions’: the morning list of deficits, breaches and unpriced items. ‘Sweep the excess’: return surplus cash to the client’s custodian under a standing request. Usage differs between banks. (Primer ch. 114)"
+ ],
+ "wrong": [
+  "**Trap.** Holding back a whole call during a dispute. Only the disputed part waits; the rest is due on time.",
+  "**Counting a call as met when the client says it has paid.** A call is met only when good funds or securities are credited; a payment sent after the system’s cut-off arrives the next day."
+ ],
+ "links": [
+  "OP2",
+  "MG6",
+  "OP5"
+ ],
+ "recall": [
+  [
+   "Excess?",
+   "$414.72m."
+  ],
+  [
+   "Deficit?",
+   "Negative excess."
+  ],
+  [
+   "Dispute?",
+   "Pay undisputed."
+  ]
+ ],
+ "mem": {
+  "cue": "Batch, call, cut-off",
+  "idea": "Run the batch, call the deficit, collect it before the payment system’s cut-off, and dispute only the difference.",
+  "pic": "clock"
+ }
+}

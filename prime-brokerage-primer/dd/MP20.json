@@ -1,0 +1,181 @@
+{
+ "why": "How should a market maker quote? This chapter solves the **inventory** problem: the fill curve, **Avellaneda–Stoikov** reservation price and spread, and **inventory limits**.\n\n**Why it matters.** Avocet’s computers set thousands of quotes a second, and every one of them answers the questions of this chapter: how far from the mid-price, how many shares, and how both should change with what Avocet already holds. The answers decide its profit, its losses on bad days and how much inventory it carries at any moment, which Northbridge, as its clearing firm, must finance and be able to close out. Northbridge’s credit officers ask how quickly Avocet’s positions unwind; its risk gateway enforces the limits that the models take as given; and its own desks price the client orders they take on to their books with the same reasoning (Chapter 141). Larch’s researchers test passive strategies in simulators, which flatter them unless they include the impact of Section 49E.5. For anyone heading into high-frequency trading, the reservation price, the optimal spread and the inventory skew are the basic vocabulary of quoting, and this chapter builds each from a worked example. (Primer ch. 49E)",
+ "flow": {
+  "h": "Quoting",
+  "s": [
+   [
+    "Mid",
+    "s."
+   ],
+   [
+    "Inventory",
+    "q shares."
+   ],
+   [
+    "Reservation",
+    "r = s − qγσ²(T − t)."
+   ],
+   [
+    "Spread",
+    "Risk + fill parts."
+   ],
+   [
+    "Quotes",
+    "r ± spread/2."
+   ],
+   [
+    "Mean-revert",
+    "Skew sells down."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Reservation price",
+   "tex": "r=s-q\\gamma\\sigma^2(T-t)",
+   "say": "Indifference price with inventory.",
+   "vars": [
+    [
+     "q",
+     "500"
+    ],
+    [
+     "\\gamma\\sigma^2(T-t)",
+     "$0.0001"
+    ]
+   ],
+   "der": [
+    [
+     "r.",
+     "\\$799.95"
+    ]
+   ]
+  },
+  {
+   "n": "Optimal spread",
+   "tex": "\\psi=m\\gamma\\sigma^2(T-t)+\\tfrac{2}{m\\gamma}\\ln\\!\\big(1+\\tfrac{m\\gamma}{k}\\big)",
+   "say": "Risk part plus fill part.",
+   "vars": [
+    [
+     "m",
+     "100"
+    ],
+    [
+     "k",
+     "20"
+    ]
+   ],
+   "der": [
+    [
+     "Spread.",
+     "11\\ \\text{c}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Avocet at 15:50",
+   "tag": "Illustrative (primer ch. 49E)",
+   "lines": [
+    "Avocet’s quotes at 15:50, holding 500 shares At 15:50 the mid-price is $800.00 and Avocet holds 500 shares.",
+    "Its horizon is the close at 16:00, so T − t is 600 seconds.",
+    "The charge for inventory. γσ²(T − t) = 0.0001 × (1 ÷ 600) × 600 = 0.0001 dollars a share for each share held.",
+    "For 500 shares the charge is 5 cents, so the reservation price is $799.95.",
+    "The risk part of the spread. mγσ²(T − t) = 100 × 0.0001 = 0.01 dollars, 1 cent.",
+    "The fill part of the spread. mγ ÷ k = 0.01 ÷ 20 = 0.0005, and (2 ÷ 0.01) × ln(1.0005) = 200 × 0.000499875 = 0.0999750 dollars, just under 10 cents.",
+    "The spread and the quotes."
+   ],
+   "r": "Avocet expects to sell much faster than it buys, which is how the quotes reduce its inventory."
+  },
+  {
+   "t": "With a limit",
+   "tag": "Illustrative (primer ch. 49E)",
+   "lines": [
+    "Avocet sets an inventory limit of **2,500 shares** either way in the $800 share, $2m, the same money as the 50,000-share limit on Halden.",
+    "At the limit it stops quoting on the side that would take it further: long 2,500, no bid; short 2,500, no offer.",
+    "With a limit (Guéant, Lehalle and Fernandez-Tapia) the optimal quotes become **stationary**: they depend on inventory but not on the time left.",
+    "The expected holding time of a share works out at about **104 seconds**."
+   ],
+   "r": "Limits make quotes time-free: the market maker can quote the same way all day and manage risk by inventory alone."
+  },
+  {
+   "t": "The $800 share when each market order moves the price",
+   "tag": "Primer ch. 49E, 49E.5 Impact, adverse selection and short-term signals",
+   "lines": [
+    "**Set-up.** 5 cents",
+    "The quotes when flat. Section 49E.3’s quotes when Avocet holds no shares were 5.08 cents from the mid. Adding ε = 5 cents puts them at 10.08 cents, a spread of about 20 cents. That is within the 15 to 30 cents that Section 3C.6 described for the $800 share; without impact the models gave about 10 cents.",
+    "How often they are filled. At 10.08 cents each side is filled 0.4 × e−20 × 0.1008 = 0.0532 times a second, about once every 19 seconds.",
+    "What each fill earns. After the move, each fill earns 10.08 − 5 = 5.08 cents a share, $5.08 on 100 shares.",
+    "A day. Both sides together give 2 × 0.0532 × 23,400 = 2,490 fills a day, earning about $12,670."
+   ],
+   "src": "Primer ch. 49E, 49E.5 Impact, adverse selection and short-term signals"
+  }
+ ],
+ "table": {
+  "t": "Inputs",
+  "h": [
+   "Symbol",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "γ",
+    "Risk aversion"
+   ],
+   [
+    "σ",
+    "Volatility"
+   ],
+   [
+    "k",
+    "Fill-curve slope"
+   ],
+   [
+    "A",
+    "Fill intensity at mid"
+   ],
+   [
+    "m",
+    "Order size"
+   ]
+  ],
+  "cap": "Primer ch. 49E."
+ },
+ "desk": [
+  "Fill curve g(δ) = δ A e^(−kδ): edge times fill rate.",
+  "Certainty equivalent CE(q) = x + qs − (γ/2)q²σ²(T − t).",
+  "Simulations: the inventory strategy has lower P&L variance than a symmetric one.",
+  "With a limit, quotes are stationary: they depend on inventory, not time.",
+  "Desk shorthand: Desks call it ‘skewing’ and ‘leaning’.",
+  "**How experts say it.** ‘Skew’ means moving both quotes with the inventory; desks also say the quotes are ‘skewed’ towards the side they want filled. ‘Leaning’ sometimes means a mild skew of prices and sometimes, as in Table 3H.2, a change of sizes at the same prices. ‘Fading’ a quote means moving it away from the mid-price, or cancelling it, when a move against it is expected. ‘Edge’ means the margin a fill earns against fair value: the quote distance less the expected move after the fill. ‘Fair value’, ‘theo’ (short for theoretical value) or ‘micro-price’ means the price a market maker believes a share is worth at the moment, often the mid-price adjusted for the queues and for signals; the reservation price is fair value adjusted for inventory. In papers, the ‘half-spread’ or the ‘depth’ of a quote often means its quote distance, not the shares in the book. ‘Toxic flow’ means orders that tend to be followed by moves against the market maker. ‘A–S’ is Avellaneda and Stoikov’s model, and ‘GLFT’ the formulas of Guéant, Lehalle and Fernandez-Tapia. ‘HJB’, for Hamilton–Jacobi–Bellman, names the equation of dynamic programming when time runs continuously. ‘CARA utility’, for constant absolute risk aversion, is the dislike of risk measured by a single γ that does not change with wealth, the form used in Sections 49E.2 and 49E.3. (Primer ch. 49E)"
+ ],
+ "wrong": [
+  "**Trap.** Quoting symmetrically around mid regardless of inventory. Without skew, position drifts and risk grows.",
+  "**Quoting symmetrically around the mid when carrying inventory.** Quotes should be shaded against the position so that the next fill is more likely to reduce it."
+ ],
+ "links": [
+  "MP19",
+  "MP21",
+  "MP22"
+ ],
+ "recall": [
+  [
+   "r?",
+   "$799.95."
+  ],
+  [
+   "Spread?",
+   "11c."
+  ],
+  [
+   "Faster side when long?",
+   "Offer."
+  ]
+ ],
+ "mem": {
+  "cue": "Shade to inventory",
+  "idea": "Shade both quotes against inventory and widen them as risk grows.",
+  "pic": "seesaw"
+ }
+}

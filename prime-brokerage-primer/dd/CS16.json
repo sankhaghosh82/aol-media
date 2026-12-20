@@ -1,1 +1,102 @@
-{"why": "The **March 2026** Iran escalation moved oil, rates and volatility together; the **HFRI fell 2.81%** for the month. Macro and long/short books de-grossed. The prime lesson: **geopolitical scenarios** belong in the stress set, with energy and rates legs.", "flow": {"h": "How it unfolded", "s": [["Escalation", "March 2026."], ["Oil", "Up."], ["Rates, vol", "Move together."], ["HFRI", "−2.81%."], ["De-gross", "Macro and L/S."]]}, "maths": [], "ex": [{"t": "The March 2026 shock", "tag": "Primer ch. 91", "lines": ["Oil, rates and volatility moved together.", "HFRI **−2.81%** for March.", "Macro and long/short books de-grossed."], "r": "Cross-asset shocks hit books through more than equities."}], "desk": ["Add energy and rates legs to equity stress.", "Geopolitical scenarios belong in the set.", "Watch macro clients' margin across products."], "wrong": ["**Stressing equities alone in a geopolitical shock.**"], "links": ["CS15", "RK4", "HF5"], "recall": [["HFRI in March 2026?", "−2.81%."], ["What moved together?", "Oil, rates and volatility."], ["Lesson?", "Geopolitical scenarios with energy and rates legs."]], "mem": {"cue": "Oil, rates, vol at once", "idea": "Geopolitics hits every leg of a book.", "pic": "compass"}}
+{
+ "why": "The **March 2026** Iran escalation moved oil, rates and volatility together; the **HFRI fell 2.81%** for the month. Macro and long/short books de-grossed. The prime lesson: **geopolitical scenarios** belong in the stress set, with energy and rates legs.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Escalation",
+    "March 2026."
+   ],
+   [
+    "Oil",
+    "Up."
+   ],
+   [
+    "Rates, vol",
+    "Move together."
+   ],
+   [
+    "HFRI",
+    "−2.81%."
+   ],
+   [
+    "De-gross",
+    "Macro and L/S."
+   ]
+  ]
+ },
+ "maths": [],
+ "ex": [
+  {
+   "t": "The March 2026 shock",
+   "tag": "Primer ch. 91",
+   "lines": [
+    "March 2026: the Iran conflict What broke.",
+    "The conflict involving Iran began on 28 February 2026, disrupting tankers through the Strait of Hormuz; a J.P.",
+    "Morgan note said hedge funds had suffered their worst drawdowns since the tariff shock of April 2025.",
+    "Hedge Fund Research’s March indices showed the composite down 2.81%, Asia ex-Japan funds 6.57% and India-focused funds 12.69%.",
+    "UK hedge funds’ net gilt repo borrowing fell by about 40% from about £100bn by mid-April.",
+    "Scenarios built for recessionary shocks (yields down) rather than inflationary ones (yields up, equities down).",
+    "The rates leg is run both ways.",
+    "But a book concentrated in one country can fall far more than a regional average, which needs the country limits of Chapter 86."
+   ],
+   "r": "Cross-asset shocks hit books through more than equities."
+  }
+ ],
+ "desk": [
+  "Add energy and rates legs to equity stress.",
+  "Geopolitical scenarios belong in the set.",
+  "Watch macro clients' margin across products."
+ ],
+ "wrong": [
+  "**Stressing equities alone in a geopolitical shock.**",
+  "**Stressing equities alone in a geopolitical shock.** In March 2026 oil, rates and volatility moved together; a stress set without energy and rates legs understates the hit to macro and long/short books.",
+  "**Assuming de-grossing protects the prime.** When every client de-grosses at once, the prime’s hedges and financing unwind together, and liquidity in the crowded names disappears."
+ ],
+ "links": [
+  "CS15",
+  "RK4",
+  "HF5"
+ ],
+ "recall": [
+  [
+   "HFRI in March 2026?",
+   "−2.81%."
+  ],
+  [
+   "What moved together?",
+   "Oil, rates and volatility."
+  ],
+  [
+   "Lesson?",
+   "Geopolitical scenarios with energy and rates legs."
+  ]
+ ],
+ "mem": {
+  "cue": "Oil, rates, vol at once",
+  "idea": "Geopolitics hits every leg of a book.",
+  "pic": "compass"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "The conflict involving Iran began on 28 February 2026, disrupting tankers through the Strait of Hormuz; a J.P. Morgan note said hedge funds had suffered their worst drawdowns since the tariff shock of April 2025."
+   ],
+   [
+    "What failed",
+    "Scenarios built for recessionary shocks (yields down) rather than inflationary ones (yields up, equities down)."
+   ],
+   [
+    "Northbridge today",
+    "The rates leg is run both ways. But a book concentrated in one country can fall far more than a regional average, which needs the country limits of Chapter 86."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: March 2026: the Iran conflict."
+ }
+}

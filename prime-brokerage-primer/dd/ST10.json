@@ -1,0 +1,222 @@
+{
+ "why": "This is the maths chapter of pairs trading. It defines the spread, models it as **Ornstein–Uhlenbeck**, estimates speed and half-life for **PG against CL**, tests **cointegration** and warns about false discoveries, compares ad hoc **bands** with **optimal** entry and exit, adds **continuous trading** with costs, and ends on **capacity and decay**.\n\n**Why it matters.** Larch Systematic, a quantitative fund with $5bn of long positions and $5bn of short positions, is one of Northbridge’s largest clients by size of book. Much of its book is statistical arbitrage, and the mathematics of this chapter decides how big its positions become when a spread widens, how long it holds them, how much it trades and what happens when a relationship it trades breaks. Those four things drive the margin Northbridge charges, the shares it must lend, the revenue it earns and the losses it could share in a crowded unwind. For anyone heading into high-frequency trading the same logic runs at a speed of seconds: Avocet Trading’s trades between two funds that track the same index are pairs trades held for moments, and the short-term signals of Chapter 49G are the ‘short-term alpha’ of Section 40A.6. (Primer ch. 40A)",
+ "flow": {
+  "h": "From prices to a rule",
+  "s": [
+   [
+    "Spread",
+    "s = log P_PG − 0.5178 log P_CL − 2.7599."
+   ],
+   [
+    "Test",
+    "Engle–Granger: b / se below critical value."
+   ],
+   [
+    "Estimate",
+    "κ = 0.0454; half-life 15.3 days."
+   ],
+   [
+    "Rule",
+    "Bands, optimal, or continuous."
+   ],
+   [
+    "Costs",
+    "Fees + ⅔σ√(Q/V) per leg."
+   ],
+   [
+    "Size",
+    "Maximise n Q (G − C(Q))."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Ornstein–Uhlenbeck",
+   "tex": "ds=\\kappa(\\theta-s)\\,dt+\\sigma\\,dW",
+   "say": "Mean reversion at speed κ.",
+   "vars": [
+    [
+     "\\kappa",
+     "0.0454"
+    ]
+   ],
+   "der": [
+    [
+     "Half-life.",
+     "\\ln2/\\kappa=15.3\\ \\text{days}"
+    ],
+    [
+     "After h days.",
+     "e^{-\\kappa h}(s-\\theta)"
+    ]
+   ]
+  },
+  {
+   "n": "Discrete estimate",
+   "tex": "s_{t+1}-s_t=b(s_t-\\theta)+\\varepsilon,\\quad\\kappa=-\\ln(1+b)",
+   "say": "Regression slope to speed.",
+   "vars": [
+    [
+     "b",
+     "-0.0444"
+    ],
+    [
+     "se",
+     "0.0100"
+    ]
+   ],
+   "der": [
+    [
+     "κ.",
+     "0.0454"
+    ],
+    [
+     "t-stat.",
+     "-4.4"
+    ]
+   ]
+  },
+  {
+   "n": "False discoveries",
+   "tex": "E[\\text{passes}]=\\frac{N(N-1)}{2}\\,\\alpha",
+   "say": "Pairs that pass by luck.",
+   "vars": [
+    [
+     "N",
+     "100"
+    ],
+    [
+     "\\alpha",
+     "5%"
+    ]
+   ],
+   "der": [
+    [
+     "Pairs.",
+     "4{,}950"
+    ],
+    [
+     "By luck.",
+     "\\approx248"
+    ]
+   ]
+  },
+  {
+   "n": "Continuous trading",
+   "tex": "\\Delta q=a(\\text{aim}-q),\\ a=\\sqrt{\\gamma\\sigma^2/\\lambda}",
+   "say": "Move part-way to the Markowitz aim each day.",
+   "vars": [
+    [
+     "q_M",
+     "κ(θ − s)/(γσ²)"
+    ]
+   ],
+   "der": [
+    [
+     "Aim.",
+     "q_M\\,a/(a+\\kappa)"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Nineteen US pairs",
+   "tag": "Primer ch. 40A, Table 40A.1",
+   "lines": [
+    "Engle–Granger on Nov 2022 – Oct 2025; test Nov 2025 – Nov 2026.",
+    "Most similar companies did **not** stay together.",
+    "Those that did were **two claims on the same thing** (share classes): spreads 0.1–0.4%, half-lives under 2 to 8 days."
+   ],
+   "r": "Economics, not statistics, picks good pairs."
+  },
+  {
+   "t": "Costs and capacity",
+   "tag": "Primer ch. 40A",
+   "lines": [
+    "Round trip ≈ 2 × [fees × (1 + β) + ⅔σ√(Q/V) on each leg].",
+    "Profit ≈ n × Q × (G − C(Q)): maximised at a finite size.",
+    "Published edges decay as capital arrives."
+   ],
+   "r": "Capacity caps every pairs book."
+  }
+ ],
+ "table": {
+  "t": "PG–CL estimates",
+  "h": [
+   "Item",
+   "Value",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "β",
+    "0.5178",
+    "51.78c of CL per $1 PG"
+   ],
+   [
+    "α",
+    "2.7599",
+    "Centres the spread"
+   ],
+   [
+    "b",
+    "−0.0444",
+    "4.4% of a gap closes daily"
+   ],
+   [
+    "κ",
+    "0.0454",
+    "Speed"
+   ],
+   [
+    "Half-life",
+    "15.3 days",
+    "ln 2 ÷ κ"
+   ]
+  ],
+  "cap": "Primer ch. 40A, Table 40A.2."
+ },
+ "desk": [
+  "Profit a year = net profit per round trip × 252 ÷ average days per round trip (40A.7).",
+  "Optimal rules: hold value = max(close now, expected tomorrow − costs of waiting and holding) (40A.8–40A.10).",
+  "Continuous trading: trade a × (aim − q) each day with a = √(γσ² ÷ λ) (40A.13).",
+  "Round-trip cost ≈ 2 × [fees × (1 + β) + ⅔σ√(Q/V) impact on each leg] (40A.14): costs rise with √size.",
+  "Prime quants watch clients’ pairs books through borrow demand: pairs shorts concentrate in the richer leg, often the same names across funds.",
+  "**On the desk.** Northbridge’s prime desk asks five questions of any client that trades pairs. How were the pairs found? The number of pairs tested, the economic reason each pair should stay together, and the record on prices the model had not seen tell the desk how much of the backtest is luck (Section 40A.3). What does the rule do as a spread widens? A band with a fixed size, a smooth rule that adds, and a stop-loss that sells each produce a different path of gross position and losses in a drawdown, and a different contribution to a crowded unwind (Sections 40A.5 and 40A.6). What do the trades really cost? Realised costs set against the costs in the client’s model show whether its bands and sizes are right for the money it runs (Section 40A.7). How large are the positions against daily volume? A leg of more than about a tenth of a day’s volume is beyond the range where the square-root law has been tested, close to or beyond the pair’s capacity, and expensive to close out if the client defaults (Section 40A.7). Who else holds the same pairs? Funds that hold similar positions lose together when one of them sells, as in August 2007 (Chapters 48 and 87). (Primer ch. 40A)",
+  "**How experts say it.** ‘Pairs trading’ usually means trading two shares against each other; ‘statistical arbitrage’ covers baskets, factor residuals and many pairs at once, and Chapter 40 uses it for the whole family. ‘Spread’, ‘residual’ and ‘basis’ are all used for the gap between the two legs; in this chapter ‘spread’ means that gap unless it says ‘bid–ask spread’. ‘Hedge ratio’ and ‘beta’ name the weight on the second share; with the weight of 1 on the first share it becomes the ‘cointegrating vector’. ‘Z-score’, ‘sigma’ and ‘standard deviations’ are used interchangeably for distances: a band ‘at two sigma’ is a band at two standard deviations. ‘Speed of mean reversion’, ‘κ’ and ‘half-life’ describe the same pull, the half-life being ln 2 ÷ κ. ‘Unit root’, ‘random walk’ and ‘integrated of order one’, written I(1), are used for a series with no average to return to; a stationary series is ‘I(0)’. ‘Co-integration’, with a hyphen, is the older spelling, used by Engle and Granger in 1987. ‘Distance method’ and ‘minimum SSD’ both refer to Gatev, Goetzmann and Rouwenhorst’s way of choosing pairs. ‘Ad hoc bands’ and ‘fixed thresholds’ name the rules of Section 40A.4; when the average and standard deviation are re-estimated over a moving window, chart users call them ‘Bollinger bands’. ‘Take-profit’ and ‘exit threshold’ are used for the level at which a winning trade is closed; ‘stop-loss’ and ‘stop-out’ for the level at which a losing one is. ‘Alpha decay’ is used both for a signal fading over minutes or days and for a strategy’s returns shrinking over years. ‘Legging’, ‘legging in’ and ‘leg risk’ all describe trading one side of a pair before the other. ‘Capacity’ is used both for the size at which profit is largest and, more loosely, for the size at which it falls to zero. (Primer ch. 40A)"
+ ],
+ "wrong": [
+  "**Trap.** Testing hundreds of pairs and trading every pass. At 5% significance, about one in twenty random pairs passes by luck.",
+  "Data-mining pairs: test enough and some pass by chance."
+ ],
+ "links": [
+  "ST9",
+  "ST8",
+  "MK34",
+  "IN6"
+ ],
+ "recall": [
+  [
+   "Half-life?",
+   "15.3 days."
+  ],
+  [
+   "β?",
+   "0.5178."
+  ],
+  [
+   "Pairs among 100 shares?",
+   "4,950."
+  ],
+  [
+   "Good pairs are usually?",
+   "Two claims on the same thing."
+  ]
+ ],
+ "mem": {
+  "cue": "Cointegrate, estimate κ, size for cost",
+  "idea": "Mean reversion has a speed and a capacity.",
+  "pic": "magnet"
+ }
+}

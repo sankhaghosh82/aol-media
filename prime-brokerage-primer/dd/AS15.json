@@ -1,0 +1,162 @@
+{
+ "why": "Foreign access to China runs through narrow doors. This chapter covers **Connect**, **QFI**, **pre-trade checking** and the **ownership ladder**.\n\n**Why it matters.** Mainland China’s two exchanges together are Asia’s largest stock market (Chapter 181), but a foreign fund cannot simply open an account there. It must come in through a licence or a link, and each door has its own rules on who may short, who may lend, what may be hedged, which currency is used and what tax is due. A prime broker that gets the door wrong books a hedge it cannot hold, a short it cannot cover or a sale the exchange rejects at 09:30 Beijing time, which is 01:30 in London. For Northbridge, whose Hong Kong and China book earns $182.1m a year by market of the underlying exposure (illustrative; Chapter 162), these rules decide which client trades can be done at all. (Primer ch. 185)",
+ "flow": {
+  "h": "Doors",
+  "s": [
+   [
+    "Connect",
+    "Northbound."
+   ],
+   [
+    "QFI",
+    "Licence."
+   ],
+   [
+    "Check",
+    "Shares first."
+   ],
+   [
+    "Ladder",
+    "10/24/28%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Combined holding",
+   "tex": "h=\\frac{C+Q}{N}",
+   "say": "Channels add.",
+   "vars": [
+    [
+     "C",
+     "60m"
+    ],
+    [
+     "Q",
+     "40m"
+    ],
+    [
+     "N",
+     "1,000m"
+    ]
+   ],
+   "der": [
+    [
+     "h.",
+     "10\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company W ladder",
+   "tag": "Illustrative (primer ch. 185)",
+   "lines": [
+    "Its foreign holdings rise over a quarter.",
+    "Kingfisher Capital holds 60m through Connect and 40m through its QFI, 100m in all: 100 ÷ 1,000 = 10%, the cap.",
+    "It may not buy more through either channel, because the channels are added together.",
+    "When all foreigners hold 240m (24%), the exchange publishes a notice.",
+    "Nothing is blocked yet, but every desk now watches the name.",
+    "At 280m (28%), SEHK stops northbound buy orders.",
+    "QFIs may still buy onshore, so the total can keep rising."
+   ],
+   "r": "At 28% it cannot add Connect hedges, so the swap desk stops offering new long swaps well before then."
+  },
+  {
+   "t": "Drongo sale",
+   "tag": "Illustrative (primer ch. 185)",
+   "lines": [
+    "Pre-trade timing for a Connect sale on Monday 9 November 2026 Drongo Partners holds A-shares of Company W at its global custodian, which is a CCASS participant but not its broker, and has no SPSA.",
+    "It wants to sell 2m shares through Northbridge Securities (Hong Kong) Limited on Monday 9 November (illustrative).",
+    "Clocks after November 2026: Beijing and Hong Kong UTC+8, London UTC+0, New York UTC−5.",
+    "The custodian must deliver the shares to Northbridge’s CCASS account on Friday 6 November (T−1, since Saturday and Sunday are not trading days).",
+    "HKSCC’s last settlement-instruction run for Connect securities is at 19:45 Hong Kong, which is 11:45 London and 06:45 New York on Friday.",
+    "Before the open, the broker’s CCASS holding becomes the figure the CSC checks sell orders against.",
+    "Orders are accepted from 09:10 Hong Kong on Monday: 01:10 London, 20:10 on Sunday in New York."
+   ],
+   "r": "Money settles on T+1: Northbridge, as a net receiver, is paid after 12:30 Hong Kong on Tuesday 10 November, which is 04:30 London on Tuesday and 23:30 on Monday in New York."
+  },
+  {
+   "t": "Sharing the 1% and 5% short limits",
+   "tag": "Illustrative, Primer ch. 185, 185.2 Stock Connect",
+   "lines": [
+    "**Set-up.** A large Shanghai-listed stock has 5,000m shares in issue, and on Monday 9 November 2026 HKSCC’s omnibus holding at the start of the day is 500m shares, 10% of the company.",
+    "Daily limit: 1% × 500m = 5m shares may be shorted through northbound that day, by all brokers and all their clients together.",
+    "Ten-day limit: 5% × 500m = 25m shares over any ten consecutive trading days.",
+    "Drongo Partners wants to short 8m. If no one else shorts, it can do 5m on Monday and 3m on Tuesday. If other brokers’ clients short 4m on Monday before Drongo’s order arrives, only 1m remains that day, and HKEX’s 15-minute balance is what the desk watches.",
+    "Reporting. For this stock 0.02% of 5,000m is 1m shares; at an illustrative price of RMB 10 that is RMB 10m, so an open short of 1m shares at Friday’s close triggers the large-position report before the RMB 25m test does. For Company W, with 1,000m shares, the share test is 200,000 shares.",
+    "The limits are a public resource. A broker cannot reserve them for its clients, and on a crowded name the first orders of the day take the capacity."
+   ],
+   "src": "Primer ch. 185, 185.2 Stock Connect"
+  },
+  {
+   "t": "Sizing a QFI hedge with IM futures",
+   "tag": "Illustrative, Primer ch. 185, 185.4 Futures access for QFIs",
+   "lines": [
+    "**Set-up.** Hornbill Asset Management, a QFI, holds RMB 100m of small-cap A-shares, all CSI 1000 constituents. It wants to hedge the market risk of the book while keeping the stock selection, and asks its prime broker how far CFFEX lets it go. Take the CSI 1000 at an illustrative 7,000 points on Monday 9 November 2026.",
+    "Maximum short hedge: 1.1 × RMB 100m = RMB 110m.",
+    "Contract value: 7,000 × RMB 200 = RMB 1.4m.",
+    "Maximum contracts: 110 ÷ 1.4 = 78.6, rounded down to 78 contracts, RMB 109.2m of notional.",
+    "Minimum exchange margin: 8% × 109.2m = RMB 8.736m; futures companies usually charge more.",
+    "Weekly turnover cap: opening plus closing volume of at most 2 × the available quota. If the available short-hedge quota equals the 78 contracts Hornbill holds, that is 156 contracts a week, about RMB 218m of notional.",
+    "If Hornbill sells shares and the holding falls to RMB 80m, the cap falls to RMB 88m, 62 contracts. Keeping 78 would be a mismatch: the first time it must adjust and report, a second within a year can suspend new positions for five trading days, and a third for one month. Share sales and futures must therefore be planned together."
+   ],
+   "src": "Primer ch. 185, 185.4 Futures access for QFIs"
+  }
+ ],
+ "table": {
+  "t": "Doors",
+  "h": [
+   "Door",
+   "Feature"
+  ],
+  "r": [
+   [
+    "Connect",
+    "Pre-trade checking"
+   ],
+   [
+    "QFI",
+    "CSRC licence"
+   ]
+  ],
+  "cap": "Primer ch. 185, Table 185.1."
+ },
+ "desk": [
+  "Kingfisher: 60m Connect + 40m QFI = 10%.",
+  "QFIs can keep buying onshore after the Connect stop.",
+  "SPSA lets custodian-held shares be sold.",
+  "Doors compared in Table 185.1.",
+  "Desk shorthand: ‘SPSA’.",
+  "**How experts say it.** ‘Do you have IM quota?’ asks whether the QFI has an approved CFFEX hedging quota for the CSI 1000 contract, not whether it has a licence. ‘It’s an SPSA client’ means the fund’s custodian holds its Connect shares in a special segregated account, so it can sell without pre-delivery. ‘The name is at 28’ means northbound buying has stopped because aggregate foreign ownership reached 28%. ‘Where’s the 1% at?’ asks how much of the day’s northbound short limit is left, from HKEX’s 15-minute updates. (Primer ch. 185)"
+ ],
+ "wrong": [
+  "**Trap.** Counting channels separately. Connect and QFI holdings are added together for the caps.",
+  "**Selling Connect shares that are not in place at the open.** Without an SPSA, shares must sit in the broker’s CCASS account before the market opens, or the pre-trade check rejects the order."
+ ],
+ "links": [
+  "AS14",
+  "AS16",
+  "AS13"
+ ],
+ "recall": [
+  [
+   "Single cap?",
+   "10%."
+  ],
+  [
+   "Stop?",
+   "28%."
+  ],
+  [
+   "Resume?",
+   "26%."
+  ]
+ ],
+ "mem": {
+  "cue": "Shares before sale",
+  "idea": "Every foreign channel into China is a rung on one shared ownership ladder: 24% notice, 28% stop, 26% resume.",
+  "pic": "ladder"
+ }
+}

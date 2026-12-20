@@ -1,1 +1,130 @@
-{"why": "**HKEX** owns SEHK, HKFE and HKSCC. **HKSCC novates and nets**, and **CCASS settles T+2**. Capitalisation is **$5,796bn**, and most trading is in mainland companies; southbound flow is about a fifth of turnover. Shorts are allowed only in **designated securities (1,266 from 9 November 2026)**, must be covered, and follow a tick rule; short positions are reported weekly. Lending revenue was **$636m (+99%)** at a **3.01%** fee and **9.7%** utilisation. Hong Kong is the **gateway to China** through Stock Connect.", "flow": {"h": "Where Myna may offer a short", "s": [["Designated", "Yes."], ["Borrowed", "Yes."], ["Bid / ask", "44.98 / 45.00."], ["Lowest short", "HK$45.00."], ["Ask falls", "Follow it down."]]}, "maths": [{"n": "Tick rule", "tex": "P_{short}\\ge Ask_{best}", "say": "A short may not hit the bid; it can offer at or above the best ask.", "vars": [], "der": [["Myna.", "\\ge \\text{HK\\$}45.00"]]}], "ex": [{"t": "Where Myna may offer a short in Company R", "tag": "Illustrative (primer ch. 183)", "lines": ["Company R at ~HK$45; minimum spread HK$0.02 since August 2025.", "Bid 44.98 / ask 45.00: Myna may not sell to the bid; lowest short **HK$45.00**.", "If another seller offers 44.96, Myna may offer there: the rule follows the ask down.", "It stops short sellers leading the fall, not the fall itself."], "r": "Hong Kong's rule is ask-based, not uptick-based."}], "desk": ["Check the designated list before every short.", "Hong Kong fees are high: 3.01% average.", "Southbound flow moves HK prices."], "wrong": ["**Shorting a non-designated stock.** Only designated securities may be sold short.", "**Hitting the bid on a short.**"], "links": ["AS4", "AS1", "SL1"], "recall": [["Designated securities from 9 Nov 2026?", "1,266."], ["HK lending revenue Q3 2026?", "$636m (+99%)."], ["Settlement?", "T+2 via CCASS."]], "mem": {"cue": "Designated, covered, at the ask", "idea": "Hong Kong shorts need all three.", "pic": "key"}}
+{
+ "why": "**HKEX** owns SEHK, HKFE and HKSCC. **HKSCC novates and nets**, and **CCASS settles T+2**. Capitalisation is **$5,796bn**, and most trading is in mainland companies; southbound flow is about a fifth of turnover. Shorts are allowed only in **designated securities (1,266 from 9 November 2026)**, must be covered, and follow a tick rule; short positions are reported weekly. Lending revenue was **$636m (+99%)** at a **3.01%** fee and **9.7%** utilisation. Hong Kong is the **gateway to China** through Stock Connect.",
+ "flow": {
+  "h": "Where Myna may offer a short",
+  "s": [
+   [
+    "Designated",
+    "Yes."
+   ],
+   [
+    "Borrowed",
+    "Yes."
+   ],
+   [
+    "Bid / ask",
+    "44.98 / 45.00."
+   ],
+   [
+    "Lowest short",
+    "HK$45.00."
+   ],
+   [
+    "Ask falls",
+    "Follow it down."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Tick rule",
+   "tex": "P_{short}\\ge Ask_{best}",
+   "say": "A short may not hit the bid; it can offer at or above the best ask.",
+   "vars": [],
+   "der": [
+    [
+     "Myna.",
+     "\\ge \\text{HK\\$}45.00"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Where Myna may offer a short in Company R",
+   "tag": "Illustrative (primer ch. 183)",
+   "lines": [
+    "Company R at ~HK$45; minimum spread HK$0.02 since August 2025.",
+    "Bid 44.98 / ask 45.00: Myna may not sell to the bid; lowest short **HK$45.00**.",
+    "If another seller offers 44.96, Myna may offer there: the rule follows the ask down.",
+    "It stops short sellers leading the fall, not the fall itself."
+   ],
+   "r": "Hong Kong's rule is ask-based, not uptick-based."
+  }
+ ],
+ "desk": [
+  "Check the designated list before every short.",
+  "Hong Kong fees are high: 3.01% average.",
+  "Southbound flow moves HK prices."
+ ],
+ "wrong": [
+  "**Shorting a non-designated stock.** Only designated securities may be sold short.",
+  "**Hitting the bid on a short.**"
+ ],
+ "links": [
+  "AS4",
+  "AS1",
+  "SL1"
+ ],
+ "recall": [
+  [
+   "Designated securities from 9 Nov 2026?",
+   "1,266."
+  ],
+  [
+   "HK lending revenue Q3 2026?",
+   "$636m (+99%)."
+  ],
+  [
+   "Settlement?",
+   "T+2 via CCASS."
+  ]
+ ],
+ "mem": {
+  "cue": "Designated, covered, at the ask",
+  "idea": "Hong Kong shorts need all three.",
+  "pic": "key"
+ },
+ "table": {
+  "t": "The SEHK trading day in November 2026",
+  "h": [
+   "Session",
+   "Hong Kong (UTC+8)",
+   "London (UTC+0)",
+   "New York (UTC−5)"
+  ],
+  "r": [
+   [
+    "Pre-opening session",
+    "09:00–09:30",
+    "01:00–01:30",
+    "20:00–20:30 (previous day)"
+   ],
+   [
+    "Morning session",
+    "09:30–12:00",
+    "01:30–04:00",
+    "20:30–23:00 (previous day)"
+   ],
+   [
+    "Extended morning session",
+    "12:00–13:00",
+    "04:00–05:00",
+    "23:00 (previous day)–00:00"
+   ],
+   [
+    "Afternoon session",
+    "13:00–16:00",
+    "05:00–08:00",
+    "00:00–03:00"
+   ],
+   [
+    "Closing auction session",
+    "16:00 to 16:08–16:10",
+    "08:00 to 08:08–08:10",
+    "03:00 to 03:08–03:10"
+   ]
+  ],
+  "cap": "Primer ch. 183, Table 183.2."
+ }
+}

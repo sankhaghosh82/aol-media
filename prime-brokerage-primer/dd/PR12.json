@@ -1,0 +1,141 @@
+{
+ "why": "Trading decisions are control problems. This chapter solves them **backwards** with a **value function**.\n\n**Why it matters.** Every model in Chapters 49E, 126C and 126D was solved by the same method, which those chapters used without explaining. A prime broker meets the method outside the models too: in the close-out of a defaulted client, where the risk team must decide how fast to sell and whether to accept a dealer’s bid for the whole position; in the leverage a client chooses; and in the value of every callable note and American option on the bank’s books. Anyone heading into high-frequency trading meets it in nearly every paper on market making and execution, usually as an equation in the first few pages. The method rests on one idea, working backwards from the end, and this chapter builds it up from an example small enough to solve with a pencil. (Primer ch. 201B)",
+ "flow": {
+  "h": "Control",
+  "s": [
+   [
+    "State",
+    "Where you are."
+   ],
+   [
+    "Control",
+    "What you choose."
+   ],
+   [
+    "Chance",
+    "What happens."
+   ],
+   [
+    "Objective",
+    "What you want."
+   ],
+   [
+    "Solve",
+    "Backwards."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Merton",
+   "tex": "\\pi^*=\\frac{\\mu-r}{\\gamma\\sigma^2}",
+   "say": "Share in shares.",
+   "vars": [
+    [
+     "\\mu-r",
+     "5%"
+    ],
+    [
+     "\\gamma",
+     "2"
+    ],
+    [
+     "\\sigma",
+     "18%"
+    ]
+   ],
+   "der": [
+    [
+     "\\pi^*.",
+     "77\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Four blocks",
+   "tag": "Illustrative (primer ch. 201B)",
+   "lines": [
+    "Sell four blocks over four periods, each with normal or thin liquidity.",
+    "The cheapest **fixed** plan, one block in each period, expects **$212,000** of cost.",
+    "The **rule** found by working backwards expects **$187,250**, 12% less, because it sells more when liquidity is good and less when it is poor.",
+    "**Perfect foresight** would expect $184,375, only $2,875 better than the rule."
+   ],
+   "r": "React: a rule that responds to news captures about nine-tenths of the value of knowing the future."
+  },
+  {
+   "t": "Stopping",
+   "tag": "Illustrative (primer ch. 201B)",
+   "lines": [
+    "Some decisions are not how much but **when**: Kestrel’s last lot, or a block with one bid on the table.",
+    "Each period the holder compares the value of acting now with the value of waiting, computed backwards from the deadline.",
+    "The boundary between the two is where they are equal; above it act, below it wait.",
+    "An American put is the textbook case: exercise early when the payoff now beats the value of keeping the option."
+   ],
+   "r": "Optimal stopping decides when to act, and the same backward reasoning sets the close-out of a defaulted client’s last positions."
+  }
+ ],
+ "table": {
+  "t": "Merton",
+  "h": [
+   "γ",
+   "5% excess"
+  ],
+  "r": [
+   [
+    "1",
+    "154%"
+   ],
+   [
+    "2",
+    "77%"
+   ],
+   [
+    "5",
+    "31%"
+   ],
+   [
+    "10",
+    "15%"
+   ]
+  ],
+  "cap": "Primer ch. 201B, Table 201B.2."
+ },
+ "desk": [
+  "Four problems in Table 201B.1.",
+  "American put on Halden, strike $40.40.",
+  "Block of 500,000 Halden ≈ $20.2m.",
+  "Growth by leverage in Table 201B.11.",
+  "Desk shorthand: ‘Bellman’.",
+  "**How experts say it.** ‘Value function’, ‘cost-to-go’ (when the objective is a cost) and ‘Bellman function’ name the same thing. ‘Policy’, ‘strategy’, ‘feedback rule’ and ‘control law’ are all used for a rule that says what to do in every state. ‘Dynamic programming principle’ and ‘principle of optimality’ are often used for the same idea; some authors keep the second for Bellman’s statement in words and the first for its form as an equation. ‘Hamilton–Jacobi–Bellman equation’, ‘HJB equation’ and ‘dynamic programming equation’ are the same equation; for problems in steps it is the ‘Bellman equation’. ‘Smooth fit’, ‘smooth pasting’ and ‘high contact’ are the same condition. ‘Free-boundary problem’ and ‘obstacle problem’ are both used for the equation of an optimal stopping problem, the reward from stopping being the obstacle. ‘Impulse control’ describes control that acts in occasional lumps, such as market orders; ‘singular control’ describes trading only at the edges of a band, as in a no-trade band. ‘Kelly criterion’, ‘growth-optimal portfolio’ and ‘log-optimal portfolio’ describe the same choice, Merton’s fraction for a relative risk aversion of 1. ‘Least-squares Monte Carlo’ and ‘the Longstaff–Schwartz method’ are the same method. ‘Reinforcement learning’ and ‘approximate dynamic programming’ overlap: both estimate a value function from experience or simulation. ‘Reservation price’ and ‘indifference price’ are used for the same price. (Primer ch. 201B)"
+ ],
+ "wrong": [
+  "**Trap.** Fixing a plan in advance. A rule that reacts to new information is worth most of perfect foresight.",
+  "**Solving forwards from today.** The value of each choice depends on what is optimal later, so the problem is solved from the deadline backwards."
+ ],
+ "links": [
+  "PR11",
+  "TC20",
+  "TC21"
+ ],
+ "recall": [
+  [
+   "Merton?",
+   "(μ − r)/γσ²."
+  ],
+  [
+   "Saving?",
+   "$24,750."
+  ],
+  [
+   "Solve?",
+   "Backwards."
+  ]
+ ],
+ "mem": {
+  "cue": "Solve backwards",
+  "idea": "Solve backwards from the deadline, then react to news as it arrives.",
+  "pic": "tree"
+ }
+}

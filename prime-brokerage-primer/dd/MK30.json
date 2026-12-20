@@ -1,0 +1,204 @@
+{
+ "why": "Liquidity is the ability to trade the size you want, when you want, near the current price. It has **four dimensions** and several measures, and it is what a prime broker’s margin model assumes when it values collateral. The chapter walks Halden’s book for three order sizes, compares a large and a small company, computes **days to liquidate**, **Amihud’s ratio** and the **square-root rule** Northbridge uses, and identifies who supplies liquidity when dealers step back: block traders, value traders, arbitrageurs and precommitted traders.\n\n**Why it matters.** A prime broker lends against its clients’ positions, and the first question it asks of any position is how quickly it could be sold, and at what cost, if the client failed. That is a question about liquidity, and this chapter builds the measures Northbridge uses to answer it: days to liquidate, the square-root rule and the liquidity charges in its margin (Sections 52.3, 84.3 and 87.1). The bank meets liquidity from every side. It finances the market makers who supply it from minute to minute (Chapter 49), the value funds and arbitrageurs who supply it when market makers will not, and the multi-manager platforms whose forced sales demand it all at once (Chapter 48). Its block desk and risk desks sell liquidity directly (Sections 5.5 and 140.1), and as an authorised participant for exchange-traded funds and a dealer in swaps it carries liquidity from one market to another (Chapters 65 and 69). For anyone heading into high-frequency trading, this chapter explains where the other side of every trade comes from, and why it sometimes does not come at all. (Primer ch. 3K)",
+ "flow": {
+  "h": "Buying 50,000 Halden at once",
+  "s": [
+   [
+    "$40.41",
+    "3,000 (cumulative 3,000)."
+   ],
+   [
+    "$40.42–$40.44",
+    "15,000 more (18,000)."
+   ],
+   [
+    "$40.45–$40.47",
+    "26,000 more (44,000)."
+   ],
+   [
+    "$40.48",
+    "6,000 of 10,000 (50,000)."
+   ],
+   [
+    "Result",
+    "Average ≈ $40.4512; 4.6¢ above mid; $2,310, 11.4bp."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Days to liquidate",
+   "tex": "DTL=\\frac{Q}{p\\times ADV}",
+   "say": "How long to sell without moving the price too far.",
+   "vars": [
+    [
+     "Q",
+     "600,000"
+    ],
+    [
+     "p",
+     "10%"
+    ],
+    [
+     "ADV",
+     "5,000,000"
+    ]
+   ],
+   "der": [
+    [
+     "Halden.",
+     "1.2\\ \\text{days}"
+    ],
+    [
+     "Dunlin 1m at 10% of 200,000.",
+     "50\\ \\text{days}"
+    ]
+   ]
+  },
+  {
+   "n": "Amihud illiquidity",
+   "tex": "ILLIQ=\\frac{\\overline{|r|}}{\\text{\\$ volume}}",
+   "say": "Average absolute daily move per $1m traded.",
+   "vars": [
+    [
+     "\\overline{|r|}",
+     "1.2%, 3.2%"
+    ],
+    [
+     "\\$\\ \\text{vol}",
+     "$202m, $1.2m"
+    ]
+   ],
+   "der": [
+    [
+     "Halden.",
+     "0.6\\text{bp}"
+    ],
+    [
+     "Dunlin.",
+     "\\approx270\\text{bp};\\ 450\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Square-root rule",
+   "tex": "I\\approx Y\\,\\sigma_d\\sqrt{Q/ADV}",
+   "say": "Impact of an order worked over hours or days.",
+   "vars": [
+    [
+     "Y",
+     "1"
+    ],
+    [
+     "\\sigma_d",
+     "1.5%"
+    ],
+    [
+     "Q/ADV",
+     "50,000/5m=1%"
+    ]
+   ],
+   "der": [
+    [
+     "Impact.",
+     "1.5\\%\\times0.1=15\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three order sizes in Halden",
+   "tag": "Illustrative (primer ch. 3K)",
+   "lines": [
+    "**1,000:** all at $40.41; **$5**, 1.2bp.",
+    "**10,000:** 3,000 / 4,000 / 3,000 at $40.41–$40.43; average $40.42; **$150**, 3.7bp.",
+    "**50,000:** to $40.48; average ≈$40.4512; **$2,310**, 11.4bp."
+   ],
+   "r": "Cost per share rises with size; total cost rises much faster."
+  },
+  {
+   "t": "Days to liquidate on Kestrel’s book",
+   "tag": "Illustrative (primer ch. 3K, Table 3K.4)",
+   "lines": [
+    "Kestrel’s **600,000 Halden** ($24m, 12% of ADV): **1.2 days** at 10%, 0.6 at 20%.",
+    "**1,000,000 Dunlin** ($6m, 500% of ADV): **50 days** at 10%, 25 at 20%.",
+    "The smaller position is far harder to sell."
+   ],
+   "r": "Margin add-ons follow days to liquidate, not position size."
+  }
+ ],
+ "table": {
+  "t": "Four dimensions of liquidity",
+  "h": [
+   "Dimension",
+   "Question",
+   "Halden"
+  ],
+  "r": [
+   [
+    "Immediacy",
+    "Can I trade now?",
+    "1,000 fill in a fraction of a second"
+   ],
+   [
+    "Width",
+    "Cost of a small trade?",
+    "1¢, 2.5bp"
+   ],
+   [
+    "Depth",
+    "How much near the price?",
+    "3,000 at the offer; 81,000 within 10¢"
+   ],
+   [
+    "Resilience",
+    "How fast does it recover?",
+    "Minutes after a block"
+   ]
+  ],
+  "cap": "Primer ch. 3K, Table 3K.3."
+ },
+ "desk": [
+  "A market is liquid because enough traders will take the other side: liquidity belongs to the traders as much as to the share.",
+  "Resilience is the test after a block: how long until the spread and depth return.",
+  "Value traders supply liquidity in crashes by buying what others must sell, but only once the price is far enough below their value estimate.",
+  "Margin desks convert days to liquidate into add-ons: a position worth 50 days of volume cannot be sold at the model price.",
+  "Credit officers translate liquidity into ‘days of ADTV’: above a threshold (often 3–5 days), margin rises; above 20–25%, primes ask for concentration add-ons. The square-root rule prices the close-out.",
+  "**On the desk.** Northbridge meets liquidity in six places. Margin. Every margin model asks how long a position would take to sell, and at what cost. Northbridge’s models measure a position in days of volume at an assumed participation rate, add a charge for the expected cost of selling it, from the square-root rule, and lengthen the liquidation horizon, the time the bank assumes it would need to close a defaulted client’s positions, for positions that are large against the share’s volume (Sections 52.3, 84.3 and 87.1). Kestrel’s 1,050,000 Halden shares, 21% of a day’s volume, are about two days’ work at 10%. The same value of Dunlin would be 35 days of its volume, more than a year’s work at 10%. Limits. Credit officers cap how large a client’s position may be against a share’s volume (Section 85.5), the bank caps its own positions in the same way (Section 86.3), and analysts watch for crowding, many clients holding the same positions (Section 87.3), because crowded positions all need the same rung of the ladder at once. Blocks and risk bids. The block desk finds buyers for sellers such as Harbour Point’s central risk team, and the bank’s risk desks quote a single price for a whole block when a client wants certainty (Sections 5.5 and 140.1). Swaps. The swap desk manufactures exposure and hedges it in the shares, netting clients’ positions where it can (Chapters 65 and 144). Its hedges are part of the market’s liquidity, and its unwinds are part of the demand for it. ETFs and index arbitrage. As an authorised participant and through its delta-one desk, Northbridge carries liquidity between ETFs, futures and shares (Chapter 69). Financing arbitrage. The bank lends to arbitrage funds such as Fulmar and to basis traders (Chapter 38). When it raises margin in stress, it protects itself but adds a turn to the spiral of Figure 3K.4 (Section 84.5). As clearing broker to Avocet, it also finances the first rung of the ladder (Chapter 49). (Primer ch. 3K)",
+  "**How experts say it.** ‘No bid’ means there are no buyers at any sensible price. A market that is ‘offered’ has more sellers than buyers. ‘Thin’ and ‘deep’ describe how much is resting near the price. ‘Size’ is a large quantity, as in ‘can you show size?’ ‘It’s 30% of ADV’ measures an order against average daily volume. To ‘work it at 10%’, or at ‘10% POV’, percentage of volume, is to trade about a tenth of the market’s volume until the order is done. ‘Days of volume’ measures a position the same way. ‘The arb’ is an arbitrage trade, or the traders who run it. ‘The basis blew out’ means the gap between two linked prices widened sharply. ‘Creations’ and ‘redemptions’ are ETF shares issued and cancelled. An ETF ‘trading at a premium’ or ‘at a discount’ is priced above or below its NAV. ‘Catching a falling knife’ is buying too early in a fall. A ‘crowded trade’ is one that too many funds hold. A ‘dash for cash’ is a rush by investors everywhere to sell what they can for cash, as in March 2020. ‘Liquidity begets liquidity’ is the order-flow externality of Section 3K.4: traders go where other traders already are. (Primer ch. 3K)"
+ ],
+ "wrong": [
+  "**Trap.** Reading the top of book as liquidity. Halden shows 3,000 shares at the best offer; a 50,000-share buyer walks seven levels.",
+  "Top-of-book is not liquidity; depth and resilience decide what a forced sale costs, and they vanish together in a crisis."
+ ],
+ "links": [
+  "MK4",
+  "MK29",
+  "RK6",
+  "MG3"
+ ],
+ "recall": [
+  [
+   "Four dimensions?",
+   "Immediacy, width, depth, resilience."
+  ],
+  [
+   "Days to liquidate formula?",
+   "Q ÷ (participation × ADV)."
+  ],
+  [
+   "Amihud: Halden vs Dunlin?",
+   "0.6bp vs about 270bp per $1m."
+  ],
+  [
+   "Square-root impact for 1% of ADV at 1.5% vol?",
+   "15bp."
+  ]
+ ],
+ "mem": {
+  "cue": "Now, cheap, big, back",
+  "idea": "Liquidity has four dimensions and fails in all at once.",
+  "pic": "funnel"
+ }
+}

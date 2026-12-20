@@ -1,0 +1,251 @@
+{
+ "why": "Everyone quotes performance, but the measure depends on whose experience is asked about. This chapter separates **time-weighted** and **money-weighted** returns, shows why two investors in the same fund get different net returns, computes **Sharpe, Sortino, Calmar and information ratios** on 36 months, and sets out leverage measures.\n\n**Why it matters.** Every conversation between a hedge fund and its prime broker eventually comes back to a few numbers: how much the fund made, how much it could lose, how levered it is and how fast its capital could disappear. Investors use the same numbers to decide whether to stay, and prime brokers to decide how much credit to extend and when to pull it. The numbers are not neutral. Each one rests on conventions about timing, fees, annualisation and netting that can move the answer a long way, and a credit officer who cannot see behind them will misread the client. This chapter takes the measures introduced in Chapters 7, 8 and 12 and works through them at practitioner depth, and ends by asking how far any of them can separate a manager’s skill from luck. (Primer ch. 28)",
+ "flow": {
+  "h": "Measuring a year with a mid-year subscription",
+  "s": [
+   [
+    "H1",
+    "+20%: $120m."
+   ],
+   [
+    "Flow",
+    "+$100m: $220m."
+   ],
+   [
+    "H2",
+    "−10%: $198m."
+   ],
+   [
+    "TWR",
+    "+8.0%."
+   ],
+   [
+    "MWR",
+    "−1.33%."
+   ],
+   [
+    "Investors",
+    "In $200m, hold $198m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Time- and money-weighted",
+   "tex": "TWR=\\prod(1+r_i)-1,\\quad V_0(1+i)^T+\\sum C_k(1+i)^{T-t_k}=V_T",
+   "say": "Chained returns against the investors’ IRR.",
+   "vars": [
+    [
+     "r",
+     "+20%, -10%"
+    ],
+    [
+     "C",
+     "$100m at t=0.5"
+    ]
+   ],
+   "der": [
+    [
+     "TWR.",
+     "+8.0\\%"
+    ],
+    [
+     "MWR.",
+     "-1.33\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Sharpe and Sortino",
+   "tex": "S=\\sqrt{12}\\,\\frac{\\overline{R-R_f}}{\\sigma},\\quad So=\\frac{\\bar R-T}{DD}",
+   "say": "Total against downside risk.",
+   "vars": [
+    [
+     "\\overline{R-R_f}",
+     "0.875%"
+    ],
+    [
+     "\\sigma",
+     "2.520%"
+    ]
+   ],
+   "der": [
+    [
+     "Sharpe.",
+     "1.20"
+    ],
+    [
+     "Sortino.",
+     "10.50/4.37=2.40"
+    ]
+   ]
+  },
+  {
+   "n": "Calmar and IR",
+   "tex": "Ca=\\frac{R_{ann}}{MDD},\\quad IR=\\frac{\\overline{R-B}}{TE}",
+   "say": "Drawdown and tracking error.",
+   "vars": [
+    [
+     "MDD",
+     "7.75%"
+    ],
+    [
+     "TE",
+     "5.60%"
+    ]
+   ],
+   "der": [
+    [
+     "Calmar.",
+     "2.01"
+    ],
+    [
+     "IR.",
+     "0.67"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Two investors, two net returns",
+   "tag": "Illustrative (primer ch. 28)",
+   "lines": [
+    "A (from January): after fees **$104.68m, +4.68%**.",
+    "B (from July): **$89.10m, −10.9%**, no performance fee.",
+    "Published: +4.68%; B’s outcome appears nowhere."
+   ],
+   "r": "Headline net is one series’ experience."
+  },
+  {
+   "t": "Leverage measures",
+   "tag": "Primer ch. 28",
+   "lines": [
+    "**Gross** GMV ÷ equity; **net** NMV ÷ equity.",
+    "**Beta-adjusted** net.",
+    "Regulatory: **gross notional** (AIFMD gross method) and **commitment** (netting, hedging)."
+   ],
+   "r": "State which leverage you mean."
+  },
+  {
+   "t": "A good manager and a bad year for the investors",
+   "tag": "Illustrative, Primer ch. 28, 28.1 Returns",
+   "lines": [
+    "**Set-up.** An illustrative fund starts the year with $100m. It returns +20% in the first half, investors subscribe another $100m on 1 July, and it returns −10% in the second half.",
+    "First half: $100m × 1.20 = $120m. Add the subscription: $220m.",
+    "Second half: $220m × 0.90 = $198m at year-end.",
+    "Time-weighted return: 1.20 × 0.90 − 1 = +8.0%.",
+    "Money-weighted return: solve $100m × (1 + i) + $100m × (1 + i)0.5 = $198m. The answer is i = −1.33%.",
+    "Check in dollars: investors put in $200m and hold $198m, so they lost $2m in aggregate, even though the manager’s chained performance was +8%."
+   ],
+   "src": "Primer ch. 28, 28.1 Returns"
+  },
+  {
+   "t": "Maximum drawdown and recovery from Table 28.1",
+   "tag": "Primer ch. 28, 28.3 Drawdowns",
+   "lines": [
+    "Start with NAV = 100 at 30 September 2023 and compound each month: NAVt = NAVt−1 × (1 + Rt).",
+    "Track the running peak. By January 2025 NAV has reached 129.84, the peak.",
+    "February 2025 (−2.91%) takes NAV to 126.06, a drawdown of −2.91%. March (−4.98%) takes it to 119.79: 119.79 ÷ 129.84 − 1 = −7.75%. This is the maximum drawdown.",
+    "April (+2.44%) leaves a drawdown of −5.49%, May −1.45%, June −0.34%. July (+1.12%) sets a new peak: 130.86.",
+    "Duration: two months from peak to trough, four months from trough to recovery; the fund was below its peak at five consecutive month-ends, February to June 2025.",
+    "A shallower drawdown followed the June 2026 peak of 155.82; at 30 September the fund was 0.87% below it."
+   ],
+   "src": "Primer ch. 28, 28.3 Drawdowns"
+  },
+  {
+   "t": "Kestrel’s leverage under four definitions",
+   "tag": "Illustrative, Primer ch. 28, 28.4 Exposure and leverage measures",
+   "lines": [
+    "**Set-up.** Kestrel Capital Master Fund has NAV of $1bn, longs of $1.85bn and shorts of $1.15bn. The risk inputs in steps 3 and 4 are illustrative.",
+    "Gross: ($1.85bn + $1.15bn) ÷ $1bn = 300%.",
+    "Net: ($1.85bn − $1.15bn) ÷ $1bn = 70%.",
+    "Beta-adjusted net, with long beta 1.2 and short beta 0.8 (Chapter 7): ($1.85bn × 1.2 − $1.15bn × 0.8) ÷ $1bn = ($2.22bn − $0.92bn) ÷ $1bn = 130%.",
+    "Risk-equivalent: assume the long book has volatility of 22% a year, the short book 20% and the correlation between them is 0.85. Portfolio volatility in dollars is √[(1.85 × 0.22)² + (1.15 × 0.20)² − 2 × 0.85 × (1.85 × 0.22) × (1.15 × 0.20)] = $0.244bn, or 24.4% of NAV. An unlevered position in an equity index with 16% volatility would have 16% of NAV. Risk-equivalent leverage is 24.4% ÷ 16% = 1.52 times, or 152%.",
+    "The same volatility as a one-day 99% value at risk (VaR): 2.326 × $244m ÷ √252 = $35.7m, or 3.6% of NAV, against $23.4m for $1bn of the index."
+   ],
+   "src": "Primer ch. 28, 28.4 Exposure and leverage measures"
+  }
+ ],
+ "table": {
+  "t": "Risk-adjusted statistics",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "Annualised return",
+    "15.60%"
+   ],
+   [
+    "Volatility",
+    "8.75%"
+   ],
+   [
+    "Sharpe",
+    "1.20"
+   ],
+   [
+    "Sortino",
+    "2.40"
+   ],
+   [
+    "Calmar",
+    "2.01"
+   ],
+   [
+    "IR vs cash + 40% mkt",
+    "0.67"
+   ],
+   [
+    "Max drawdown",
+    "7.75%"
+   ]
+  ],
+  "cap": "Primer ch. 28, Table 28.2."
+ },
+ "desk": [
+  "Investor A after 1% half-yearly fees and 20% performance fee: $104.68m, +4.68%; B: −10.9%, no fee.",
+  "The fund publishes the series invested all year; B’s experience appears nowhere.",
+  "Geometric annual return (1.5447)^(12/36) − 1 = 15.60%.",
+  "Primes measure leverage as GMV ÷ equity and watch it rise as equity falls.",
+  "Allocators ask for both: ‘what did the fund do?’ (TWR) and ‘what did our money do?’ (MWR).",
+  "**On the desk.** A credit analyst covering a fund like Kestrel looks first at the NAV trend over three and twelve months and the latest estimate, then gross and net against the fund’s stated ranges, then the top ten longs and shorts with days to liquidate, then the stress loss against the margin held. A fund running 300% gross with a 70% net figure is unremarkable; the same fund at 450% gross after a 15% fall in NAV, because positions were not cut as capital fell, is a call to the fund’s treasurer that afternoon. (Primer ch. 28)",
+  "**How experts say it.** ‘They’re through their three-month trigger’ means the fund’s NAV fall over three months exceeds the ATE threshold in at least one ISDA. ‘We’ll reserve rights’ means the dealer will not terminate now but will not waive the breach either. ‘Is that ex-redemptions?’ asks whether the NAV decline is measured on performance alone or including investor withdrawals. ‘What’s the beta-adjusted?’ asks for net exposure scaled by market sensitivity, not the headline net. (Primer ch. 28)",
+  "**On the desk.** A prime broker does not pick managers, but it lends against their collateral (Chapter 52) and loses the business when they close. The ECB study in Section 28.6 found that withdrawals, more than losses, drove liquidations, and investors withdraw when a record disappoints. HFR counted 166 launches and 129 liquidations in the first 32,41 quarter of 2026, and 100 launches and 70 liquidations in the second. A start-up fund with a backtest and a short live record is therefore the riskiest client to take on. Capital introduction (Chapter 160) arranges meetings between managers and investors but does not vouch for anyone’s numbers, and a prime broker’s staff should never present a client’s backtest as a track record. (Primer ch. 28)"
+ ],
+ "wrong": [
+  "**Trap.** Quoting the fund’s headline return as what investors earned. Money-weighted outcomes can be far worse when inflows follow good performance.",
+  "**Annualising a short track record.** A high return over a few months says little about skill once volatility, survivorship and backfill bias in the index are allowed for."
+ ],
+ "links": [
+  "HF7",
+  "MK34",
+  "HF12",
+  "HF18"
+ ],
+ "recall": [
+  [
+   "TWR?",
+   "+8.0%."
+  ],
+  [
+   "MWR?",
+   "−1.33%."
+  ],
+  [
+   "Sharpe?",
+   "1.20."
+  ],
+  [
+   "Calmar?",
+   "2.01."
+  ]
+ ],
+ "mem": {
+  "cue": "Time-weighted for the manager, money-weighted for you",
+  "idea": "Different returns answer different questions.",
+  "pic": "compass"
+ }
+}

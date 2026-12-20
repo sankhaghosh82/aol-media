@@ -1,0 +1,208 @@
+{
+ "why": "Markets exist because some people need to trade for reasons other than profit. **Utilitarian traders** (investors, borrowers, asset exchangers, hedgers, gamblers, cross-subsidisers, tax-avoiders) bring the order flow; **profit-motivated traders** (speculators and dealers) live off it; **futile traders** think they are informed and are not. Against not trading, trading is **zero-sum before costs and negative-sum after**, which is why understanding *why* a counterparty trades is the first question for any dealer, market maker or prime broker.\n\n**Why it matters.** Every client of a prime broker trades for a reason, and the reason decides almost everything else about it: how fast it trades, how much it will pay to trade, how much its orders tell the market and how risky it is to lend to. Kestrel trades on its research into companies and hedges the risks it does not want; Larch trades on the signals of its computer models; each of Harbour Point’s teams has its own reasons; Avocet trades to earn the spread. Each needs different financing, borrowed shares and credit from Northbridge (Chapters 13 and 17). The bank’s own desks trade too. Its delta-one desk buys and sells shares to hedge the swaps it writes for clients (Chapter 69), and its market-making desks must judge which clients’ orders are likely to be followed by a move in the price. The question that runs through the next several chapters, why some traders profit by supplying liquidity while others pay to demand it, has its first answer here: dealers earn their living from traders who trade for reasons other than information, and lose it to those who trade on information. A prime broker that cannot tell its clients apart in these terms can neither price its services nor see its risks. (Primer ch. 3E)",
+ "flow": {
+  "h": "Who traded Halden on Wednesday 18 November",
+  "s": [
+   [
+    "Saltmarsh",
+    "Sold 600,000 (400,000 in one block) to move into bonds: investor."
+   ],
+   [
+    "Index funds",
+    "Bought 50,000 in the close with new savings: investors."
+   ],
+   [
+    "Halden",
+    "Bought back 30,000 shares: borrower in reverse."
+   ],
+   [
+    "Kestrel",
+    "Bought the block on a view, hedged with futures: speculator and hedger."
+   ],
+   [
+    "Avocet",
+    "Quoted both sides all day: dealer."
+   ],
+   [
+    "Maya",
+    "Sold Calder for a tax loss: tax-avoider."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Hedged return",
+   "tex": "P\\&L=N\\,(r_s-\\beta\\,r_m)",
+   "say": "The futures remove the market move and leave the outperformance.",
+   "vars": [
+    [
+     "N",
+     "$40m"
+    ],
+    [
+     "r_s-r_m",
+     "2%"
+    ]
+   ],
+   "der": [
+    [
+     "Any market move.",
+     "40\\text{m}\\times2\\%=\\$0.8\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Zero-sum before costs",
+   "tex": "\\sum_i G_i=0,\\quad \\sum_i G_i^{net}=-\\sum_i c_i",
+   "say": "Gains measured against not trading cancel; costs do not.",
+   "vars": [
+    [
+     "G_K",
+     "+$800,000"
+    ],
+    [
+     "G_S",
+     "-$800,000"
+    ],
+    [
+     "c",
+     "$6,000+$8,000"
+    ]
+   ],
+   "der": [
+    [
+     "Net.",
+     "-\\$14{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Tax value of a realised loss",
+   "tex": "\\Delta\\text{Tax}=t\\times L",
+   "say": "Realising a loss reduces taxable gains.",
+   "vars": [
+    [
+     "L",
+     "$1,000"
+    ]
+   ],
+   "der": [
+    [
+     "Net gain.",
+     "2{,}500-1{,}000=\\$1{,}500"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel buys Saltmarsh’s block",
+   "tag": "Illustrative (primer ch. 3E, Table 3E.3)",
+   "lines": [
+    "Block **400,000 at $40.35**, arranged by Northbridge.",
+    "Halden **$42.35** by mid-December: Kestrel **+$800,000**, Saltmarsh **−$800,000** vs not trading.",
+    "Commissions: Kestrel $6,000, Saltmarsh $8,000.",
+    "After costs: **+$794,000**, **−$808,000**; together **−$14,000**."
+   ],
+   "r": "Saltmarsh still got what it wanted: less equity risk."
+  },
+  {
+   "t": "Maya’s tax trade",
+   "tag": "Illustrative (primer ch. 3E)",
+   "lines": [
+    "Bought Calder at **$30.00** ($3,000) in March 2026; now **$20.00** ($2,000).",
+    "Already realised a **$2,500** gain this year.",
+    "Selling realises **−$1,000**; net 2026 gain **$1,500**."
+   ],
+   "r": "A utilitarian trade: the benefit is the tax, not a trading profit."
+  }
+ ],
+ "table": {
+  "t": "Seven kinds of utilitarian trader",
+  "h": [
+   "Kind",
+   "Trades to",
+   "Wants"
+  ],
+  "r": [
+   [
+    "Investor / borrower",
+    "Move money through time",
+    "Low cost; patience"
+   ],
+   [
+    "Asset exchanger",
+    "Swap one asset for another",
+    "Low cost, reliable settlement"
+   ],
+   [
+    "Hedger",
+    "Reduce a risk",
+    "Cheap, reliable hedge"
+   ],
+   [
+    "Gambler",
+    "Enjoy a bet",
+    "Excitement"
+   ],
+   [
+    "Fledgling",
+    "Learn",
+    "Small, cheap trades"
+   ],
+   [
+    "Cross-subsidiser",
+    "Pay for services via commission",
+    "Research, access"
+   ],
+   [
+    "Tax-avoider",
+    "Realise or defer for tax",
+    "Timing"
+   ]
+  ],
+  "cap": "Primer ch. 3E, Table 3E.2."
+ },
+ "desk": [
+  "On 18 November Saltmarsh sold 600,000 Halden to rebalance into bonds; index funds bought 50,000 in the close; Halden bought back 30,000.",
+  "Utilitarian traders mostly want low cost and can be patient; speculators want speed and information.",
+  "Markets spread risk: hedgers pass it to those better able or more willing to hold it, at a price.",
+  "Harris’s utilitarian traders are Cartea’s fundamental traders and Bouchaud’s noise or liquidity traders: the same idea under three names.",
+  "Sales traders ask ‘what’s the motivation?’ before pricing a block: a pension fund rebalancing is welcome flow; a fund that knows something is not. Prime brokers ask the same question when sizing a client’s liquidity needs.",
+  "**On the desk.** On Northbridge’s prime brokerage desk, the question ‘why does this client trade?’ comes up long before the first trade. When a fund is taken on as a client, the credit officers ask what its strategy is, how often it trades and how quickly it could sell its positions (Chapter 82), because the answers decide how much it can safely borrow. A fund whose edge comes from short-horizon signals, like Larch, trades often and needs cheap execution, financing and borrowed shares in large amounts; a value fund such as Kestrel trades less but holds concentrated positions that may take days to sell (Chapter 87). A fund whose short positions are in shares popular with individual traders faces the risk of a squeeze (Chapter 3G), and the shares it has borrowed may be recalled by their lenders when it can least afford it (Chapter 59). On the bank’s side, the delta-one desk and the market-making desks need to know which flows are informed: a client whose swap orders tend to be followed by a move in the price costs more to hedge, and the price of its swaps should reflect that. (Primer ch. 3E)",
+  "**How experts say it.** ‘Real money’ means long-only investors such as pension funds, insurers and mutual funds; ‘fast money’ means hedge funds and trading firms. A ‘natural’ is a buyer or seller with a genuine interest of its own, often a utilitarian trader, as in ‘is there a natural seller behind this?’ ‘Flow’ is the stream of clients’ orders. ‘Uninformed’, ‘benign’ or ‘soft’ flow is unlikely to be followed by a price move; ‘informed’ or ‘toxic’ flow is likely to be. ‘Alpha’ is a return beyond what the market’s movements explain; ‘beta’ is how strongly a share or portfolio moves with the market (Section 3E.3). ‘Hedged’ or ‘market-neutral’ means that the market’s risk has been removed, as in Kestrel’s futures hedge. ‘Retail’ means individual investors; ‘the retail bid’ means buying by individuals. ‘Tax-loss selling’ or ‘harvesting’ is selling investments that have fallen in order to realise losses; a ‘wash sale’ is a sale and repurchase that the tax rules disregard. ‘0DTE’, said ‘zero D-T-E’, means options that expire on the day they are traded. A ‘meme stock’ is a share whose price is driven by enthusiasm on social media. ‘Incubation’ is trialling a new strategy or fund with a small amount of money. ‘Markout’ is a trade’s gain or loss valued at the mid a fixed time after the trade. (Primer ch. 3E)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the profitable side was “right”. Saltmarsh lost $808,000 against not trading but achieved what it traded for: a lower equity weight. Utilitarian traders measure success in their own terms.",
+  "**Treating all trading as a contest of information.** Many traders trade for liquidity, rebalancing or hedging, and the market exists largely to serve them."
+ ],
+ "links": [
+  "MK4",
+  "MK26",
+  "MK28",
+  "ST1"
+ ],
+ "recall": [
+  [
+   "Three groups of trader?",
+   "Utilitarian, profit-motivated, futile."
+  ],
+  [
+   "Kestrel’s hedged result in every scenario?",
+   "+$0.8m."
+  ],
+  [
+   "Block result after costs, together?",
+   "−$14,000."
+  ],
+  [
+   "Why does trading exist if it is negative-sum?",
+   "Utilitarian traders gain benefits other than trading profit."
+  ]
+ ],
+ "mem": {
+  "cue": "Someone trades for a reason; someone else for a profit",
+  "idea": "Order flow comes from need; profit comes from meeting it.",
+  "pic": "scale"
+ }
+}

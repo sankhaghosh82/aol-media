@@ -1,0 +1,173 @@
+{
+ "why": "China inventory is how foreign primes give short exposure. This chapter models **netting** swaps, **shared caps** and the **uplift**.\n\n**Why it matters.** Every foreign hedge fund that wants to be short an A-share, a share of a mainland Chinese company listed in Shanghai or Shenzhen, runs into the same wall: a foreigner can barely borrow A-shares. The prime brokers that still offer A-share shorts do it with their own long hedges, the shares they bought because other clients wanted to be long. That makes China the clearest case of a business in which the short side is rationed by the long side, and the economics turn on one ratio, how much of the long pool is in use. The local head of prime talks about it as capacity, the stock-loan trader as recall risk, the hedge fund’s chief operating officer as whether the short will still be there next month, compliance as the 5% line and the regulator as evasion. This chapter gives the model, the rules and the numbers, and sets out the four-part inventory method that Chapters 188 to 194 apply to their own markets. (Primer ch. 186)",
+ "flow": {
+  "h": "Inventory",
+  "s": [
+   [
+    "Long swap",
+    "Hedge bought."
+   ],
+   [
+    "Short swap",
+    "Netted."
+   ],
+   [
+    "Fee",
+    "8%."
+   ],
+   [
+    "Uplift",
+    "3% paid."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even",
+   "tex": "u^*=\\frac{c}{f}",
+   "say": "Uplift over fee.",
+   "vars": [
+    [
+     "c",
+     "3%"
+    ],
+    [
+     "f",
+     "8%"
+    ]
+   ],
+   "der": [
+    [
+     "u^*.",
+     "37.5\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Model",
+   "tag": "Illustrative (primer ch. 186)",
+   "lines": [
+    "Northbridge holds RMB 100m of Company X as the hedge for Kestrel’s long swap (I = RMB 100m).",
+    "Kingfisher’s RMB 60m short swap is covered by netting (u = 60%) and pays a short fee of 8% a year (f).",
+    "Northbridge pays Kestrel an uplift of 3% a year on the whole RMB 100m (c).",
+    "Fee income: 0.60 × RMB 100m × 8% = RMB 4.8m a year.",
+    "Uplift paid: 3% × RMB 100m = RMB 3.0m a year.",
+    "Net revenue: RMB 4.8m − RMB 3.0m = RMB 1.8m a year.",
+    "Break-even: u* = 3% ÷ 8% = 37.5%."
+   ],
+   "r": "Left out: Northbridge’s financing spread and access premium on Kestrel’s swap, and the funding of the RMB 40m it still holds, which belong to the long swap’s own economics (Chapter 66); the capital on the net position; stamp duty of 0.05% on the RMB 60m of hedge sold (Chapter 5); and any recall cost (Section 186.4)."
+  },
+  {
+   "t": "Caps",
+   "tag": "Illustrative (primer ch. 186)",
+   "lines": [
+    "Connect short sales in a stock are capped at **1% a day** and **5% over ten trading days**, measured against HKSCC’s omnibus holding at the start of the day.",
+    "If HKSCC holds 300m shares of a name, the daily cap is 1% × 300m = **3m shares** and the ten-day cap is 5% × 300m = **15m shares**.",
+    "Both caps are shared by every northbound short seller, not allotted per fund, so headroom used by one fund is gone for all.",
+    "Separately, an exchange may suspend short selling when open shorts reach **25%** of tradable shares and resume it at 20%."
+   ],
+   "r": "Connect shorting is a commons: check how much of the 1% is left (HKEX publishes it every 15 minutes) before promising a client a fill."
+  },
+  {
+   "t": "Kingfisher asks for more: limits and supply on Company X",
+   "tag": "Illustrative, Primer ch. 186, 186.4 Desk metrics and limits",
+   "lines": [
+    "**Set-up.** Kingfisher asks on Monday 9 November 2026 to take its short swap in Company X from RMB 60m to RMB 150m. Company X’s ADTV is RMB 200m (money).",
+    "Client limit: 150 ÷ (0.20 × 200) = 3.75 days. That is above the soft limit of 3 days (RMB 120m) and below the hard limit of 6 (RMB 240m): the position is allowed, draws the liquidity add-on and appears on the exceptions list (Chapter 85).",
+    "Firm limit on the hedge: Northbridge’s gross hedge of RMB 100m is 100 ÷ (0.10 × 200) = 5.0 days, within the firm’s soft limit of 6 days (RMB 120m). After netting it holds RMB 40m, 2.0 days.",
+    "Supply: the pool is RMB 100m. Netting can cover at most RMB 100m of short swaps, and covering all of it takes utilisation to 100% and leaves no buffer for recall. The extra RMB 50m above the pool has no cover at all.",
+    "The answer the desk gives: RMB 90m more is not available. It may offer some of it now against the unused RMB 40m, quote the remainder as an index-futures hedged short at a wider price (Section 186.6), or put Kingfisher on a waiting list for the next long swap.",
+    "The lesson: in A-shares the client’s days-of-ADTV limit is rarely what binds. Supply binds first."
+   ],
+   "src": "Primer ch. 186, 186.4 Desk metrics and limits"
+  },
+  {
+   "t": "A smaller name: netting, the 4% cap and the recall test",
+   "tag": "Illustrative, Primer ch. 186, 186.4 Desk metrics and limits",
+   "lines": [
+    "**Set-up.** Company U, also illustrative, has 200m shares in issue at RMB 15, a market value of RMB 3bn. Long clients ask for RMB 150m of long swaps; short clients hold RMB 60m of short swaps.",
+    "Gross hedge: RMB 150m ÷ RMB 15 = 10m shares, 5.0% of issued shares. Held in full, that would breach the 4% internal cap and sit at the 5% short-swing and disclosure line.",
+    "Net hedge after netting: RMB 90m ÷ RMB 15 = 6m shares, 3.0%. On the day it is inside the cap.",
+    "The test that matters: if the short clients leave, the bank must buy a further RMB 60m of hedge shares in a single day of unwinds and is at 5.0% again, with every later sale inside six months exposed to Article",
+    "The 4% cap is measured on shares held, after netting (Section 144.3), so the trade passes. The desk adds a recall test: the gross line, 4% × 200m = 8m shares, RMB 120m, is what the long swaps would need if every short left; the RMB 30m above it is accepted only against shorts with matching notice terms, or offered as an index-hedged position.",
+    "Netting saves stress capacity, cash and ownership headroom, but the headroom lasts only while the shorts stay."
+   ],
+   "src": "Primer ch. 186, 186.4 Desk metrics and limits"
+  },
+  {
+   "t": "Futures discount against the inventory fee, Monday 9 November 2026",
+   "tag": "Illustrative, Primer ch. 186, 186.6 Basis risk",
+   "lines": [
+    "**Set-up.** A CSI 1000 future with 60 days to expiry trades 2% below its fair value. The illustrative short fee on Company X from the inventory pool is 8% a year.",
+    "Annualised cost of the futures route, simple annualisation on an actual/365 basis: 2% × 365 ÷ 60 = 12.2% a year, if the discount closes at expiry.",
+    "The pool is cheaper: 8% against 12.2%. Kingfisher prefers a single-name short swap covered by inventory, and the pool’s value to Northbridge is higher when futures are expensive.",
+    "The futures route also carries index risk: Kingfisher is short Company X, not the CSI 1000. If Company X falls and the index rises, a futures-hedged desk loses on both legs.",
+    "The hedge must be rolled: a 60-day hedge on a short swap meant to last a year is rolled about six times, each time at that day’s discount.",
+    "No current level of the CSI 1000 discount is stated here. The arithmetic shows how to compare the two prices on any day."
+   ],
+   "src": "Primer ch. 186, 186.6 Basis risk"
+  }
+ ],
+ "table": {
+  "t": "Sensitivity",
+  "h": [
+   "u",
+   "Net RMB m"
+  ],
+  "r": [
+   [
+    "20%",
+    "−1.4"
+   ],
+   [
+    "60%",
+    "1.8"
+   ],
+   [
+    "100%",
+    "5.0"
+   ]
+  ],
+  "cap": "Primer ch. 186."
+ },
+ "desk": [
+  "The box is not open to a foreign bank onshore; fully paid lending only narrowly.",
+  "Three states of Northbridge’s position in Table 186.1.",
+  "09:30 Beijing = 01:30 London.",
+  "Financing of the long swap is separate.",
+  "Desk shorthand: ‘库存’.",
+  "**On the desk.** The China desk keeps a ‘who is behind the pool’ list for every name: each long swap, its client, its notice terms and how long it has been on. Short capacity is quoted against the committed part first. A long that has turned over three times in a year is treated as having no notice at all, whatever the contract says. (Primer ch. 186)",
+  "**How experts say it.** ‘What’s behind it?’ Which long swaps, from which clients and on what notice, make up the pool in a name. ‘We’re 60% used in X.’ Utilisation of the pool in that name is 60%. ‘Committed or footloose?’ Is the long under a notice period or can it leave tomorrow. ‘It’s a futures short, not a stock short.’ The client’s short is hedged with an index future, so the price includes the basis. ‘Watch the 28.’ Aggregate foreign holding is approaching the 28% level at which northbound buying stops. ‘Keep it under four.’ The group’s holding must stay below the internal 4% cap. (Primer ch. 186)",
+  "**How experts say it.** ‘The pool is the long book.’ In China, short capacity equals the long swaps the bank hedges; nothing else is lendable at scale. ‘Short against the hedge.’ A short swap covered by netting against inventory, not by a borrow. ‘We pay to keep the long.’ The desk offers an uplift for a committed long swap. ‘The basis is the borrow.’ The futures discount is the price of being short when single-name borrow is unavailable. ‘Runs off at maturity.’ Existing business may continue to its end date, but no new trades are allowed. ‘Five per cent across channels.’ The short-swing and disclosure test aggregates QFI and Connect holdings. (Primer ch. 186)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming Connect shorting scales. The daily cap is shared by all northbound short sellers.",
+  "**Treating the inventory pool as permanent.** It is built from clients’ long swaps; if those longs are footloose rather than under notice, the borrow behind a short can leave tomorrow."
+ ],
+ "links": [
+  "AS15",
+  "AS17",
+  "IN15"
+ ],
+ "recall": [
+  [
+   "u*?",
+   "37.5%."
+  ],
+  [
+   "Daily cap?",
+   "1%."
+  ],
+  [
+   "Net?",
+   "RMB 1.8m."
+  ]
+ ],
+ "mem": {
+  "cue": "Longs make, shorts use",
+  "idea": "Clients’ longs create China inventory, shorts consume it, and the uplift is the price of the gap.",
+  "pic": "vault"
+ }
+}

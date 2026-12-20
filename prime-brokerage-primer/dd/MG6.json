@@ -1,0 +1,164 @@
+{
+ "why": "House margin is usually the **binding** constraint. This chapter builds it from **market stress** and **residual charges** with a correlation offset, adds **add-ons**, applies **Asian rules**, and reconciles different primes’ numbers.\n\n**Why it matters.** For a large hedge fund the regulatory margin rules are a floor that is rarely reached; the number that decides how much it can borrow, how much spare cash it has and when it gets a margin call is the prime broker’s own house requirement. That number is produced by a model the fund does not see in full, can change overnight unless the contract says otherwise, and differs from prime to prime by a third or more on the same positions. A treasurer who understands how the model is built can predict calls, place positions where they are margined most efficiently and negotiate terms. A prime broker that builds the model well wins balances without taking risks it cannot price. Archegos showed what happens when it does not. (Primer ch. 52)",
+ "flow": {
+  "h": "House margin build",
+  "s": [
+   [
+    "Bucket",
+    "Residual rates by liquidity and volatility."
+   ],
+   [
+    "Stress",
+    "Beta-adjusted net × market shock."
+   ],
+   [
+    "Combine",
+    "√(M² + R² + 2ρMR)."
+   ],
+   [
+    "Add-ons",
+    "Liquidity, concentration, event, country."
+   ],
+   [
+    "Floor",
+    "At least the regulatory minimum."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Core",
+   "tex": "C=\\sqrt{M^2+R^2+2\\rho MR}",
+   "say": "Correlation offset for hedged books.",
+   "vars": [
+    [
+     "M",
+     "$156m"
+    ],
+    [
+     "R",
+     "$216m"
+    ],
+    [
+     "\\rho",
+     "0.5"
+    ]
+   ],
+   "der": [
+    [
+     "Core.",
+     "\\$323.6\\text{m}"
+    ],
+    [
+     "Share of GMV.",
+     "18.0\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Days to liquidate",
+   "tex": "D=\\frac{P}{ADV\\times\\phi}",
+   "say": "Liquidity add-on input.",
+   "vars": [
+    [
+     "\\phi",
+     "10%-25%"
+    ]
+   ],
+   "der": [
+    [
+     "Bands.",
+     "0\\ \\text{for first 2 days}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Wren Hill",
+   "tag": "Illustrative (primer ch. 52)",
+   "lines": [
+    "Wren Hill Partners is an illustrative $500m global equity long/short fund, not Kestrel, with long market value (LMV) $575m and short market value (SMV) $425m: GMV $1,000m (200% of NAV) and net market value (NMV) $150m (30%).",
+    "Its long book has an average beta of 1.1 and its short book 0.9.",
+    "Its prime, Prime X, runs a model with the structure above.",
+    "All numbers are illustrative.",
+    "Bucket the book and set residual (stock-specific) rates by liquidity and volatility: bucket A large-cap, low volatility, 5%;",
+    "B large-cap, high volatility, 8%;",
+    "The longs are $250m, $175m, $100m and $50m in buckets A to D; the shorts $150m, $125m, $100m and $50m."
+   ],
+   "r": "Excess is $500m − $129.9m = $370.1m."
+  },
+  {
+   "t": "Kestrel 18% vs Larch 5%",
+   "tag": "Illustrative (primer ch. 52)",
+   "lines": [
+    "Kestrel at Northbridge: LMV $1,110m at beta 1.2, SMV $690m at beta 0.8.",
+    "Beta-adjusted net = $1,332m − $552m = $780m.",
+    "Market stress M = 20% × $780m = $156m.",
+    "Residual charge R = 12% × $1,800m = $216m.",
+    "Core with ρ = 0.5: √(156² + 216² + 156 × 216) = $323.6m, 18.0% of GMV.",
+    "That is Northbridge’s $324m base requirement (Chapter 10); the $36m concentration add-on and the $30m liquidity and borrow add-on sit on top, giving the $390m requirement, 21.7% of GMV."
+   ],
+   "r": "Larch: beta-adjusted net of about $20m gives a market stress of $4m; across 2,000 names the stock-specific risk diversifies away and what remains is factor risk, charged at 3% of GMV ($300m); concentration $120m, liquidity $50m and residual sector $30m give $504m, 5.0% of GMV (Chapter 33)."
+  }
+ ],
+ "table": {
+  "t": "Asian rules feeding add-ons",
+  "h": [
+   "Market",
+   "Rule"
+  ],
+  "r": [
+   [
+    "Japan",
+    "Retail 30% deposit (60% leveraged ETPs)"
+   ],
+   [
+    "Korea",
+    "Short selling resumed 31 Mar 2025"
+   ],
+   [
+    "Hong Kong",
+    "Designated securities only"
+   ]
+  ],
+  "cap": "Primer ch. 52, Table 52.1."
+ },
+ "desk": [
+  "Event add-ons: announced mergers, where a break can gap the price.",
+  "Concentration add-on rises with days to liquidate; the first two days carry nothing.",
+  "Korea resumed short selling on 31 March 2025 after a ban from November 2023; ban risk sits in a country add-on.",
+  "Margin is the biggest driver of a fund’s choice of prime.",
+  "Funds run ‘margin reconciliations’ across primes monthly.",
+  "**On the desk.** At a large prime the margin team runs every account overnight and sends statements before the market opens: requirement by component, excess, and changes from the prior day with the cause (market, positions, model). Calls go out by mid-morning and are due the same or next day. Exceptions, such as a temporary reduction for a fund rebalancing, need approval from prime risk and, above a size, from an independent credit officer (Chapter 82). Treasurers keep their own replica of each prime’s model; when the replica and the statement disagree, the first call of the day is to the prime’s margin analyst, and the usual answer is a reclassified bucket or a new ADV figure. (Primer ch. 52)",
+  "**How experts say it.** ‘Your add-ons are eating the excess’: the concentration and liquidity charges, not the base rate, are what is reducing the fund’s spare margin. ‘We’re moving the name to 25’: the prime is raising the margin rate on one stock to 25%, usually because it has become concentrated or volatile. ‘Give us 30 days’: a request for a notice period before a methodology change takes effect. ‘You’ve tripped the NAV trigger’: the fund’s losses have ended its lock-up, so the prime may reprice now. ‘The model doesn’t see the swap’: the cash account and the swap are margined separately, so a hedge earns no credit. ‘Margin creep’: gradual rises in house requirements through small changes in buckets and schedules, without a formal methodology change. (Primer ch. 52)"
+ ],
+ "wrong": [
+  "**Trap.** Comparing primes’ margin as a percentage without checking the add-ons. Core models are similar; add-ons create most of the difference.",
+  "**Assuming the regulatory minimum is the margin that binds.** For a large hedge fund the house requirement is well above Reg T and FINRA; the regulatory number is a floor rarely reached."
+ ],
+ "links": [
+  "MG3",
+  "MG5",
+  "SY8"
+ ],
+ "recall": [
+  [
+   "Core formula?",
+   "√(M² + R² + 2ρMR)."
+  ],
+  [
+   "Kestrel core?",
+   "$323.6m."
+  ],
+  [
+   "Participation?",
+   "10–25%."
+  ]
+ ],
+ "mem": {
+  "cue": "Net stress plus residual",
+  "idea": "House margin = net market stress plus residual charges, then add-ons for concentration, liquidity and borrow.",
+  "pic": "scale"
+ }
+}

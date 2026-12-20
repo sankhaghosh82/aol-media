@@ -1,0 +1,241 @@
+{
+ "why": "The last chapter of the market-structure sequence asks how to **judge** a market structure. Markets serve the economy through price discovery, liquidity and risk sharing, and ultimately through companies’ **cost of capital**. Good arguments separate **positive** from **normative** questions and **transfers** from **efficiency gains**, then apply a **scorecard**. The chapter closes with the open questions of 2026 that prime brokers will be asked about.\n\n**Why it matters.** Every chapter so far has described how markets work. This one asks how they should work, and for a prime broker the question is practical. Each change in market rules changes what Northbridge’s clients pay to trade, which venues its routers must reach, what market data it must buy, how much margin its clients need and which of its businesses make money. A bank that cannot judge a proposal for itself ends up taking its view from whoever argues loudest. For anyone heading into high-frequency trading, the open questions of this chapter are where the profits of the next decade will be made and lost: a change in the tick size, the order protection rule, the price of market data or the hours of trading can make a strategy obsolete overnight, or create a new one. (Primer ch. 3N)",
+ "flow": {
+  "h": "Judging a proposed rule",
+  "s": [
+   [
+    "State it",
+    "E.g. cut the access-fee cap from 30 to 10 mils."
+   ],
+   [
+    "Positive",
+    "What happens to fees, rebates, quotes, routing? Use evidence."
+   ],
+   [
+    "Who gains",
+    "Traders who take quotes."
+   ],
+   [
+    "Who loses",
+    "Traders who post them; exchanges."
+   ],
+   [
+    "Transfer or gain?",
+    "Mainly a transfer unless rebate-chasing stops."
+   ],
+   [
+    "Normative",
+    "Is the redistribution fair and worth the change?"
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Price of a perpetual dividend",
+   "tex": "P=\\frac{D}{r}",
+   "say": "A share worth its dividend at the required return.",
+   "vars": [
+    [
+     "D",
+     "$2.40"
+    ],
+    [
+     "r",
+     "6%"
+    ]
+   ],
+   "der": [
+    [
+     "Price.",
+     "\\$40.00"
+    ]
+   ]
+  },
+  {
+   "n": "Liquidity premium in the required return",
+   "tex": "P'=\\frac{D}{r+c\\,n}",
+   "say": "Trading cost c per round trip, n round trips a year, raises the required return.",
+   "vars": [
+    [
+     "c",
+     "0.5%"
+    ],
+    [
+     "n",
+     "1.5"
+    ]
+   ],
+   "der": [
+    [
+     "Required return.",
+     "6.75\\%"
+    ],
+    [
+     "Price.",
+     "2.40/0.0675\\approx\\$35.56"
+    ]
+   ]
+  },
+  {
+   "n": "Access-fee saving",
+   "tex": "\\Delta F=Q\\,(f_0-f_1)",
+   "say": "Fees saved by a taker when the cap falls.",
+   "vars": [
+    [
+     "Q",
+     "20m"
+    ],
+    [
+     "f_0-f_1",
+     "$0.0020"
+    ]
+   ],
+   "der": [
+    [
+     "Saving.",
+     "\\$40{,}000\\ \\text{a month}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "What a less liquid market costs Halden",
+   "tag": "Illustrative (primer ch. 3N)",
+   "lines": [
+    "Dividend **$2.40** for ever; required return **6%**: price **$40.00**.",
+    "Trading gets dearer: round trips cost 0.5% of value.",
+    "Investors add the expected cost to their required return; price falls to roughly **$35.56**.",
+    "Halden must issue more shares to raise the same money."
+   ],
+   "r": "Market quality is ultimately paid for by companies."
+  },
+  {
+   "t": "Five changes: transfer or gain?",
+   "tag": "Primer ch. 3N, Table 3N.3",
+   "lines": [
+    "**Access-fee cap cut:** mainly a transfer from posters and exchanges to takers.",
+    "**PFOF ban:** mainly a transfer from brokers and wholesalers, unless competition changes.",
+    "**Smaller ticks:** gain for small trades if spreads narrow; cost if depth thins."
+   ],
+   "r": "Most market-structure fights are about who pays."
+  },
+  {
+   "t": "One change, four verdicts: half a cent in Halden",
+   "tag": "Illustrative, Primer ch. 3N, 3N.3 Measuring market quality: a scorecard",
+   "lines": [
+    "**Set-up.** From the first business day of November 2027, Halden is expected to be quoted in half cents, because its average spread is well below the 1.5-cent threshold, and the cap on the fee for taking a displayed quote falls from 30 mils 13 14 to 10 (Sections 3J.2 and 3L.8). , Suppose, as in Section 3L.8, that Halden’s average spread narrows from about 1.1 cents to 0.7 cents.",
+    "Larch takes liquidity in small pieces. Buying at once now costs half the spread, 0.55 cents a share, plus a fee of up to 0.3 cents: 0.85 cents in all. Afterwards it costs 0.35 cents plus at most 0.1 cents: 0.45 cents. On 20 million shares a month Larch saves 0.4 cents × 20,000,000 = $80,000, of which $40,000 is the lower fee of Section 3N.2 and $40,000 the narrower spread. Verdict: better.",
+    "Maya buys 100 shares through Pipit. Her wholesaler prices her order from the displayed quotes, so if it passes on the narrower spread, her 100 shares cost about 0.2 cents × 100 = 20 cents less. Verdict: slightly better.",
+    "Avocet posts quotes. On each share it sells at its offer it earns half the spread, now about 0.35 cents instead of 0.55, and the rebates exchanges pay it must fall below the new 10-mil cap. Its queue at each price is shorter, so being first in it is worth less. Unless it trades many more shares, its verdict: worse.",
+    "Saltmarsh sells 600,000 shares over a day. The buyers who waited at $40.40 now spread across $40.40 and $40.395, so less waits at the best price and more at the next. Saltmarsh’s algorithm pays less to cross the spread on each small piece it sends, but its own resting orders join shorter queues, where faster traders can step half a cent ahead of them. Its total cost, its implementation shortfall measured over many orders, could rise or fall. Verdict: unknown until measured."
+   ],
+   "src": "Primer ch. 3N, 3N.3 Measuring market quality: a scorecard"
+  },
+  {
+   "t": "What a ban might mean for Maya",
+   "tag": "Illustrative, Primer ch. 3N, 3N.7 Since 2003: the debates of 2026",
+   "lines": [
+    "Today. Maya pays $40.4085 for 100 Halden, 15 cents less than at the displayed offer. Pipit receives 12 cents and charges her nothing.",
+    "A ban, with the payment passed on. If the wholesaler gives Maya the 0.12 cents it used to pay Pipit, she pays $40.4085 − $0.0012 = $40.4073, saving 27 cents against the offer. If Pipit still charges nothing, Maya gains 12 cents an order.",
+    "A ban, with a commission. If Pipit replaces the lost 12 cents by charging a commission of, say, $1 an order, Maya pays $1.00 − $0.12 = 88 cents more for each 100-share order than today. On an order of 1,000 shares the payment passed on would be $1.20, and she would be 20 cents better off.",
+    "A ban, with revenue from elsewhere. If Pipit makes up the loss from interest on its clients’ cash or from subscriptions, Maya’s cost depends on how much cash she holds and which services she buys."
+   ],
+   "src": "Primer ch. 3N, 3N.7 Since 2003: the debates of 2026"
+  },
+  {
+   "t": "A small exchange after a repeal",
+   "tag": "Illustrative, Primer ch. 3N, 3N.8 A prime broker reads a rule proposal",
+   "lines": [
+    "**Set-up.** Exchange S, one of the newer US exchanges, shows the best offer in Halden about 3% of the time. In 2026 Northbridge’s router sent it 8 million shares of clients’ orders, out of about 2 billion shares in all, or 0.4%. Each share filled there cost clients on average 0.3 cents less than at the next best venue, a saving of 8,000,000 × $0.003 = $24,000 a year. Keeping the connection costs Northbridge about $250,000 a year in ports, market data and testing.",
+    "Today the order protection rule makes Northbridge respect Exchange S’s quotes, so it must stay connected.",
+    "After a repeal, dropping the connection would save Northbridge $250,000 and cost its clients about $24,000 a year, perhaps less if other venues matched Exchange S’s prices once they were no longer protected.",
+    "Taken together, Northbridge and its clients would be about $226,000 a year better off, an efficiency gain. But the saving would be Northbridge’s and the cost its clients’, and the duty of best execution is owed to the clients."
+   ],
+   "src": "Primer ch. 3N, 3N.8 A prime broker reads a rule proposal"
+  }
+ ],
+ "table": {
+  "t": "A scorecard of market quality",
+  "h": [
+   "Judged",
+   "Question",
+   "Measured by"
+  ],
+  "r": [
+   [
+    "Cost of small trades",
+    "What does a few hundred shares pay?",
+    "Quoted and effective spreads"
+   ],
+   [
+    "Cost of size",
+    "What does a block pay?",
+    "Impact, IS"
+   ],
+   [
+    "Price efficiency",
+    "How fast does price absorb news?",
+    "Variance ratios, autocorrelation"
+   ],
+   [
+    "Resilience",
+    "How fast does it recover?",
+    "Time to refill"
+   ],
+   [
+    "Fairness",
+    "Equal access?",
+    "Speed and data tiers"
+   ],
+   [
+    "Cost of capital",
+    "Does it help firms raise money?",
+    "Issuance, valuations"
+   ]
+  ],
+  "cap": "Primer ch. 3N, Table 3N.4."
+ },
+ "desk": [
+  "SEC mission: protect investors; maintain fair, orderly and efficient markets; facilitate capital formation (national market system goals added in 1975).",
+  "Positive: “wholesalers fill retail orders better than the displayed quote” (settled by Rule 605 reports). Normative: “wholesalers should have to compete order by order”.",
+  "Banning payment for order flow is mainly a transfer unless it changes competition among wholesalers.",
+  "Open questions in 2026: 23-hour trading, tokenised shares, the EU consolidated tape, half-cent ticks, dark caps, and T+1 in Europe.",
+  "When a client asks ‘is this rule good for us?’, desks answer positive first (what it does to our costs) and keep the normative view separate.",
+  "**On the desk.** Northbridge meets the questions of this chapter in seven places. Best execution. The best-execution committee reviews each quarter where clients’ orders went and how they fared, using a scorecard like Table 3N.4: effective spreads and markouts for small orders, implementation shortfall for large ones, and the share of each client’s flow sent to Northbridge’s own venues (Sections 3D.8 and 148.3). Routing. The smart order router and its connections to venues are rebuilt for each change in the rules: the half-cent tick, the lower fee cap, overnight sessions and, if it comes, the repeal of order protection (Chapter 126). Its own venues. Northbridge’s dark pool in the US and the systematic internaliser that Northbridge International plc runs in UK shares must show that they serve clients, not only the bank. The pool’s Rule 605 reports and the UK’s rules for systematic internalisers make that visible (Chapters 139 and 141). Market data. The bank buys exchanges’ own feeds and consolidated data, and passes data on to clients through its trading screens. The new CT Plan agreements, and the tapes in Europe and the UK, change what it pays and what it may pass on (Section 3N.6). Comment letters. Northbridge comments on proposals directly and through industry associations. Its compliance team checks each letter against the questions of Section 3N.4, so that the bank does not present a transfer to itself as a gain for everyone. Clients’ questions. Kestrel, Larch and Harbour Point ask what each change will do to their costs and strategies; Avocet, as a clearing client, asks what it will do to its margin and its quoting. The answers come from the scorecard and the six steps, not from the bank’s own interest. Risk. Changes in hours, bands and settlement change the bank’s own risk: overnight trading needs overnight margin and controls, and faster settlement in Europe needs funding and recalls planned in advance (Chapters 88 and 125). (Primer ch. 3N)",
+  "**How experts say it.** ‘That’s a transfer, not an efficiency gain’ means that one group’s gain is another’s loss, so the total is unchanged. ‘What’s the baseline?’ asks what would happen without the rule, against which its effects must be measured. ‘Show me the pilot’ asks for evidence from a controlled test rather than from theory. ‘That’s a normative point’ means the disagreement is about values, which more data will not settle. ‘It’s in the release’ means it is in the SEC’s published proposal or final rule. ‘The comment period has closed’ means the SEC is no longer taking formal comments on a proposal. ‘Trade-at’ is short for a rule that would let off-exchange venues trade at the displayed price only after the displayed orders had been filled, or with a meaningful improvement. ‘Latency arb’ is short for latency arbitrage: racing to trade against quotes before they are updated. ‘Cream-skimming’ means selecting the least informed orders to fill, and leaving the rest for others. ‘The tape’ means the consolidated feed of quotes and trades, in the US from the SIPs and, from April 2027, under the CT Plan. ‘Twenty-three five’ means trading 23 hours a day, five days a week. (Primer ch. 3N)"
+ ],
+ "wrong": [
+  "**Trap.** Calling every cost cut for one group an improvement. If it is paid for by another group of traders, total trading cost is unchanged: it is a transfer.",
+  "**Thinking secondary-market liquidity does not matter to issuers.** A higher required return cuts Halden’s value from $40.00 to $36.92, so raising $400m needs about 10.83 million shares instead of 10.0 million."
+ ],
+ "links": [
+  "MK5",
+  "MK31",
+  "RG1",
+  "PR1"
+ ],
+ "recall": [
+  [
+   "Positive vs normative?",
+   "What is vs what should be."
+  ],
+  [
+   "Halden’s price at 6% with a $2.40 dividend?",
+   "$40.00."
+  ],
+  [
+   "Access-fee change: mainly what?",
+   "A transfer."
+  ],
+  [
+   "SEC’s three goals?",
+   "Protect investors; fair, orderly, efficient markets; capital formation."
+  ]
+ ],
+ "mem": {
+  "cue": "Facts first, then values",
+  "idea": "Separate what happens from what should happen.",
+  "pic": "scale"
+ }
+}

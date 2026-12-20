@@ -1,1 +1,138 @@
-{"why": "Fixed income prime finances, holds, clears and reports **bonds, loans and credit derivatives**. Reg T's 50% applies only to margin equity securities; for bonds the creditor sets margin in good faith, and **repo, not the margin loan, is the main funding tool**. FINRA 4210 sets **10%** on investment grade and **20%** on other non-equity securities. The business is **more bilateral**: separate repo, swap and clearing agreements that the prime tries to margin together. **Haircuts** depend on rating, tenor, liquidity, concentration and wrong-way risk; bond margin models separate **rate duration, spread duration and jump-to-default**. Goldman's FICC financing net revenues were **$1,207m** in 3Q26 (+14%); expected 2026 equity and FI prime revenues are **$47.9bn** (Coalition Greenwich).", "flow": {"h": "Three routes per bucket", "s": [["Repo", "Cheapest, capped."], ["TRS", "Middle."], ["Margin loan", "Dearest."], ["All-in", "Spread + 2% × haircut."]]}, "maths": [{"n": "All-in shorthand", "tex": "AIC=s+\\lambda\\,h", "say": "Spread plus the shadow price times the haircut.", "vars": [["\\lambda", "2.0"]], "der": [["IG repo.", "40+2\\times8=56\\text{bp}"], ["IG TRS.", "50+2\\times10=70\\text{bp}"], ["IG margin.", "60+2\\times15=90\\text{bp}"]]}], "ex": [{"t": "Financing a $1bn credit book", "tag": "Illustrative (primer ch. 74)", "lines": ["$400m IG, $300m HY, $200m EM sovereigns, $100m leveraged loans; SOFR 3.92%.", "IG: repo wins at **56bp**; $400m at 8% needs $32.0m of haircut and borrows $368.0m at 4.32%: $15.90m a year.", "HY: repo cheapest at 115bp but capped at **$150m** for this fund; the rest goes to TRS.", "Each bucket ends up on a different route."], "r": "Caps and haircuts, not spreads alone, set the route."}], "desk": ["Charge jump-to-default separately from spread volatility.", "Cross-margin repo, swaps and clearing where agreements allow.", "Concentration and wrong-way risk raise haircuts."], "wrong": ["**Margining credit like equity.** A bond can gap to recovery on default.", "**Applying Reg T to bonds.** Margin is set in good faith."], "links": ["FX1", "FX3", "MG2"], "recall": [["FINRA 4210 IG / other margin?", "10% / 20%."], ["IG repo all-in?", "56bp."], ["Goldman FICC financing 3Q26?", "$1,207m, +14%."]], "mem": {"cue": "Repo first, jump to default always", "idea": "FI prime funds by repo and margins default separately.", "pic": "ladder"}}
+{
+ "why": "Fixed income prime finances, holds, clears and reports **bonds, loans and credit derivatives**. Reg T's 50% applies only to margin equity securities; for bonds the creditor sets margin in good faith, and **repo, not the margin loan, is the main funding tool**. FINRA 4210 sets **10%** on investment grade and **20%** on other non-equity securities. The business is **more bilateral**: separate repo, swap and clearing agreements that the prime tries to margin together. **Haircuts** depend on rating, tenor, liquidity, concentration and wrong-way risk; bond margin models separate **rate duration, spread duration and jump-to-default**. Goldman's FICC financing net revenues were **$1,207m** in 3Q26 (+14%); expected 2026 equity and FI prime revenues are **$47.9bn** (Coalition Greenwich).",
+ "flow": {
+  "h": "Three routes per bucket",
+  "s": [
+   [
+    "Repo",
+    "Cheapest, capped."
+   ],
+   [
+    "TRS",
+    "Middle."
+   ],
+   [
+    "Margin loan",
+    "Dearest."
+   ],
+   [
+    "All-in",
+    "Spread + 2% × haircut."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "All-in shorthand",
+   "tex": "AIC=s+\\lambda\\,h",
+   "say": "Spread plus the shadow price times the haircut.",
+   "vars": [
+    [
+     "\\lambda",
+     "2.0"
+    ]
+   ],
+   "der": [
+    [
+     "IG repo.",
+     "40+2\\times8=56\\text{bp}"
+    ],
+    [
+     "IG TRS.",
+     "50+2\\times10=70\\text{bp}"
+    ],
+    [
+     "IG margin.",
+     "60+2\\times15=90\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Financing a $1bn credit book",
+   "tag": "Illustrative (primer ch. 74)",
+   "lines": [
+    "$400m IG, $300m HY, $200m EM sovereigns, $100m leveraged loans; SOFR 3.92%.",
+    "IG: repo wins at **56bp**; $400m at 8% needs $32.0m of haircut and borrows $368.0m at 4.32%: $15.90m a year.",
+    "HY: repo cheapest at 115bp but capped at **$150m** for this fund; the rest goes to TRS.",
+    "Each bucket ends up on a different route."
+   ],
+   "r": "Caps and haircuts, not spreads alone, set the route."
+  }
+ ],
+ "desk": [
+  "Charge jump-to-default separately from spread volatility.",
+  "Cross-margin repo, swaps and clearing where agreements allow.",
+  "Concentration and wrong-way risk raise haircuts."
+ ],
+ "wrong": [
+  "**Margining credit like equity.** A bond can gap to recovery on default.",
+  "**Applying Reg T to bonds.** Margin is set in good faith."
+ ],
+ "links": [
+  "FX1",
+  "FX3",
+  "MG2"
+ ],
+ "recall": [
+  [
+   "FINRA 4210 IG / other margin?",
+   "10% / 20%."
+  ],
+  [
+   "IG repo all-in?",
+   "56bp."
+  ],
+  [
+   "Goldman FICC financing 3Q26?",
+   "$1,207m, +14%."
+  ]
+ ],
+ "mem": {
+  "cue": "Repo first, jump to default always",
+  "idea": "FI prime funds by repo and margins default separately.",
+  "pic": "ladder"
+ },
+ "table": {
+  "t": "Northbridge’s illustrative rate card for the $1bn credit book",
+  "h": [
+   "Bucket ($m)",
+   "Repo: haircut, spread",
+   "TRS: IA, spread",
+   "Margin loan",
+   "Capacity and choice"
+  ],
+  "r": [
+   [
+    "IG corporates (400)",
+    "8%, + 40bp",
+    "10%, + 50bp",
+    "15%, + 60bp",
+    "Ample; repo"
+   ],
+   [
+    "High yield (300)",
+    "15%, + 85bp",
+    "20%, + 95bp",
+    "25%, + 110bp",
+    "Repo capped at 150; rest TRS"
+   ],
+   [
+    "EM sovereigns (200)",
+    "12%, + 70bp",
+    "15%, + 80bp",
+    "20%, + 100bp",
+    "Ample; repo"
+   ],
+   [
+    "Leveraged loans (100)",
+    "Not available",
+    "25%, + 175bp",
+    "Not available",
+    "TRS only"
+   ]
+  ],
+  "cap": "Primer ch. 74, Table 74.2."
+ }
+}

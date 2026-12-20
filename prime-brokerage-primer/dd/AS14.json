@@ -1,0 +1,140 @@
+{
+ "why": "China’s onshore market has its own costs and short rules. This chapter prices a **Connect round trip** and the **cash behind a short**.\n\n**Why it matters.** China is the second-largest equity market in the world and a fifth of the main emerging-markets index, yet almost none of the tools a prime broker uses in New York or London work there in the same way. Clients ask why a short costs what it costs, why a borrow vanished overnight, or why their algorithm was told to slow down. The answers lie in the onshore rulebook and in policy, not in price. A prime-brokerage professional who knows the rules and their dates can explain those answers before the client finds them out the hard way. (Primer ch. 184)",
+ "flow": {
+  "h": "Onshore",
+  "s": [
+   [
+    "Hours",
+    "Sessions."
+   ],
+   [
+    "Fees",
+    "Per side."
+   ],
+   [
+    "Stamp",
+    "On sale."
+   ],
+   [
+    "Shorts",
+    "80% margin."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Round trip",
+   "tex": "C=2Nf+Ns",
+   "say": "Fees plus stamp.",
+   "vars": [
+    [
+     "f",
+     "0.00841%"
+    ],
+    [
+     "s",
+     "0.05%"
+    ]
+   ],
+   "der": [
+    [
+     "C.",
+     "RMB 6{,}682"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Connect trip",
+   "tag": "Primer ch. 184",
+   "lines": [
+    "A RMB 10m round trip through Stock Connect Illustrative.",
+    "A client buys RMB 10m of a Shanghai Main Board stock through Shanghai Connect on Monday 9 November 2026 and sells it on Tuesday at the same price.",
+    "The per-side fees on the HKEX schedule are: 1.",
+    "Handling fee 0.00341% (cut from 0.00487% on 28 August 2023), CSRC securities management fee 0.002%, ChinaClear transfer fee 0.001% and HKSCC fee 0.002%: 0.00841% in total.",
+    "Per side: RMB 10,000,000 × 0.00841% = RMB 841.",
+    "Both sides: RMB 1,682.",
+    "Stamp duty: 0.05% on the seller only, halved from 0.1% on 28 August 2023: RMB 10,000,000 × 0.05% = RMB 5,000."
+   ],
+   "r": "Capital gains on Connect trades are exempt from income tax, and dividends suffer 10% withholding, reclaimable down to a treaty rate on application (Chapter 70)."
+  },
+  {
+   "t": "Short cash",
+   "tag": "Illustrative (primer ch. 184)",
+   "lines": [
+    "The cash behind a RMB 10m onshore short Illustrative.",
+    "A domestic investor sells short RMB 10m of an eligible stock through its margin account.",
+    "Before October 2023, at the 50% minimum: RMB 10m × 50% = RMB 5.0m of margin.",
+    "From October 2023, at 80%: RMB 8.0m (a private securities fund, at 100%: RMB 10.0m).",
+    "From July 2024, at 100%: RMB 10.0m; a private fund, at 120%: RMB 12.0m.",
+    "The short-sale proceeds stay in the account as collateral on top of the margin, so the investor’s own capital behind a short is now at least equal to the short itself.",
+    "In a Regulation T account in New York the same short would need about half that (Chapter 51)."
+   ],
+   "r": "A market-neutral fund that once ran a RMB 10m short on RMB 5m of margin now needs RMB 12m: leverage on the short side has gone."
+  }
+ ],
+ "table": {
+  "t": "Fees",
+  "h": [
+   "Item",
+   "Rate"
+  ],
+  "r": [
+   [
+    "Handling",
+    "0.00341%"
+   ],
+   [
+    "CSRC",
+    "0.002%"
+   ],
+   [
+    "ChinaClear",
+    "0.001%"
+   ],
+   [
+    "HKSCC",
+    "0.002%"
+   ]
+  ],
+  "cap": "Primer ch. 184."
+ },
+ "desk": [
+  "Handling fee cut from 0.00487% in August 2023.",
+  "Hours: SSE Trading Rules (2026 Revision).",
+  "Broker commission and FX not included.",
+  "Rule changes listed in Table 184.3.",
+  "Desk shorthand: ‘A-shares’.",
+  "**How experts say it.** ‘It’s rationed, not priced.’ Onshore borrow is limited by rule (eligible lists, margins, no refinancing), so a high fee does not bring out supply. ‘You can’t T+0 an A-share.’ Same-day resale is barred, so intraday strategies need inventory bought the day before. ‘Pre-trade check failed.’ A Connect sell order was rejected because the shares were not in the broker’s CCASS account or SPSA at the open. ‘The national team is in.’ State-linked funds are buying ETFs; shorts expect a squeeze. ‘Locked limit-down.’ A stock at its −10% (or −20%) limit with no bids; no one can get out until tomorrow. ‘Report first.’ Programme trading must be reported to the exchange before it starts. (Primer ch. 184)",
+  "**On the desk.** Monday 9 November 2026, 08:00 in Hong Kong. Drongo Partners, a hedge-fund client of Northbridge, asks for a RMB 10m short in a Shanghai Main Board stock it thinks is overvalued. The desk does not quote a fee first; it checks four rules. Is the stock on the northbound short-selling list, and does Northbridge have borrow under the Connect rules? Would the sale breach the 1% daily or 5% ten-day cap on HKSCC’s holding? Will the stock be in the SPSA before 09:15, so that the pre-trade check passes? Is a swap the better route, given the 10%/30% foreign-ownership caps, the aggregation of channels for short-swing purposes and the CSRC’s review of swaps booked 6 9 16 through the QFI channel? , , The fee comes last because, onshore, rules decide whether a short exists; price decides only who gets it. Policy is a risk factor in its own right: margins, the eligible list and refinancing have all moved within months, and the state buys on weak days. Section 186.4 turns this into a pricing view. (Primer ch. 184)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming foreigners can short onshore freely. Channels are narrow and caps shared.",
+  "**Reading a high onshore borrow fee as a sign that supply will come.** Onshore borrow is rationed by rule (eligible lists, 100% short margin, no refinancing since July 2024), so price does not bring out stock."
+ ],
+ "links": [
+  "AS4",
+  "AS15",
+  "AS13"
+ ],
+ "recall": [
+  [
+   "Stamp?",
+   "0.05%."
+  ],
+  [
+   "Trip?",
+   "6.68bp."
+  ],
+  [
+   "Margin?",
+   "80%."
+  ]
+ ],
+ "mem": {
+  "cue": "Stamp on sale",
+  "idea": "Stamp duty falls on the sale, and onshore borrow is rationed by rule, not priced.",
+  "pic": "vault"
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "why": "How do funds choose **cash or swap**? This chapter gives the **all-in cost** formula, works Kestrel both ways, lists when each wins and shows the **bank’s view**.\n\n**Why it matters.** Every equity position a hedge fund holds through a prime broker can be held in one of two forms. In cash form the fund owns the shares, borrows money against them and borrows stock to sell short. In synthetic form a dealer owns or shorts the shares and passes the economics to the fund through a total return swap. The two forms give the same profit and loss on the shares, but they differ in cost, tax, margin, voting, disclosure and the balance sheet they consume at the bank. The choice is the single most important structural decision in prime brokerage: it decides which desk earns the revenue, which capital rule bites and what a default looks like. A treasurer who cannot price it leaves money on the table; a prime head who cannot price it gives balance sheet away. (Primer ch. 68)",
+ "flow": {
+  "h": "Decision",
+  "s": [
+   [
+    "Spreads",
+    "Balance × spread."
+   ],
+   [
+    "IA carry",
+    "IA × (SOFR − rate)."
+   ],
+   [
+    "Margin",
+    "Consumed × shadow price."
+   ],
+   [
+    "Tax, ops",
+    "Qualitative factors."
+   ],
+   [
+    "Bank",
+    "Capital and exposure."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "All-in",
+   "tex": "A=\\sum_i B_i s_i+IA(r-r_{IA})+M\\lambda",
+   "say": "Exact comparison above SOFR.",
+   "vars": [
+    [
+     "M",
+     "$390m"
+    ],
+    [
+     "\\lambda",
+     "2.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Cash.",
+     "\\$15.153\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "SA-CCR",
+   "tex": "EAD=1.4\\times MF\\times AddOn",
+   "say": "Swap exposure.",
+   "vars": [
+    [
+     "MF",
+     "0.30"
+    ],
+    [
+     "AddOn",
+     "$76.9m"
+    ]
+   ],
+   "der": [
+    [
+     "EAD.",
+     "\\$32\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Bank’s view",
+   "tag": "Illustrative (primer ch. 68)",
+   "lines": [
+    "Cash: $6.18m revenue, 9.75% on $48m.",
+    "Swap: SA-CCR exposure and hedge funding.",
+    "Netting across clients improves swap returns."
+   ],
+   "r": "Both sides compare all-in."
+  },
+  {
+   "t": "All-in cost of the same book in cash and on swap",
+   "tag": "Illustrative, Primer ch. 68, 68.1 The client’s view",
+   "lines": [
+    "**Set-up.** Kestrel Capital’s Northbridge slice: LMV $1.11bn, SMV $0.69bn, GMV $1.8bn, equity $600m. SOFR is 3.92% (5 November 2026). The cash side is Kestrel’s real account (canonical). The swap side is hypothetical: Kestrel is a cash client at all three of its primes. All rates are illustrative. Cash, as it is:",
+    "Debit: $1,110m − $600m = $510m at SOFR + 40bp. Spread cost $510m × 0.40% = $2.040m.",
+    "GC shorts: 90% of $690m = $621m, credited at SOFR − 30bp. Cost $621m × 0.30% = $1.863m.",
+    "Hard-to-borrow (HTB) shorts: $69m, whose 5.0% fee replaces the 30bp GC charge (as in Chapter 32). Cost $69m × 5.0% = $3.450m.",
+    "Spread cost $7.353m. House margin is $390m (Chapter 52); at the 2.0% shadow price it costs $7.800m. All-in $15.153m. Swap, hypothetical, at Chapter 32’s levels for a fund of Kestrel’s size:",
+    "Long swaps: $1,110m at SOFR + 45bp. Cost $1,110m × 0.45% = $4.995m.",
+    "Short swaps: $690m at SOFR − 60bp, which includes the GC borrow. Cost $690m × 0.60% = $4.140m.",
+    "Borrow treatment: the 60bp covers GC names only. For the $69m of HTB names the desk charges the same 4.70% excess over GC that Kestrel pays in cash (5.0% − 0.30%), on top: $69m × 4.70% = $3.243m. Those names pay 5.30% all-in on swap against 5.0% in cash.",
+    "IA: 20% of GMV = $360m, credited at SOFR − 30bp, the swap margin rate of Chapter 32’s example. The rate paid on IA cash is negotiated client by client; Larch’s IA at Northbridge earns SOFR − 20bp (Chapters 33 and 66). Cost $360m × 0.30% = $1.080m. The other $240m of equity is free cash, assumed to earn SOFR.",
+    "Spread cost $13.458m. IA at the shadow price: $360m × 2.0% = $7.200m. All-in $20.658m. Check: in both structures Kestrel is left with $180m of net cash at SOFR ($690m − $510m in cash; −$1,110m + $690m + $600m on swap), so the difference of $5.505m a year is real. In basis points of GMV, cash costs 84bp and the swap 115bp."
+   ],
+   "src": "Primer ch. 68, 68.1 The client’s view"
+  },
+  {
+   "t": "Kestrel’s leverage exposure on swap (hypothetical, illustrative)",
+   "tag": "Illustrative, Primer ch. 68, 68.2 The bank’s view",
+   "lines": [
+    "Derivative: assume 100 long names and 80 short names of equal size. Add-ons: 32% × $11.1m per long and 32% × $8.6m per short; aggregated with 50% correlation, $76.9m. Maturity factor 1.5 × √(10 ÷ 250) = 0.30, so PFE is $23.1m and exposure 1.4 × $23.1m = $32m.",
+    "Unhedged by other clients (standalone): long hedge $1,110m, plus $690m of stock borrowed for short hedges, plus the $360m of IA cash invested. With the $32m derivative, total about $2.19bn, $88m of capital at 4%.",
+    "Internalised at the rate of Northbridge’s whole synthetic book, where clients are long $40bn and short $30bn and only the $10bn net long is hedged with real shares (Chapter 9): 25% of Kestrel’s longs need hedge stock ($278m) and none of its shorts need a borrow. With the derivative and the $360m of IA cash, total about $0.67bn, $27m of capital."
+   ],
+   "src": "Primer ch. 68, 68.2 The bank’s view"
+  }
+ ],
+ "table": {
+  "t": "Who wins",
+  "h": [
+   "Factor",
+   "Cash",
+   "Swap"
+  ],
+  "r": [
+   [
+    "Cost",
+    "Large equity vs debit",
+    "Tight spreads, IA < 15%"
+   ],
+   [
+    "Tax",
+    "US names",
+    "UK high turnover"
+   ],
+   [
+    "Ops",
+    "Custody in place",
+    "Many markets"
+   ]
+  ],
+  "cap": "Primer ch. 68, Table 68.2."
+ },
+ "desk": [
+  "Experts say ‘put it on swap’, ‘flip it back to cash’ (before a vote), ‘where’s the axe?’.",
+  "Tax: UK high-turnover books favour swaps (no stamp duty).",
+  "Bank: swap exposure counts in leverage and SA-CCR.",
+  "Northbridge earns $4.68m pre-tax after $1.5m operating cost on the cash slice.",
+  "Desk shorthand: ‘All-in, not spread’.",
+  "**On the desk.** A client short on swap is worth most when it can be hedged by a client long on swap, because both earn a spread and neither needs balance sheet. Pricing reflects this: a desk long in a name will quote a tight short and a wide long; a client who brings shares the desk is short of will get a better rate. Treasurers who understand where the desk’s book sits get better terms. (Primer ch. 68)",
+  "**On the desk.** A Hong Kong treasurer running a pan-Asian book usually splits it by market, not by position. Japan, Hong Kong, Singapore and Australia go in cash, where the fund already has custody and borrow; India, China A-shares, Taiwan and Korea go on swap at one or two dealers with strong onshore entities. The access premium the dealer charges (75bp in Harbour Point’s case, illustrative) pays for its local registration, quota and onshore funding, the transaction taxes on its hedge (Chapter 5) and the hedging limits it must respect, such as India’s one-for-one rule. The treasurer then compares dealers on four things: the premium, the dividend pass-through rate, the short availability and the IA, and moves the sleeve when one of them changes. (Primer ch. 68)"
+ ],
+ "wrong": [
+  "**Trap.** Choosing on spread alone. Margin consumed at its shadow price often decides.",
+  "**Comparing a swap spread with a debit spread directly.** The swap spread is charged on full notional, the debit spread only on what is borrowed."
+ ],
+ "links": [
+  "SY7",
+  "MG6",
+  "SY2"
+ ],
+ "recall": [
+  [
+   "Cash all-in?",
+   "$15.153m."
+  ],
+  [
+   "Swap long?",
+   "SOFR + 45bp."
+  ],
+  [
+   "EAD?",
+   "$32m."
+  ]
+ ],
+ "mem": {
+  "cue": "All-in, not spread",
+  "idea": "Compare cash and swap on all-in cost: spread, margin at its shadow price, tax, voting and operations.",
+  "pic": "seesaw"
+ }
+}

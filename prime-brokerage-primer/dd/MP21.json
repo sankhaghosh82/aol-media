@@ -1,0 +1,197 @@
+{
+ "why": "Market making profit is **spread minus adverse selection**. This chapter measures it with **markouts**, decomposes profit, reads the data and applies the **MRR** decomposition.\n\n**Why it matters.** Avocet judges almost everything it does by what happens to the price after it trades: which venues it quotes on, which orders it is happy to meet, whether a new version of its software is better than the old. Those measurements, markouts, decide whether it makes money, because the spread it earns on each fill is only the start; most of it is taken back within seconds by the moves that follow. Northbridge sees the same numbers from three sides. As Avocet’s clearing firm and prime broker it finances a business whose profit is the small difference between two large numbers, and it needs to know how quickly that difference can turn negative. As a broker it sends its clients’ orders to market makers, which price them by the markouts they expect (Chapter 142). And its own principal desks, which fill clients’ orders from the bank’s own book, face exactly the adverse selection of this chapter (Chapters 140 and 141). For anyone heading into high-frequency trading, the markout is the most important single number in the business. (Primer ch. 49F)",
+ "flow": {
+  "h": "Profit decomposition",
+  "s": [
+   [
+    "Spread",
+    "Captured at fill."
+   ],
+   [
+    "AS",
+    "Move against you."
+   ],
+   [
+    "Inventory",
+    "Gains or losses held."
+   ],
+   [
+    "Rebates",
+    "Passive fills."
+   ],
+   [
+    "Fees",
+    "Clearing, exchange."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Profit",
+   "tex": "\\Pi=S-AS+I+R-F",
+   "say": "Market-making P&L by parts.",
+   "vars": [
+    [
+     "S",
+     "+1.0c"
+    ],
+    [
+     "AS",
+     "-1.0c"
+    ],
+    [
+     "R",
+     "+0.5c"
+    ]
+   ],
+   "der": [
+    [
+     "Net.",
+     "0.5\\text{c}"
+    ]
+   ]
+  },
+  {
+   "n": "MRR",
+   "tex": "\\Delta p_t=\\theta(x_t-\\rho x_{t-1})+\\phi(x_t-x_{t-1})+\\varepsilon_t",
+   "say": "Information θ and cost φ.",
+   "vars": [
+    [
+     "\\theta",
+     "4.15c"
+    ],
+    [
+     "\\phi",
+     "3.44c"
+    ]
+   ],
+   "der": [
+    [
+     "Spread.",
+     "15.18\\text{c}"
+    ],
+    [
+     "Info share.",
+     "\\approx55\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Horizon matters",
+   "tag": "Illustrative (primer ch. 49F, Table 49F.2)",
+   "lines": [
+    "At **1 s**: AS −1.0c, prices earn 0.",
+    "At **50 ms**: AS 0.",
+    "Rebates **$2.50** are the profit."
+   ],
+   "r": "Read markouts at several horizons."
+  },
+  {
+   "t": "Who fills you",
+   "tag": "Observed (primer ch. 49F)",
+   "lines": [
+    "Aggressive orders that move the book have the **worst** markouts for those who fill them: the price keeps going.",
+    "Retail orders are **benign**: their markouts are close to zero.",
+    "A wholesaler measures each broker’s flow by its markouts and pays most for flow whose markouts are good.",
+    "That is the economics of payment for order flow (Chapter 142)."
+   ],
+   "r": "Flow toxicity varies by source, so market makers price each source by its markouts, not by its volume."
+  },
+  {
+   "t": "Avocet’s round trip in Halden",
+   "tag": "Primer ch. 49F, 49F.1 What a fill costs",
+   "lines": [
+    "The purchase. Avocet buys 500 shares at $40.40 at 10:15:02, when the mid-price is $40.405, and captures half a cent a share, $2.50.",
+    "The move. Within a second the mid-price falls to $40.395. The 500 shares lose a cent each, $5.00 in all: the adverse selection of the purchase.",
+    "The sale. Avocet sells the 500 shares at $40.40 at 10:15:31, when the mid-price is $40.395, and captures another half a cent a share, $2.50.",
+    "The prices. Avocet bought and sold at the same price, $40.40, so the prices alone earned nothing: $2.50 + $2.50 − $5.00 =",
+    "The rebates. Each of the two fills earns 0.25 cents a share, $2.50 in all. That is Avocet’s whole profit on the round trip, before Northbridge’s clearing fee and its other costs."
+   ],
+   "src": "Primer ch. 49F, 49F.1 What a fill costs"
+  },
+  {
+   "t": "Two trades at the open in 1990",
+   "tag": "Primer ch. 49F, 49F.3 Decomposing the spread: the MRR model",
+   "lines": [
+    "A buy after a buy. The expected direction is 0.407, so the surprise is 1 − 0.407 = 0.593 and the value rises by 4.15 × 0.593 = 2.46 cents. Both trades were at the offer, so the charge φ is in both prices and cancels out: the trade price rises by 2.46 cents.",
+    "A buy after a sell. The expected direction is −0.407, so the surprise is 1 + 0.407 = 1.407 and the value rises by 4.15 × 1.407 = 5.84 cents. The trade price also moves from φ below the value to φ above it, a further 2 × 3.44 = 6.88 cents, so it rises by 12.72 cents in all.",
+    "The spread. The implied spread is 2 × (4.15 + 3.44) = 15.18 cents, of which 2 × 4.15 = 8.30 cents pays for information and 6.88 cents for costs. Worked out from these averages, the information share is 4.15 ÷ 7.59, about 55%; averaged share by share, as the authors report it, it is 51%."
+   ],
+   "src": "Primer ch. 49F, 49F.3 Decomposing the spread: the MRR model"
+  },
+  {
+   "t": "The market maker that only just breaks even",
+   "tag": "Primer ch. 49F, 49F.4 The spread and the volatility per trade",
+   "lines": [
+    "The strategy. The market maker shows the same small number of shares, call it one unit, at the best bid and the best offer, and keeps its inventory as small as it can. When its offer is filled it is short one unit; it then withdraws its offer and bids for two units, so that its next fill takes it from short one unit to long one unit. After that it always holds one unit, long or short, and is filled for two units each time the direction of trading reverses.",
+    "The income. Each reversal earns half the spread, S ÷ 2, on two units, S in all. Reversals happen on a fraction (1 − C1) ÷ 2 of market orders, where C1 is the correlation between the directions of successive market orders, the ρ of the MRR model. The market maker therefore earns S × (1 − C1) ÷ 2 for each market order.",
+    "The cost. The market maker always holds one unit against the direction of the last market order: short after a buy, long after a sell. Between one market order and the next, the mid-price moves on average by R1 in the direction of the earlier order, so it loses R1 for each market order.",
+    "The balance. Its profit for each market order is income less cost, and it breaks even when the two are equal."
+   ],
+   "src": "Primer ch. 49F, 49F.4 The spread and the volatility per trade"
+  }
+ ],
+ "table": {
+  "t": "Round trip",
+  "h": [
+   "Part",
+   "1 s",
+   "50 ms"
+  ],
+  "r": [
+   [
+    "Spread buy",
+    "+0.5",
+    "+0.5"
+   ],
+   [
+    "Spread sell",
+    "+0.5",
+    "+0.5"
+   ],
+   [
+    "AS after buy",
+    "−1.0",
+    "0"
+   ]
+  ],
+  "cap": "Primer ch. 49F, Table 49F.2."
+ },
+ "desk": [
+  "Measured at 50 ms, adverse selection is 0 and the round trip looks profitable; at 1 s it is not.",
+  "MRR: information 8.30c, costs 6.88c of a 15.18c spread.",
+  "Markouts are worst against aggressive orders that move the book.",
+  "Payment for order flow exists because retail markouts are positive.",
+  "Desks track ‘markouts at 1s, 5s, 60s’ per counterparty."
+ ],
+ "wrong": [
+  "**Trap.** Measuring market-making profit at one short horizon. Adverse selection shows up later; markouts must be read across horizons.",
+  "**Judging market making on spread captured alone.** Profit is spread less the price move after the fill; a desk can capture the full spread and still lose on markouts."
+ ],
+ "links": [
+  "MP20",
+  "MP22",
+  "MP17"
+ ],
+ "recall": [
+  [
+   "Markout?",
+   "Spread − AS."
+  ],
+  [
+   "Profit source?",
+   "Rebates."
+  ],
+  [
+   "Info share?",
+   "≈half."
+  ]
+ ],
+ "mem": {
+  "cue": "Spread minus the move",
+  "idea": "Market-making profit is the spread captured less the price move after the fill.",
+  "pic": "scale"
+ }
+}

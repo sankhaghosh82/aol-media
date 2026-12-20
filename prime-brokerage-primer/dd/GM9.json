@@ -1,0 +1,132 @@
+{
+ "why": "The US is the largest prime market. This chapter maps **venues**, **hours**, **Reg NMS** and **T+1**.\n\n**Why it matters.** The United States is where a prime broker earns most of its money and where its rules were first written. Margin, short-sale and customer-protection rules, the T+1 settlement cycle and the largest client base in the world all meet in one market, so every other market in Volumes XIII and XIV is described against it. A head of prime in Hong Kong, a stock-loan trader in London and a hedge fund chief operating officer in New York all need the same map of US venues, clocks and settlement dates. This chapter draws that map; Chapters 168 and 169 add shorting, lending, financing, inventory and bank regulation on top of it. (Primer ch. 167)",
+ "flow": {
+  "h": "Trading the US",
+  "s": [
+   [
+    "Venues",
+    "18 exchanges + TRFs."
+   ],
+   [
+    "Hours",
+    "Core, pre, post, night."
+   ],
+   [
+    "Rules",
+    "Reg NMS."
+   ],
+   [
+    "Settle",
+    "T+1."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Time zones",
+   "tex": "t_{HK}=t_{ET}+13",
+   "say": "Hong Kong offset in winter.",
+   "vars": [
+    [
+     "t_{ET}",
+     "21:00"
+    ]
+   ],
+   "der": [
+    [
+     "t_{HK}.",
+     "10{:}00"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "T+1 week",
+   "tag": "Illustrative (primer ch. 167)",
+   "lines": [
+    "A T+1 week, 9 to 13 November 2026 Kestrel Capital Master Fund Ltd sells $10m of a US large cap at $100.00 (100,000 shares) on Monday 9 November, executed by an outside broker and given up to Northbridge Securities LLC (illustrative).",
+    "Northbridge affirms by 21:00 ET on Monday, which is 02:00 Tuesday in London and 10:00 Tuesday in Hong Kong.",
+    "Kestrel’s Hong Kong portfolio manager sees the affirmed trade at the start of her Tuesday.",
+    "Monday’s trade settles on Tuesday 10 November.",
+    "Wednesday 11 November is Veterans Day: US equity markets open, NSCC processes trades, but nothing settles.",
+    "A trade done on Tuesday 10 November therefore settles on Thursday 12 November, and so does a trade done on Wednesday.",
+    "Thursday carries two days of settlements."
+   ],
+   "r": "Had the order been filled in 40 prints, each print would carry its own TAF: if each was 2,500 shares, 2,500 × $0.000195 = $0.49 a print, $19.50 in all, so splitting an order removes the benefit of the cap."
+  },
+  {
+   "t": "Hours across three cities, Monday 9 November 2026",
+   "tag": "Primer ch. 167, 167.2 Venues",
+   "lines": [
+    "**Set-up.** New York is on EST (UTC−5) from 1 November 2026, London on GMT (UTC+0) from 25 October 2026 and Hong Kong on HKT (UTC+8) all year. Add 5 hours to ET for London and 13 hours for Hong Kong.",
+    "Core session 09:30–16:00 ET = 14:30–21:00 London = 22:30 Monday to 05:00 Tuesday in Hong Kong.",
+    "Pre-market 04:00–09:30 ET = 09:00–14:30 London = 17:00–22:30 HKT.",
+    "Post-market 16:00–20:00 ET = 21:00–01:00 London = 05:00–09:00 HKT.",
+    "Night session (from 6 December 2026) 21:00–04:00 ET = 02:00–09:00 London = 10:00–17:00 HKT.",
+    "The point: the US night session is Hong Kong’s working day. A Hong Kong portfolio manager trading US shares at 11:00 HKT is trading at 22:00 ET, on venues where volume is about 1% of the day’s and spreads are wider, and with the prime broker’s New York operations team asleep."
+   ],
+   "src": "Primer ch. 167, 167.2 Venues"
+  }
+ ],
+ "table": {
+  "t": "Exchanges",
+  "h": [
+   "Owner",
+   "Share"
+  ],
+  "r": [
+   [
+    "Nasdaq",
+    "14.2%"
+   ],
+   [
+    "ICE (Arca, NYSE)",
+    "9.7%, 8.6%"
+   ],
+   [
+    "IEX",
+    "4.3%"
+   ]
+  ],
+  "cap": "Primer ch. 167, Table 167.2."
+ },
+ "desk": [
+  "Kestrel’s T+1 week: sell $10m at $100.00, given up to Northbridge.",
+  "TXSE and 24X are new independents.",
+  "GIX and MX2 approved, not trading equities.",
+  "Odd-lot information changes under Reg NMS.",
+  "Desk shorthand: ‘Lit vs dark’.",
+  "**On the desk.** Asian coverage teams already field questions about overnight US trading. The practical issues are not the trade but everything around it: whether the client’s executing broker routes to the night venues, whether the prime’s credit checks and the market access controls of Rule 15c3-5 (Chapter 125) run overnight, whether a fill at 23:00 ET is booked to Monday’s or Tuesday’s trade date, and who answers the phone if something breaks. Until the SIP carries the night session, a night print has no consolidated best quote to be measured against. (Primer ch. 167)",
+  "**How experts say it.** ‘It traded through the NBBO’ means a trade printed at a worse price than a protected quote elsewhere, which Rule 611 exists to prevent. ‘Sweep it’ means the router sends intermarket sweep orders (ISOs) that take every protected quote at once, the Rule 611 exception routers use most. ‘That’s a 30-mil venue’ means a venue charging the full access-fee cap of $0.003 a share to take liquidity. ‘Tick-constrained’ means a stock whose spread is usually one cent, the stocks that would move to a half-cent tick in November 2027. (Primer ch. 167)",
+  "**On the desk.** When a client asks why its US general-collateral borrow costs more at one prime than another, the answer is usually the prime’s sources, not the market. US lendable supply is effectively unlimited for large caps, so the price reflects where the prime sources the shares (its box, an agent lender, another prime), what it pays for them and how much balance sheet the loan uses. A desk that covers most shorts from its own box (Chapter 57) can price tighter. (Primer ch. 167)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming night-session prices match the day. Volume is about 1% and spreads are wider.",
+  "**Assuming every trade prints on an exchange.** About half of US volume (50.4% in 3Q26) is off-exchange, at ATSs, wholesalers and single-dealer platforms, so the lit book shows only part of the liquidity."
+ ],
+ "links": [
+  "GM2",
+  "GM10",
+  "TC16"
+ ],
+ "recall": [
+  [
+   "Share?",
+   "43.7%."
+  ],
+  [
+   "Nasdaq?",
+   "14.2%."
+  ],
+  [
+   "Night HKT?",
+   "10:00–17:00."
+  ]
+ ],
+ "mem": {
+  "cue": "Fragmented, T+1",
+  "idea": "The US is 18 exchanges plus off-exchange venues on T+1, and its overnight session is Asia’s trading day.",
+  "pic": "clock"
+ }
+}

@@ -1,1 +1,136 @@
-{"why": "Twenty debates run through the industry. Balance sheet for prime is **'ample at the margin, scarce at current prices'**: capacity eased after the **eSLR final rule of 25 November 2025**, but banks used much of it in 2026, and **RWA often binds**. Supervisors favour **working through the prime broker** over fund-level leverage limits. Platforms keep growing, but fees, pass-through and **crowding** are under pressure. Treasury clearing dates (**31 December 2026** cash, **30 June 2027** repo) look likely to hold; **synthetic financing moves risk rather than removing it**. Asia grows, but **Taiwan, China and Korea** show how fast short rules change. Private credit, crypto, tokenised collateral and AI are **real but secondary** so far. **Dates slip more often than rules fail.**", "flow": {"h": "Five debates to hold a view on", "s": [["Balance sheet", "Ample at margin."], ["Leverage policy", "Through the prime."], ["Platforms", "Crowding risk."], ["Clearing", "Dates hold."], ["Asia", "Rules change fast."]]}, "maths": [], "ex": [{"t": "How to argue the balance-sheet debate", "tag": "Primer ch. 196", "lines": ["Point: the eSLR rule freed capacity (25 Nov 2025).", "Counterpoint: banks used much of it in 2026, and RWA now binds at many.", "View: 'ample at the margin, scarce at current prices'.", "Watch: G-SIB averaging from 2028 ends the year-end squeeze."], "r": "State the date, the rule, and which constraint binds."}], "desk": ["Separate proposal dates from go-live dates.", "Hold a view on each debate with its evidence.", "Say 'secondary so far' about new themes."], "wrong": ["**Treating a proposal date as a go-live date.**", "**Saying synthetic financing removes risk.** It moves it."], "links": ["PR5", "BZ6", "RG2", "SY1"], "recall": [["eSLR final rule date?", "25 Nov 2025."], ["Treasury repo clearing date?", "30 Jun 2027."], ["Balance-sheet view in one phrase?", "Ample at the margin, scarce at current prices."]], "mem": {"cue": "Dates slip, rules stick", "idea": "Expert debates turn on timing more than direction.", "pic": "compass"}}
+{
+ "why": "Twenty debates run through the industry. Balance sheet for prime is **'ample at the margin, scarce at current prices'**: capacity eased after the **eSLR final rule of 25 November 2025**, but banks used much of it in 2026, and **RWA often binds**. Supervisors favour **working through the prime broker** over fund-level leverage limits. Platforms keep growing, but fees, pass-through and **crowding** are under pressure. Treasury clearing dates (**31 December 2026** cash, **30 June 2027** repo) look likely to hold; **synthetic financing moves risk rather than removing it**. Asia grows, but **Taiwan, China and Korea** show how fast short rules change. Private credit, crypto, tokenised collateral and AI are **real but secondary** so far. **Dates slip more often than rules fail.**",
+ "flow": {
+  "h": "Five debates to hold a view on",
+  "s": [
+   [
+    "Balance sheet",
+    "Ample at margin."
+   ],
+   [
+    "Leverage policy",
+    "Through the prime."
+   ],
+   [
+    "Platforms",
+    "Crowding risk."
+   ],
+   [
+    "Clearing",
+    "Dates hold."
+   ],
+   [
+    "Asia",
+    "Rules change fast."
+   ]
+  ]
+ },
+ "maths": [],
+ "ex": [
+  {
+   "t": "How to argue the balance-sheet debate",
+   "tag": "Primer ch. 196",
+   "lines": [
+    "Point: the eSLR rule freed capacity (25 Nov 2025).",
+    "Counterpoint: banks used much of it in 2026, and RWA now binds at many.",
+    "View: 'ample at the margin, scarce at current prices'.",
+    "Watch: G-SIB averaging from 2028 ends the year-end squeeze."
+   ],
+   "r": "State the date, the rule, and which constraint binds."
+  }
+ ],
+ "desk": [
+  "Separate proposal dates from go-live dates.",
+  "Hold a view on each debate with its evidence.",
+  "Say 'secondary so far' about new themes."
+ ],
+ "wrong": [
+  "**Treating a proposal date as a go-live date.**",
+  "**Saying synthetic financing removes risk.** It moves it."
+ ],
+ "links": [
+  "PR5",
+  "BZ6",
+  "RG2",
+  "SY1"
+ ],
+ "recall": [
+  [
+   "eSLR final rule date?",
+   "25 Nov 2025."
+  ],
+  [
+   "Treasury repo clearing date?",
+   "30 Jun 2027."
+  ],
+  [
+   "Balance-sheet view in one phrase?",
+   "Ample at the margin, scarce at current prices."
+  ]
+ ],
+ "mem": {
+  "cue": "Dates slip, rules stick",
+  "idea": "Expert debates turn on timing more than direction.",
+  "pic": "compass"
+ },
+ "table": {
+  "t": "Dated changes, end-2026 to 2027",
+  "h": [
+   "Date",
+   "Change",
+   "Status",
+   "Section"
+  ],
+  "r": [
+   [
+    "9 Nov 2026",
+    "Hong Kong’s designated securities list for short selling: 1,266 stocks",
+    "In force",
+    "181.2"
+   ],
+   [
+    "16 Nov 2026",
+    "CSRC derivatives measures (Order No. 234) take effect; non-compliant business runs off",
+    "Final",
+    "186.2"
+   ],
+   [
+    "31 Dec 2026",
+    "US Treasury clearing: eligible cash trades",
+    "Final; extended one year on 25 Feb 2025",
+    "75.3"
+   ],
+   [
+    "1 Jan 2027",
+    "UK Basel 3.1 (PS1/26), including output floor",
+    "Final",
+    "86.7, 94.1"
+   ],
+   [
+    "30 Jun 2027",
+    "US Treasury clearing: eligible repo; non-US repo cap 25% from this date, stepping to 10% after 30 Jun 2030 (Release 34-106789)",
+    "Final; exemptive order 30 Oct 2026",
+    "75.3"
+   ],
+   [
+    "1 Jul 2027",
+    "2024 Form PF amendments (fourth extension, joint rule of 31 Aug 2026)",
+    "Final; April 2026 proposal to raise thresholds pending",
+    "27.1"
+   ],
+   [
+    "1 Jul 2027",
+    "US G-SIB surcharge proposal: staff timetable if adopted in Q4 2026",
+    "Proposal only",
+    "103.4"
+   ],
+   [
+    "11 Oct 2027",
+    "EU, UK and Switzerland T+1",
+    "EU final; UK statutory instrument in draft (20 Nov 2025); Swiss by market rules",
+    "4.4"
+   ]
+  ],
+  "cap": "Primer ch. 196, Table 196.1."
+ }
+}

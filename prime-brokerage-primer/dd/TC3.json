@@ -1,1 +1,164 @@
-{"why": "**FIX** is the common language between clients and brokers: tag=value pairs, with 35=D a new order and 35=8 an execution report. A FIX order message is about **190 bytes**, against **62** in a binary protocol, so exchanges use **binary protocols** (CME iLink 3, HKEX OCG-C) for speed. **Market data** is quotes, trades and reference data. In the US, best quotes and trades are consolidated by **two SIPs** (CTA for Tapes A and B, UTP for Tape C) into the **NBBO**; the CTA states a median latency of about **230 µs**. **Direct feeds** skip the SIP hop, so co-located firms see each change first. **There is no single NBBO that everyone sees at once.** Feeds arrive on two lines, A and B, and the handler arbitrates between them.", "flow": {"h": "From exchange to your book", "s": [["Exchange", "Publishes."], ["Line A / B", "Two copies."], ["Arbitrate", "First copy wins."], ["Gap?", "Stale, retransmit."], ["SIP", "Consolidated NBBO."], ["Direct", "Faster view."]]}, "maths": [{"n": "Double-loss probability", "tex": "P(\\text{both lose})=p^2", "say": "Independent lines rarely drop the same packet.", "vars": [["p", "10^{-6}"]], "der": [["Both.", "10^{-12}"], ["At 500m packets/day.", "\\approx500\\text{ single losses per line, }\\sim0\\text{ double}"]]}, {"n": "Quantity rule", "tex": "CumQty+LeavesQty=OrderQty", "say": "Every execution report must satisfy this.", "vars": [], "der": [["Fill 1.", "8{,}000+2{,}000=10{,}000"]]}], "ex": [{"t": "Arbitrating Line A and Line B", "tag": "Illustrative (primer ch. 123)", "lines": ["Line A: 1001, 1002, 1003, 1005, 1006. Line B: 1001, 1003, 1004, 1005, 1007.", "Take each from whichever line delivers first: 1004 from B, 1006 from A, 1007 from B.", "The stream 1001–1007 is complete although each line alone missed messages.", "If both missed 1004: stop at 1003, mark books stale, request retransmit or rebuild from a snapshot."], "r": "Two imperfect lines make one complete feed."}, {"t": "Decoding Kestrel's first fill", "tag": "Primer ch. 137", "lines": ["35=8|150=F|39=1|32=8000|31=50.01|14=8000|151=2000|851=2", "ExecutionReport; ExecType Trade; PartiallyFilled.", "LastQty 8,000 at $50.01; CumQty 8,000; LeavesQty 2,000.", "851=2: removed liquidity (a taker fill)."], "r": "Tags tell you state, fill and liquidity in one line."}], "desk": ["Check the quantity rule on every report.", "Know whether a benchmark used SIP or direct-feed prices.", "FIX Latest stood at EP312 on 7 November 2026."], "wrong": ["**Treating the NBBO as a single fact.** Each participant sees its own view at a slightly different time.", "**Ignoring sequence gaps.** A missed message makes the book wrong silently."], "links": ["TC1", "TC2", "TC8"], "recall": [["FIX vs binary message size?", "190 vs 62 bytes."], ["CTA SIP median latency?", "About 230 µs."], ["Chance both lines drop a packet at 10⁻⁶ each?", "10⁻¹²."]], "mem": {"cue": "Two lines, one truth", "idea": "Arbitrate A and B; remember everyone's NBBO is late by a different amount.", "pic": "chain"}}
+{
+ "why": "**FIX** is the common language between clients and brokers: tag=value pairs, with 35=D a new order and 35=8 an execution report. A FIX order message is about **190 bytes**, against **62** in a binary protocol, so exchanges use **binary protocols** (CME iLink 3, HKEX OCG-C) for speed. **Market data** is quotes, trades and reference data. In the US, best quotes and trades are consolidated by **two SIPs** (CTA for Tapes A and B, UTP for Tape C) into the **NBBO**; the CTA states a median latency of about **230 µs**. **Direct feeds** skip the SIP hop, so co-located firms see each change first. **There is no single NBBO that everyone sees at once.** Feeds arrive on two lines, A and B, and the handler arbitrates between them.",
+ "flow": {
+  "h": "From exchange to your book",
+  "s": [
+   [
+    "Exchange",
+    "Publishes."
+   ],
+   [
+    "Line A / B",
+    "Two copies."
+   ],
+   [
+    "Arbitrate",
+    "First copy wins."
+   ],
+   [
+    "Gap?",
+    "Stale, retransmit."
+   ],
+   [
+    "SIP",
+    "Consolidated NBBO."
+   ],
+   [
+    "Direct",
+    "Faster view."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Double-loss probability",
+   "tex": "P(\\text{both lose})=p^2",
+   "say": "Independent lines rarely drop the same packet.",
+   "vars": [
+    [
+     "p",
+     "10⁻⁶"
+    ]
+   ],
+   "der": [
+    [
+     "Both.",
+     "10^{-12}"
+    ],
+    [
+     "At 500m packets/day.",
+     "\\approx500\\text{ single losses per line, }\\sim0\\text{ double}"
+    ]
+   ]
+  },
+  {
+   "n": "Quantity rule",
+   "tex": "CumQty+LeavesQty=OrderQty",
+   "say": "Every execution report must satisfy this.",
+   "vars": [],
+   "der": [
+    [
+     "Fill 1.",
+     "8{,}000+2{,}000=10{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Arbitrating Line A and Line B",
+   "tag": "Illustrative (primer ch. 123)",
+   "lines": [
+    "Line A: 1001, 1002, 1003, 1005, 1006. Line B: 1001, 1003, 1004, 1005, 1007.",
+    "Take each from whichever line delivers first: 1004 from B, 1006 from A, 1007 from B.",
+    "The stream 1001–1007 is complete although each line alone missed messages.",
+    "If both missed 1004: stop at 1003, mark books stale, request retransmit or rebuild from a snapshot."
+   ],
+   "r": "Two imperfect lines make one complete feed."
+  },
+  {
+   "t": "Decoding Kestrel's first fill",
+   "tag": "Primer ch. 137",
+   "lines": [
+    "Decoding Kestrel’s first fill Chapter 122’s tag table decodes the core of the first execution report on Kestrel’s order (FIX 4.4; header, IDs and check fields omitted): 35=8|150=F|39=1|32=8000|31=50.01|14=8000|151=2000|851=2 1.",
+    "35=8: MsgType ExecutionReport, a report on an order’s state.",
+    "150=F: ExecType Trade, so this report carries a fill.",
+    "39=1: OrdStatus PartiallyFilled, so the order is still working after it.",
+    "32=8000 and 31=50.01: LastQty and LastPx, 8,000 shares in this fill at $50.01.",
+    "14=8000 and 151=2000: CumQty and LeavesQty, 8,000 filled in total and 2,000 still open;",
+    "8,000 + 2,000 = 10,000, the order quantity.",
+    "2,000 are still working.’"
+   ],
+   "r": "Tags tell you state, fill and liquidity in one line."
+  }
+ ],
+ "desk": [
+  "Check the quantity rule on every report.",
+  "Know whether a benchmark used SIP or direct-feed prices.",
+  "FIX Latest stood at EP312 on 7 November 2026."
+ ],
+ "wrong": [
+  "**Treating the NBBO as a single fact.** Each participant sees its own view at a slightly different time.",
+  "**Ignoring sequence gaps.** A missed message makes the book wrong silently."
+ ],
+ "links": [
+  "TC1",
+  "TC2",
+  "TC8"
+ ],
+ "recall": [
+  [
+   "FIX vs binary message size?",
+   "190 vs 62 bytes."
+  ],
+  [
+   "CTA SIP median latency?",
+   "About 230 µs."
+  ],
+  [
+   "Chance both lines drop a packet at 10⁻⁶ each?",
+   "10⁻¹²."
+  ]
+ ],
+ "mem": {
+  "cue": "Two lines, one truth",
+  "idea": "Arbitrate A and B; remember everyone's NBBO is late by a different amount.",
+  "pic": "chain"
+ },
+ "table": {
+  "t": "Main instrument and entity identifiers",
+  "h": [
+   "Identifier",
+   "What it identifies",
+   "Format",
+   "Run by"
+  ],
+  "r": [
+   [
+    "LEI",
+    "Legal entity",
+    "20 characters (ISO 17442)",
+    "GLEIF and local operating units"
+   ],
+   [
+    "ISIN",
+    "Security issue",
+    "12 characters (ISO 6166)",
+    "National numbering agencies"
+   ],
+   [
+    "CUSIP",
+    "US and Canadian security",
+    "9: issuer, issue, check digit",
+    "CUSIP Global Services"
+   ],
+   [
+    "FIGI",
+    "Instrument, down to the listing",
+    "12 characters, random, free",
+    "OMG standard; Bloomberg as authority"
+   ]
+  ],
+  "cap": "Primer ch. 123, Table 123.6."
+ }
+}

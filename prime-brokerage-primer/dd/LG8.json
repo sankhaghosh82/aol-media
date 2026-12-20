@@ -1,0 +1,163 @@
+{
+ "why": "The **synthetic facility** term sheet: who qualifies, documents, **IA**, **VM** and resets.",
+ "flow": {
+  "h": "Facility life",
+  "s": [
+   [
+    "Qualify",
+    "Size, record, strategy."
+   ],
+   [
+    "Document",
+    "ISDA stack."
+   ],
+   [
+    "IA",
+    "Position method."
+   ],
+   [
+    "VM",
+    "Daily cash."
+   ],
+   [
+    "Reset",
+    "Monthly."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Position-method IA",
+   "tex": "IA=\\sum_i N_i\\,(b+a_i)",
+   "say": "Base plus liquidity add-ons.",
+   "vars": [
+    [
+     "b",
+     "18%"
+    ],
+    [
+     "a",
+     "5%, 10%"
+    ]
+   ],
+   "der": [
+    [
+     "IA.",
+     "\\$360\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "One bad day",
+   "tag": "Illustrative (primer ch. 110)",
+   "lines": [
+    "Kestrel’s longs fall 1.5% and its shorts 0.8%: P&L = −$1,110m × 1.5% + $690m × 0.8% = −$16.65m + $5.52m = **−$11.13m**.",
+    "Cash account: equity falls from $600m to $588.87m; the house requirement falls to about $385.2m and excess from $210m to about $203.7m. **No cash moves.**",
+    "Swap: Kestrel owes **$11.13m of VM**. The IA, at 20% of the new GMV, falls from $360m to $355.57m, releasing $4.43m.",
+    "Netted, Kestrel pays $11.13m − $4.43m = **$6.70m** by the next morning, from the $240m of free cash it keeps outside the swap."
+   ],
+   "r": "Swaps need liquidity: a fund financed synthetically must hold cash for VM that a cash account would never call."
+  },
+  {
+   "t": "Kestrel’s swap IA under the term sheet",
+   "tag": "Illustrative, Primer ch. 110, 110.4 Initial margin",
+   "lines": [
+    "Base: 18% × $1,800m GMV = $324m.",
+    "Five-to-ten-day slices: $420m of position value lies between five and ten days’ ADTV. Add-on 5% × $420m = $21m.",
+    "Above ten days: $150m. Add-on 10% × $150m = $15m.",
+    "IA = $324m + $21m + $15m = $360m, or 20.0% of GMV, the IA used in Chapter 68’s Table 68.1.",
+    "By booking entity, at 20%: Northbridge Bank, N.A. holds 20% × $1,080m of US-name GMV = $216m; Northbridge International plc holds 20% × $720m = $144m.",
+    "Compare the cash account: the same 18% base gives $324m, plus $36m of concentration add-on and $30m for liquidity and borrow, for a house requirement of $390m. The swap holds $30m less because borrow risk on the shorts sits in the pricing and in the Loss of Stock Borrow clause (Section 110.9) rather than in margin."
+   ],
+   "src": "Primer ch. 110, 110.4 Initial margin"
+  },
+  {
+   "t": "Max Loss against first-in, first-out on a partial unwind",
+   "tag": "Illustrative, Primer ch. 110, 110.8 Term, termination and unwind",
+   "lines": [
+    "**Set-up.** Kestrel holds two long lots of the same name on swap: 100,000 shares at an initial price of $40 and 100,000 at $55. It unwinds 100,000 at $50.",
+    "Max Loss closes the $55 lot: realised P&L (50 − 55) × 100,000 = −$500,000; the remaining position has an initial price of $40.",
+    "First-in, first-out would close the $40 lot: realised P&L (50 − 40) × 100,000 = +$1,000,000, leaving a $55 position.",
+    "Total economics are identical; the timing of realised P&L, and so of cash at the next reset and any tax, differs by $1.5m."
+   ],
+   "src": "Primer ch. 110, 110.8 Term, termination and unwind"
+  },
+  {
+   "t": "Unwinding a large long over three days",
+   "tag": "Illustrative, Primer ch. 110, 110.8 Term, termination and unwind",
+   "lines": [
+    "**Set-up.** Kestrel unwinds a 600,000-share long; ADTV is 1,000,000 shares, so at 20% participation the bank can sell 200,000 a day.",
+    "Execution period: 600,000 ÷ 200,000 = 3 days.",
+    "Daily VWAPs: $50.00, $49.20, $48.60. Final price = (50.00 + 49.20 + 48.60) ÷ 3 = $49.267 (equal tranches).",
+    "Less costs actually incurred, assumed $0.01 a share: $49.257. Proceeds $49.257 × 600,000 = $29.554m.",
+    "Against the $50.20 close on the day of notice, the fund bears (50.20 − 49.257) × 600,000 = $0.566m of price impact and drift, exactly as if it had sold the shares itself."
+   ],
+   "src": "Primer ch. 110, 110.8 Term, termination and unwind"
+  }
+ ],
+ "table": {
+  "t": "Kestrel IA",
+  "h": [
+   "Part",
+   "$m"
+  ],
+  "r": [
+   [
+    "Base 18%",
+    "324"
+   ],
+   [
+    "5–10 days",
+    "21"
+   ],
+   [
+    ">10 days",
+    "15"
+   ],
+   [
+    "Total",
+    "360"
+   ]
+  ],
+  "cap": "Primer ch. 110."
+ },
+ "desk": [
+  "Qualification: size, track record, strategy, investor liquidity, operations.",
+  "Documentation: ISDA, Schedule, CSA, master confirmation, side letters.",
+  "Monthly reset pays long financing, receives short rebate, settles dividends.",
+  "Booking entity drives capital and tax.",
+  "Desk shorthand: ‘IA’ = independent amount.",
+  "**How experts say it.** ‘The paper’ — the full documentation stack for a relationship; ‘the stack’ when people mean the order of precedence. ‘It’s on the MCA’ — the term is in the master confirmation, so it applies to every position unless a supplement overrides it. ‘Swap supplement came out wrong, DK it’ — dispute (‘don’t know’, DK) the trade confirmation inside the dispute window. ‘Two ISDAs, one netting set’ — separate master agreements with two bank entities, tied together by a master netting agreement. Usage differs between banks; these phrases have no single public definition. (Primer ch. 110)",
+  "**On the desk.** A swap desk prices off its own book, not a rate card. A long it can hedge with another client’s short needs no stock purchase or borrow and is cheap to the bank; a long it must buy shares for uses balance sheet. So the spreads carry a ‘subject to’ line letting the desk reprice names it cannot net. Good treasurers ask for the notice period and the list of names already repriced (Chapters 141 and 144). (Primer ch. 110)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming swap and cash are the same day to day. VM must be paid in cash, so a swap book needs a liquidity buffer.",
+  "**Assuming a cash account and a swap react the same way on a bad day.** In cash the loss is absorbed inside the account; on swap VM must be paid in cash by the next morning."
+ ],
+ "links": [
+  "LG7",
+  "SY8",
+  "LG9"
+ ],
+ "recall": [
+  [
+   "IA?",
+   "$360m."
+  ],
+  [
+   "VM?",
+   "$11.13m."
+  ],
+  [
+   "Method?",
+   "Position."
+  ]
+ ],
+ "mem": {
+  "cue": "Base plus bands",
+  "idea": "Initial amount is set by base rate plus bands; variation margin is paid daily and the swap resets monthly.",
+  "pic": "stairs"
+ }
+}

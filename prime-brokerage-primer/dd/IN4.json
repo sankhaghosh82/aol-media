@@ -1,1 +1,162 @@
-{"why": "A US retail market order is usually **marketable and non-directed** and is routed to a **wholesaler**: **over 90%** go to a small group (SEC). Wholesalers trade as principal and fill **inside the NBBO** because retail flow has **small markouts**; the gap is **price improvement**, measured by the **EFQ** (effective over quoted spread). **PFOF** is the wholesaler's payment to the retail broker: Schwab pays **$0.0015 a share or less**; Robinhood Securities **12.35% of the spread**.", "flow": {"h": "A 100-share retail buy", "s": [["Customer", "Market buy."], ["Broker", "Routes."], ["Wholesaler", "Fills $50.015."], ["Improvement", "$0.50."], ["PFOF", "$0.247."], ["Markout", "Adverse selection."]]}, "maths": [{"n": "EFQ", "tex": "EFQ=\\frac{2|p-m|}{ask-bid}", "say": "Effective spread over quoted spread.", "vars": [["p", "\\$50.015"], ["m", "\\$50.01"]], "der": [["Effective.", "\\$0.01"], ["EFQ.", "0.01/0.02=50\\%"]]}, {"n": "PFOF", "tex": "PFOF=\\phi\\times(ask-bid)\\times Q", "say": "Share of the spread paid back to the broker.", "vars": [["\\phi", "12.35\\%"], ["Q", "100"]], "der": [["Total.", "\\$0.247\\ (0.49\\text{bp})"], ["Broker 80%.", "\\$0.198"]]}], "ex": [{"t": "A 100-share retail buy of Company J", "tag": "Illustrative (primer ch. 142)", "lines": ["Quote $50.00–50.02; wholesaler fills at $50.015; notional $5,001.50.", "Price improvement **$0.50** (1.0bp); EFQ **50%**.", "PFOF 12.35% × $0.02 × 100 = **$0.247**: introducing broker $0.198, clearing broker $0.049.", "Wholesaler gross $0.50, net **$0.253** (0.51bp) before hedging and adverse selection.", "If the 60-second mid is unchanged, its markout is +1.0bp."], "r": "Small markouts pay for both improvement and PFOF."}], "desk": ["Compare wholesalers on EFQ and price improvement per order.", "PFOF is disclosed in Rule 606 reports.", "Wholesaler economics depend on retail staying uninformed."], "wrong": ["**Assuming PFOF means worse prices.** Retail often gets price improvement; the debate is whether competition would give more.", "**Thinking wholesalers are agents.** They trade as principal."], "links": ["IN1", "IN7", "IN8"], "recall": [["Share of marketable retail orders to a few wholesalers?", "Over 90%."], ["Robinhood PFOF rate?", "12.35% of the spread."], ["EFQ on Company J?", "50%."]], "mem": {"cue": "Inside the spread, paid for the flow", "idea": "Uninformed flow funds both improvement and PFOF.", "pic": "magnet"}}
+{
+ "why": "A US retail market order is usually **marketable and non-directed** and is routed to a **wholesaler**: **over 90%** go to a small group (SEC). Wholesalers trade as principal and fill **inside the NBBO** because retail flow has **small markouts**; the gap is **price improvement**, measured by the **EFQ** (effective over quoted spread). **PFOF** is the wholesaler's payment to the retail broker: Schwab pays **$0.0015 a share or less**; Robinhood Securities **12.35% of the spread**.",
+ "flow": {
+  "h": "A 100-share retail buy",
+  "s": [
+   [
+    "Customer",
+    "Market buy."
+   ],
+   [
+    "Broker",
+    "Routes."
+   ],
+   [
+    "Wholesaler",
+    "Fills $50.015."
+   ],
+   [
+    "Improvement",
+    "$0.50."
+   ],
+   [
+    "PFOF",
+    "$0.247."
+   ],
+   [
+    "Markout",
+    "Adverse selection."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "EFQ",
+   "tex": "EFQ=\\frac{2|p-m|}{ask-bid}",
+   "say": "Effective spread over quoted spread.",
+   "vars": [
+    [
+     "p",
+     "$50.015"
+    ],
+    [
+     "m",
+     "$50.01"
+    ]
+   ],
+   "der": [
+    [
+     "Effective.",
+     "\\$0.01"
+    ],
+    [
+     "EFQ.",
+     "0.01/0.02=50\\%"
+    ]
+   ]
+  },
+  {
+   "n": "PFOF",
+   "tex": "PFOF=\\phi\\times(ask-bid)\\times Q",
+   "say": "Share of the spread paid back to the broker.",
+   "vars": [
+    [
+     "\\phi",
+     "12.35%"
+    ],
+    [
+     "Q",
+     "100"
+    ]
+   ],
+   "der": [
+    [
+     "Total.",
+     "\\$0.247\\ (0.49\\text{bp})"
+    ],
+    [
+     "Broker 80%.",
+     "\\$0.198"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A 100-share retail buy of Company J",
+   "tag": "Illustrative (primer ch. 142)",
+   "lines": [
+    "Quote $50.00–50.02; wholesaler fills at $50.015; notional $5,001.50.",
+    "Price improvement **$0.50** (1.0bp); EFQ **50%**.",
+    "PFOF 12.35% × $0.02 × 100 = **$0.247**: introducing broker $0.198, clearing broker $0.049.",
+    "Wholesaler gross $0.50, net **$0.253** (0.51bp) before hedging and adverse selection.",
+    "If the 60-second mid is unchanged, its markout is +1.0bp."
+   ],
+   "r": "Small markouts pay for both improvement and PFOF."
+  }
+ ],
+ "desk": [
+  "Compare wholesalers on EFQ and price improvement per order.",
+  "PFOF is disclosed in Rule 606 reports.",
+  "Wholesaler economics depend on retail staying uninformed."
+ ],
+ "wrong": [
+  "**Assuming PFOF means worse prices.** Retail often gets price improvement; the debate is whether competition would give more.",
+  "**Thinking wholesalers are agents.** They trade as principal."
+ ],
+ "links": [
+  "IN1",
+  "IN7",
+  "IN8"
+ ],
+ "recall": [
+  [
+   "Share of marketable retail orders to a few wholesalers?",
+   "Over 90%."
+  ],
+  [
+   "Robinhood PFOF rate?",
+   "12.35% of the spread."
+  ],
+  [
+   "EFQ on Company J?",
+   "50%."
+  ]
+ ],
+ "mem": {
+  "cue": "Inside the spread, paid for the flow",
+  "idea": "Uninformed flow funds both improvement and PFOF.",
+  "pic": "magnet"
+ },
+ "table": {
+  "t": "Where a 100-share retail buy goes",
+  "h": [
+   "Party",
+   "Amount",
+   "Basis"
+  ],
+  "r": [
+   [
+    "Customer: price improvement",
+    "$0.50",
+    "Filled at $50.015 against a $50.02 offer (1.0bp)"
+   ],
+   [
+    "Introducing broker: PFOF",
+    "$0.198",
+    "Share of 12.35% × $0.02 × 100 = $0.247"
+   ],
+   [
+    "Clearing broker",
+    "$0.049",
+    "Rest of the $0.247"
+   ],
+   [
+    "Wholesaler: net",
+    "$0.253 (0.51bp)",
+    "Gross $0.50 less PFOF, before hedging and adverse selection"
+   ]
+  ],
+  "cap": "Primer ch. 142; illustrative, Company J quoted $50.00–50.02."
+ }
+}

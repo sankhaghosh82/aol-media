@@ -1,0 +1,155 @@
+{
+ "why": "The **trading stack** from PMS to venue and through post-trade.\n\n**Why it matters.** Every conversation in this volume happens somewhere on one map. When a hedge fund’s chief operating officer (COO) says ‘the order is stuck’, a prime broker’s technologist needs to know within seconds whether it is stuck in the fund’s order management system, on a vendor’s network, in the broker’s risk gateway or in a reconciliation break the next morning. Each box on the map has an owner, a cost, a failure mode and, increasingly, a regulator who expects someone to be accountable for it. This chapter draws the map from a portfolio manager’s screen to settlement, using Kestrel’s order of Monday 9 November 2026, so that every later chapter can say where on the map it sits. (Primer ch. 121)",
+ "flow": {
+  "h": "Stack",
+  "s": [
+   [
+    "PMS",
+    "Decision."
+   ],
+   [
+    "OMS",
+    "Order."
+   ],
+   [
+    "EMS",
+    "Execution."
+   ],
+   [
+    "Gateway",
+    "FIX."
+   ],
+   [
+    "Risk",
+    "Checks."
+   ],
+   [
+    "SOR",
+    "Route."
+   ],
+   [
+    "Post-trade",
+    "Book to settle."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Pre-trade collar",
+   "tex": "|p-p_{ref}|\\le k\\,p_{ref}",
+   "say": "Reject orders outside a price band.",
+   "vars": [
+    [
+     "k",
+     "collar"
+    ]
+   ],
+   "der": [
+    [
+     "Breach.",
+     "reject"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel DMA",
+   "tag": "Primer ch. 121",
+   "lines": [
+    "Tracing Kestrel’s DMA order across the stack The order is Chapter 124’s; this example adds no new numbers.",
+    "Follow Figure 121.1 box by box.",
+    "Kestrel’s PMS: PM-A decides to buy 10,000 Company N (Chapter 21).",
+    "Kestrel’s OMS records the parent order and runs Kestrel’s compliance checks (Section 121.1).",
+    "Kestrel’s EMS: the trader sends a day limit order at $50.02 to Northbridge’s DMA route (Chapter 126 for how traders choose).",
+    "The EMS vendor’s FIX network carries it to Northbridge’s FIX gateway in Secaucus, New Jersey (Chapters 120 and 122).",
+    "Northbridge’s FIX gateway acknowledges it and assigns order identifier NB-1109-000123 (Chapter 122)."
+   ],
+   "r": "NSCC nets and DTC settles on T+1, Tuesday 10 November 2026; reconciliation confirms that Kestrel’s records, Northbridge’s stock record and DTC agree (Chapters 4, 112 and 116)."
+  },
+  {
+   "t": "Post-trade",
+   "tag": "Primer ch. 121, Table 121.2",
+   "lines": [
+    "**Booking**: the fill is recorded against the fund’s account at the executing broker and, after give-up, at the prime.",
+    "**Allocation**: a block is split across funds or sub-accounts under rules fixed before the trade.",
+    "**Confirmation and affirmation**: both sides agree the economics; the prime affirms or DKs each give-up.",
+    "**Clearing and settlement**: the trade is novated or netted, then securities and cash move on the settlement date."
+   ],
+   "r": "The trade isn’t done at the fill: most breaks and costs arise in the steps after it."
+  },
+  {
+   "t": "Five-year cost of an EMS for a 20-trader desk",
+   "tag": "Illustrative, Primer ch. 121, 121.5 Build, buy or outsource",
+   "lines": [
+    "**Set-up.** All numbers are invented to show the method.",
+    "Build: $6.0m to develop, plus $1.5m a year to run and change. Over five years: $6.0m + 5 × $1.5m = $13.5m, or $13.5m ÷ (20 traders × 5 years) = $135,000 per trader-year.",
+    "Buy: $0.4m to integrate, plus a $0.9m a year licence. Over five years: $0.4m + 5 × $0.9m = $4.9m, or $49,000 per trader-year.",
+    "The difference is $13.5m − $4.9m = $8.6m in favour of buying (Figure 121.3).",
+    "What the totals leave out. Control of the critical path: with the bought EMS, a fault at the vendor stops the desk, and the fix waits in the vendor’s queue. Speed of change: a new broker, algorithm or asset class arrives on the vendor’s release timetable, not the desk’s. Exit cost: after five years the desk’s workflows, broker certifications and data are shaped around the vendor, and changing vendor means migrating and re-certifying every broker connection.",
+    "The usual answer for a 20-trader hedge fund desk is to buy, and to spend some of the $8.6m on a second route and on testing. A broker whose router is its product usually builds."
+   ],
+   "src": "Primer ch. 121, 121.5 Build, buy or outsource"
+  }
+ ],
+ "table": {
+  "t": "Broker side",
+  "h": [
+   "Component",
+   "Role"
+  ],
+  "r": [
+   [
+    "FIX gateway",
+    "Session, IDs"
+   ],
+   [
+    "Risk gateway",
+    "Pre-trade checks"
+   ],
+   [
+    "SOR",
+    "Venue choice"
+   ]
+  ],
+  "cap": "Primer ch. 121, Table 121.1."
+ },
+ "desk": [
+  "ATSs are broker-run venues registered with the SEC.",
+  "The SOR reads consolidated and direct feeds.",
+  "Booking enters the trade into books and records.",
+  "Allocation splits a block across funds.",
+  "Desk shorthand: ‘OMS vs EMS’.",
+  "**On the desk.** A fund’s head of trading judges an EMS by three things before price: how many of its brokers and algorithms are already connected and certified on it, how quickly the vendor can add a new broker, and what happens when the vendor’s network fails at 10:15 New York. The answer to the last is usually a phone line to the broker’s sales trader and a second, independent route to at least one broker. (Primer ch. 121)",
+  "**On the desk.** Under T+1 the back office no longer has a night to find problems. A prime broker’s middle office therefore watches its drop copies (Section 121.4) and the client’s OMS file during the trading day and reconciles against affirmed confirmations before 21:00 New York, not against settled positions the next morning (Chapter 112). (Primer ch. 121)",
+  "**How experts say it.** ‘Are you on the drop?’ asks whether a system is receiving a drop copy of the fills, so it can see trades it did not send. ‘We gapped on the B line’ means the feed handler detected missing sequence numbers on one of the two copies of a feed and had to recover. ‘It’s in the hot path’ means a piece of code runs on every order between receipt and sending, so every microsecond it takes is added to the client’s latency. Firms differ on exactly where the hot path ends. ‘The router is flying blind’ means the SOR’s market data is stale or missing, so it should stop routing. (Primer ch. 121)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the prime executes. In give-up and DMA, others execute; the prime finances, clears and records.",
+  "**Treating low-touch and high-touch as separate systems.** High-touch flow passes through a person, who usually uses the same electronic systems as low-touch flow."
+ ],
+ "links": [
+  "TC2",
+  "TC13",
+  "TC11"
+ ],
+ "recall": [
+  [
+   "Risk gateway?",
+   "Checks."
+  ],
+  [
+   "SOR?",
+   "Routes."
+  ],
+  [
+   "First post-trade?",
+   "Booking."
+  ]
+ ],
+ "mem": {
+  "cue": "Decide to book",
+  "idea": "Seven boxes from decision to booking: PMS decides, OMS records, EMS executes, then the broker’s gateways, router and post-trade.",
+  "pic": "pipe"
+ }
+}

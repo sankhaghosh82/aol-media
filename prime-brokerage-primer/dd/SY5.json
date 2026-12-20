@@ -1,1 +1,136 @@
-{"why": "A manufactured dividend or dividend equivalent replicates a dividend for someone **not on the register**, and tax systems must decide how to treat it. **Section 871(m)** treats dividend equivalents on US shares as US-source dividends: **securities loans and repos always**, **simple contracts with delta of 0.8 or more**, and complex contracts that pass the substantial-equivalence test. **Notice 2026-61** keeps non-delta-one contracts issued through 2028 outside. Treaty relief comes **at source** or by **reclaim**; Cayman funds bear the full 30% statutory rate. The EU's **FASTER** directive (2025/50) must be transposed by 31 December 2028 and applies from **1 January 2030**.", "flow": {"h": "A US dividend, three ways", "s": [["Cash long", "PB withholds 30%."], ["Swap via QDD", "Dividend equivalent, 30%."], ["Shares lent", "Manufactured, 30%."], ["Result", "$70,000 each."]]}, "maths": [{"n": "Dividend equivalent", "tex": "DE=d\\times n\\times\\Delta", "say": "Dividend per share times shares times delta.", "vars": [["d", "\\$0.50"], ["n", "200{,}000"], ["\\Delta", "1.0"]], "der": [["DE.", "\\$100{,}000"], ["Withheld 30%.", "\\$30{,}000"], ["Net.", "\\$70{,}000"]]}], "ex": [{"t": "A $0.50 US dividend for a Cayman master", "tag": "Illustrative (primer ch. 70)", "lines": ["$10m exposure at $50 = 200,000 shares; gross dividend **$100,000**; no treaty, 30%.", "Cash long: prime withholds $30,000, credits **$70,000**.", "Delta-one swap via Northbridge's QDD: hedge receives gross; dividend equivalent $100,000; $30,000 withheld; **$70,000**.", "Shares lent over record date: manufactured dividend, $30,000 withheld; **$70,000**.", "All three net $70,000: 871(m) removed the swap advantage."], "r": "Since 2017, the wrapper doesn't change US withholding for delta one."}], "desk": ["Check delta at issuance for 871(m).", "Use relief at source where treaties allow.", "Diary FASTER for EU reclaims."], "wrong": ["**Assuming a swap avoids US withholding.** Delta-one swaps are in scope; only low-delta or complex contracts may fall outside.", "**Forgetting securities loans.** They are always in scope."], "links": ["SY1", "SY2", "SL6"], "recall": [["871(m) delta threshold?", "0.8 for simple contracts."], ["Cayman net on $100k US dividend?", "$70,000 in any wrapper."], ["FASTER applies from?", "1 January 2030."]], "mem": {"cue": "Seventy in every wrapper", "idea": "871(m) taxes the dividend equivalent like the dividend.", "pic": "umbrella"}}
+{
+ "why": "A manufactured dividend or dividend equivalent replicates a dividend for someone **not on the register**, and tax systems must decide how to treat it. **Section 871(m)** treats dividend equivalents on US shares as US-source dividends: **securities loans and repos always**, **simple contracts with delta of 0.8 or more**, and complex contracts that pass the substantial-equivalence test. **Notice 2026-61** keeps non-delta-one contracts issued through 2028 outside. Treaty relief comes **at source** or by **reclaim**; Cayman funds bear the full 30% statutory rate. The EU's **FASTER** directive (2025/50) must be transposed by 31 December 2028 and applies from **1 January 2030**.",
+ "flow": {
+  "h": "A US dividend, three ways",
+  "s": [
+   [
+    "Cash long",
+    "PB withholds 30%."
+   ],
+   [
+    "Swap via QDD",
+    "Dividend equivalent, 30%."
+   ],
+   [
+    "Shares lent",
+    "Manufactured, 30%."
+   ],
+   [
+    "Result",
+    "$70,000 each."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Dividend equivalent",
+   "tex": "DE=d\\times n\\times\\Delta",
+   "say": "Dividend per share times shares times delta.",
+   "vars": [
+    [
+     "d",
+     "$0.50"
+    ],
+    [
+     "n",
+     "200,000"
+    ],
+    [
+     "\\Delta",
+     "1.0"
+    ]
+   ],
+   "der": [
+    [
+     "DE.",
+     "\\$100{,}000"
+    ],
+    [
+     "Withheld 30%.",
+     "\\$30{,}000"
+    ],
+    [
+     "Net.",
+     "\\$70{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A $0.50 US dividend for a Cayman master",
+   "tag": "Illustrative (primer ch. 70)",
+   "lines": [
+    "$10m exposure at $50 = 200,000 shares; gross dividend **$100,000**; no treaty, 30%.",
+    "Cash long: prime withholds $30,000, credits **$70,000**.",
+    "Delta-one swap via Northbridge's QDD: hedge receives gross; dividend equivalent $100,000; $30,000 withheld; **$70,000**.",
+    "Shares lent over record date: manufactured dividend, $30,000 withheld; **$70,000**.",
+    "All three net $70,000: 871(m) removed the swap advantage."
+   ],
+   "r": "Since 2017, the wrapper doesn't change US withholding for delta one."
+  }
+ ],
+ "desk": [
+  "Check delta at issuance for 871(m).",
+  "Use relief at source where treaties allow.",
+  "Diary FASTER for EU reclaims."
+ ],
+ "wrong": [
+  "**Assuming a swap avoids US withholding.** Delta-one swaps are in scope; only low-delta or complex contracts may fall outside.",
+  "**Forgetting securities loans.** They are always in scope."
+ ],
+ "links": [
+  "SY1",
+  "SY2",
+  "SL6"
+ ],
+ "recall": [
+  [
+   "871(m) delta threshold?",
+   "0.8 for simple contracts."
+  ],
+  [
+   "Cayman net on $100k US dividend?",
+   "$70,000 in any wrapper."
+  ],
+  [
+   "FASTER applies from?",
+   "1 January 2030."
+  ]
+ ],
+ "mem": {
+  "cue": "Seventy in every wrapper",
+  "idea": "871(m) taxes the dividend equivalent like the dividend.",
+  "pic": "umbrella"
+ },
+ "table": {
+  "t": "Section 871(m) phase-in after Notice 2026-61 (issued 21 September 2026)",
+  "h": [
+   "Item",
+   "Position as of November 2026"
+  ],
+  "r": [
+   [
+    "Delta-one swaps, loans, repos",
+    "In scope since 1 January 2017; IRS considers good-faith compliance through 2028"
+   ],
+   [
+    "Non-delta-one (delta 0.8 to below 1)",
+    "Rules do not apply to contracts issued through 2028; goodfaith standard in 2029"
+   ],
+   [
+    "Combining transactions",
+    "Only over-the-counter trades priced, marketed or sold together, through 2028"
+   ],
+   [
+    "QDD relief",
+    "No tax on dealer-capacity dividends in 2027–2028; net delta method not required through 2028"
+   ],
+   [
+    "Anti-abuse rule",
+    "Applies throughout"
+   ]
+  ],
+  "cap": "Primer ch. 70, Table 70.1."
+ }
+}

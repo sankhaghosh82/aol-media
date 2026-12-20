@@ -1,1 +1,170 @@
-{"why": "A **CTA** advises on futures; a **CPO** runs a pool; most register with the CFTC as both, join the NFA and use Rule 4.7. **Trend following** buys rising markets and sells falling ones (time-series momentum, moving-average crossovers, breakouts); returns resemble a **lookback straddle**. **Volatility targeting** gives each market equal risk. Managed futures held **$353.7bn** in Q2 2026 (BarclayHedge); 41 large funds on Form PF hold $64bn. For a prime/FCM: **margin follows risk, not notional**: Godwit's 120 markets need about **$182m of margin, 12% of its $1.5bn**.", "flow": {"h": "A trend model", "s": [["Signal", "20-day vs 120-day average."], ["Direction", "Long or short."], ["Vol target", "$4.5m risk per market."], ["Size", "Contracts = budget ÷ $ vol."], ["Rebalance", "Daily."], ["Margin", "FCM, ~12% of NAV."]]}, "maths": [{"n": "Volatility-targeted position", "tex": "n_i=\\frac{\\sigma^{*}C}{\\sigma_i\\,P_i\\,M_i}", "say": "Equal risk per market.", "vars": [["\\sigma^{*}C", "$4.5m per market"], ["M", "$1,000 multiplier"]], "der": []}, {"n": "Time-series momentum", "tex": "s_t=\\operatorname{sign}(P_t-P_{t-L})", "say": "Long if the price is above its level L days ago.", "vars": [["L", "lookback"]], "der": []}, {"n": "Margin follows risk", "tex": "\\frac{IM}{NAV}=\\frac{182}{1{,}500}", "say": "Notional is large; margin is set by risk.", "vars": [], "der": [["Godwit.", "12\\%"]]}], "ex": [{"t": "A trend model with volatility targeting", "tag": "Illustrative (primer ch. 42)", "lines": ["One contract = price × $1,000: $100,000 at the start.", "Long if the 20-day average exceeds the 120-day average, short otherwise.", "Size to $4.5m of annual risk using the past 60 days.", "When volatility rises, contracts fall; when trends persist, P&L accrues.", "Across 120 markets, Godwit needs ~**$182m** margin on $1.5bn."], "r": "Vol targeting keeps risk steady and margin predictable."}], "table": {"t": "Managed-futures markers", "h": ["Marker", "Value"], "r": [["Assets, Q2 2026", "$353.7bn"], ["Large funds on Form PF", "41 / $64bn"], ["Godwit margin", "$182m (12%)"]], "cap": "Primer ch. 42, 77."}, "desk": ["CTAs are FCM clients first: futures clearing and margin efficiency.", "Sharp trend reversals hit all trend books at once.", "Registration: CFTC CTA/CPO, NFA, Rule 4.7."], "wrong": ["**Assuming CTAs are uncorrelated with everything.** 2009 and early 2025 reversals.", "**Margining on notional.**"], "links": ["MP1", "FX5", "RK4", "MP6"], "recall": [["Managed futures assets Q2 2026?", "$353.7bn."], ["Godwit margin?", "$182m, 12% of $1.5bn."], ["Trend returns resemble?", "A lookback straddle."]], "mem": {"cue": "Follow the trend, size by vol", "idea": "Equal risk per market; margin follows risk.", "pic": "waterfall"}}
+{
+ "why": "A **CTA** advises on futures; a **CPO** runs a pool; most register with the CFTC as both, join the NFA and use Rule 4.7. **Trend following** buys rising markets and sells falling ones (time-series momentum, moving-average crossovers, breakouts); returns resemble a **lookback straddle**. **Volatility targeting** gives each market equal risk. Managed futures held **$353.7bn** in Q2 2026 (BarclayHedge); 41 large funds on Form PF hold $64bn. For a prime/FCM: **margin follows risk, not notional**: Godwit's 120 markets need about **$182m of margin, 12% of its $1.5bn**.",
+ "flow": {
+  "h": "A trend model",
+  "s": [
+   [
+    "Signal",
+    "20-day vs 120-day average."
+   ],
+   [
+    "Direction",
+    "Long or short."
+   ],
+   [
+    "Vol target",
+    "$4.5m risk per market."
+   ],
+   [
+    "Size",
+    "Contracts = budget ÷ $ vol."
+   ],
+   [
+    "Rebalance",
+    "Daily."
+   ],
+   [
+    "Margin",
+    "FCM, ~12% of NAV."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Volatility-targeted position",
+   "tex": "n_i=\\frac{\\sigma^{*}C}{\\sigma_i\\,P_i\\,M_i}",
+   "say": "Equal risk per market.",
+   "vars": [
+    [
+     "\\sigma^{*}C",
+     "$4.5m per market"
+    ],
+    [
+     "M",
+     "$1,000 multiplier"
+    ]
+   ],
+   "der": [
+    [
+     "Dollar volatility of one contract: price 80, multiplier $1,000, annual vol 30%.",
+     "\\sigma_iP_iM_i=0.30\\times80\\times1{,}000=\\$24{,}000"
+    ],
+    [
+     "Target risk per market.",
+     "\\sigma^{*}C=\\$4.5\\text{m}"
+    ],
+    [
+     "Contracts.",
+     "n=4.5\\text{m}\\div24{,}000\\approx188"
+    ]
+   ]
+  },
+  {
+   "n": "Time-series momentum",
+   "tex": "s_t=\\operatorname{sign}(P_t-P_{t-L})",
+   "say": "Long if the price is above its level L days ago.",
+   "vars": [
+    [
+     "L",
+     "lookback"
+    ]
+   ],
+   "der": [
+    [
+     "Compare today’s price with the price L days ago.",
+     "P_t-P_{t-L}"
+    ],
+    [
+     "Long if positive, short if negative.",
+     "s_t=\\operatorname{sign}(P_t-P_{t-L})"
+    ],
+    [
+     "Combine several lookbacks and size each by volatility.",
+     "\\text{position}=\\bar s_t\\times n_i"
+    ]
+   ]
+  },
+  {
+   "n": "Margin follows risk",
+   "tex": "\\frac{IM}{NAV}=\\frac{182}{1{,}500}",
+   "say": "Notional is large; margin is set by risk.",
+   "vars": [],
+   "der": [
+    [
+     "Godwit.",
+     "12\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A trend model with volatility targeting",
+   "tag": "Illustrative (primer ch. 42)",
+   "lines": [
+    "One contract = price × $1,000: $100,000 at the start.",
+    "Long if the 20-day average exceeds the 120-day average, short otherwise.",
+    "Size to $4.5m of annual risk using the past 60 days.",
+    "When volatility rises, contracts fall; when trends persist, P&L accrues.",
+    "Across 120 markets, Godwit needs ~**$182m** margin on $1.5bn."
+   ],
+   "r": "Vol targeting keeps risk steady and margin predictable."
+  }
+ ],
+ "table": {
+  "t": "Managed-futures markers",
+  "h": [
+   "Marker",
+   "Value"
+  ],
+  "r": [
+   [
+    "Assets, Q2 2026",
+    "$353.7bn"
+   ],
+   [
+    "Large funds on Form PF",
+    "41 / $64bn"
+   ],
+   [
+    "Godwit margin",
+    "$182m (12%)"
+   ]
+  ],
+  "cap": "Primer ch. 42, 77."
+ },
+ "desk": [
+  "CTAs are FCM clients first: futures clearing and margin efficiency.",
+  "Sharp trend reversals hit all trend books at once.",
+  "Registration: CFTC CTA/CPO, NFA, Rule 4.7."
+ ],
+ "wrong": [
+  "**Assuming CTAs are uncorrelated with everything.** 2009 and early 2025 reversals.",
+  "**Margining on notional.**"
+ ],
+ "links": [
+  "MP1",
+  "FX5",
+  "RK4",
+  "MP6"
+ ],
+ "recall": [
+  [
+   "Managed futures assets Q2 2026?",
+   "$353.7bn."
+  ],
+  [
+   "Godwit margin?",
+   "$182m, 12% of $1.5bn."
+  ],
+  [
+   "Trend returns resemble?",
+   "A lookback straddle."
+  ]
+ ],
+ "mem": {
+  "cue": "Follow the trend, size by vol",
+  "idea": "Equal risk per market; margin follows risk.",
+  "pic": "waterfall"
+ }
+}

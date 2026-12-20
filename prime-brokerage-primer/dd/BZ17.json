@@ -1,0 +1,144 @@
+{
+ "why": "Each client must earn its capital. This chapter builds **client P&L**, defines the **wallet credit** and decides on **Alder**.\n\n**Why it matters.** A prime broker has a few hundred clients and a balance sheet that is always too small for all of them. The client P&L is the document that decides who gets it. A head of prime who can say, for any client, what it pays, what it costs, what it uses and what it is worth after the hurdle can argue for balance sheet with the bank’s treasurer, defend a price to a hedge fund’s chief operating officer and tell a coverage banker which relationship to grow. A head who cannot is guessing. This chapter teaches the bank-side measurement and the decision that follows from it. Chapters 12 and 13 built the basic client P&L and the hurdle; Chapter 47 built the platform’s wallet from the client’s side; this chapter turns both into a tool for running the business. (Primer ch. 157)",
+ "flow": {
+  "h": "Client P&L",
+  "s": [
+   [
+    "Payments",
+    "Gross."
+   ],
+   [
+    "Funding",
+    "FTP."
+   ],
+   [
+    "Sourcing",
+    "Borrow."
+   ],
+   [
+    "Cost",
+    "Operating."
+   ],
+   [
+    "Capital",
+    "Hurdle, G-SIB."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Economic profit",
+   "tex": "EP=R-F-S-C-hL-G",
+   "say": "After hurdle and G-SIB.",
+   "vars": [
+    [
+     "h",
+     "64bp"
+    ],
+    [
+     "L",
+     "$1.2bn"
+    ]
+   ],
+   "der": [
+    [
+     "Alder booked.",
+     "-\\$2.48\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Harbour Point",
+   "tag": "Illustrative (primer ch. 157)",
+   "lines": [
+    "Harbour Point’s year at Northbridge (year to 30 September 2026; illustrative) 1.",
+    "Client payments by line, from Table 47.3: cash financing $21.0m, swap financing on longs $20.2m and on shorts $18.9m, hard-to-borrow fees $53.2m, access-market premium $15.0m, term premium $20.0m, repo $15.0m, futures clearing $8.1m, foreign exchange (FX) prime $15.0m, over-the-counter (OTC) clearing $6.0m, tickets and collateral $9.5m.",
+    "The lines, each rounded to $0.1m, add to $201.9m;",
+    "Chapter 47’s unrounded total is $201.8m.",
+    "Funding and sourcing by line: cash $7.0m (about $7bn of debits at the 10bp FTP spread), swap longs $3.4m (hedge funding after internal offset), swap shorts $1.6m, hard to borrow $12.0m (about two-thirds covered from the box and from other pods’ longs), access $5.0m, term $12.0m (matched-term FTP on mostly one- and three-month commitments), repo $5.0m, futures $1.0m, FX prime $2.3m, OTC clearing $0.5m, tickets and collateral $2.1m.",
+    "Booked net revenue: $201.9m − $51.9m = $150.0m, 74.3% of what the client pays.",
+    "On $14.0bn of LE after netting that is $110.0m ÷ $14.0bn = 78.6bp."
+   ],
+   "r": "Total contribution, booked plus credit, $182.0m, 6.1% of Northbridge Prime’s $3.0bn."
+  },
+  {
+   "t": "Alder",
+   "tag": "Illustrative (primer ch. 157)",
+   "lines": [
+    "(Table 104.3; illustrative) Alder Macro, the $4bn macro fund, uses Northbridge as FX prime broker, main FCM, OTC clearing broker and repo counterparty.",
+    "It pays $8.0m a year booked (Chapter 41).",
+    "Chapter 104 kept it ‘for franchise’.",
+    "Is that a measurable claim?",
+    "Booked return: ($8.0m − $2.5m) ÷ $1.2bn = 45.8bp of LE.",
+    "G-SIB cost: 1.2 × 0.117 + 0.3 × 0.25 × 2.1 = $0.14m + $0.16m = $0.30m, 2.5bp of LE.",
+    "The $0.3bn of Treasury repo is illustrative."
+   ],
+   "r": "The relationship clears the hurdle on the total basis and fails it on the booked basis."
+  }
+ ],
+ "table": {
+  "t": "Harbour Point lines",
+  "h": [
+   "Line",
+   "$m"
+  ],
+  "r": [
+   [
+    "HTB fees",
+    "53.2"
+   ],
+   [
+    "Cash financing",
+    "21.0"
+   ],
+   [
+    "Swap longs",
+    "20.2"
+   ],
+   [
+    "Term premium",
+    "20.0"
+   ]
+  ],
+  "cap": "Primer ch. 157, Table 157.1."
+ },
+ "desk": [
+  "Funding: cash $7.0m at the 10bp FTP spread.",
+  "Hard-to-borrow sourcing $12.0m, two-thirds from the box.",
+  "Operating cost for Harbour Point $40.0m.",
+  "Wallet credit: 50% of other revenue.",
+  "Desk shorthand: ‘Wallet’.",
+  "**On the desk.** Client resource reports at large primes are usually produced monthly and on demand before a review. A typical pack shows, for each client, gross and netted LE at month-end and as a daily average, the netting ratio, RWA, funded balances by source and tenor, the share of shorts covered internally, and the G-SIB indicators the client moves most. Coverage bankers learn to read the netting ratio before the revenue line: a client whose netting ratio falls from 64% to 50% has become more expensive even if it pays exactly the same. (Primer ch. 157)",
+  "**How experts say it.** ‘What’s the netted number?’ Ask for the client’s LE after the offsets the rules allow, not the gross balance. ‘He’s a 50bp client on a 64bp hurdle.’ The client earns 50bp of LE before tax and does not cover the cost of the capital it uses. ‘We’re a third of their wallet but all of their FX.’ Share of wallet varies by product; the sole-provider lines are the ones to defend. ‘Hard to borrow pays for the relationship.’ The scarce-stock line carries a client whose financing is priced at the market. (Primer ch. 157)"
+ ],
+ "wrong": [
+  "**Trap.** Ranking clients on gross payments. Funding, sourcing, capital and the wallet change the order.",
+  "**Adding the wallet credit into the client’s wallet.** The credit is an internal allocation shown as a memo line; counting it twice flatters the client’s contribution."
+ ],
+ "links": [
+  "BZ8",
+  "BZ18",
+  "PR6"
+ ],
+ "recall": [
+  [
+   "Booked?",
+   "$150.0m."
+  ],
+  [
+   "Hurdle?",
+   "64bp."
+  ],
+  [
+   "Alder?",
+   "Keep."
+  ]
+ ],
+ "mem": {
+  "cue": "Whole wallet",
+  "idea": "Rank clients on economic profit after funding, sourcing, capital and the G-SIB cost, not on what they pay.",
+  "pic": "pie"
+ }
+}

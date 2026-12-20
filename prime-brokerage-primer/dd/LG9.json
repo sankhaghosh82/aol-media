@@ -1,0 +1,135 @@
+{
+ "why": "The **margin facility** term sheet: criteria, parties, collateral, haircuts and add-ons.\n\n**Why it matters.** A cash prime brokerage relationship is a loan secured on a moving portfolio, and almost everything that matters about it is settled in a few pages of term sheet. The term sheet decides how much the fund can borrow, how much margin each position eats, when a call must be paid and in which time zone, what the money costs, how long the bank must wait before changing its mind, and which events let it walk away. A treasurer who reads it well can save a fund tens of millions of dollars of margin and a forced sale in a bad week; a credit officer who drafts it well can see trouble coming in the haircut grid long before it arrives in a default notice. This chapter builds a complete facility for a new Hong Kong-managed client and checks every number in it. (Primer ch. 109)",
+ "flow": {
+  "h": "Term sheet",
+  "s": [
+   [
+    "Parties",
+    "Fund, manager, admin, lenders."
+   ],
+   [
+    "Type",
+    "Cash margin."
+   ],
+   [
+    "Collateral",
+    "Eligible grid."
+   ],
+   [
+    "Haircuts",
+    "By liquidity."
+   ],
+   [
+    "Add-ons",
+    "Concentration."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Concentration add-on",
+   "tex": "A=0.10\\,x_{5-10}+0.20\\,x_{>10}",
+   "say": "Slices by % of NAV.",
+   "vars": [
+    [
+     "x",
+     "position slice"
+    ]
+   ],
+   "der": [
+    [
+     "Siskin band.",
+     "\\$50\\text{m}-\\$100\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Siskin",
+   "tag": "Illustrative (primer ch. 109)",
+   "lines": [
+    "Siskin Partners: **$1.0bn** NAV, 60 names (36 longs, LMV $1.3bn; 24 shorts, SMV $0.9bn); GMV $2.2bn, 220% of NAV.",
+    "Grid base requirement: **$466.75m**.",
+    "Concentration add-on: **$24.5m**; ADTV add-on: **$4.8m**.",
+    "Total requirement: **$496.05m**, leaving **$503.95m** of excess on $1.0bn of equity.",
+    "Facility caps: maximum debit $600m and GMV limit $3.0bn, uncommitted."
+   ],
+   "r": "Concentration costs: in a 60-name book the add-ons are about 6% of the requirement, and they grow fastest as positions approach their days-of-volume caps."
+  },
+  {
+   "t": "Criteria",
+   "tag": "Illustrative (primer ch. 109, Table 109.1)",
+   "lines": [
+    "No public survey sets minimum NAVs for prime clients; Northbridge’s illustrative criteria are a NAV of at least **$250m**, a **three-year** track record and no more than **15%** of the book in ineligible positions.",
+    "Strategy, investor liquidity, operations and regulatory status are also tested.",
+    "A fund meeting them can be priced on a bespoke grid; below them it gets the standard grid.",
+    "The fund borrows and the manager signs as agent, without a guarantee."
+   ],
+   "r": "Below the thresholds the client gets standard terms; above them, size and track record buy better haircuts."
+  }
+ ],
+ "table": {
+  "t": "Who faces whom",
+  "h": [
+   "Party",
+   "Role"
+  ],
+  "r": [
+   [
+    "Master fund",
+    "Borrower"
+   ],
+   [
+    "Manager",
+    "Agent"
+   ],
+   [
+    "Administrator",
+    "NAV, reconcile"
+   ],
+   [
+    "Northbridge LLC / plc",
+    "Lender, custodian"
+   ]
+  ],
+  "cap": "Primer ch. 109, Table 109.2."
+ },
+ "desk": [
+  "A term sheet is non-binding except confidentiality and costs.",
+  "Smaller funds go on a simpler platform with a standard grid.",
+  "Parties sign the PBA, ISDA and lock-up letter.",
+  "Lock-ups fix margin terms for a notice period.",
+  "Desk shorthand: ‘Term sheet first, PBA later’.",
+  "**On the desk.** Illustrative specimen wording, not a market standard Asian call. Each Business Day, Northbridge will calculate the Margin Requirement using positions and prices as at the close of its overnight batch, normally 19:00 New York time. Any Margin Call arising from that calculation will be notified to the Customer by 09:00 Hong Kong time and must be satisfied by 15:00 Hong Kong time on the same Hong Kong business day. Nothing in this paragraph limits Northbridge’s right to make an additional Margin Call at any time during a New York Business Day where, in its reasonable opinion, the market value of the Customer’s positions has changed materially since the last calculation, and any such call must be satisfied within two hours of notification or by the time specified in the notice, whichever is later. (Primer ch. 109)",
+  "**How experts say it.** ‘What’s the hair on that?’ means what haircut, or margin percentage, the grid gives a position. ‘Hair’ is desk shorthand; usage differs between banks. ‘Is it in the grid or off grid?’ asks whether a position is margined by the rate card or needs a bespoke credit decision. ‘Lock it up’ means agree a margin lock-up; ‘evergreen’ means the notice period rolls forward each day. ‘Show me the stack’ means show the full build-up of the requirement: base, add-ons and any ineligible slice, position by position. Some desks use ‘the stack’ for the order of a fund’s financing sources instead. ‘He’s at the soft cap’ means a position has reached the days-of-ADTV level at which an add-on starts. These are desk phrases with no single public source; usage differs between banks. (Primer ch. 109)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking the manager is liable. The fund borrows; the manager acts as agent without a guarantee.",
+  "**Treating an uncommitted facility as guaranteed capacity.** The prime has no obligation to extend new credit; only a committed facility, which costs a fee, does."
+ ],
+ "links": [
+  "LG5",
+  "LG8",
+  "MG6"
+ ],
+ "recall": [
+  [
+   "Min NAV?",
+   "$250m."
+  ],
+  [
+   "Record?",
+   "3 years."
+  ],
+  [
+   "Add-on >10%?",
+   "20%."
+  ]
+ ],
+ "mem": {
+  "cue": "Qualify, document",
+  "idea": "The term sheet decides who qualifies, what is documented, and the haircut and add-ons on every position.",
+  "pic": "key"
+ }
+}

@@ -1,1 +1,157 @@
-{"why": "A position is **crowded** when much of it is held by **leveraged holders likely to sell for the same reasons at the same time**. Measures: hedge fund share of float, **days to liquidate**, holdings overlap and factor crowding; each misses something. The large platforms overlap more with each other than with other funds: the ten largest held about **$2.2tn gross on $360bn net** at end-2025 (PivotalPath). The **square-root law** says impact ≈ Y × σ × √(Q ÷ V), where Q is **total selling by everyone**, so single-fund impact is a lower bound. In October 2026 Goldman's prime book cut net leverage 4.2 points to **73.4%**; Morgan Stanley data showed **207% gross / 51% net** after the largest sustained de-grossing on record.", "flow": {"h": "How crowding becomes a crash", "s": [["Overlap", "Same names across platforms."], ["Shock", "Losses in a crowded factor."], ["Stops", "Pods cut together."], ["Selling", "Q is everyone's."], ["Impact", "√(Q/V) moves prices."], ["Spiral", "More stops trip."]]}, "maths": [{"n": "Square-root impact", "tex": "I\\approx Y\\,\\sigma\\sqrt{\\frac{Q}{V}}", "say": "Impact rises with the square root of total selling relative to volume.", "vars": [["Y", "≈ 1"], ["\\sigma", "daily vol 2.5–4.5%"], ["Q", "all holders' selling"]], "der": []}, {"n": "Days to liquidate", "tex": "D=\\frac{Q}{p\\cdot ADTV}", "say": "At 20% participation.", "vars": [["p", "20%"]], "der": []}], "ex": [{"t": "Three platforms holding the same 50 names", "tag": "Illustrative (primer ch. 48)", "lines": ["Harbour Point $5.0bn, Platform B $9.0bn, Platform C $1.8bn of the same 50 mid-caps.", "Names trade $40m–$400m a day, $7.88bn in total.", "Combined: a median **2.36 days of ADV** per name (range 1.33–4+).", "Each runs a '2.5 and 5' stop rule; impact from cumulative selling."], "r": "Each platform's own liquidity test understates the joint exit."}], "table": {"t": "Crowding markers", "h": ["Marker", "Value"], "r": [["Ten largest platforms, end-2025", "$2.2tn gross / $360bn net"], ["Goldman prime net leverage, Oct 2026", "73.4% (−4.2 pts)"], ["MS gross / net", "207% / 51%"]], "cap": "Primer ch. 48, 91; Morgan Stanley via Seeking Alpha."}, "desk": ["Margin crowded names on joint exit, not one fund's ADV.", "Watch prime-book de-grossing data for spirals.", "Overlap across platforms is higher than with other funds."], "wrong": ["**Measuring liquidity with one fund's position.** Q is the sum.", "**Trusting a single crowding metric.**"], "links": ["MP5", "MG2", "CS1", "RK3"], "recall": [["Square-root law?", "Y σ √(Q/V)."], ["Ten largest platforms' gross/net?", "$2.2tn / $360bn."], ["Median days of ADV held in the example?", "2.36."]], "mem": {"cue": "Everyone's Q, not yours", "idea": "Crowded books exit together; impact compounds.", "pic": "queue"}}
+{
+ "why": "A position is **crowded** when much of it is held by **leveraged holders likely to sell for the same reasons at the same time**. Measures: hedge fund share of float, **days to liquidate**, holdings overlap and factor crowding; each misses something. The large platforms overlap more with each other than with other funds: the ten largest held about **$2.2tn gross on $360bn net** at end-2025 (PivotalPath). The **square-root law** says impact ≈ Y × σ × √(Q ÷ V), where Q is **total selling by everyone**, so single-fund impact is a lower bound. In October 2026 Goldman's prime book cut net leverage 4.2 points to **73.4%**; Morgan Stanley data showed **207% gross / 51% net** after the largest sustained de-grossing on record.",
+ "flow": {
+  "h": "How crowding becomes a crash",
+  "s": [
+   [
+    "Overlap",
+    "Same names across platforms."
+   ],
+   [
+    "Shock",
+    "Losses in a crowded factor."
+   ],
+   [
+    "Stops",
+    "Pods cut together."
+   ],
+   [
+    "Selling",
+    "Q is everyone's."
+   ],
+   [
+    "Impact",
+    "√(Q/V) moves prices."
+   ],
+   [
+    "Spiral",
+    "More stops trip."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Square-root impact",
+   "tex": "I\\approx Y\\,\\sigma\\sqrt{\\frac{Q}{V}}",
+   "say": "Impact rises with the square root of total selling relative to volume.",
+   "vars": [
+    [
+     "Y",
+     "≈ 1"
+    ],
+    [
+     "\\sigma",
+     "daily vol 2.5–4.5%"
+    ],
+    [
+     "Q",
+     "all holders' selling"
+    ]
+   ],
+   "der": [
+    [
+     "Daily volatility 3%; all holders together sell a quarter of a day’s volume.",
+     "\\sigma=3\\%,\\ Q/V=0.25"
+    ],
+    [
+     "Square root of the participation.",
+     "\\sqrt{0.25}=0.5"
+    ],
+    [
+     "Impact with Y ≈ 1.",
+     "I\\approx1\\times3\\%\\times0.5=1.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Days to liquidate",
+   "tex": "D=\\frac{Q}{p\\cdot ADTV}",
+   "say": "At 20% participation.",
+   "vars": [
+    [
+     "p",
+     "20%"
+    ]
+   ],
+   "der": [
+    [
+     "A crowded position of 5m shares; ADTV 10m shares.",
+     "Q=5\\text{m},\\ ADTV=10\\text{m}"
+    ],
+    [
+     "At 20% participation.",
+     "D=\\frac{5}{0.2\\times10}=2.5\\ \\text{days}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three platforms holding the same 50 names",
+   "tag": "Illustrative (primer ch. 48)",
+   "lines": [
+    "Harbour Point $5.0bn, Platform B $9.0bn, Platform C $1.8bn of the same 50 mid-caps.",
+    "Names trade $40m–$400m a day, $7.88bn in total.",
+    "Combined: a median **2.36 days of ADV** per name (range 1.33–4+).",
+    "Each runs a '2.5 and 5' stop rule; impact from cumulative selling."
+   ],
+   "r": "Each platform's own liquidity test understates the joint exit."
+  }
+ ],
+ "table": {
+  "t": "Crowding markers",
+  "h": [
+   "Marker",
+   "Value"
+  ],
+  "r": [
+   [
+    "Ten largest platforms, end-2025",
+    "$2.2tn gross / $360bn net"
+   ],
+   [
+    "Goldman prime net leverage, Oct 2026",
+    "73.4% (−4.2 pts)"
+   ],
+   [
+    "MS gross / net",
+    "207% / 51%"
+   ]
+  ],
+  "cap": "Primer ch. 48, 91; Morgan Stanley via Seeking Alpha."
+ },
+ "desk": [
+  "Margin crowded names on joint exit, not one fund's ADV.",
+  "Watch prime-book de-grossing data for spirals.",
+  "Overlap across platforms is higher than with other funds."
+ ],
+ "wrong": [
+  "**Measuring liquidity with one fund's position.** Q is the sum.",
+  "**Trusting a single crowding metric.**"
+ ],
+ "links": [
+  "MP5",
+  "MG2",
+  "CS1",
+  "RK3"
+ ],
+ "recall": [
+  [
+   "Square-root law?",
+   "Y σ √(Q/V)."
+  ],
+  [
+   "Ten largest platforms' gross/net?",
+   "$2.2tn / $360bn."
+  ],
+  [
+   "Median days of ADV held in the example?",
+   "2.36."
+  ]
+ ],
+ "mem": {
+  "cue": "Everyone's Q, not yours",
+  "idea": "Crowded books exit together; impact compounds.",
+  "pic": "queue"
+ }
+}

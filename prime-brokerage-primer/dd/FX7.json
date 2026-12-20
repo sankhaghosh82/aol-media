@@ -1,1 +1,147 @@
-{"why": "Commodities have **no central securities depository**, so banks lend against **warehouse receipts and LME warrants**; **title, fraud and quality** risk drive the haircut. In **supply-and-offtake**, a bank (for example J. Aron) owns a refinery's crude and products (Par Pacific's Hawaii deal ran 2015–2024). **LME nickel in March 2022** showed that margin, price bands and trade cancellation work as one system; the FCA fined the LME **£9.2m** in March 2025. **Digital-asset primes** offer custody, financing and cross-margin with **24/7 automated liquidation**. Banks take part through CME futures, ETFs and crypto-backed lending after **SAB 122** replaced SAB 121 in January 2025.", "flow": {"h": "Collateral without a CSD", "s": [["Receipt", "Warrant / warehouse."], ["Verify", "Title, quality."], ["Haircut", "Fraud risk."], ["Tokenised", "Fund shares."], ["Liquidation", "24/7."]]}, "maths": [{"n": "Collateral value", "tex": "CV=MV\\times(1-h)", "say": "Market value less haircut.", "vars": [["h_{bills}", "0.5\\%"], ["h_{token}", "2\\%"]], "der": [["Bills.", "\\$99.5\\text{m}"], ["Tokens.", "\\$98.0\\text{m}"], ["Top-up.", "99.5/0.98=\\$101.53\\text{m}"]]}], "ex": [{"t": "Harbour Point posts $100m: tokens or bills", "tag": "Illustrative (primer ch. 80)", "lines": ["Bills yield 3.80%; tokenised fund 3.85% before a 20bp fee (3.65% net).", "Haircuts: bills 0.5%, tokens 2% (Deribit's rate).", "Collateral value: bills **$99.5m**; tokens **$98.0m**; to match, $1.53m more tokens.", "Yield: bills $3.80m a year vs tokens $3.65m: tokens cost **$0.15m** in yield plus the extra haircut."], "r": "Tokenised collateral wins only if it moves faster when it matters."}], "desk": ["Verify receipts physically; duplicates happen.", "Map 24/7 liquidation against your own operating hours.", "Bank crypto exposure runs through futures, ETFs and lending."], "wrong": ["**Lending against warehouse receipts on paper.** Qingdao (2014) showed duplicated receipts for the same metal.", "**Assuming market rules hold in a squeeze.** LME 2022 cancelled trades."], "links": ["FX5", "RK6", "CS1"], "recall": [["FCA fine on the LME?", "£9.2m, March 2025."], ["Token vs bill collateral value on $100m?", "$98.0m vs $99.5m."], ["What replaced SAB 121?", "SAB 122, January 2025."]], "mem": {"cue": "Verification is the haircut", "idea": "Without a CSD, the receipt is only as good as the check.", "pic": "key"}}
+{
+ "why": "Commodities have **no central securities depository**, so banks lend against **warehouse receipts and LME warrants**; **title, fraud and quality** risk drive the haircut. In **supply-and-offtake**, a bank (for example J. Aron) owns a refinery's crude and products (Par Pacific's Hawaii deal ran 2015–2024). **LME nickel in March 2022** showed that margin, price bands and trade cancellation work as one system; the FCA fined the LME **£9.2m** in March 2025. **Digital-asset primes** offer custody, financing and cross-margin with **24/7 automated liquidation**. Banks take part through CME futures, ETFs and crypto-backed lending after **SAB 122** replaced SAB 121 in January 2025.",
+ "flow": {
+  "h": "Collateral without a CSD",
+  "s": [
+   [
+    "Receipt",
+    "Warrant / warehouse."
+   ],
+   [
+    "Verify",
+    "Title, quality."
+   ],
+   [
+    "Haircut",
+    "Fraud risk."
+   ],
+   [
+    "Tokenised",
+    "Fund shares."
+   ],
+   [
+    "Liquidation",
+    "24/7."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Collateral value",
+   "tex": "CV=MV\\times(1-h)",
+   "say": "Market value less haircut.",
+   "vars": [
+    [
+     "h_{bills}",
+     "0.5%"
+    ],
+    [
+     "h_{token}",
+     "2%"
+    ]
+   ],
+   "der": [
+    [
+     "Bills.",
+     "\\$99.5\\text{m}"
+    ],
+    [
+     "Tokens.",
+     "\\$98.0\\text{m}"
+    ],
+    [
+     "Top-up.",
+     "99.5/0.98=\\$101.53\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Harbour Point posts $100m: tokens or bills",
+   "tag": "Illustrative (primer ch. 80)",
+   "lines": [
+    "Bills yield 3.80%; tokenised fund 3.85% before a 20bp fee (3.65% net).",
+    "Haircuts: bills 0.5%, tokens 2% (Deribit's rate).",
+    "Collateral value: bills **$99.5m**; tokens **$98.0m**; to match, $1.53m more tokens.",
+    "Yield: bills $3.80m a year vs tokens $3.65m: tokens cost **$0.15m** in yield plus the extra haircut."
+   ],
+   "r": "Tokenised collateral wins only if it moves faster when it matters."
+  }
+ ],
+ "desk": [
+  "Verify receipts physically; duplicates happen.",
+  "Map 24/7 liquidation against your own operating hours.",
+  "Bank crypto exposure runs through futures, ETFs and lending."
+ ],
+ "wrong": [
+  "**Lending against warehouse receipts on paper.** Qingdao (2014) showed duplicated receipts for the same metal.",
+  "**Assuming market rules hold in a squeeze.** LME 2022 cancelled trades."
+ ],
+ "links": [
+  "FX5",
+  "RK6",
+  "CS1"
+ ],
+ "recall": [
+  [
+   "FCA fine on the LME?",
+   "£9.2m, March 2025."
+  ],
+  [
+   "Token vs bill collateral value on $100m?",
+   "$98.0m vs $99.5m."
+  ],
+  [
+   "What replaced SAB 121?",
+   "SAB 122, January 2025."
+  ]
+ ],
+ "mem": {
+  "cue": "Verification is the haircut",
+  "idea": "Without a CSD, the receipt is only as good as the check.",
+  "pic": "key"
+ },
+ "table": {
+  "t": "Commodity financing structures and who bears what risk",
+  "h": [
+   "Structure",
+   "What the bank holds",
+   "Main risk to the bank",
+   "Typical client"
+  ],
+  "r": [
+   [
+    "Inventory loan",
+    "A pledge over receipts or warrants",
+    "Fraud, double pledging, enforcement",
+    "Trader, producer"
+   ],
+   [
+    "Commodity repo",
+    "Title to warrants, hedged with futures",
+    "Counterparty default, valuation",
+    "Trader, hedge fund"
+   ],
+   [
+    "Supply and offtake",
+    "Title to crude and products in tanks",
+    "Operational, refinery credit",
+    "Refiner"
+   ],
+   [
+    "Index total return swap",
+    "Futures hedge rolled monthly",
+    "Client margin and roll costs",
+    "Hedge fund, pension"
+   ],
+   [
+    "Futures clearing",
+    "Client margin at the FCM",
+    "Gap risk on a default",
+    "Commodity trading adviser, pod"
+   ]
+  ],
+  "cap": "Primer ch. 80, Table 80.1."
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "why": "Singapore combines a hub role with careful rules. This chapter sizes the **box** and tests **short reporting**.\n\n**Why it matters.** Singapore’s own stock market is small: about S$1.2 trillion of listed value, nearly two-thirds of its main index in three banks, and a stock-loan market of about $4bn. Yet much of Asia’s hedge fund industry is managed from Singapore, its family offices and variable capital companies (VCCs), Singapore’s corporate fund vehicles, are domiciled there, and a prime broker’s South-East Asia coverage team sits there. A prime broker meets Singapore twice: as a local market with tidy rules and thin borrow outside the banks and real estate investment trusts (REITs), and as a hub whose managers trade Hong Kong, Tokyo, Sydney and Mumbai on the Hong Kong clock. (Primer ch. 192)",
+ "flow": {
+  "h": "Singapore",
+  "s": [
+   [
+    "Box",
+    "140% cap."
+   ],
+   [
+    "Pool",
+    "CDP rate."
+   ],
+   [
+    "Report",
+    "Two limbs."
+   ],
+   [
+    "Lodge",
+    "Two days."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Box inventory",
+   "tex": "I=\\min(H,1.4D)",
+   "say": "Capped.",
+   "vars": [
+    [
+     "H",
+     "S$50m"
+    ],
+    [
+     "D",
+     "S$30m"
+    ]
+   ],
+   "der": [
+    [
+     "I.",
+     "S\\$42\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Pitta box",
+   "tag": "Illustrative (primer ch. 192)",
+   "lines": [
+    "Pitta’s Singapore box at Northbridge Illustrative inputs.",
+    "Pitta, a Singapore multi-strategy fund, holds S$50m of Company C, an illustrative SGX-listed mid cap, in its prime account at Northbridge International plc against a S$30m debit;",
+    "Northbridge Securities Singapore Pte.",
+    "Ltd. holds the shares at CDP as depository agent.",
+    "Company C’s pool borrowing rate is assumed at 4.00%, the card’s most common rate.",
+    "Inventory available: I = min(S$50m holding, 140% × S$30m debit) = min(S$50m, S$42m) = S$42m.",
+    "Utilisation u = 50%; fee f = 2.0% a year, illustrative, chosen below the pool’s 4.00% so that a client would accept it rather than borrow from CDP; cost c = 0.3% a year on the whole S$42m for operations and capital, illustrative."
+   ],
+   "r": "If Northbridge Securities Singapore were itself the lender, the Singapore cap would be the debt, S$30m."
+  },
+  {
+   "t": "REIT short",
+   "tag": "Illustrative (primer ch. 192)",
+   "lines": [
+    "Pitta’s REIT short and the two limbs Illustrative inputs.",
+    "Pitta is short S$1.8m of a Singapore REIT with a market capitalisation of S$1.2bn.",
+    "Deepavali falls on Sunday November 2026 and is observed on Monday 9 November, when SGX is closed, and the position carries to the week’s position day, Friday 13 November.",
+    "Share of units: S$1.8m ÷ S$1.2bn = 0.15%.",
+    "Percentage limb: 0.2% × S$1.2bn = S$2.4m.",
+    "The threshold is the lower, S$2.0m.",
+    "S$1.8m is below S$2.0m: not reportable."
+   ],
+   "r": "Measured on Friday 13 November, it must be lodged within two business days, by Tuesday 17 November."
+  }
+ ],
+ "table": {
+  "t": "Limbs",
+  "h": [
+   "Limb",
+   "Level"
+  ],
+  "r": [
+   [
+    "Percentage",
+    "0.2%"
+   ],
+   [
+    "Money",
+    "S$2.0m"
+   ]
+  ],
+  "cap": "Primer ch. 192."
+ },
+ "desk": [
+  "Fee below CDP’s 4.00% so clients prefer the prime.",
+  "Northbridge Securities Singapore holds shares at CDP.",
+  "Same test on a S$2bn REIT: 0.2% = S$4.0m.",
+  "Reforms in Table 192.2.",
+  "Desk shorthand: ‘Position day’.",
+  "**How experts say it.** ‘Is it in a direct account?’ asks whether the client’s shares are in its own CDP account, where the prime broker cannot lend them, or with the prime broker’s depository agent. ‘It’s a two-million test’ means that in a name worth over S$1bn the S$2m limb of the reporting threshold binds. (Primer ch. 192)"
+ ],
+ "wrong": [
+  "**Trap.** Testing only the percentage limb. For small issuers the S$2m money limb bites first.",
+  "**Assuming a prime broker can lend a Singapore client’s shares wherever they are held.** Shares in the client’s own CDP direct account cannot be lent; only those held through the prime’s depository agent can."
+ ],
+ "links": [
+  "AS9",
+  "AS19",
+  "IN14"
+ ],
+ "recall": [
+  [
+   "Box?",
+   "S$42m."
+  ],
+  [
+   "Limbs?",
+   "0.2%, S$2m."
+  ],
+  [
+   "Lodge?",
+   "2 days."
+  ]
+ ],
+ "mem": {
+  "cue": "Lower of two",
+  "idea": "Singapore short positions are reported at the lower of 0.2% or S$2m; above S$1bn of value the money limb binds.",
+  "pic": "scale"
+ }
+}

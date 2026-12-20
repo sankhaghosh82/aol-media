@@ -1,0 +1,206 @@
+{
+ "why": "Prime runs on compressed language, and the measured terms have to be computed the same way by both sides of a conversation. This module trains the vocabulary of Chapter 16 by topic and works the measured terms on one Halden fill and one book: **effective spread, realised spread, price impact, markout, gross, net and beta-adjusted exposure**.\n\n**Why it matters.** Prime brokerage runs on a compressed language. A single sentence from a stock loan trader (‘it’s gone special, so pre-borrow it or put it on swap’) assumes the listener knows six distinct concepts and the trade-offs between them. Volume II and everything after it use this vocabulary without stopping. This chapter is the phrasebook: about 430 terms, grouped as the desk uses them, each defined in plain English, shown in a realistic sentence and pointed to the chapter that teaches it in depth. (Primer ch. 16)",
+ "flow": {
+  "h": "Decoding one sentence",
+  "s": [
+   [
+    "“It’s gone special,”",
+    "the borrow fee has jumped on scarce supply;"
+   ],
+   [
+    "“so pre-borrow it”",
+    "secure the borrow before selling;"
+   ],
+   [
+    "“or put it on swap”",
+    "take the short synthetically through a TRS;"
+   ],
+   [
+    "“and watch the recall”",
+    "the lender may want its shares back;"
+   ],
+   [
+    "“or you’ll be bought in.”",
+    "the shares will be bought for you, at your cost."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Effective spread",
+   "tex": "S_{eff}=2\\,q\\,(P-m_0)",
+   "say": "Twice the distance from the mid at the time of the trade; q = +1 for a buy.",
+   "vars": [
+    [
+     "P",
+     "$40.03"
+    ],
+    [
+     "m_0",
+     "$40.02"
+    ]
+   ],
+   "der": [
+    [
+     "Value.",
+     "2\\text{c}"
+    ]
+   ]
+  },
+  {
+   "n": "Realised spread and impact",
+   "tex": "S_{real}=2q(P-m_1),\\quad I=2q(m_1-m_0)",
+   "say": "What the dealer kept after a minute, and how far the price moved.",
+   "vars": [
+    [
+     "m_1",
+     "$40.05"
+    ]
+   ],
+   "der": [
+    [
+     "Realised.",
+     "-4\\text{c}"
+    ],
+    [
+     "Impact.",
+     "6\\text{c}"
+    ],
+    [
+     "Check.",
+     "S_{eff}=S_{real}+I"
+    ]
+   ]
+  },
+  {
+   "n": "Beta-adjusted net",
+   "tex": "N_\\beta=\\sum L\\beta-\\sum S\\beta",
+   "say": "Exposure to the market after betas.",
+   "vars": [
+    [
+     "L\\beta",
+     "2.22"
+    ],
+    [
+     "S\\beta",
+     "0.92"
+    ]
+   ],
+   "der": [
+    [
+     "Net.",
+     "\\$1.30\\text{bn}=130\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "One Halden fill, measured",
+   "tag": "Illustrative (primer ch. 16)",
+   "lines": [
+    "10:15: **$40.01 × $40.03**, mid $40.02; spread 2¢ (≈5bp).",
+    "Broker A’s child order buys **1,000 from Avocet at $40.03**: Kestrel pays 1¢ a share, **$10**.",
+    "Mid **$40.05** a minute later: Avocet’s markout **−2¢ ($20)**; realised −4¢; impact 6¢."
+   ],
+   "r": "The dealer lost because the buyer was informed or impactful."
+  },
+  {
+   "t": "Kestrel’s headline and beta-adjusted exposure",
+   "tag": "Illustrative (primer ch. 16)",
+   "lines": [
+    "Kestrel’s headline and beta-adjusted exposure 1.",
+    "Gross market value = $1.85bn + $1.15bn = $3.0bn, or 300% of $1bn of capital.",
+    "Net market value = $1.85bn − $1.15bn = $0.70bn, or 70%.",
+    "The long book has an average beta of 1.2 and the short book 0.8 (Chapter 7).",
+    "Beta-adjusted long = $1.85bn × 1.2 = $2.22bn; beta-adjusted short = $1.15bn × 0.8 = $0.92bn.",
+    "Beta-adjusted net = $2.22bn − $0.92bn = $1.30bn, or 130% of capital: the fund is more exposed to a market move than the 70% headline suggests."
+   ],
+   "r": "Say which net you mean."
+  },
+  {
+   "t": "One month’s debit interest on $510m",
+   "tag": "Primer ch. 16, 16.6 Financing",
+   "lines": [
+    "All-in rate = SOFR 3.92% + spread 0.40% = 4.32%.",
+    "US dollar financing accrues on an actual/360 basis: $510m × 4.32% × 30 ÷ 360 = $1.836m for 30 days.",
+    "Five basis points (bp) less spread would save $510m × 0.05% × 30 ÷ 360 = $21,250 a month, about $255,000 a year."
+   ],
+   "src": "Primer ch. 16, 16.6 Financing"
+  }
+ ],
+ "table": {
+  "t": "Terms by topic (selection)",
+  "h": [
+   "Topic",
+   "Terms"
+  ],
+  "r": [
+   [
+    "Orders and execution",
+    "OMS, EMS, child order, POV, VWAP, IS, not held, DK"
+   ],
+   [
+    "Liquidity and cost",
+    "Touch, depth, aggressor, effective/realised spread, markout"
+   ],
+   [
+    "Positions",
+    "LMV, SMV, GMV, NMV, beta-adjusted net"
+   ],
+   [
+    "Margin",
+    "Debit, excess, house margin, cure, lock-up, term up"
+   ],
+   [
+    "Lending",
+    "Locate, GC, warm, special, rebate, recall, buy-in"
+   ],
+   [
+    "Synthetics",
+    "TRS, portfolio swap, reset, delta-one, box"
+   ]
+  ],
+  "cap": "Primer ch. 16, Tables 16.1–16.4."
+ },
+ "desk": [
+  "Orders and execution: OMS, EMS, child order, POV, VWAP, implementation shortfall, not held, DK.",
+  "Accounts and margin: debit, credit, excess, house margin, Reg T, cure period, lock-up, term up.",
+  "Lending: locate, GC, warm, special, rebate, recall, buy-in, utilisation, days to cover.",
+  "Synthetics: TRS, portfolio swap, reset, financing leg, delta-one, box, outperformance swap.",
+  "Practitioners compress, so ask ‘which spread?’ or ‘net or beta-adjusted?’ whenever a number is quoted."
+ ],
+ "wrong": [
+  "**Trap.** Using a term the other side measures differently. “60% internalised” or “spread” can mean different numbers; state the formula when it matters.",
+  "**Confusing GMV and NMV.** GMV is the size of the book and NMV its direction; a 300% gross, 70% net fund is large but only moderately long."
+ ],
+ "links": [
+  "MK15",
+  "MK20",
+  "MK29",
+  "IN7"
+ ],
+ "recall": [
+  [
+   "Effective spread formula?",
+   "2 × side × (fill − mid)."
+  ],
+  [
+   "Effective = ?",
+   "Realised + impact."
+  ],
+  [
+   "“Gone special”?",
+   "Borrow fee jumped."
+  ],
+  [
+   "Kestrel β-net?",
+   "130%."
+  ]
+ ],
+ "mem": {
+  "cue": "Say it and measure it the desk’s way",
+  "idea": "Shared words need shared formulas.",
+  "pic": "key"
+ }
+}

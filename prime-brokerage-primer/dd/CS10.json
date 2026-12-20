@@ -1,1 +1,115 @@
-{"why": "**GameStop** short interest reached **109%** of float (122.97% by one measure), and the stock closed at **$347.51** on 27 January 2021. **Melvin** lost **53%** in January and took **$2.75bn** of new capital. **NSCC** raised clearing deposits ($6.9bn industry-wide), and brokers restricted buying. The legacy: **short interest above 100%** as a red flag, T+1, and short-position reporting under Rule 13f-2.", "flow": {"h": "How it unfolded", "s": [["Short interest", "109% of float."], ["Squeeze", "$347.51 close."], ["Melvin", "−53%."], ["NSCC", "Deposits up."], ["Legacy", "T+1, 13f-2."]]}, "maths": [{"n": "Short interest", "tex": "SI=\\frac{S}{F}", "say": "Shares short over float; above 100% means re-lent shares.", "vars": [], "der": [["GME.", "109\\%"]]}], "ex": [{"t": "The GameStop squeeze", "tag": "Primer ch. 91", "lines": ["Short interest **109%** of float.", "Close **$347.51** on 27 Jan 2021.", "Melvin **−53%** in January; **$2.75bn** new capital.", "NSCC deposits rose ($6.9bn industry-wide); brokers limited buying."], "r": "Short interest above float is a squeeze signal."}], "desk": ["Flag short interest above 100%.", "Watch borrow recalls in squeezes.", "Clearing deposits can stop brokers."], "wrong": ["**Assuming a short can always be covered.**", "**Ignoring retail flow.**"], "links": ["SL4", "SL6", "HF6", "RG1"], "recall": [["GME short interest?", "109% of float."], ["Melvin's January loss?", "53%."], ["Legacy?", "T+1, Rule 13f-2 reporting."]], "mem": {"cue": "More short than float", "idea": "Re-lent shares let short interest exceed float, and squeezes follow.", "pic": "funnel"}}
+{
+ "why": "**GameStop** short interest reached **109%** of float (122.97% by one measure), and the stock closed at **$347.51** on 27 January 2021. **Melvin** lost **53%** in January and took **$2.75bn** of new capital. **NSCC** raised clearing deposits ($6.9bn industry-wide), and brokers restricted buying. The legacy: **short interest above 100%** as a red flag, T+1, and short-position reporting under Rule 13f-2.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Short interest",
+    "109% of float."
+   ],
+   [
+    "Squeeze",
+    "$347.51 close."
+   ],
+   [
+    "Melvin",
+    "−53%."
+   ],
+   [
+    "NSCC",
+    "Deposits up."
+   ],
+   [
+    "Legacy",
+    "T+1, 13f-2."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Short interest",
+   "tex": "SI=\\frac{S}{F}",
+   "say": "Shares short over float; above 100% means re-lent shares.",
+   "vars": [],
+   "der": [
+    [
+     "GME.",
+     "109\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The GameStop squeeze",
+   "tag": "Primer ch. 91",
+   "lines": [
+    "Short interest **109%** of float.",
+    "Close **$347.51** on 27 Jan 2021.",
+    "Melvin **−53%** in January; **$2.75bn** new capital.",
+    "NSCC deposits rose ($6.9bn industry-wide); brokers limited buying."
+   ],
+   "r": "Short interest above float is a squeeze signal."
+  }
+ ],
+ "desk": [
+  "Flag short interest above 100%.",
+  "Watch borrow recalls in squeezes.",
+  "Clearing deposits can stop brokers."
+ ],
+ "wrong": [
+  "**Assuming a short can always be covered.**",
+  "**Ignoring retail flow.**"
+ ],
+ "links": [
+  "SL4",
+  "SL6",
+  "HF6",
+  "RG1"
+ ],
+ "recall": [
+  [
+   "GME short interest?",
+   "109% of float."
+  ],
+  [
+   "Melvin's January loss?",
+   "53%."
+  ],
+  [
+   "Legacy?",
+   "T+1, Rule 13f-2 reporting."
+  ]
+ ],
+ "mem": {
+  "cue": "More short than float",
+  "idea": "Re-lent shares let short interest exceed float, and squeezes follow.",
+  "pic": "funnel"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "Short interest was 109% of shares outstanding at the end of 2020; the stock closed at $347.51 on 27 33 34 January 2021. Melvin Capital lost 53% in January and took $2.75bn of new capital from Citadel and Point72."
+   ],
+   [
+    "Where primes nearly lost",
+    "Shorts have unlimited loss; Melvin’s primes held margin against shorts rising faster than longs could be sold."
+   ],
+   [
+    "What failed",
+    "Short limits set as a share of net asset value (NAV), and borrow measures that ignored short interest above float."
+   ],
+   [
+    "Northbridge today",
+    "The crowded-short leg (+15%) and hard-to-borrow add-on flag it, but no scenario captures a price that multiplies in weeks. The protection is a hard single-name short cap (5% of NAV for Heron Bay Capital) and frequent re-marking."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: January 2021: GameStop."
+ }
+}

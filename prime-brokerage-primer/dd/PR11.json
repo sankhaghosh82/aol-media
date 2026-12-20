@@ -1,0 +1,147 @@
+{
+ "why": "The primer’s maths is simple when taken slowly. This chapter teaches **exponentials**, **logs**, **sinh** and **solving**.\n\n**Why it matters.** Chapters 49C to 126D used about a dozen mathematical tools, often with a promise that this chapter would explain them. None needs more than school algebra once the idea behind it is clear, and most can be checked with a spreadsheet. A prime broker’s risk managers use the same tools every day: margin is stretched to longer horizons with the square root of time, credit officers revise their view of a client as each piece of news arrives, defaults are counted as random arrivals, and leverage loses money to volatility even when the average return is unchanged. Anyone heading into high-frequency trading meets these tools on the first page of most research papers. This chapter is a reference to come back to, not a hurdle to clear before reading the rest of the book. (Primer ch. 201A)",
+ "flow": {
+  "h": "Gentle maths",
+  "s": [
+   [
+    "Letters",
+    "Greek."
+   ],
+   [
+    "Exp/log",
+    "Rules."
+   ],
+   [
+    "Half-life",
+    "0.69 ÷ κ."
+   ],
+   [
+    "Solve",
+    "Break-even."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even fill",
+   "tex": "p=\\frac{d}{2h+r+f+d}",
+   "say": "Post = cross.",
+   "vars": [
+    [
+     "d",
+     "1.4"
+    ],
+    [
+     "h",
+     "0.5"
+    ],
+    [
+     "r",
+     "0.25"
+    ],
+    [
+     "f",
+     "0.3"
+    ]
+   ],
+   "der": [
+    [
+     "p.",
+     "\\approx47\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Half-life",
+   "tag": "Primer ch. 201A",
+   "lines": [
+    "Something that decays at rate κ falls as e^(−κt).",
+    "It halves when e^(−κt) = ½, so t = ln 2 ÷ κ, with ln 2 ≈ **0.69**.",
+    "If temporary impact decays at κ = 0.1 a minute, its half-life is 0.69 ÷ 0.1 ≈ **6.9 minutes**.",
+    "The same formula gives the half-life of a mean-reverting spread or an Ornstein–Uhlenbeck process."
+   ],
+   "r": "Mean reversion and impact decay share one number: divide 0.69 by the decay rate."
+  },
+  {
+   "t": "sinh",
+   "tag": "Primer ch. 201A",
+   "lines": [
+    "sinh x = (eˣ − e^(−x)) ÷ 2, read ‘shine’.",
+    "For small x, sinh x ≈ x; for large x, sinh x ≈ eˣ ÷ 2.",
+    "Chapter 126C’s schedule keeps X × sinh(κ(T − t)) ÷ sinh(κT) shares at time t.",
+    "With little risk aversion (κT small) that is close to X × (T − t) ÷ T, a steady sale; with high risk aversion it front-loads, decaying like e^(−κt)."
+   ],
+   "r": "sinh is what bends the Almgren–Chriss schedule between steady selling and selling at once."
+  },
+  {
+   "t": "Finding the break-even chance of a fill Call the chance of a fill p",
+   "tag": "Primer ch. 201A, 201A.2 Chance, averages and spread",
+   "lines": [
+    "**Set-up.** The aim is the value of p at which posting and crossing cost the same.",
+    "Expected cost of posting: p × (−h − r) + (1 − p) × (h + f + d).",
+    "Cost of crossing at once: h + f.",
+    "Set them equal and multiply out: −p × (h + r) + (h + f + d) − p × (h + f + d) = h + f.",
+    "Take h + f from both sides and gather the terms in p: d = p × (2h + r + f + d).",
+    "Divide: p = d ÷ (2h + r + f + d) = 1.4 ÷ (1 + 0.25 + 0.3 + 1.4) = 1.4 ÷ 2.95, about 47%."
+   ],
+   "src": "Primer ch. 201A, 201A.2 Chance, averages and spread"
+  }
+ ],
+ "table": {
+  "t": "Rules",
+  "h": [
+   "Rule",
+   "Form"
+  ],
+  "r": [
+   [
+    "Exp",
+    "e^{a+b} = e^a e^b"
+   ],
+   [
+    "Log",
+    "ln ab = ln a + ln b"
+   ]
+  ],
+  "cap": "Primer ch. 201A."
+ },
+ "desk": [
+  "Greek letters listed in Table 201A.1.",
+  "Tools mapped to chapters in Table 201A.3.",
+  "Logs turn products into sums.",
+  "sinh used in ch. 126C.",
+  "Desk shorthand: ‘Kappa’.",
+  "**On the desk.** Northbridge’s head of risk methodology asks five questions about any model built with these tools. Are the pieces independent? The law of large numbers and the square root of time both assume so; correlation and clusters undo them (Sections 201A.2 and 201A.9). How fat are the tails? A model built on the bell curve understates the largest moves, by most at short horizons (Section 201A.5). Is the rate of arrivals steady? Orders and defaults arrive in bursts, not as a Poisson process (Sections 201A.6 and 201A.9). What was the starting chance, and is any evidence counted twice? Base rates and shared causes (Section 201A.3). How flat is the optimum? If it is flat, rough inputs suffice, but the data cannot locate it precisely (Section 201A.8). (Primer ch. 201A)",
+  "**How experts say it.** ‘Expected value’, ‘expectation’, ‘mean’ and ‘average’ are used for the same thing, the probability-weighted average of the outcomes. ‘Normal distribution’, ‘Gaussian distribution’ and ‘bell curve’ are one curve. ‘Brownian motion’ and ‘Wiener process’ are the same random path, the second after the mathematician Norbert Wiener. ‘Excess kurtosis’ subtracts the bell curve’s value of 3; some authors report ‘kurtosis’ without the subtraction, so a figure of 3 means normal tails. ‘Fat tails’, ‘heavy tails’ and ‘leptokurtosis’ describe the same feature. ‘Rate’ and ‘intensity’ are both used for the expected number of arrivals in a unit of time. ‘Doubly stochastic Poisson process’ and ‘Cox process’ are the same thing. ‘Realised variance’ and ‘realized variance’ (in American spelling) are sums of squared intraday returns; ‘realised volatility’ is the square root. ‘Itô’s lemma’ and ‘Itô’s formula’ are the same rule. ‘Martingale’ and ‘fair game’ are both used for a quantity whose changes cannot be forecast. ‘Lagrange multiplier’, ‘shadow price’ and ‘dual variable’ name the price that turns a limit into a charge. (Primer ch. 201A)"
+ ],
+ "wrong": [
+  "**Trap.** Fearing the formulas. Each one is a few steps of school algebra.",
+  "**Treating different names as different ideas.** Expectation, mean and average are one thing; ‘kurtosis’ and ‘excess kurtosis’ differ by 3, so check which an author reports."
+ ],
+ "links": [
+  "PR10",
+  "PR12",
+  "TC21"
+ ],
+ "recall": [
+  [
+   "Half-life?",
+   "0.69/κ."
+  ],
+  [
+   "sinh?",
+   "(eˣ − e⁻ˣ)/2."
+  ],
+  [
+   "p?",
+   "47%."
+  ]
+ ],
+ "mem": {
+  "cue": "0.69 over kappa",
+  "idea": "Half-life is ln 2 ÷ κ, about 0.69 ÷ κ: the time for a decaying effect to halve.",
+  "pic": "hourglass"
+ }
+}

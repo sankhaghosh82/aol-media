@@ -1,0 +1,246 @@
+{
+ "why": "Investors’ tax drives fund architecture. This chapter covers US **pass-through** and K-1s, the **trading safe harbour**, why leverage creates **UBTI** for tax-exempts and how blockers stop it, **PFIC** treatment of offshore companies for US taxpayers, **withholding** on dividends by domicile, **Section 871(m)** on derivatives, **FATCA/CRS**, and the **ERISA 25% test**.\n\n**Why it matters.** Chapter 18 showed the boxes of a master–feeder structure. This chapter explains why the boxes are drawn that way. Almost every entity in the Kestrel Capital chart exists because some group of investors would pay more tax, or face more regulation, without it. Those same tax rules then reach into the prime brokerage account: they decide whether a dividend arrives at 70 cents or 85 cents on the dollar, whether a fund buys a share or a swap, and which forms the prime broker must collect before it can open the account. A prime broker who cannot read the tax logic of a structure cannot price it, onboard it or explain to the client why the synthetic quote looks the way it does. (Primer ch. 19)",
+ "flow": {
+  "h": "Who goes where",
+  "s": [
+   [
+    "US taxable",
+    "Onshore LP: pass-through, avoids PFIC."
+   ],
+   [
+    "US tax-exempt",
+    "Offshore Ltd: blocks UBTI."
+   ],
+   [
+    "Non-US",
+    "Offshore Ltd: no US filing; safe harbour."
+   ],
+   [
+    "Benefit plans",
+    "Below 25% of each class, or plan-asset rules apply."
+   ],
+   [
+    "Master",
+    "Domicile sets withholding and treaty access."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "UBTI",
+   "tex": "U=\\frac{D}{B}\\times s\\,I",
+   "say": "Debt-financed share of income allocated to an exempt investor.",
+   "vars": [
+    [
+     "D/B",
+     "0.6/1.8=33.3%"
+    ],
+    [
+     "s\\,I",
+     "5%×$90m=$4.5m"
+    ]
+   ],
+   "der": [
+    [
+     "UBTI.",
+     "\\$1.5\\text{m}"
+    ],
+    [
+     "Tax at 21%.",
+     "\\approx\\$0.32\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "PFIC excess distribution",
+   "tex": "T=\\sum_{y}\\frac{G}{n}\\,t_{max}+\\text{interest}",
+   "say": "Gain spread across the holding period at the top rate.",
+   "vars": [
+    [
+     "G",
+     "$600,000"
+    ],
+    [
+     "n",
+     "4"
+    ],
+    [
+     "t",
+     "37%"
+    ]
+   ],
+   "der": [
+    [
+     "Tax.",
+     "\\$222{,}000+\\text{interest}"
+    ]
+   ]
+  },
+  {
+   "n": "871(m) delta test",
+   "tex": "\\Delta=\\frac{dV}{dS\\cdot N}\\ge0.8",
+   "say": "Contracts behaving like the shares are taxed like them.",
+   "vars": [
+    [
+     "Delta-one swap",
+     "1.0"
+    ],
+    [
+     "ATM call",
+     "≈0.5"
+    ]
+   ],
+   "der": [
+    [
+     "Swap.",
+     "specified"
+    ],
+    [
+     "Call.",
+     "not specified"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Withholding by master domicile",
+   "tag": "Illustrative (primer ch. 19)",
+   "lines": [
+    "$1.0bn of US shares at 1.4%: **$14m** dividends.",
+    "Cayman 30%: net **$9.8m**; 15% treaty: **$11.9m**; 10% Japan: **$12.6m**; exempt pension: **$14.0m**.",
+    "Cayman vs 15%: **21bp** a year."
+   ],
+   "r": "Domicile is a return decision."
+  },
+  {
+   "t": "Pass-through in Kestrel Capital Fund LP",
+   "tag": "Illustrative (primer ch. 19)",
+   "lines": [
+    "Fund makes **$60m**: $20m long-term, $30m short-term, $10m dividends.",
+    "5% family office’s K-1: $1m, $1.5m, $0.5m.",
+    "Reports **$3m** even with nothing distributed."
+   ],
+   "r": "Partners pay on allocation, not cash."
+  },
+  {
+   "t": "UBTI in the onshore partnership Illustrative figures",
+   "tag": "Illustrative, Primer ch. 19, 19.1 US tax building blocks",
+   "lines": [
+    "**Set-up.** A university endowment owns 5% of a leveraged onshore partnership. Over the year, the long book has an average adjusted basis of $1.8bn and average acquisition indebtedness (the margin debit at the prime broker) of $0.6bn. The long book earns $90m of dividends and gains.",
+    "Debt-financed share = $0.6bn ÷ $1.8bn = 33.3%.",
+    "Endowment’s share of the long book income = 5% × $90m = $4.5m.",
+    "UBTI = 33.3% × $4.5m = $1.5m.",
+    "Tax at 21% = $1.5m × 0.21 = $315,000, plus the cost of filing a return. Through the offshore feeder, a corporation, the endowment receives only share value and redemption proceeds. The corporation’s borrowing is not the endowment’s borrowing, so the UBTI is $0."
+   ],
+   "src": "Primer ch. 19, 19.1 US tax building blocks"
+  },
+  {
+   "t": "Excess distribution versus capital gain",
+   "tag": "Illustrative, Primer ch. 19, 19.1 US tax building blocks",
+   "lines": [
+    "**Set-up.** Illustrative figures, ignoring the interest charge. A US individual buys $1m of shares in an offshore feeder and redeems them four years later for $1.6m, with no QEF election.",
+    "Gain = $600,000, all an excess distribution. Spread over four years: $150,000 a year.",
+    "Three earlier years, taxed at the 37% top rate: 3 × $150,000 × 0.37 = $166,500, plus interest.",
+    "Current year, taxed as ordinary income: $150,000 × 0.37 = $55,500.",
+    "Total = $222,000 plus interest, against $600,000 × 0.20 = $120,000 if the same gain were long-term capital gain in a partnership."
+   ],
+   "src": "Primer ch. 19, 19.1 US tax building blocks"
+  },
+  {
+   "t": "Testing Kestrel’s offshore Class A shares",
+   "tag": "Illustrative, Primer ch. 19, 19.5 ERISA plan assets and the 25% test",
+   "lines": [
+    "**Set-up.** Illustrative figures. Class A of Kestrel Capital Offshore Fund Ltd is worth $600m. Kestrel’s principals hold $10m, and benefit plan investors (corporate pension plans and IRAs) hold $140m. A state pension plan holds $50m.",
+    "Disregard the principals: test base = $600m − $10m = $590m.",
+    "The state plan is governmental, so not a benefit plan investor.",
+    "Ratio = $140m ÷ $590m = 23.7%: below 25%.",
+    "A corporate plan asks to subscribe $15m. After it: ($140m + $15m) ÷ ($590m + $15m) = $155m ÷ $605m = 25.6%: over the line.",
+    "The largest subscription that keeps the class under 25% solves (140 + s) ÷ (590 + s) < 0.25, so s < $10m."
+   ],
+   "src": "Primer ch. 19, 19.5 ERISA plan assets and the 25% test"
+  }
+ ],
+ "table": {
+  "t": "Tax building blocks",
+  "h": [
+   "Rule",
+   "What it does",
+   "Design response"
+  ],
+  "r": [
+   [
+    "Pass-through",
+    "LP income taxed to partners",
+    "Onshore feeder for US taxable"
+   ],
+   [
+    "Safe harbour 864(b)(2)",
+    "Trading not a US business",
+    "Avoid lending and origination"
+   ],
+   [
+    "UBTI",
+    "Debt-financed income taxed to exempts",
+    "Offshore blocker"
+   ],
+   [
+    "PFIC",
+    "Punitive tax on offshore companies",
+    "US taxable stay onshore"
+   ],
+   [
+    "871(m)",
+    "Withholding on delta ≥ 0.8 derivatives",
+    "Price into swaps"
+   ],
+   [
+    "ERISA 25%",
+    "Plan-asset status",
+    "Monitor each class"
+   ]
+  ],
+  "cap": "Primer ch. 19."
+ },
+ "desk": [
+  "Pass-through: Kestrel LP makes $60m; a 5% family office reports $3m even with no distribution.",
+  "PFIC: $600,000 gain over four years spread $150,000 a year, earlier years at 37% plus interest.",
+  "ERISA: benefit plan investors must stay below 25% of each class, excluding the manager’s own holding from the denominator.",
+  "FATCA and CRS: the fund is a financial institution and reports investors to tax authorities.",
+  "Prime swap desks pass 871(m) dividend withholding into swap pricing; tax teams ask for the master’s treaty status at onboarding.",
+  "**On the desk.** At onboarding, Northbridge Prime asks Kestrel Capital Master Fund Ltd for a Form W-8BEN-E, which documents its status for both US withholding and FATCA and must show its Global Intermediary Identification Number (GIIN). The form is generally valid until the end of the third calendar year after signing. The master also gives a CRS entity self-certification, details of controlling persons where required, any treaty claim, an ERISA representation (Section 19.5) and, for swaps, its view on whether any counterparty is a QDD. Large prime brokers typically refuse to activate trading until the tax forms pass review, because a missing form means default 30% withholding. Chapter 115 covers the wider onboarding process. (Primer ch. 19)"
+ ],
+ "wrong": [
+  "**Trap.** Treating structure as a legal formality. Domicile and vehicle choice change withholding, UBTI and PFIC outcomes worth tens of basis points a year.",
+  "Leverage at the prime has tax consequences: margin debt creates UBTI unless the exempt investor is blocked."
+ ],
+ "links": [
+  "HF10",
+  "SY2",
+  "SY3",
+  "LG2"
+ ],
+ "recall": [
+  [
+   "UBTI in the example?",
+   "$1.5m."
+  ],
+  [
+   "Cayman withholding on US dividends?",
+   "30%."
+  ],
+  [
+   "871(m) delta threshold?",
+   "0.8."
+  ],
+  [
+   "ERISA threshold?",
+   "25% of a class."
+  ]
+ ],
+ "mem": {
+  "cue": "Taxable onshore, exempt offshore",
+  "idea": "Investors’ tax shapes the vehicle.",
+  "pic": "tree"
+ }
+}

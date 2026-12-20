@@ -1,0 +1,120 @@
+{
+ "why": "Self-testing fixes recall. This chapter is a **153-question** bank.\n\n**Why it matters.** This chapter is for self-testing. Cover the answers, work through a volume’s questions, then check each answer and go back to the section it names for anything missed. The questions follow the order of the primer, so a weak answer points straight to the chapter to reread. Nothing here is new: every answer repeats what its owning chapter teaches, and where that chapter’s wording is precise, the answer keeps it. (Primer ch. 200)",
+ "flow": {
+  "h": "Self-test",
+  "s": [
+   [
+    "Cover",
+    "Answers."
+   ],
+   [
+    "Answer",
+    "All types."
+   ],
+   [
+    "Check",
+    "One line."
+   ],
+   [
+    "Reread",
+    "Section."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Score",
+   "tex": "s=\\frac{c}{n}",
+   "say": "Share correct.",
+   "vars": [
+    [
+     "n",
+     "153"
+    ]
+   ],
+   "der": [
+    [
+     "Target.",
+     "high"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Volumes I–X",
+   "tag": "Primer ch. 200",
+   "lines": [
+    "Section 200.1 holds **101 questions** on Volumes I to X, in the order of the primer.",
+    "They mix recall (a number, a rule, a definition) with judgement (what would you do, and why).",
+    "Answers come after the last question of Volume X; each names the section that owns the topic.",
+    "Judgement questions have one defensible answer, not the only one: argue the alternative as practice."
+   ],
+   "r": "These questions test the foundations: rework them until every answer comes without notes."
+  },
+  {
+   "t": "Volumes XI–XIV",
+   "tag": "Primer ch. 200",
+   "lines": [
+    "Section 200.2 holds **52 questions** on Volumes XI to XIV.",
+    "They cover markets country by country, internalisation, the Big Three and practice.",
+    "Answers come after Volume XIV, each with its owning section.",
+    "Numbers are as at 7 November 2026; Northbridge and its clients are illustrative."
+   ],
+   "r": "Finish these, then move to Chapter 199’s 32 graded problems."
+  }
+ ],
+ "table": {
+  "t": "Bank",
+  "h": [
+   "Group",
+   "Questions"
+  ],
+  "r": [
+   [
+    "I–X",
+    "101"
+   ],
+   [
+    "XI–XIV",
+    "52"
+   ]
+  ],
+  "cap": "Primer ch. 200."
+ },
+ "desk": [
+  "Answers to 1–101 follow Volume X.",
+  "Answers to 102–153 follow Volume XIV.",
+  "Judgement answers are one defensible line.",
+  "Questions follow the order of the primer.",
+  "Desk shorthand: ‘Quiz’."
+ ],
+ "wrong": [
+  "**Trap.** Reading answers first. Recall is built by trying before checking.",
+  "**Treating judgement answers as the only answer.** They are one defensible view; argue the alternative as practice."
+ ],
+ "links": [
+  "PR8",
+  "PR6",
+  "PR10"
+ ],
+ "recall": [
+  [
+   "Total?",
+   "153."
+  ],
+  [
+   "Split?",
+   "101/52."
+  ],
+  [
+   "Judgement?",
+   "Marked."
+  ]
+ ],
+ "mem": {
+  "cue": "Cover, answer, check",
+  "idea": "Cover the answer, work the question, then check it and reread the section it names.",
+  "pic": "cycle"
+ }
+}

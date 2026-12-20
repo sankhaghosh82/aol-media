@@ -1,0 +1,171 @@
+{
+ "why": "Swaps run under **ISDA**. This chapter compares the forms, the **Schedule** and the **CSA** family.\n\n**Why it matters.** The prime brokerage agreement governs the cash account; the ISDA governs everything the prime broker trades with the fund as principal: the portfolio swap, the index options, the currency forwards that hedge a share class. In a crisis the ISDA is the document that decides who can terminate, how fast, at what price and against what collateral. The net asset value (NAV) triggers, cross-default threshold and independent amount a fund agrees in a Schedule negotiation can be worth more to its survival than any financing spread. A head of prime has to read a Schedule the way a credit officer does, and a fund’s chief operating officer has to know which three lines matter (Primer ch. 106)",
+ "flow": {
+  "h": "ISDA stack",
+  "s": [
+   [
+    "Master",
+    "Standard terms."
+   ],
+   [
+    "Schedule",
+    "Elections."
+   ],
+   [
+    "CSA",
+    "Collateral."
+   ],
+   [
+    "Confirmations",
+    "Each trade."
+   ],
+   [
+    "Close-out",
+    "Events and netting."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Threshold",
+   "tex": "T=\\min(\\$15\\text{m},\\ 1.5\\%\\times NAV)",
+   "say": "Cross-default trigger.",
+   "vars": [
+    [
+     "NAV",
+     "fund NAV"
+    ]
+   ],
+   "der": [
+    [
+     "$1bn NAV.",
+     "\\$15\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "1992 vs 2002",
+   "tag": "Primer ch. 106, Table 106.1",
+   "lines": [
+    "Payment grace: the 1992 form gives to the **third** Local Business Day after notice; the 2002 form only to the **first**.",
+    "Close-out: the 1992 form offers Market Quotation or Loss; the 2002 form uses a single **Close-out Amount**.",
+    "Payment on default: the 2002 form uses the Second Method only, so the non-defaulting party pays if it owes.",
+    "The 2002 form also adds Force Majeure and set-off, and brings repo and securities lending into Specified Transactions."
+   ],
+   "r": "The 2002 form is faster and broader: check which form each counterparty has signed before planning a default."
+  },
+  {
+   "t": "CSA family",
+   "tag": "Primer ch. 106, Table 106.3",
+   "lines": [
+    "ISDA, ‘2002 Master Agreement’ (GMAC Investment Management LLC and GMAC Mortgage, LLC, with Schedule and Credit Support Annex), filed with the SEC, dated March 2009. https://www.sec.gov/Archives/edgar/data/1332815/000119312509105708/dex1010.htm 2.",
+    "ISDA, ‘1992 Master Agreement (Multicurrency–Cross Border)’, as filed with the SEC, 2005. https://www.sec.gov/Archives/edgar/data/ 1328469/000119312505124580/dex105.htm 3.",
+    "Newedge Group and Frontier Trading Company XIII, LLC, ‘Schedule to the 1992 ISDA Master Agreement’, June 2009, filed with the SEC. https://www.sec.gov/Archives/edgar/data/1261379/000119312509176141/dex1038.htm 4.",
+    "CF Secured and Corgi ETF Trust I, ‘Schedule to the 2002 ISDA Master Agreement’, November 2025, filed with the SEC. https:// www.sec.gov/Archives/edgar/data/2078265/000207826526000184/ex-hxiv.htm 5.",
+    "Citibank, N.A. and Golub Capital Master Funding, ‘Schedule to the 2002 ISDA Master Agreement’, June 2011, filed with the SEC. https:// www.sec.gov/Archives/edgar/data/1476765/000114420412004392/v300310_ex99k-10.htm 6.",
+    "ISDA, ‘1994 Credit Support Annex (Bilateral Form;",
+    "ISDA Agreements Subject to New York Law)’, as filed with the SEC, 2007. https:// www.sec.gov/Archives/edgar/data/1083199/000119312507210724/dex996.htm 7.",
+    "Bank for International Settlements, ‘Basel Framework: MGN – Margin requirements for non-centrally cleared derivatives’, MGN20 and MGN90, current at November 2026. https://www.bis.org/committees/bcbs/basel-framework/standard/mgn?allChapters=true 27. eCFR, ‘17 CFR Part 23, Subpart E – Capital and Margin Requirements for Swap Dealers’, current at November 2026. https://www.ecfr.gov/ current/title-17/chapter-I/part-23/subpart-E"
+   ],
+   "r": "Law decides ownership of collateral."
+  },
+  {
+   "t": "Larch’s VM and IA call on Monday 9 November 2026",
+   "tag": "Illustrative, Primer ch. 106, 106.2 The Credit Support Annex",
+   "lines": [
+    "Friday 6 November closes: the swap longs fall 0.35% ($1.5bn × −0.35% = −$5,250,000) and the shorts rise 0.025% (a $375,000 loss on the short side). The swap moves −$5,625,000 against Larch.",
+    "GMV falls by $4,875,000 to $2,995,125,000 (longs $1,494,750,000, shorts $1,500,375,000). The IA at 15% falls from $450,000,000 to $449,268,750, a reduction of $731,250.",
+    "Net amount due from Larch, before rounding: $5,625,000 − $731,250 = $4,893,750.",
+    "MTA test: $4,893,750 exceeds $250,000, so a transfer is due. Rounding up to the nearest $10,000 gives a Delivery Amount of $4,900,000. This, not $4,893,750, is the amount demanded.",
+    "The Valuation Date is Monday 9 November, using November closes. Northbridge’s demand reaches Larch at 09:00 London, before the 10:00 London Notification Time (05:00 in New York, 18:00 in Hong Kong).",
+    "Under Northbridge’s elections the cash is due by close of business that day; under the unamended 1995 form it would be due on Tuesday 10 November."
+   ],
+   "src": "Primer ch. 106, 106.2 The Credit Support Annex"
+  },
+  {
+   "t": "Larch disputes one Tokyo name",
+   "tag": "Illustrative, Primer ch. 106, 106.2 The Credit Support Annex",
+   "lines": [
+    "One long is an illiquid Tokyo small cap worth $8.0m at the previous close. Northbridge marks it down 9.0% (− $720,000), on the official closing price; Larch’s feed says down 3.5% (−$280,000). The disputed mark is $440,000.",
+    "On Larch’s mark the swap’s loss is $5,625,000 − $440,000 = $5,185,000, and GMV is $440,000 higher, so the IA falls by 15% × ($4,875,000 − $440,000) = $665,250.",
+    "Larch’s figure is $5,185,000 − $665,250 = $4,519,750 before rounding: $374,000 less than Northbridge’s $4,893,750, which is the $440,000 mark less the $66,000 of IA that goes with it.",
+    "Larch notifies the dispute on Monday morning, well inside Paragraph 4(a)’s deadline of close of business on Tuesday. Its undisputed amount, rounded up under the same election, is $4,520,000, paid on Monday because the cash Settlement Day is the same day. The disputed balance is $4,900,000 − $4,520,000 = $380,000: the $374,000 difference plus $6,000 of rounding.",
+    "The parties consult until the Resolution Time, 13:00 London on Tuesday 10 November. If they fail to agree, Northbridge recalculates the disputed position from Reference Market-maker quotations and notifies the result by the Notification Time on the next Local Business Day; the $380,000 is not an Event of Default meanwhile. Chapter 114 follows the dispute through operations."
+   ],
+   "src": "Primer ch. 106, 106.2 The Credit Support Annex"
+  },
+  {
+   "t": "Kestrel’s ISDA closed out after a missed call",
+   "tag": "Illustrative, Primer ch. 106, 106.4 Close-out",
+   "lines": [
+    "After a bad week Kestrel’s FX forwards and index options are worth −$8.0m to it. It has transferred $5.75m of cash under the VM CSA, so Northbridge calls $2.25m. Kestrel does not pay and does not remedy by the first Local Business Day after notice: an Event of Default under Section 5(a)(i).",
+    "Northbridge designates an Early Termination Date and replaces the trades. The market moves against it while it does, so its Close-out Amount is a loss of $8.6m.",
+    "Because the Early Termination Date results from an Event of Default, Paragraph 6 applies: the $5.75m Credit Support Balance is deemed an Unpaid Amount due to Kestrel, the Transferor. Had Northbridge terminated for an ATE instead, this would depend on whether the CSA extends Paragraph 6 to Termination Events.",
+    "Early Termination Amount = $8.6m − $5.75m = $2.85m, owed by Kestrel. Kestrel’s CSA has no IA, so the whole $2.85m is unsecured.",
+    "Under the master netting agreement and Section 6(f), as amended, Northbridge may set the $2.85m off against cash Northbridge entities owe Kestrel. Whether it can depends on the netting agreement and, if either party is insolvent, on insolvency law (Chapters 107 and 111)."
+   ],
+   "src": "Primer ch. 106, 106.4 Close-out"
+  }
+ ],
+ "table": {
+  "t": "Schedule Part 1",
+  "h": [
+   "Item",
+   "Kestrel"
+  ],
+  "r": [
+   [
+    "Cross-default threshold",
+    "min($15m, 1.5% NAV)"
+   ],
+   [
+    "AET",
+    "Not applicable"
+   ],
+   [
+    "ATEs",
+    "NAV triggers"
+   ]
+  ],
+  "cap": "Primer ch. 106, Table 106.2."
+ },
+ "desk": [
+  "Golub’s public Schedule with Citibank named affiliates for DUST only.",
+  "1994 CSA: secured party may sell, pledge, rehypothecate.",
+  "1995 CSA: credit support becomes the receiver’s property.",
+  "2016 VM CSA: variation margin only, for uncleared margin rules.",
+  "‘Schedule elections’ are negotiated hard.",
+  "**How experts say it.** ‘The ISDA’s fine, it’s the Schedule I care about’: the printed form never changes; all the credit terms are in Part 1 and the CSA. ‘What’s their NAV trigger?’: the one-month decline in the Schedule’s ATE. ‘Reservation of rights letter’: the bank’s notice that it is not terminating now but has not waived the right. ‘Is it title transfer or pledge?’: does the bank own the collateral, or only hold a security interest? (Primer ch. 106)",
+  "**On the desk.** Before signing, a fund’s chief operating officer checks that the ISDA, the prime brokerage agreement and the lock-up letter use the same NAV definition and the same triggers; that each Northbridge entity it trades with is named; and that the CSA’s Notification Time works from the fund’s time zone. A 10:00 London Notification Time is 05:00 in New York and 18:00 in Hong Kong: a New York fund settling a same-day call is relying on its overnight cash process. (Primer ch. 106)"
+ ],
+ "wrong": [
+  "**Trap.** Treating the ISDA as boilerplate. The Schedule’s thresholds and ATEs decide when the prime can close out.",
+  "**Assuming the 1992 form’s grace period.** Under the 2002 form a payment failure becomes an Event of Default after one Local Business Day, not three; the client’s operational buffer is much thinner."
+ ],
+ "links": [
+  "LG2",
+  "LG8",
+  "LG9"
+ ],
+ "recall": [
+  [
+   "2002 close-out?",
+   "Close-out Amount."
+  ],
+  [
+   "Threshold?",
+   "min($15m, 1.5%)."
+  ],
+  [
+   "English CSA?",
+   "Title transfer."
+  ]
+ ],
+ "mem": {
+  "cue": "Master, Schedule, CSA",
+  "idea": "The Master sets the terms, the Schedule the triggers and the CSA the collateral; together they are one agreement.",
+  "pic": "key"
+ }
+}

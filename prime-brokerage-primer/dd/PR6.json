@@ -1,1 +1,178 @@
-{"why": "**Case studies** combine the tools. **Eider** scores **68.2** (HF-4), with a **$120m limit**; its stress loss is **$458.85m**, more than half from crowding. Its **7% margin ask** would use **91%** of the limit on day one, so Northbridge's floors (12% cash, 10% IA) apply; at Harbour Point's prices Eider earns **100.5bp** against a 69.7bp hurdle. **Shoveler's** warning was a **$60m withdrawal of excess**, and its unpaid call reached **$141.96m**. **Problems**: margin room = excess ÷ (1 − base rate); lending: rebate = benchmark − fee, 102% cash margin; capital: **64bp per dollar of LE** plus G-SIB. The **question bank** has 153 questions, each naming its section.", "flow": {"h": "Eider's stress build", "s": [["Market", "$71.85m."], ["Crowding", "$240.0m."], ["Top five", "$120.0m."], ["Close-out", "$27.0m."], ["Total", "$458.85m."]]}, "maths": [{"n": "Stress loss", "tex": "L=L_{mkt}+L_{crowd}+L_{conc}+L_{close}", "say": "Four components added.", "vars": [], "der": [["Market.", "30.50+13.60+4.00+23.75=71.85"], ["Crowding.", "1{,}600\\times15\\%=240.0"], ["Concentration.", "5\\times60\\times40\\%=120.0"], ["Close-out.", "12+8+7=27.0"], ["Total.", "\\$458.85\\text{m}"]]}, {"n": "Room before a call", "tex": "\\Delta=\\frac{E_x}{1-m}", "say": "Excess divided by one minus the base margin rate.", "vars": [["E_x", "\\$30m"], ["m", "25\\%"]], "der": [["Room.", "\\$40\\text{m of market fall}"]]}], "ex": [{"t": "Eider's stress build", "tag": "Illustrative (primer ch. 198)", "lines": ["GMV $5,000m: cash $2,000m, swaps $3,000m; pods near beta-neutral.", "Market $71.85m; crowding **$240.0m**; top five longs $120.0m; close-out $27.0m.", "Stress loss **$458.85m**: crowding is more than half.", "A 7% margin ask would use 91% of the $120m limit on day one: floors apply."], "r": "Platform risk is crowding, not beta."}, {"t": "Shoveler's warning", "tag": "Illustrative (primer ch. 198)", "lines": ["$800m concentrated long-biased fund, booked in two Northbridge entities.", "Warning sign: **$60m withdrawal of excess**.", "Unpaid call reaches **$141.96m**; close-out and cross-entity netting follow."], "r": "Excess withdrawal is an early-warning trigger."}], "desk": ["Run every case through the four-part stress.", "Treat excess withdrawals as signals.", "Use the question bank by section."], "wrong": ["**Reading excess withdrawal as routine.** It is an early-warning trigger.", "**Granting platform margin asks without stress.**"], "links": ["RK4", "RK5", "HF2", "CS3"], "recall": [["Eider score and grade?", "68.2, HF-4."], ["Eider stress loss?", "$458.85m."], ["Shoveler's warning?", "A $60m withdrawal of excess."]], "mem": {"cue": "Crowding over beta", "idea": "Cases show stress lives in crowding and concentration.", "pic": "funnel"}}
+{
+ "why": "**Case studies** combine the tools. **Eider** scores **68.2** (HF-4), with a **$120m limit**; its stress loss is **$458.85m**, more than half from crowding. Its **7% margin ask** would use **91%** of the limit on day one, so Northbridge's floors (12% cash, 10% IA) apply; at Harbour Point's prices Eider earns **100.5bp** against a 69.7bp hurdle. **Shoveler's** warning was a **$60m withdrawal of excess**, and its unpaid call reached **$141.96m**. **Problems**: margin room = excess ÷ (1 − base rate); lending: rebate = benchmark − fee, 102% cash margin; capital: **64bp per dollar of LE** plus G-SIB. The **question bank** has 153 questions, each naming its section.",
+ "flow": {
+  "h": "Eider's stress build",
+  "s": [
+   [
+    "Market",
+    "$71.85m."
+   ],
+   [
+    "Crowding",
+    "$240.0m."
+   ],
+   [
+    "Top five",
+    "$120.0m."
+   ],
+   [
+    "Close-out",
+    "$27.0m."
+   ],
+   [
+    "Total",
+    "$458.85m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stress loss",
+   "tex": "L=L_{mkt}+L_{crowd}+L_{conc}+L_{close}",
+   "say": "Four components added.",
+   "vars": [],
+   "der": [
+    [
+     "Market.",
+     "30.50+13.60+4.00+23.75=71.85"
+    ],
+    [
+     "Crowding.",
+     "1{,}600\\times15\\%=240.0"
+    ],
+    [
+     "Concentration.",
+     "5\\times60\\times40\\%=120.0"
+    ],
+    [
+     "Close-out.",
+     "12+8+7=27.0"
+    ],
+    [
+     "Total.",
+     "\\$458.85\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Room before a call",
+   "tex": "\\Delta=\\frac{E_x}{1-m}",
+   "say": "Excess divided by one minus the base margin rate.",
+   "vars": [
+    [
+     "E_x",
+     "$30m"
+    ],
+    [
+     "m",
+     "25%"
+    ]
+   ],
+   "der": [
+    [
+     "Room.",
+     "\\$40\\text{m of market fall}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Eider's stress build",
+   "tag": "Illustrative (primer ch. 198)",
+   "lines": [
+    "GMV $5,000m: cash $2,000m, swaps $3,000m; pods near beta-neutral.",
+    "Market $71.85m; crowding **$240.0m**; top five longs $120.0m; close-out $27.0m.",
+    "Stress loss **$458.85m**: crowding is more than half.",
+    "A 7% margin ask would use 91% of the $120m limit on day one: floors apply."
+   ],
+   "r": "Platform risk is crowding, not beta."
+  },
+  {
+   "t": "Shoveler's warning",
+   "tag": "Illustrative (primer ch. 198)",
+   "lines": [
+    "$800m concentrated long-biased fund, booked in two Northbridge entities.",
+    "Warning sign: **$60m withdrawal of excess**.",
+    "Unpaid call reaches **$141.96m**; close-out and cross-entity netting follow."
+   ],
+   "r": "Excess withdrawal is an early-warning trigger."
+  }
+ ],
+ "desk": [
+  "Run every case through the four-part stress.",
+  "Treat excess withdrawals as signals.",
+  "Use the question bank by section."
+ ],
+ "wrong": [
+  "**Reading excess withdrawal as routine.** It is an early-warning trigger.",
+  "**Granting platform margin asks without stress.**"
+ ],
+ "links": [
+  "RK4",
+  "RK5",
+  "HF2",
+  "CS3"
+ ],
+ "recall": [
+  [
+   "Eider score and grade?",
+   "68.2, HF-4."
+  ],
+  [
+   "Eider stress loss?",
+   "$458.85m."
+  ],
+  [
+   "Shoveler's warning?",
+   "A $60m withdrawal of excess."
+  ]
+ ],
+ "mem": {
+  "cue": "Crowding over beta",
+  "idea": "Cases show stress lives in crowding and concentration.",
+  "pic": "funnel"
+ },
+ "table": {
+  "t": "The repricing from the client’s side (illustrative)",
+  "h": [
+   "Client",
+   "What it gives up",
+   "What it keeps",
+   "Next check"
+  ],
+  "r": [
+   [
+    "Pintail",
+    "$6bn moved; +$12.5m a year",
+    "Lead prime on $5bn",
+    "Whether 77.7bp holds"
+   ],
+   [
+    "Larch",
+    "$2.33bn moved",
+    "Same price on $2.0bn",
+    "Book shape or price"
+   ],
+   [
+    "Shearwater",
+    "$80m of liquidity",
+    "Repo at 3bp less",
+    "Return still 27.4bp"
+   ],
+   [
+    "Curlew",
+    "Its prime",
+    "Nothing at Northbridge",
+    "Exit timetable"
+   ],
+   [
+    "Alder Macro",
+    "Nothing yet",
+    "All five lines",
+    "Whether execution stays"
+   ]
+  ],
+  "cap": "Primer ch. 198, Table 198.12."
+ }
+}

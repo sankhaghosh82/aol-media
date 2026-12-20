@@ -1,0 +1,230 @@
+{
+ "why": "Merger arbitrage sells insurance against deal failure. This chapter covers the **deal process** and structures, **spread arithmetic** with annualised and financed returns, **implied probability** against a break price, the **Capri** case, and **hedging stock deals** with acquirer shorts.\n\n**Why it matters.** Merger arbitrage is the most event-dependent book a prime broker finances. In normal months it looks like a low-volatility client that pays steady financing and borrow fees. On the day a large deal breaks, the target can fall 30–50%, the short in the acquirer can rally, and every client in the deal tries to exit through the same door. The prime’s margin has to be set for that day, and its stock loan desk has to find borrow in acquirers that half the street is shorting. The spread arithmetic, the deal calendar and the break mechanics are how a prime sets those margins, prices that borrow and decides how much of one deal to carry across all its clients. (Primer ch. 35)",
+ "flow": {
+  "h": "Evaluating a deal",
+  "s": [
+   [
+    "Offer",
+    "Cash, stock or mixed."
+   ],
+   [
+    "Spread",
+    "Offer − price."
+   ],
+   [
+    "Time",
+    "Expected close date."
+   ],
+   [
+    "Break",
+    "Undisturbed price adjusted for the market."
+   ],
+   [
+    "Probability",
+    "(price − break) ÷ (offer − break)."
+   ],
+   [
+    "Hedge",
+    "Short ratio × shares of acquirer."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Spread and annualised return",
+   "tex": "g=\\frac{O-P}{P},\\quad g_{ann}=g\\frac{365}{d}",
+   "say": "Simple annualisation over days to close.",
+   "vars": [
+    [
+     "O,P",
+     "50, 48"
+    ],
+    [
+     "d",
+     "150"
+    ]
+   ],
+   "der": [
+    [
+     "Spread.",
+     "4.17\\%"
+    ],
+    [
+     "Annualised.",
+     "10.14\\%"
+    ],
+    [
+     "Compounded.",
+     "10.44\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Implied probability",
+   "tex": "p=\\frac{P-B}{O-B}",
+   "say": "Market-implied chance of completion.",
+   "vars": [
+    [
+     "B",
+     "37.50"
+    ]
+   ],
+   "der": [
+    [
+     "p.",
+     "84\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Stock-deal hedge",
+   "tex": "V=C+R\\,P_A,\\quad H=N_T\\,R",
+   "say": "Deal value and acquirer shares to short.",
+   "vars": [
+    [
+     "R",
+     "exchange ratio"
+    ]
+   ],
+   "der": [
+    [
+     "Locked spread.",
+     "C+R\\,P_A^{entry}-P_T^{entry}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Financing the spread",
+   "tag": "Illustrative (primer ch. 35)",
+   "lines": [
+    "Margin at SOFR + 40bp = **4.32%**.",
+    "Cost $48 × 4.32% × 150/360 = **$0.86**.",
+    "Net spread **$1.14 (2.37%)**, ≈5.76% annualised."
+   ],
+   "r": "Financing halves a thin spread."
+  },
+  {
+   "t": "Capri, 2024",
+   "tag": "Observed (primer ch. 35)",
+   "lines": [
+    "$57 cash offer; FTC sued April 2024.",
+    "Before ruling: $41.60; after: **$21.26**.",
+    "Implied p **56.9%**; loss **48.9%** on the day."
+   ],
+   "r": "Large jumps dominate the strategy’s risk."
+  },
+  {
+   "t": "Spread, annualised return and implied probability for a cash deal",
+   "tag": "Illustrative, Primer ch. 35, 35.3 Spread arithmetic",
+   "lines": [
+    "**Set-up.** An acquirer offers $50.00 in cash. The target trades at $48.00 and the deal is expected to close in 150 days. The undisturbed price was $36.00 and peers are up 4%, so the estimated break price is $37.50.",
+    "Gross spread: $50.00 − $48.00 = $2.00, or $2.00 ÷ $48.00 = 4.17%.",
+    "Annualised (simple): 4.17% × 365 ÷ 150 = 10.14%. Compounded, (1.0417)365/150 − 1 = 10.44%.",
+    "Financing cost if the position is bought on margin at SOFR + 40 basis points (bp) = 4.32%: $48.00 × 4.32% × 150 ÷ 360 = $0.86 a share. The net spread is $2.00 − $0.86 = $1.14, or 2.37% (about 5.76% annualised).",
+    "Implied probability: ($48.00 − $37.50) ÷ ($50.00 − $37.50) = $10.50 ÷ $12.50 = 84%.",
+    "Allowing for the cost of carry, the price today should equal the discounted value of the two outcomes, so p = ($48.00 × (1 + 4.32% × 150 ÷ 360) − $37.50) ÷ $12.50 = ($48.86 − $37.50) ÷ $12.50 = 91%.",
+    "Upside $2.00, downside $10.50: the trade risks $5.25 to make $1."
+   ],
+   "src": "Primer ch. 35, 35.3 Spread arithmetic"
+  },
+  {
+   "t": "A mixed cash-and-stock hedge using the Kimberly-Clark–Kenvue terms",
+   "tag": "Illustrative, Primer ch. 35, 35.4 Hedging the acquirer",
+   "lines": [
+    "**Set-up.** The terms are real ($3.50 cash plus 0.14625 Kimberly-Clark shares per Kenvue share); the prices, dividends, borrow fee and timing are illustrative. Kimberly-Clark trades at $125.00 and Kenvue at $20.50, with 180 days to close. The fund buys 1,000,000 Kenvue shares.",
+    "Deal value: $3.50 + 0.14625 × $125.00 = $21.78. Spread: $21.78 − $20.50 = $1.28, or 6.25% (12.67% annualised).",
+    "Hedge: short 1,000,000 × 0.14625 = 146,250 Kimberly-Clark shares, raising $18.28m. The long costs $20.50m.",
+    "At closing the fund receives $3.50m in cash and 146,250 Kimberly-Clark shares, which it delivers to close the short. Profit: $3.50m + $18.28m − $20.50m = $1.28m, whatever Kimberly-Clark’s price at closing.",
+    "Without the hedge, a 10% fall in Kimberly-Clark to $112.50 would make the deal worth $3.50 + 0.14625 × $112.50 = $19.95, a loss of $0.55m at closing despite the deal completing.",
+    "Carry over 180 days at Northbridge Prime: debit interest on the $20.50m long at 4.32% = $442,800; rebate on the $18.28m short proceeds at SOFR − 30bp = 3.62%, which already nets off the general-collateral borrow fee of 0.30%: $330,891.",
+    "Dividends (illustrative): two Kenvue dividends of $0.20 received = $400,000; two Kimberly-Clark dividends of $1.25 owed to the lender = $365,625.",
+    "Net profit: $1,281,250 − $442,800 + $330,891 + $400,000 − $365,625 = $1,203,716, or 5.87% on the long.",
+    "If Kimberly-Clark had gone special at 5% a year, the rebate would turn negative (SOFR − 5% = −1.08%), a charge of $98,719, and the net profit would be $774,106, or 3.78%. The extra borrow cost alone takes about a third of the spread."
+   ],
+   "src": "Primer ch. 35, 35.4 Hedging the acquirer"
+  },
+  {
+   "t": "The profit and loss of a deal break",
+   "tag": "Illustrative, Primer ch. 35, 35.6 Deal breaks",
+   "lines": [
+    "**Set-up.** Tern Event Partners, an illustrative $1.5bn merger arbitrage fund (not Kestrel), holds 2,000,000 shares of the cash target from Section 35.3, bought at $48.00 with a $50.00 offer, a position of $96m or 6.4% of its net asset value (NAV). The deal is blocked and the target opens at $36.00, below the $37.50 break estimate because every arbitrageur is selling at once.",
+    "Loss: 2,000,000 × ($48.00 − $36.00) = $24.0m, or 1.6% of NAV in one day.",
+    "Gain the position would have made on completion: 2,000,000 × $2.00 = $4.0m, or 0.27% of NAV. The break costs six times the hoped-for gain.",
+    "Financing already paid over 60 days at 4.32%: $96m × 4.32% × 60 ÷ 360 = $0.69m, which is lost too.",
+    "In a stock deal the short leg adds to the loss. The fund’s Kenvue-style position from Section 35.4 (long 1,000,000 target at $20.50, short 146,250 acquirer at $125.00) breaks: the target falls to $15.00 and the acquirer, freed of the deal, rallies 5% to $131.25. Loss on the long: $5.50m; loss on the short: 146,250 × $6.25 = $0.91m; total $6.41m, five times the $1.28m spread."
+   ],
+   "src": "Primer ch. 35, 35.6 Deal breaks"
+  }
+ ],
+ "table": {
+  "t": "Scheme vote thresholds",
+  "h": [
+   "Jurisdiction",
+   "Test"
+  ],
+  "r": [
+   [
+    "UK s899",
+    "Majority in number, 75% in value voting"
+   ],
+   [
+    "Hong Kong Rule 2.10",
+    "75% of disinterested votes; ≤10% against"
+   ],
+   [
+    "Cayman",
+    "Headcount test abolished 31 Aug 2022"
+   ],
+   [
+    "Australia",
+    "75% of votes cast, plus headcount unless court waives"
+   ]
+  ],
+  "cap": "Primer ch. 35, Table 35.2."
+ },
+ "desk": [
+  "Financing on margin at SOFR + 40bp: $48 × 4.32% × 150/360 = $0.86, net spread $1.14 (≈5.76% annualised).",
+  "UK schemes: majority in number and 75% in value voting; court sanction; 1% holders disclose under Rule 8.3.",
+  "Hong Kong: 75% of disinterested votes and no more than 10% against.",
+  "Primes supply acquirer borrow, financing, and deal-specific margin that stresses the break price.",
+  "Primes margin merger arb on break-price stress, not daily vol; acquirer borrow often goes special around stock deals.",
+  "**On the desk.** When a large stock deal is announced, the stock loan desk at a large prime broker typically does three things before the first client calls: estimates the arbitrage short (target market capitalisation × exchange ratio × the share arbitrageurs usually take), compares it with the lendable supply and existing short interest in the acquirer, and decides how much of its own supply to reserve for the largest clients. Locates are rationed and repriced within hours (Chapter 59), and large shorts become public under disclosure regimes (Chapter 27, Table 27.5). (Primer ch. 35)",
+  "**How experts say it.** ‘It’s paying ten annualised, but I’m worried about the second request’ means the deal yields 10% a year to the expected close, but the arbitrageur thinks the US agency may open an in-depth review that pushes the close out. ‘We’re long the bump’ means the fund expects a higher offer and has sized the position for it. ‘The acquirer is special and the locate is short’ means the borrow is expensive and the prime cannot supply the full hedge. (Primer ch. 35)",
+  "**On the desk.** A prime salesperson can tell a client what borrow costs in the acquirer and where house margin sits, but cannot pass on anything the advisory team knows about timing, regulatory talks or a rival bid, and should not have it. Names the bank advises on typically go on a watch or restricted list; ‘we cannot comment’ is the rule working, not poor service. (Primer ch. 35)"
+ ],
+ "wrong": [
+  "**Trap.** Margining a merger-arb position on its low daily volatility. The risk is the jump to the break price, so the house add-on should stress it.",
+  "**Treating a stock-for-stock deal like a cash deal.** A stock deal needs a short in the exchange ratio, and a collar makes the hedge ratio move with the acquirer’s price."
+ ],
+ "links": [
+  "ST5",
+  "ST13",
+  "SL3",
+  "MG3"
+ ],
+ "recall": [
+  [
+   "Spread?",
+   "4.17%."
+  ],
+  [
+   "Implied p?",
+   "84%."
+  ],
+  [
+   "Capri loss on the day?",
+   "48.9%."
+  ],
+  [
+   "Stock-deal hedge?",
+   "Short R × target shares of the acquirer."
+  ]
+ ],
+ "mem": {
+  "cue": "Small spread, big downside",
+  "idea": "Price the probability against the break.",
+  "pic": "scale"
+ }
+}

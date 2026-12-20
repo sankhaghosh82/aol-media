@@ -1,0 +1,154 @@
+{
+ "why": "Risk systems must see one client whole. This chapter covers the **four layers**, **limits**, **amber/red**, **breach workflow** and joining **four systems**.\n\n**Why it matters.** A prime broker lends against a hedge fund’s portfolio, and its protection is only as good as its view of that portfolio. If the swap system cannot see what the cash system holds, if a limit can be raised by the person who asked for it, or if the stress engine runs on yesterday’s prices because a feed failed, the bank is lending blind. This chapter describes the systems a prime’s risk managers use to see, limit and control exposure, and the standards that supervisors use to judge them. (Primer ch. 135)",
+ "flow": {
+  "h": "Risk stack",
+  "s": [
+   [
+    "Data",
+    "Positions, collateral."
+   ],
+   [
+    "Engines",
+    "Margin, stress."
+   ],
+   [
+    "Limits",
+    "Hierarchy."
+   ],
+   [
+    "Monitor",
+    "Amber/red."
+   ],
+   [
+    "Report",
+    "Audit trail."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Utilisation",
+   "tex": "u=\\frac{S}{L}",
+   "say": "Stress against limit.",
+   "vars": [
+    [
+     "S",
+     "$90m"
+    ],
+    [
+     "L",
+     "$120m"
+    ]
+   ],
+   "der": [
+    [
+     "u.",
+     "75\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "One-client view",
+   "tag": "Illustrative (primer ch. 135)",
+   "lines": [
+    "Cash 12% × $7.0bn = $0.84bn; swaps, at a 10% independent amount (the extra collateral a swap counterparty posts), 10% × $13bn = $1.30bn; repo 2% × $10bn = $0.20bn.",
+    "Futures and options $0.96bn (Chapter 47 rounds it to $1.0bn) plus OTC clearing $0.15bn = $1.11bn, both at the FCM;",
+    "FX prime brokerage $0.25bn.",
+    "Total: $0.84bn + $1.30bn + $0.20bn + $1.11bn + $0.25bn = $3.70bn, the margin held at Northbridge that Chapter 47 gives as $3.7bn.",
+    "By entity: Northbridge Securities LLC holds $0.84bn + $0.20bn + $0.96bn + $0.15bn = $2.15bn, Northbridge International plc $1.30bn and Northbridge Bank $0.25bn."
+   ],
+   "r": "Against Harbour Point’s wallet of $201.8m a year at Northbridge (Chapter 47), the margin held is about 18 times annual revenue: $3,700m ÷ $201.8m = 18.3."
+  },
+  {
+   "t": "One name",
+   "tag": "Illustrative (primer ch. 135)",
+   "lines": [
+    "Harbour Point’s pods hold Company N, the invented Nasdaq technology stock of Chapter 124 ($50 a share, 20-day ADTV 2 million shares, so $100m a day), at Northbridge: $150m long in cash prime and $100m short on portfolio swap.",
+    "The cash prime system sees a $150m long, 1.5 days of ADTV.",
+    "The swap system sees a $100m short, 1.0 day.",
+    "Neither looks alarming alone.",
+    "The one-client view sees net $150m − $100m = $50m long and gross $150m + $100m = $250m, 2.5 days of ADTV.",
+    "For market risk the net $50m matters.",
+    "For liquidity and concentration the gross matters: at 20% participation it takes $150m ÷ $20m = 7.5 days to sell the long and $100m ÷ $20m = 5 days to buy back the short, and in a squeeze both legs can move against the platform at once."
+   ],
+   "r": "The one-client view is one bank’s view, which is why Section 89.5 adds the client’s own position reports and street-wide data."
+  },
+  {
+   "t": "Avocet’s stress against its limit as it trades",
+   "tag": "Illustrative, Primer ch. 135, 135.2 Limits systems",
+   "lines": [
+    "**Set-up.** Avocet’s intraday trading limits are $10bn gross and $1bn net; Northbridge’s stress proxy for it is 6% of net plus 0.4% of gross; its stress-loss limit at grade HF-4, the fourth of Northbridge’s ten internal hedge fund (HF) grades, is $120m (Chapters 49, 81 and 85).",
+    "At both trading limits: 6% × $1bn + 0.4% × $10bn = $60m + $40m = $100m, which is $100m ÷ $120m = 83% of the stress limit. Amber, but no breach: the trading limits were sized so that a market maker at full stretch stays inside its stress limit.",
+    "At the close on 5 November, Avocet’s book was much smaller, as a market maker’s usually is: net $0.35bn and gross $3.5bn (illustrative), so stress was $21m + $14m = $35m, 29% of $120m (Table 81.7). Green.",
+    "At a peak intraday moment with net $0.9bn and gross $9bn: $54m + $36m = $90m, exactly 75%. The system turns amber and alerts the credit officer covering Avocet and Northbridge’s electronic-trading risk desk.",
+    "Nothing is blocked. The hard limits are the $10bn and $1bn, enforced in the FPGA gateway; the stress limit is soft (Chapter 81). The alert is a prompt to call Avocet, not a rejection."
+   ],
+   "src": "Primer ch. 135, 135.2 Limits systems"
+  }
+ ],
+ "table": {
+  "t": "Four layers",
+  "h": [
+   "Layer",
+   "Does"
+  ],
+  "r": [
+   [
+    "Data",
+    "Capture"
+   ],
+   [
+    "Engines",
+    "Calculate"
+   ],
+   [
+    "Limits",
+    "Control"
+   ],
+   [
+    "Reporting",
+    "Inform"
+   ]
+  ],
+  "cap": "Primer ch. 135, Table 135.1."
+ },
+ "desk": [
+  "By entity: Securities LLC $2.15bn, International plc $1.30bn, Bank $0.25bn.",
+  "Join keys: LEI and the client account hierarchy.",
+  "Post-trade checks catch what pre-trade misses.",
+  "Breaches need documented approvals.",
+  "Desk shorthand: ‘Amber’ alert.",
+  "**On the desk.** Risk technologists talk about the ‘golden source’ (the one system whose record of a fact is authoritative), ‘the batch’ (the overnight run), ‘breaks’ (records that disagree between two systems) and ‘stale’ data (prices or positions older than the run assumes). Usage differs between firms: some say ‘end of day’ (EOD) for the batch, others ‘the overnight’. (Primer ch. 135)",
+  "**How experts say it.** ‘The paper’s gone to committee’ means the credit paper is awaiting approval above the officer’s authority. ‘It’s on the list’ means the client is on the watch list. ‘The limit’s not loaded’ means an approved limit has not yet reached the limits system, so trading cannot start. (Primer ch. 135)"
+ ],
+ "wrong": [
+  "**Trap.** Judging exposure system by system. Netting and concentration only show in the joined view.",
+  "**Treating the limits system as reporting only.** Limits nest from firm to product, every change and approval goes to an audit trail, and Avocet at full limits uses 83% of its $120m stress limit."
+ ],
+ "links": [
+  "TC28",
+  "RK11",
+  "MP16"
+ ],
+ "recall": [
+  [
+   "Margin total?",
+   "$3.70bn."
+  ],
+  [
+   "Amber?",
+   "75%."
+  ],
+  [
+   "Join keys?",
+   "LEI, hierarchy."
+  ]
+ ],
+ "mem": {
+  "cue": "Join first",
+  "idea": "Join the data first: netting and concentration show only in one client view.",
+  "pic": "layers"
+ }
+}

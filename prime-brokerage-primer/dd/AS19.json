@@ -1,0 +1,157 @@
+{
+ "why": "South-East Asia’s rules differ market by market. This chapter covers **tick rules**, a **10% cap** and **non-prefunded** buys.\n\n**Why it matters.** South-East Asia is five markets, five currencies, five regulators and five different answers to the question ‘can my client short this stock’. The answers run from yes, on an approved list, with borrow in place first (Malaysia), to no (Vietnam), with Indonesia moving between the two inside a single quarter. A prime broker that gets the answer wrong in one market sells a client a short it cannot hold. And because foreign ownership caps, pre-funding and thin lending markets make direct access awkward, most of the region’s hedge fund business is booked as swaps, which puts the onshore hedge, and its limits, on the prime broker’s own balance sheet. (Primer ch. 193)",
+ "flow": {
+  "h": "SEA rules",
+  "s": [
+   [
+    "Thailand",
+    "Tick rules."
+   ],
+   [
+    "Philippines",
+    "10% cap."
+   ],
+   [
+    "Vietnam",
+    "NPF buys."
+   ],
+   [
+    "Shared",
+    "Headroom."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Short interest",
+   "tex": "s=\\frac{S}{N}",
+   "say": "Against 10%.",
+   "vars": [
+    [
+     "S",
+     "205m"
+    ],
+    [
+     "N",
+     "2,000m"
+    ]
+   ],
+   "der": [
+    [
+     "s.",
+     "10.25\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Bangkok",
+   "tag": "Illustrative (primer ch. 193)",
+   "lines": [
+    "Tailorbird shorts Company L in Bangkok On Monday 9 November 2026 Tailorbird Capital, an illustrative frontier-markets equity fund, asks its broker to short Company L (illustrative), an SET100 stock, with borrow in place.",
+    "The last trade was THB60.00, up from THB59.75.",
+    "The tick for prices from THB25 to under THB100 is THB0.25.",
+    "On 9 November the uptick rule applies to every short sale, so the order must be priced above the last trade: the lowest permitted price is THB60.00 + THB0.25 = THB60.25.",
+    "From November the zero-plus tick applies: because THB60.00 was itself a rise, a short at THB60.00 would be allowed, unless Company L had closed 10% or more lower on the previous day, in which case the uptick rule returns and THB60.25 is again the floor.",
+    "The narrower ticks from 16 November stop at THB50, so at THB60 the tick stays THB0.25."
+   ],
+   "r": "The execution desk loads the new rule for Monday 16 November and keeps the 10% trigger in its pre-trade check."
+  },
+  {
+   "t": "Tailorbird and the 10% cap Company L",
+   "tag": "Illustrative, Primer ch. 193, 193.4 The Philippines",
+   "lines": [
+    "**Set-up.** is a PSEi constituent with 2,000m shares outstanding. Short interest stands at 185m shares at the close on Friday 6 November 2026. On Monday 9 November Tailorbird shorts a further 20m shares, with borrow confirmed under a BIR-registered MSLA.",
+    "Cap: 10% × 2,000m = 200m shares.",
+    "Short interest after the trade: 185m + 20m = 205m shares, or 205 ÷ 2,000 = 10.25% of outstanding shares.",
+    "The cap is breached. Company L becomes ineligible for new short sales from the next trading day, Tuesday 10 November, until short interest falls back below 10%; the change is announced at the end of Monday.",
+    "Only 200m − 185m = 15m shares of headroom existed before the trade, and it is shared with every other short seller. Tailorbird’s existing short is not forced shut by the rule as published, but it cannot add, and other funds’ shorts already queued for Tuesday will be refused. A desk that tracks the PSE’s daily short-interest file can see the breach coming: at 185m, the stock was already at 9.25%."
+   ],
+   "src": "Primer ch. 193, 193.4 The Philippines"
+  },
+  {
+   "t": "Tailorbird’s non-prefunded buy in Ho Chi Minh City",
+   "tag": "Illustrative, Primer ch. 193, 193.5 Vietnam",
+   "lines": [
+    "**Set-up.** On Monday 9 November 2026 Tailorbird buys VND25bn of a VN30 stock through a Vietnamese securities company, without cash in its custody account, under Circular 68. At the State Bank of Vietnam’s central rate of VND25,615 to the US dollar on Friday 6 November 2026, VND25bn ÷ 25,615 = about US$0.976m.",
+    "Before accepting the order, the securities company assesses Tailorbird’s ability to pay and counts the VND25bn against its own cap of twice its equity less its margin loans.",
+    "Tailorbird’s custodian must deliver the VND25bn for settlement on the date the trade settles; this chapter does not state the cycle.",
+    "If the cash is late, the obligation passes to the securities company’s proprietary account: it pays VND25bn and holds the shares. It then either transfers them to Tailorbird off the system once paid, or sells them through negotiated trades, by the next trading day, within the foreign ownership limit; if the limit is full or Tailorbird refuses, it sells on the market, and any loss is charged under their agreement.",
+    "What the securities company carries, for at least a day, is the full VND25bn of price risk on a stock it did not choose, and the credit risk on Tailorbird for any loss. That is why a Vietnamese broker sets non-prefunded limits per client, and why a global prime that offers Vietnam synthetically still has to agree those limits with the local broker that executes its own hedge."
+   ],
+   "src": "Primer ch. 193, 193.5 Vietnam"
+  },
+  {
+   "t": "Northbridge’s Company L pool in Kuala Lumpur",
+   "tag": "Illustrative, Primer ch. 193, 193.6 Shorting, lending and synthetic access across the region",
+   "lines": [
+    "**Set-up.** Northbridge borrows RM50m of Company L , an SBLNT-eligible and RSS-approved stock, through its Borrowing Representative from an approved lender, paying 1.2% a year on the whole term commitment (c). It uses the pool to cover Tailorbird’s RSS shorts, charging 3.0% a year (f). Both rates are illustrative; a 3.0% fee is plausible for a stock where few lenders are approved. Utilisation (u) is 55%.",
+    "Inventory I = RM50m.",
+    "Fee income: u × I × f = 0.55 × RM50m × 3.0% = RM0.825m a year.",
+    "Cost: c × I = 1.2% × RM50m = RM0.600m a year.",
+    "Net revenue = RM0.825m − RM0.600m = RM0.225m a year.",
+    "Break-even utilisation u* = c ÷ f = 1.2% ÷ 3.0% = 40%. The twist is the list. Bursa reviews both the RSS approved list and the SBLNT eligible list in May and November. If Company L drops off the RSS list, Tailorbird can no longer short it under RSS, utilisation falls to zero, and the pool costs RM0.600m a year, or RM0.050m a month, until the commitment ends or the stock returns. The desk therefore matches the term commitment to the review cycle: it does not commit beyond the next review date for a stock near the approval thresholds. Compare the China model in Chapter 186, which earns RMB1.8m on RMB100m at 60% utilisation, with a break-even of 37.5%."
+   ],
+   "src": "Primer ch. 193, 193.6 Shorting, lending and synthetic access across the region"
+  }
+ ],
+ "table": {
+  "t": "Markets",
+  "h": [
+   "Market",
+   "Rule"
+  ],
+  "r": [
+   [
+    "Thailand",
+    "Uptick / zero-plus"
+   ],
+   [
+    "Philippines",
+    "10% cap"
+   ],
+   [
+    "Vietnam",
+    "Non-prefunded buy"
+   ]
+  ],
+  "cap": "Primer ch. 193."
+ },
+ "desk": [
+  "Philippine borrow under a BIR-registered MSLA.",
+  "Existing shorts are not forced shut.",
+  "Vietnam: securities company buys if cash is late.",
+  "Narrower Thai ticks stop at THB50.",
+  "Desk shorthand: ‘Zero-plus tick’.",
+  "**How experts say it.** ‘Is it on the May list?’ Is the stock still approved for RSS and SBLNT after Bursa’s latest review. ‘Foreign board’s full; go NVDR.’ Hedge the Thai swap in non-voting depositary receipts. ‘Zero-plus from the 16th.’ The Thai tick test eases from 16 November 2026, except the day after a 10% fall. ‘Nothing on the IDX list this month.’ No Indonesian stock is eligible for short selling. ‘We’re at nine and a quarter.’ Philippine short interest in the stock is 9.25% of shares; the 10% cap is close. ‘NPF limit with the local broker.’ The amount the Vietnamese securities company will buy for the client without cash under Circular 68. (Primer ch. 193)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming headroom is yours. The 10% cap is shared by every short seller.",
+  "**Assuming the same short-selling rules apply across South-East Asia.** Malaysia needs an approved list and an at-tick rule, Thailand moves to zero-plus from 16 November 2026, and Indonesia had only five eligible names when shorting returned."
+ ],
+ "links": [
+  "AS18",
+  "AS20",
+  "GM18"
+ ],
+ "recall": [
+  [
+   "Floor?",
+   "THB60.25."
+  ],
+  [
+   "Cap?",
+   "10%."
+  ],
+  [
+   "Late cash?",
+   "Broker pays."
+  ]
+ ],
+ "mem": {
+  "cue": "Tick, cap, cash",
+  "idea": "Five markets, five answers: check the tick rule, the shared cap and whether buying must be pre-funded.",
+  "pic": "flag"
+ }
+}

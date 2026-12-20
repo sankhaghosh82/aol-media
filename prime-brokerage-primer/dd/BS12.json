@@ -1,0 +1,172 @@
+{
+ "why": "Balance-sheet swaps move **ownership** without moving **risk**. This chapter defines the family and works a **sourcing swap**.\n\n**Why it matters.** A prime broker’s balance sheet is full of positions that it owns only because a client wants exposure: the shares that hedge client long swaps, the inventory that covers client shorts, the securities pledged to it and reused. Each must be funded and each consumes leverage exposure. A small family of swaps lets the bank change who owns a position, who funds it and in which entity it sits, without changing anyone’s market risk. Used well, they free scarce balance sheet and source stock that cannot be borrowed. Used badly, they hide leverage, shift risk into places supervisors cannot see and dress up reporting dates. A treasurer, a delta-one trader and a supervisor all need to recognise them in a conversation and price them on a page. (Primer ch. 101)",
+ "flow": {
+  "h": "Swap family",
+  "s": [
+   [
+    "Funding swap",
+    "Bank sells, swaps back."
+   ],
+   [
+    "Synthetic repo",
+    "Bank funds client asset."
+   ],
+   [
+    "Box swap",
+    "Moves between entities."
+   ],
+   [
+    "Sourcing swap",
+    "Gets physical shares."
+   ],
+   [
+    "Conversion",
+    "Cash to synthetic."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Holder pick-up",
+   "tex": "\\pi=(r_{cash})-(r_{TRS})",
+   "say": "Return from selling and swapping back.",
+   "vars": [
+    [
+     "r_{cash}",
+     "SOFR-5bp"
+    ],
+    [
+     "r_{TRS}",
+     "SOFR-4.25%"
+    ]
+   ],
+   "der": [
+    [
+     "\\pi.",
+     "4.20\\%"
+    ],
+    [
+     "$.",
+     "\\$8.4\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Bank side",
+   "tag": "Illustrative (primer ch. 101)",
+   "lines": [
+    "Northbridge takes $200m of a mid-cap through a sourcing swap, paying the holder SOFR − 4.25%, and lends the shares to clients at **6.0%**.",
+    "Spread: 6.0% − 4.25% = 1.75%, or **$3.5m a year**.",
+    "LE: $200m of shares plus the TRS exposure, 1.4 × 0.30 × 32% × $200m = $26.9m, so **$226.9m**; capital at 64bp costs $226.9m × 0.64% = **$1.45m**.",
+    "Stable funding: $200m × 85% RSF = $170m × 10bp = **$0.17m**.",
+    "Net: $3.5m − $1.45m − $0.17m = **$1.88m a year**.",
+    "An external borrow of the same shares would earn 2.0% ($4.0m) on $208m of LE: net **$2.64m**, $0.76m more."
+   ],
+   "r": "Capital decides: the sourcing swap earns less, and the $0.76m is what Northbridge pays for 12 months of supply that cannot be recalled."
+  },
+  {
+   "t": "Saltmarsh’s $200m sourcing swap",
+   "tag": "Illustrative, Primer ch. 101, 101.4 Sourcing swaps",
+   "lines": [
+    "**Set-up.** SOFR is 3.92% (5 November 2026). Saltmarsh sells $200m of shares to Northbridge for cash and takes a 12-month long TRS on which it pays SOFR − 4.25% (an illustrative rate): a financing rate 4.25 percentage points below SOFR, which is how the borrow fee is paid.",
+    "Saltmarsh invests the $200m at about SOFR − 5bp in a cash fund. Its net pick-up is (SOFR − 0.05%) − (SOFR − 4.25%) = 4.20%, or $200m × 4.20% = $8.4m a year, and it keeps the price risk and dividends through the swap.",
+    "Had it lent the shares through its agent at a 4.0% fee with an 85% share to the lender (Chapter 62’s illustrative 85/15 split), it would earn $200m × 4.0% × 85% = $6.8m. The swap pays $1.6m more, for giving up the vote and the recall.",
+    "Northbridge lends the shares to clients at 6.0%: it pays them a rebate of SOFR − 6.0% on their $200m of cash collateral and receives SOFR − 4.25% on the swap. The spread is 6.0% − 4.25% = 1.75%, or $3.5m a year.",
+    "Its LE is the $200m of shares plus the TRS exposure, 1.4 × 0.30 × 32% × $200m = $26.9m (Section 101.6), so $226.9m. Capital at 64bp before tax costs $226.9m × 0.64% = $1.45m. The shares are encumbered for under six months and keep the 85% required stable funding (RSF) factor of publicly traded equity that is not HQLA (12 CFR 249.106(a)(6)(iii); the mid-cap is assumed not to qualify as Level 2B): $200m × 85% = $170m × 10bp = $0.17m.",
+    "Net: $3.5m − $1.45m − $0.17m = $1.88m a year.",
+    "An external borrow of the same shares, if available, would earn 6.0% − 4.0% = 2.0%, or $4.0m, with LE of $204m of cash collateral plus a $4m counterparty add-on, $208m, costing $1.33m of capital and $0.03m of stable funding: net $2.64m. The sourcing swap earns $0.76m less. That is the price of 12 months of supply that cannot be recalled."
+   ],
+   "src": "Primer ch. 101, 101.4 Sourcing swaps"
+  },
+  {
+   "t": "Funding $500m of equities three ways",
+   "tag": "Illustrative, Primer ch. 101, 101.6 Balance-sheet effects",
+   "lines": [
+    "**Set-up.** Northbridge holds $500m of a 50-name basket, $10m a name, as the hedge of client long swaps. Separately, a cash prime client is short $500m of the same names, borrowed externally against $510m of cash collateral (102%). SOFR is 3.92% (5 November 2026). Costs are spreads over SOFR. Capital costs 4% × 12% = 48bp of LE after tax, 64bp before tax at 25%. The market cost of street repo is 15bp, of treasury 20bp; the LCR add-on is 8bp a year on each $ of outflow and the NSFR add-on 10bp on each $ of RSF (Chapter 97). Route A, equity repo. Northbridge repos the shares at a 10% haircut.",
+    "Cash raised $500m × 90% = $450m; treasury gap $50m.",
+    "LE: shares $500m + add-on max(0, $500m − $450m) = $50m, total $550m.",
+    "Market cost: $450m × 15bp + $50m × 20bp = $0.675m + $0.10m = $0.775m.",
+    "LCR: if the shares qualify as Level 2B (Russell 1000 constituents issued by non-financial companies that meet the stress-price test, CFR 249.20(c)(2)), repo maturing within 30 days runs off at 50% (12 CFR 249.32(j)(1) 11 12 (iv)): $450m × 50% × 8bp = $0.18m. ,",
+    "NSFR: shares encumbered for under six months keep their unencumbered factor, 50% for Level 2B (12 CFR 249.106(c)(1)(i) and (a)(4)(i)): $250m × 10bp = $0.25m.",
+    "Capital: $550m × 0.64% = $3.52m.",
+    "Total: $0.775m + $0.18m + $0.25m + $3.52m = $4.725m a year, or $4.725m ÷ $500m = 94.5bp. Route B, funding swap. Northbridge sells the shares and takes back a TRS at SOFR + 30bp (an illustrative spread).",
+    "LE: shares −$500m. TRS exposure if treated as one name: 1.4 × 0.30 × 32% × $500m = $67.2m.",
+    "As a 50-name basket: A = 32% × $10m = $3.2m a name; ΣA = $160m; ρ × ΣA = $80m; (1 − 0.5²) × ΣA² = 0.75 × 50 × $3.2m² = $384m²; √($80m² + $384m²) = √6,784 = $82.37m; × 0.30 = $24.71m; × 1.4 = $34.6m.",
+    "Market cost: $500m × 30bp = $1.50m. No secured funding outflow and no RSF on shares.",
+    "Capital: $34.6m × 0.64% = $0.22m ($0.43m on the single-name $67.2m).",
+    "Total: $1.72m, or 34.4bp ($1.93m single-name).",
+    "Break-even: route B is cheaper while the swap spread is below ($4.725m − $0.22m) ÷ $500m = 90.1bp. Route C, move the client to swap. The cash client converts its $500m short to a short swap. Northbridge sells its $500m hedge to the client to return to the lenders, the external borrow closes, and the client’s short swap now offsets the client long swaps.",
+    "LE removed: shares $500m and cash collateral $510m.",
+    "LE added: the short swap’s exposure, about $34.6m on the same basket, and $50m of IA (10%) received in cash and invested, which counts as an asset.",
+    "LE: $34.6m + $50m = $84.6m. No funding is needed: the hedge has gone.",
+    "Capital: $84.6m × 0.64% = $0.54m, or 10.8bp of the $500m."
+   ],
+   "src": "Primer ch. 101, 101.6 Balance-sheet effects"
+  }
+ ],
+ "table": {
+  "t": "Family",
+  "h": [
+   "Term",
+   "What moves",
+   "Cash from"
+  ],
+  "r": [
+   [
+    "Funding swap",
+    "Bank’s position",
+    "Counterparty"
+   ],
+   [
+    "Synthetic repo",
+    "Client’s asset",
+    "Bank"
+   ],
+   [
+    "Sourcing swap",
+    "Shares to bank",
+    "Bank"
+   ]
+  ],
+  "cap": "Primer ch. 101, Table 101.1."
+ },
+ "desk": [
+  "Funding swap: economically a secured loan, legally a sale plus a derivative.",
+  "Box swaps shift risk between entities for capital or tax.",
+  "Cash-to-synthetic conversions move a client from custody to swap.",
+  "No public definition: these are desk terms.",
+  "Desk shorthand: Desk jargon; no public definitions.",
+  "**On the desk.** ‘Can we swap it out over the quarter?’ means: can the desk find a counterparty to buy the hedge and swap it back across a reporting date. A good balance-sheet desk keeps a short list of cash-rich names that will take equity on a TRS at short notice, knows which of them are themselves balance-sheet constrained at quarter-end, and knows that the price doubles in the last week of December. (Primer ch. 101)",
+  "**How experts say it.** ‘Swap it out’: sell the hedge and take back a TRS, a funding swap. ‘Source it synthetically’: get the stock through a sourcing swap. ‘Is it IFRS-safe?’: does the trade still help if the entity reports under IFRS. ‘Who’s the cash?’: who is the funding counterparty, and how much of our hedge do they already hold. ‘Flat the box’: offset the box so the desk carries no net risk. ‘Net it down’: cut LE by netting, as opposed to grossing up when netting fails. (Primer ch. 101)"
+ ],
+ "wrong": [
+  "**Trap.** Treating a sourcing swap as risk-free income for the holder. It gives up the vote and recall, and faces the bank’s credit.",
+  "**Comparing the sourcing swap with an external borrow on spread alone.** The swap’s 1.75% beats nothing until capital ($1.45m) and stable funding ($0.17m) are charged; an external borrow nets $2.64m against the swap’s $1.88m. The $0.76m gap is the price of supply that cannot be recalled."
+ ],
+ "links": [
+  "BS9",
+  "BS13",
+  "SL9"
+ ],
+ "recall": [
+  [
+   "Pick-up?",
+   "$8.4m."
+  ],
+  [
+   "Spread?",
+   "$3.5m."
+  ],
+  [
+   "LE?",
+   "$226.9m."
+  ]
+ ],
+ "mem": {
+  "cue": "Move asset, keep risk",
+  "idea": "A balance-sheet swap moves the asset but keeps the risk; price the capital gap between the two legs.",
+  "pic": "bridge"
+ }
+}

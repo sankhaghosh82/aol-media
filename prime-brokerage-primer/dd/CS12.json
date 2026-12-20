@@ -1,1 +1,118 @@
-{"why": "After the UK **mini-budget**, **30-year gilt** yields rose about **140bp in four days**. Pension **LDI funds** using repo and swaps faced **more than £70bn** of collateral calls, and selling gilts to meet them pushed yields higher. The **Bank of England** bought long gilts from 28 September 2022. The legacy: LDI **yield buffers of 250bp or more**, repo haircut reviews and scrutiny of non-bank leverage.", "flow": {"h": "How it unfolded", "s": [["Mini-budget", "Sep 2022."], ["Gilts", "+140bp in 4 days."], ["Calls", ">£70bn."], ["Fire sale", "Yields up more."], ["BoE", "Buys from 28 Sep."]]}, "maths": [{"n": "Collateral call", "tex": "C\\approx DV01\\times\\Delta y", "say": "Swap and repo losses scale with rate moves.", "vars": [], "der": [["Shock.", "\\Delta y\\approx140\\text{bp}"]]}], "ex": [{"t": "The LDI spiral", "tag": "Primer ch. 91", "lines": ["30-year gilts **+140bp** in four days.", "Collateral calls **>£70bn**.", "Selling gilts to pay calls raised yields further.", "BoE bought long gilts from 28 September."], "r": "Leverage plus collateral calls makes a feedback loop."}], "desk": ["Size buffers to 250bp+ for leveraged rates books.", "Stress repo haircuts with yields.", "Watch non-bank leverage."], "wrong": ["**Assuming pension funds can't be forced sellers.**", "**Sizing buffers on history.**"], "links": ["CS9", "LG4", "RK4"], "recall": [["30y gilt move?", "About +140bp in four days."], ["Collateral calls?", "Over £70bn."], ["Legacy?", "250bp+ yield buffers."]], "mem": {"cue": "Safe asset, forced seller", "idea": "Collateral calls turn hedgers into fire sellers.", "pic": "waterfall"}}
+{
+ "why": "After the UK **mini-budget**, **30-year gilt** yields rose about **140bp in four days**. Pension **LDI funds** using repo and swaps faced **more than £70bn** of collateral calls, and selling gilts to meet them pushed yields higher. The **Bank of England** bought long gilts from 28 September 2022. The legacy: LDI **yield buffers of 250bp or more**, repo haircut reviews and scrutiny of non-bank leverage.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Mini-budget",
+    "Sep 2022."
+   ],
+   [
+    "Gilts",
+    "+140bp in 4 days."
+   ],
+   [
+    "Calls",
+    ">£70bn."
+   ],
+   [
+    "Fire sale",
+    "Yields up more."
+   ],
+   [
+    "BoE",
+    "Buys from 28 Sep."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Collateral call",
+   "tex": "C\\approx DV01\\times\\Delta y",
+   "say": "Swap and repo losses scale with rate moves.",
+   "vars": [],
+   "der": [
+    [
+     "Shock.",
+     "\\Delta y\\approx140\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The LDI spiral",
+   "tag": "Primer ch. 91",
+   "lines": [
+    "30-year gilts **+140bp** in four days.",
+    "Collateral calls **>£70bn**.",
+    "Selling gilts to pay calls raised yields further.",
+    "BoE bought long gilts from 28 September."
+   ],
+   "r": "Leverage plus collateral calls makes a feedback loop."
+  }
+ ],
+ "desk": [
+  "Size buffers to 250bp+ for leveraged rates books.",
+  "Stress repo haircuts with yields.",
+  "Watch non-bank leverage."
+ ],
+ "wrong": [
+  "**Assuming pension funds can't be forced sellers.**",
+  "**Sizing buffers on history.**"
+ ],
+ "links": [
+  "CS9",
+  "LG4",
+  "RK4"
+ ],
+ "recall": [
+  [
+   "30y gilt move?",
+   "About +140bp in four days."
+  ],
+  [
+   "Collateral calls?",
+   "Over £70bn."
+  ],
+  [
+   "Legacy?",
+   "250bp+ yield buffers."
+  ]
+ ],
+ "mem": {
+  "cue": "Safe asset, forced seller",
+  "idea": "Collateral calls turn hedgers into fire sellers.",
+  "pic": "waterfall"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "Leveraged liability-driven investment (LDI) funds held long gilts and swaps for pension schemes, financed in repo."
+   ],
+   [
+    "Where banks nearly lost",
+    "Repo and swap dealers held gilts as collateral against exposures that rose as gilts fell."
+   ],
+   [
+    "What failed",
+    "Liquidity buffers far too small for the move; slow recapitalisation by schemes; wrong-way collateral."
+   ],
+   [
+    "What changed",
+    "The Financial Policy Committee’s resilience standard: LDI funds must withstand a 250bp rise in yields."
+   ],
+   [
+    "Northbridge today",
+    "The rates leg of ±100bp is well below the 270bp seen, and wrong-way risk sits in the collateral schedule (Chapter 84), so the credit officer has to ask what a client posts as well as what it holds."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: September–October 2022: UK liability-driven investment funds."
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "why": "Investors decide how much capital managers have and what transparency they owe, including about their primes. This chapter covers **investor types**, the **allocation process** and **SMAs**, **sizing** within caps, **operational due diligence** of prime exposure and rehypothecation, Credit Suisse’s exit from the allocator’s view, and **Open Protocol** reporting.\n\n**Why it matters.** The prime broker’s client is the hedge fund, but the money behind the hedge fund belongs to someone else: a teachers’ pension, a university, a sovereign fund, a family. Those investors decide which managers grow and which close, and their due diligence teams read the fund’s prime brokerage arrangements line by line. When allocators demand more primes, tighter rehypothecation limits, managed accounts or risk reports in a standard format, the demand flows straight back into the prime broker’s onboarding, documentation and reporting. Understanding the allocator is understanding where a prime broker’s balances ultimately come from. (Primer ch. 26)",
+ "flow": {
+  "h": "From programme to ticket",
+  "s": [
+   [
+    "Programme",
+    "$60bn × 6% = $3.6bn."
+   ],
+   [
+    "Manager cap",
+    "6% = $216m."
+   ],
+   [
+    "Fund cap",
+    "10% of $1bn = $100m."
+   ],
+   [
+    "Binding",
+    "Fund cap; $100m commingled."
+   ],
+   [
+    "SMA",
+    "Remaining $116m."
+   ],
+   [
+    "ODD",
+    "Reuse caps, multi-prime, admin."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Allocation cap",
+   "tex": "A=\\min(\\pi P,\\ \\phi NAV)",
+   "say": "Programme cap against fund-size cap.",
+   "vars": [
+    [
+     "\\pi P",
+     "6%×$3.6bn"
+    ],
+    [
+     "\\phi NAV",
+     "10%×$1bn"
+    ]
+   ],
+   "der": [
+    [
+     "Commingled.",
+     "\\$100\\text{m}"
+    ],
+    [
+     "SMA.",
+     "\\$116\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Reuse gap",
+   "tex": "G=\\min(1.4D,\\ LMV)-D",
+   "say": "Unsecured claim if the prime fails with reused assets.",
+   "vars": [
+    [
+     "D",
+     "$510m"
+    ],
+    [
+     "LMV",
+     "$1,110m"
+    ]
+   ],
+   "der": [
+    [
+     "With 140% cap.",
+     "\\$204\\text{m}"
+    ],
+    [
+     "No cap.",
+     "\\$600\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Credit Suisse from the allocator’s chair",
+   "tag": "Observed (primer ch. 26 case study)",
+   "lines": [
+    "Not an insolvency: a wind-down.",
+    "Capacity was the issue: funds whose other primes were full struggled to move.",
+    "ODD now asks for spare capacity at each prime."
+   ],
+   "r": "Multi-prime only helps with room."
+  },
+  {
+   "t": "Open Protocol",
+   "tag": "Primer ch. 26",
+   "lines": [
+    "Launched **2011**; free standard template.",
+    "“Simply a language”, not a warehouse.",
+    "Counterparty section: equity, LMV, SMV, equity % of AUM by prime."
+   ],
+   "r": "Allocators compare prime exposure across managers."
+  },
+  {
+   "t": "Saltmarsh sizes a Kestrel allocation",
+   "tag": "Illustrative, Primer ch. 26, 26.2 Allocation process",
+   "lines": [
+    "**Set-up.** Saltmarsh Pension Fund has $60bn of assets, a hedge fund target of 6% and a rule that no manager exceeds 6% of the hedge fund programme or 10% of the manager’s fund. All numbers are illustrative.",
+    "Hedge fund programme: $60bn × 6% = $3.6bn.",
+    "Cap per manager: $3.6bn × 6% = $216m.",
+    "Cap set by Kestrel’s size: 10% × $1bn NAV = $100m in the commingled fund.",
+    "The fund cap binds, so Saltmarsh can place only $100m in the commingled fund. To deploy the full $216m it opens an SMA run by Kestrel for the remaining $116m.",
+    "Check: $100m + $116m = $216m, 6.0% of the programme and 0.36% of Saltmarsh’s assets."
+   ],
+   "src": "Primer ch. 26, 26.2 Allocation process"
+  },
+  {
+   "t": "How much of Kestrel’s portfolio is at risk at Northbridge",
+   "tag": "Illustrative, Primer ch. 26, 26.3 Operational due diligence (ODD) and the prime broker",
+   "lines": [
+    "**Set-up.** Assume Northbridge applies a contractual limit equal to the US 140% rule. Kestrel’s Northbridge account has longs (LMV) of $1.11bn and a debit balance of $510m.",
+    "Maximum rehypothecable value: 140% × $510m = $714m.",
+    "Securities that must stay segregated: $1,110m − $714m = $396m.",
+    "If Northbridge failed with $714m of Kestrel’s securities reused, Kestrel would owe $510m and be owed $714m of securities back. The gap, $714m − $510m = $204m, is an unsecured claim against the failed firm, about 20% of Kestrel’s $1bn NAV.",
+    "With no contractual limit and all longs reused, the gap would be $1,110m − $510m = $600m, the whole equity in the account. The ODD analyst records the $204m as Kestrel’s worst-case exposure to Northbridge and checks that the other two primes are similarly capped."
+   ],
+   "src": "Primer ch. 26, 26.3 Operational due diligence (ODD) and the prime broker"
+  },
+  {
+   "t": "What a Harbour Point investor keeps",
+   "tag": "Illustrative, Primer ch. 26, 26.6 Allocation trends in 2026",
+   "lines": [
+    "**Set-up.** Harbour Point earns a gross trading return of 18% in a year. It passes through expenses of 6% of NAV, mainly portfolio manager pay, and charges a 20% performance fee on the return after expenses, with no separate management fee. All numbers are illustrative.",
+    "Return after expenses: 18% − 6% = 12%.",
+    "Performance fee: 20% × 12% = 2.4%.",
+    "Net return to the investor: 12% − 2.4% = 9.6%.",
+    "Investor share of gross: 9.6% ÷ 18% = 53.3%. Total cost: 6% + 2.4% = 8.4% of NAV.",
+    "In a weaker year, with a 10% gross return and the same 6% of expenses, the net return is (10% − 6%) × 0.8 = 3.2%, a share of 32%. Pass-through costs are largely fixed, so the investor’s share falls when returns fall."
+   ],
+   "src": "Primer ch. 26, 26.6 Allocation trends in 2026"
+  }
+ ],
+ "table": {
+  "t": "Investor types (BNP Paribas 2025)",
+  "h": [
+   "Type",
+   "HF % of assets",
+   "Demands"
+  ],
+  "r": [
+   [
+    "Pension/sovereign",
+    "12%",
+    "Scale, low fees, SMAs"
+   ],
+   [
+    "Insurer",
+    "16%",
+    "Low vol, look-through"
+   ],
+   [
+    "Endowment",
+    "24%",
+    "Long-term alpha"
+   ],
+   [
+    "Family office",
+    "37%",
+    "Flexibility, co-invest"
+   ],
+   [
+    "Private bank",
+    "4%",
+    "Feeders, liquidity"
+   ]
+  ],
+  "cap": "Primer ch. 26, Table 26.1."
+ },
+ "desk": [
+  "SMA: investor-owned account; investor approves administrator and primes, sees every position, can terminate.",
+  "Credit Suisse’s 2021–22 exit tested multi-prime: funds whose other primes were full struggled to move.",
+  "Open Protocol: launched 2011, a free template, “simply a language”, not a data warehouse.",
+  "Insurers want look-through for capital rules; pensions push for fee breaks at scale.",
+  "ODD analysts ask primes for reuse caps and asset segregation; primes increasingly send standard ODD packs.",
+  "**On the desk.** ‘Can you give us the Open Protocol by the tenth?’ is a routine request from a consultant to a fund’s chief operating officer, who in turn chases each prime for its month-end margin and exposure file. (Primer ch. 26)",
+  "**How experts say it.** ‘They failed ODD’ means the operational team vetoed a manager the investment team liked; it is rarely reversed. ‘Is the second prime live?’ asks whether a backup prime carries real positions and financing or only a signed agreement. ‘What’s the rehypo cap?’ asks for the contractual limit on the prime’s reuse of the fund’s assets. ‘What’s the all-in?’ asks for total fees and pass-through expenses as a share of NAV or of gross return. (Primer ch. 26)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming custody is safe at any prime. Without a reuse cap, the fund’s whole account equity can be an unsecured claim.",
+  "**Reading investor due diligence as investment only.** Operational due diligence often holds an independent veto and examines each prime broker, including whether every listed prime is live."
+ ],
+ "links": [
+  "HF5",
+  "HF15",
+  "LG4",
+  "SY3"
+ ],
+ "recall": [
+  [
+   "Saltmarsh’s per-manager cap?",
+   "$216m."
+  ],
+  [
+   "Commingled amount?",
+   "$100m."
+  ],
+  [
+   "Reuse gap?",
+   "$204m."
+  ],
+  [
+   "Open Protocol launched?",
+   "2011."
+  ]
+ ],
+ "mem": {
+  "cue": "Size within caps, check the reuse gap",
+  "idea": "ODD measures the worst-case prime claim.",
+  "pic": "shield"
+ }
+}

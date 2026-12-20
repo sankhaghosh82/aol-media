@@ -1,1 +1,118 @@
-{"why": "J.P. Morgan's business is **Prime Finance**, inside **Equity Markets** in the Commercial & Investment Bank; the US booking entity is **J.P. Morgan Securities LLC**. The franchise came with **Bear Stearns**: the ratio was revised from 0.05473 to **0.21753** JPMorgan shares per Bear share, and the deal completed on **30 May 2008**. Equity Markets was **$4,954m in 3Q26 (+49%)**. CET1 is **14.0%** against 11.5%, and the G-SIB surcharge is **4.5%**, the highest in the US. The rule for reading the three: **scope, funding rule and population differ**, so never compare total assets or chain lines across firms.", "flow": {"h": "Building one comparable column", "s": [["Scope", "JPM: not disclosed."], ["Level", "MS $3,430m > GS $3,365m."], ["Growth", "GS +96.1%."], ["Mix", "MS 59.1%."], ["Period", "9M: MS by $33m."]]}, "maths": [{"n": "Revised ratio", "tex": "\\frac{0.21753}{0.05473}", "say": "How much richer the revised Bear terms were.", "vars": [], "der": [["Multiple.", "3.97\\times"]]}], "ex": [{"t": "Building one comparable column", "tag": "Our calculation (primer ch. 154)", "lines": ["Scope: JPM's $4,954m includes cash and derivatives: shown as **not disclosed**, not zero.", "Level: MS **$3,430m** leads GS **$3,365m** by $65m (1.9%).", "Growth: GS +96.1% vs MS +62.6%.", "Mix: MS 59.1% of equities vs GS 52.2%.", "Period: 9M26 MS leads by $33m; 2025 by $615m ($7,810m vs $7,195m)."], "r": "Name the test before naming the leader."}, {"t": "What the revised Bear ratio did", "tag": "JPMorgan 8-K; our calculation (primer ch. 153)", "lines": ["0.05473 → **0.21753**: almost 4× the shares.", "95 million new shares, 39.5% of Bear after issue.", "The 2008 letter: the merger 'completed our franchise in... Prime Brokerage and Commodities'."], "r": "JPM bought prime in a crisis."}], "desk": ["Never chain lines across firms.", "Show non-disclosure as such.", "G-SIB 4.5% makes JPM's LE expensive."], "wrong": ["**Using total assets ($5,092bn at JPMorgan Chase) to size a prime book.**", "**Ranking without naming the measure.** Level, growth and mix give different leaders."], "links": ["BZ2", "BZ3", "BZ5", "BS9"], "recall": [["JPM Equity Markets 3Q26?", "$4,954m (+49%)."], ["JPM G-SIB surcharge?", "4.5%."], ["Bear completion date?", "30 May 2008."]], "mem": {"cue": "Scope, funding, population", "idea": "Three firms, three definitions: compare tests, not totals.", "pic": "lens"}}
+{
+ "why": "J.P. Morgan's business is **Prime Finance**, inside **Equity Markets** in the Commercial & Investment Bank; the US booking entity is **J.P. Morgan Securities LLC**. The franchise came with **Bear Stearns**: the ratio was revised from 0.05473 to **0.21753** JPMorgan shares per Bear share, and the deal completed on **30 May 2008**. Equity Markets was **$4,954m in 3Q26 (+49%)**. CET1 is **14.0%** against 11.5%, and the G-SIB surcharge is **4.5%**, the highest in the US. The rule for reading the three: **scope, funding rule and population differ**, so never compare total assets or chain lines across firms.",
+ "flow": {
+  "h": "Building one comparable column",
+  "s": [
+   [
+    "Scope",
+    "JPM: not disclosed."
+   ],
+   [
+    "Level",
+    "MS $3,430m > GS $3,365m."
+   ],
+   [
+    "Growth",
+    "GS +96.1%."
+   ],
+   [
+    "Mix",
+    "MS 59.1%."
+   ],
+   [
+    "Period",
+    "9M: MS by $33m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Revised ratio",
+   "tex": "\\frac{0.21753}{0.05473}",
+   "say": "How much richer the revised Bear terms were.",
+   "vars": [],
+   "der": [
+    [
+     "Multiple.",
+     "3.97\\times"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Building one comparable column",
+   "tag": "Our calculation (primer ch. 154)",
+   "lines": [
+    "Scope: JPM's $4,954m includes cash and derivatives: shown as **not disclosed**, not zero.",
+    "Level: MS **$3,430m** leads GS **$3,365m** by $65m (1.9%).",
+    "Growth: GS +96.1% vs MS +62.6%.",
+    "Mix: MS 59.1% of equities vs GS 52.2%.",
+    "Period: 9M26 MS leads by $33m; 2025 by $615m ($7,810m vs $7,195m)."
+   ],
+   "r": "Name the test before naming the leader."
+  },
+  {
+   "t": "What the revised Bear ratio did",
+   "tag": "JPMorgan 8-K; our calculation (primer ch. 153)",
+   "lines": [
+    "0.05473 → **0.21753**: almost 4× the shares.",
+    "95 million new shares, 39.5% of Bear after issue.",
+    "The 2008 letter: the merger 'completed our franchise in... Prime Brokerage and Commodities'."
+   ],
+   "r": "JPM bought prime in a crisis."
+  }
+ ],
+ "desk": [
+  "Never chain lines across firms.",
+  "Show non-disclosure as such.",
+  "G-SIB 4.5% makes JPM's LE expensive."
+ ],
+ "wrong": [
+  "**Using total assets ($5,092bn at JPMorgan Chase) to size a prime book.**",
+  "**Ranking without naming the measure.** Level, growth and mix give different leaders."
+ ],
+ "links": [
+  "BZ2",
+  "BZ3",
+  "BZ5",
+  "BS9"
+ ],
+ "recall": [
+  [
+   "JPM Equity Markets 3Q26?",
+   "$4,954m (+49%)."
+  ],
+  [
+   "JPM G-SIB surcharge?",
+   "4.5%."
+  ],
+  [
+   "Bear completion date?",
+   "30 May 2008."
+  ]
+ ],
+ "mem": {
+  "cue": "Scope, funding, population",
+  "idea": "Three firms, three definitions: compare tests, not totals.",
+  "pic": "lens"
+ },
+ "table": {
+  "t": "What each earnings release says drove Equity Markets (amounts as first reported in each release)",
+  "h": [
+   "Quarter",
+   "Release wording on Equity Markets"
+  ],
+  "r": [
+   [
+    "1Q24",
+    "‘$2.7 billion, flat to the prior year’"
+   ],
+   [
+    "2Q24",
+    "‘$3.0 billion, up 21%, driven by strong performance in Equity Derivatives and Prime’"
+   ]
+  ],
+  "cap": "Primer ch. 153, Table 153.4."
+ }
+}

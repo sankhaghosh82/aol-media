@@ -1,1 +1,160 @@
-{"why": "A prime **strategy** is a short list: **which clients, products and regions**, what the firm will win on, and what it will not do. Each choice passes three tests: return on LE above the hurdle, fit with the binding constraint, and resilience in stress. FY2026: LE **$240bn**, net revenue **$3,000m (125bp)**, cost $1,200m, pre-tax **$1,800m**, RoE **14.1%**. The **break-even yield is 114bp**, and **1bp is worth $24m a year**. The G-SIB score is **602.8 against 630**: one step costs **$2.2bn of CET1, $264m a year**.", "flow": {"h": "Three scenarios to FY2030", "s": [["Steady growth", "LE $320bn, RoE 15.5%."], ["Spread squeeze", "Yield 100bp, RoE 9.4%."], ["Capital-light", "Less LE per dollar."]]}, "maths": [{"n": "Break-even yield", "tex": "y^*=\\frac{C}{LE}+\\frac{h}{1-t}\\times4\\%", "say": "Cost per dollar of LE plus the capital hurdle.", "vars": [["C", "\\$1{,}200m"], ["LE", "\\$240bn"]], "der": [["Cost.", "50\\text{bp}"], ["Hurdle.", "64\\text{bp}"], ["Break-even.", "114\\text{bp}"]]}, {"n": "G-SIB step cost", "tex": "\\Delta K=0.5\\%\\times RWA_{group}", "say": "One bucket step adds 50bp of CET1 on group RWA.", "vars": [["RWA", "\\$440bn"]], "der": [["CET1.", "\\$2.2\\text{bn}"], ["Cost at 12%.", "\\$264\\text{m a year}"]]}], "ex": [{"t": "Three scenarios to FY2030", "tag": "Illustrative (primer ch. 164)", "lines": ["Steady growth: LE +$20bn a year to $320bn; yield 125bp → revenue $4,000m; cost $1,350.6m; pre-tax $2,649.4m; capital $12.8bn → **RoE 15.5%**.", "Spread squeeze: LE flat; yield 100bp → pre-tax $1,200m → **RoE 9.4%**, below 12%.", "Capital-light winner: better netting, less LE per dollar of demand."], "r": "Yield matters more than size."}], "desk": ["Price every bp: it's $24m a year.", "Watch G-SIB headroom on every growth plan.", "Say what you won't do."], "wrong": ["**Growing LE without checking the G-SIB threshold.** One step costs $264m a year.", "**Setting strategy by revenue rank.**"], "links": ["BZ6", "BZ14", "BS9", "BZ1"], "recall": [["Break-even yield on LE?", "114bp."], ["Value of 1bp?", "$24m a year."], ["G-SIB step cost?", "$2.2bn CET1, $264m a year."]], "mem": {"cue": "Yield over size", "idea": "A basis point of yield is worth more than a billion of LE near the G-SIB line.", "pic": "compass"}}
+{
+ "why": "A prime **strategy** is a short list: **which clients, products and regions**, what the firm will win on, and what it will not do. Each choice passes three tests: return on LE above the hurdle, fit with the binding constraint, and resilience in stress. FY2026: LE **$240bn**, net revenue **$3,000m (125bp)**, cost $1,200m, pre-tax **$1,800m**, RoE **14.1%**. The **break-even yield is 114bp**, and **1bp is worth $24m a year**. The G-SIB score is **602.8 against 630**: one step costs **$2.2bn of CET1, $264m a year**.",
+ "flow": {
+  "h": "Three scenarios to FY2030",
+  "s": [
+   [
+    "Steady growth",
+    "LE $320bn, RoE 15.5%."
+   ],
+   [
+    "Spread squeeze",
+    "Yield 100bp, RoE 9.4%."
+   ],
+   [
+    "Capital-light",
+    "Less LE per dollar."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even yield",
+   "tex": "y^*=\\frac{C}{LE}+\\frac{h}{1-t}\\times4\\%",
+   "say": "Cost per dollar of LE plus the capital hurdle.",
+   "vars": [
+    [
+     "C",
+     "$1,200m"
+    ],
+    [
+     "LE",
+     "$240bn"
+    ]
+   ],
+   "der": [
+    [
+     "Cost.",
+     "50\\text{bp}"
+    ],
+    [
+     "Hurdle.",
+     "64\\text{bp}"
+    ],
+    [
+     "Break-even.",
+     "114\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "G-SIB step cost",
+   "tex": "\\Delta K=0.5\\%\\times RWA_{group}",
+   "say": "One bucket step adds 50bp of CET1 on group RWA.",
+   "vars": [
+    [
+     "RWA",
+     "$440bn"
+    ]
+   ],
+   "der": [
+    [
+     "CET1.",
+     "\\$2.2\\text{bn}"
+    ],
+    [
+     "Cost at 12%.",
+     "\\$264\\text{m a year}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three scenarios to FY2030",
+   "tag": "Illustrative (primer ch. 164)",
+   "lines": [
+    "Steady growth: LE +$20bn a year to $320bn; yield 125bp → revenue $4,000m; cost $1,350.6m; pre-tax $2,649.4m; capital $12.8bn → **RoE 15.5%**.",
+    "Spread squeeze: LE flat; yield 100bp → pre-tax $1,200m → **RoE 9.4%**, below 12%.",
+    "Capital-light winner: better netting, less LE per dollar of demand."
+   ],
+   "r": "Yield matters more than size."
+  }
+ ],
+ "desk": [
+  "Price every bp: it's $24m a year.",
+  "Watch G-SIB headroom on every growth plan.",
+  "Say what you won't do."
+ ],
+ "wrong": [
+  "**Growing LE without checking the G-SIB threshold.** One step costs $264m a year.",
+  "**Setting strategy by revenue rank.**"
+ ],
+ "links": [
+  "BZ6",
+  "BZ14",
+  "BS9",
+  "BZ1"
+ ],
+ "recall": [
+  [
+   "Break-even yield on LE?",
+   "114bp."
+  ],
+  [
+   "Value of 1bp?",
+   "$24m a year."
+  ],
+  [
+   "G-SIB step cost?",
+   "$2.2bn CET1, $264m a year."
+  ]
+ ],
+ "mem": {
+  "cue": "Yield over size",
+  "idea": "A basis point of yield is worth more than a billion of LE near the G-SIB line.",
+  "pic": "compass"
+ },
+ "table": {
+  "t": "Build, buy or partner: the five criteria (analysis)",
+  "h": [
+   "Criterion",
+   "Build",
+   "Buy",
+   "Partner"
+  ],
+  "r": [
+   [
+    "Time to market",
+    "Slow: years for a platform",
+    "Fast, once integrated",
+    "Fastest"
+   ],
+   [
+    "Capital and cost",
+    "Spread over time, mostly staff and technology",
+    "Large and upfront, plus goodwill",
+    "Low; paid as fees or revenue share"
+   ],
+   [
+    "Control of the client",
+    "Full",
+    "Full, after integration",
+    "Shared; the partner sees the client"
+   ],
+   [
+    "Operational risk",
+    "In-house, known",
+    "Integration risk, inherited problems",
+    "Third-party and concentration risk"
+   ],
+   [
+    "Exit cost",
+    "Write-off of the build",
+    "Hard to unwind; write-down",
+    "Notice period and migration"
+   ]
+  ],
+  "cap": "Primer ch. 164, Table 164.3."
+ }
+}

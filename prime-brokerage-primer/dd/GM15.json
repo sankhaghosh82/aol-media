@@ -1,0 +1,163 @@
+{
+ "why": "EU rules shape every member market. This chapter covers the **dark cap**, **tapes**, **short notification** and **CSDR**.\n\n**Why it matters.** A European prime brokerage desk works across 27 countries but under one set of market rules. Where a client’s order may be crossed, how long a fail may run before it costs money, when a fund’s short becomes public and what must be reported the day after a stock loan are all answered in Brussels and Paris, not in each capital. A desk that knows the EU layer can answer most of a client’s questions once, for every market, and knows which questions (taxes, holdings thresholds, bans, local lending practice) need the national chapter. It also knows what is about to move: allocations and confirmations change on 7 December 2026, T+1 arrives on 11 October 2027, and supervision of the largest venues may pass to ESMA. (Primer ch. 174)",
+ "flow": {
+  "h": "EU layers",
+  "s": [
+   [
+    "MiFIR",
+    "Dark cap."
+   ],
+   [
+    "Tapes",
+    "Consolidation."
+   ],
+   [
+    "SSR",
+    "Short notification."
+   ],
+   [
+    "CSDR",
+    "Fail penalties."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Dark share",
+   "tex": "d=\\frac{V_{RPW}}{V_{EU}}",
+   "say": "Against 7%.",
+   "vars": [
+    [
+     "V_{RPW}",
+     "150"
+    ],
+    [
+     "V_{EU}",
+     "2,000"
+    ]
+   ],
+   "der": [
+    [
+     "d.",
+     "7.5\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company Y",
+   "tag": "Illustrative (primer ch. 174)",
+   "lines": [
+    "ESMA’s data show €2.0bn of EU trading in Company Y over the measurement period, of which €150m was matched under the reference price waiver (RPW).",
+    "The dark share is €150m ÷ €2,000m = **7.5%**, above the 7% cap.",
+    "Within two working days of ESMA’s publication every venue suspends RPW trading in Company Y for **three months**.",
+    "Midpoint orders must find another route: lit books, periodic auctions, the closing auction, an SI or a negotiated trade.",
+    "Had RPW trading been €130m, the share would have been 6.5% and dark books would have stayed open."
+   ],
+   "r": "The cap bites per name: a router must track each stock’s dark share and switch routes when ESMA publishes."
+  },
+  {
+   "t": "Crane",
+   "tag": "Illustrative (primer ch. 174)",
+   "lines": [
+    "Crane Capital short in Paris and in London Crane Capital, a London long/short fund (Chapter 173), builds a short in Company Y, a French company listed on Euronext Paris with 100,000,000 shares in issue (illustrative), through a swap with Northbridge International plc.",
+    "Paris is on Coordinated Universal Time plus one hour (UTC+1) in November.",
+    "Monday 9 November 2026: the net short reaches 250,000 shares, 0.25% of issued capital.",
+    "It has crossed 0.1% and 0.2%, so Crane notifies the AMF of its 0.25% position by 15:30 Paris on Tuesday 10 November (14:30 London, 22:30 Hong Kong, 09:30 New York).",
+    "Thursday November: the short reaches 550,000 shares, 0.55%, worth €22m at €40 a share (illustrative).",
+    "It has crossed 0.3%, 0.4% and 0.5%.",
+    "By 15:30 Paris on Friday 13 November it notifies the AMF and discloses the position publicly; the AMF’s website shows Crane Capital’s name, Company Y and 0.55%."
+   ],
+   "r": "The swap does not hide the position: the SSR counts it as fully as a cash short."
+  },
+  {
+   "t": "Testing a share against the 7% cap",
+   "tag": "Illustrative, Primer ch. 174, 174.1 MiFID II and MiFIR",
+   "lines": [
+    "**Set-up.** ESMA’s data show €2.0bn of EU trading in Company Y’s shares over the measurement period, of which €150m was matched under the reference price waiver.",
+    "The dark share is €150m ÷ €2,000m = 7.5%, above 7%.",
+    "Within two working days of ESMA’s publication, every venue suspends RPW trading in Company Y for three months.",
+    "Midpoint orders that would have gone to dark books must find another route: lit books, periodic auctions, the closing auction, an SI or a negotiated trade, which the cap no longer covers.",
+    "Had RPW trading been €130m, the share would have been 6.5% and dark books would have stayed open."
+   ],
+   "src": "Primer ch. 174, 174.1 MiFID II and MiFIR"
+  },
+  {
+   "t": "Three days of fails on €5m of shares",
+   "tag": "Primer ch. 174, 174.3 CSDR settlement discipline and T+1",
+   "lines": [
+    "**Set-up.** A delivery of €5m of shares fails for three business days.",
+    "Illiquid share, today: 0.5bp × €5,000,000 × 3 = €750.",
+    "Illiquid share, at the proposed 0.75bp: 0.75bp × €5,000,000 × 3 = €1,125, half as much again.",
+    "Liquid share, unchanged at 1.0bp: 1.0bp × €5,000,000 × 3 = €1,500.",
+    "The amounts are small against a €5m trade, which is why the debate about buy-ins continues: a penalty prices the fail, it does not end it."
+   ],
+   "src": "Primer ch. 174, 174.3 CSDR settlement discipline and T+1"
+  },
+  {
+   "t": "A euro-area swap-hedge inventory pool (illustrative fee and cost)",
+   "tag": "Illustrative, Primer ch. 174, 174.5 The Savings and Investments Union",
+   "lines": [
+    "**Set-up.** Northbridge Europe SE holds I = €100m of euro-area shares as hedges of clients’ long swaps. It lends u = 50% to cover client and street shorts at an average fee f = 0.35% a year, plausible for a book of general collateral with some warm names. The cost of keeping the pool lendable is c = 0.10% a year of the whole pool: capital and operations, plus a buffer for fail penalties.",
+    "Fee income: 0.50 × €100m × 0.35% = €0.175m a year.",
+    "Cost: 0.10% × €100m = €0.100m a year.",
+    "Net revenue = €0.175m − €0.100m = €0.075m a year.",
+    "Break-even utilisation u* = c ÷ f = 0.10% ÷ 0.35% = 28.6%.",
+    "The EU twist: when a swap client unwinds, the hedge is sold and the loans must be recalled. If a €5m recall of a liquid share arrives two days late, the CSDR penalty is 1.0bp × €5m × 2 = €1,000, which the desk recovers from the late borrower or absorbs."
+   ],
+   "src": "Primer ch. 174, 174.5 The Savings and Investments Union"
+  }
+ ],
+ "table": {
+  "t": "Tapes",
+  "h": [
+   "Tape",
+   "Provider"
+  ],
+  "r": [
+   [
+    "Shares and ETFs",
+    "EuroCTP"
+   ]
+  ],
+  "cap": "Primer ch. 174, Table 174.2."
+ },
+ "desk": [
+  "Suspension within two working days of ESMA’s publication.",
+  "Negotiated trades fall outside the cap.",
+  "Paris is UTC+1 in November.",
+  "CSDR cash penalties since 1 February 2022; no mandatory buy-ins in force.",
+  "Desk shorthand: ‘RPW’.",
+  "**On the desk.** Funds watch the 0.5% line more closely than the 0.1% line. A named public position invites a squeeze, so some managers size European shorts to stay below it. The obligation to report sits with the position holder, not the prime broker; a prime broker supplies data and, where agreed, a reporting service. (Primer ch. 174)",
+  "**How experts say it.** ‘Are you ready for December?’ asks whether a firm’s allocation and confirmation flows meet the settlement discipline requirements of 7 December 2026. ‘The penalties are a cost line, not a deterrent’ is a common desk view of 1bp a day on liquid shares. ‘Buy-ins are in the drawer’ means the Commission’s power exists but has not been used. ‘Financing trades are carved out’ means stock loans and repos keep their own settlement cycle under Regulation 2025/2075. (Primer ch. 174)"
+ ],
+ "wrong": [
+  "**Trap.** Believing a swap avoids short disclosure. The economic net short counts.",
+  "**Counting only shares in a short-position report.** The SSR counts derivatives in the net short, and the threshold is 0.1% for reporting and 0.5% for public naming."
+ ],
+ "links": [
+  "GM5",
+  "GM16",
+  "ST10"
+ ],
+ "recall": [
+  [
+   "Cap?",
+   "7%."
+  ],
+  [
+   "Suspension?",
+   "3 months."
+  ],
+  [
+   "Tape?",
+   "EuroCTP."
+  ]
+ ],
+ "mem": {
+  "cue": "7% cap",
+  "idea": "A name whose dark trading exceeds 7% of EU volume loses the reference price waiver for three months.",
+  "pic": "shield"
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "why": "Canada is close to the US but has its own plumbing. This chapter covers **CDS**, **UMIR 6.2** and **inventory**.\n\n**Why it matters.** Canada shares New York’s clock, its T+1 cycle and many of its companies. The differences are in the detail: its own regulator and rulebook, a settlement holiday that is not a trading holiday, disclosure that ignores most swaps, a new rule on settling short sales, and lending supplied by some of the world’s largest pension funds. (Primer ch. 170)",
+ "flow": {
+  "h": "Short in Canada",
+  "s": [
+   [
+    "Borrow",
+    "Pension lender."
+   ],
+   [
+    "Mark",
+    "UMIR 6.2."
+   ],
+   [
+    "Collateral",
+    "102%."
+   ],
+   [
+    "Settle",
+    "CDS T+1."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Net inventory",
+   "tex": "N=uIf-cI",
+   "say": "Annual net.",
+   "vars": [
+    [
+     "u",
+     "60%"
+    ],
+    [
+     "I",
+     "C$100m"
+    ],
+    [
+     "f",
+     "0.30%"
+    ],
+    [
+     "c",
+     "0.10%"
+    ]
+   ],
+   "der": [
+    [
+     "N.",
+     "C\\$80{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Phalarope",
+   "tag": "Illustrative (primer ch. 170)",
+   "lines": [
+    "Phalarope Capital, an illustrative Toronto long/short fund, holds its prime account at Northbridge Securities LLC (limited liability company);",
+    "Northbridge has no Canadian entity, so trades go through a local CIRO-regulated dealer that is a CDS participant.",
+    "On Monday 9 November 2026 Phalarope sells short C$5m of Company L, an illustrative TSX-listed miner, after Northbridge borrows the shares from a pension fund’s agent lender, which meets the reasonable-expectation test (Figure 170.2).",
+    "The order is marked ‘short’ under UMIR 6.2, and Northbridge posts 102% × C$5m = C$5.1m in cash to the lender.",
+    "The sale settles at CDS on Tuesday 10 November (T+1) with the borrowed shares.",
+    "If it fails: November has no settlement but the TSX is open, so it counts as a trading day; ten trading days after November is Tuesday 24 November, the UMIR 7.10 report date.",
+    "If Bulletin 26-0066 is adopted: action by Wednesday 18 November, five business days after settlement not counting November (Tuesday 17 if it counts)."
+   ],
+   "r": "The 35-day clock does not apply; for a deemed-to-own sale it would end on Monday 14 December 2026."
+  },
+  {
+   "t": "2008 order",
+   "tag": "Case study (primer ch. 170)",
+   "lines": [
+    "In September 2008, as the SEC banned short sales of financial stocks, the OSC banned short sales of certain financial issuers listed on the TSX and in the US, with the support of the other CSA members.",
+    "The list included the five largest banks, Manulife and Sun Life.",
+    "It was extended to October 2008 and then lapsed.",
+    "The logic was defensive: an interlisted share banned in New York but not in Toronto would have drawn the shorts north."
+   ],
+   "r": "Any future Canadian ban is likely to track a US one, so a prime’s ban playbook for interlisted names must cover both markets at once."
+  },
+  {
+   "t": "Inventory economics in Canada",
+   "tag": "Illustrative, Primer ch. 170, 170.3 Inventory and prime presence",
+   "lines": [
+    "**Set-up.** A prime broker has I = C$100m of an S&P/TSX 60 name to lend and lends u = 60% of it at an illustrative fee of f = 0.30% a year; the cost of sourcing and holding it (agent’s split, hedge funding and capital) is an illustrative c = 0.10% a year on the whole C$100m. The fee is plausible because most S&P/TSX 60 names are general collateral: easy to borrow and lent at low rates.",
+    "Fee earned: 0.60 × C$100m × 0.30% = C$180,000 a year.",
+    "Cost: 0.10% × C$100m = C$100,000 a year.",
+    "Net revenue = u × I × f − c × I = C$180,000 − C$100,000 = C$80,000 a year.",
+    "Break-even utilisation u* = c ÷ f = 0.10% ÷ 0.30% = 33.3%.",
+    "The Canadian twist: the pension funds’ supply keeps general-collateral fees low, so the money is in small caps. The same C$100m of a small miner lent at an illustrative 3%, with only 30% used and a cost of 0.50%, earns 0.30 × C$100m × 3% − 0.50% × C$100m = C$900,000 − C$500,000 = C$400,000, with break-even utilisation of 16.7%. Against China’s model in Chapter 186 (8% fee, 3% uplift, break-even 37.5%), the large-cap break-even is similar but the fee per dollar lent is far lower."
+   ],
+   "src": "Primer ch. 170, 170.3 Inventory and prime presence"
+  }
+ ],
+ "table": {
+  "t": "Canada",
+  "h": [
+   "Point",
+   "Value"
+  ],
+  "r": [
+   [
+    "TSX",
+    "2,089 issuers"
+   ],
+   [
+    "Value",
+    "C$6,285.6bn"
+   ]
+  ],
+  "cap": "Primer ch. 170, Table 170.1."
+ },
+ "desk": [
+  "OSC banned shorts in certain financials in September 2008.",
+  "CDS settles T+1.",
+  "A US holiday with TSX open still counts as a trading day.",
+  "Small miners lend at much higher fees.",
+  "Desk shorthand: ‘CNS’.",
+  "**On the desk.** The checklist for a London or Hong Kong desk: a Canadian holiday calendar with November, December and 28 December as non-settlement days; a CIRO-regulated executing and settling dealer; MOC orders in before the 15:50 imbalance and never cancelled after the 15:56–15:57 freeze; a locate and borrow before every short, because the reasonable-expectation rule now applies to every dealer; a fail report watch at ten trading days; and an early-warning monitor at 10%, counting shares but not most swaps. The money is in financing and hard-to-borrow small caps; the worries are recalls in crowded small-cap shorts, fails around holidays, and the changes in train: SSCB hours, the client-fail proposal and TMX’s purchase of Cboe Canada. (Primer ch. 170)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming a US prime can settle directly at CDS. It needs a local participant.",
+  "**Assuming Canada has a price test like Rule 201.** It has none: shorts are marked under UMIR 6.2 and need a reasonable expectation to settle, and fails are reported after ten trading days."
+ ],
+ "links": [
+  "GM3",
+  "GM11",
+  "GM13"
+ ],
+ "recall": [
+  [
+   "Rule?",
+   "UMIR 6.2."
+  ],
+  [
+   "CCP?",
+   "CDS."
+  ],
+  [
+   "u*?",
+   "33.3%."
+  ]
+ ],
+ "mem": {
+  "cue": "Pensions supply GC",
+  "idea": "Canada’s pension funds supply cheap large-cap stock, so the borrow fees are earned in small caps.",
+  "pic": "anchor"
+ }
+}

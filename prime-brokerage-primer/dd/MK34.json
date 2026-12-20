@@ -1,0 +1,259 @@
+{
+ "why": "Margin models, risk limits and every strategy chapter rest on the statistics of risk. This chapter builds them from returns: **volatility** by hand and its **√T** scaling, **correlation** and the **hedge ratio** (why 0.8 is not enough), **beta** and **beta-adjusted exposure**, and **VaR**, parametric and historical, with the **fat tails** that real markets show.\n\n**Why it matters.** A prime broker lends against a hedge fund’s portfolio, so it must judge how much that portfolio could lose before the loan is repaid. Every margin model, risk limit and credit conversation rests on the statistics in this chapter: volatility, correlation, beta, value at risk, stress losses and days to liquidate. A credit officer who asks ‘what’s the beta-adjusted net?’ or ‘how many days of volume is that?’ is using them. This chapter builds them from nothing, with real market data, for the margin chapters of Volume V and the risk chapters of Volume VII. (Primer ch. 7)",
+ "flow": {
+  "h": "From five returns to an annual number",
+  "s": [
+   [
+    "Returns",
+    "+1.0, −0.5, +2.0, −1.5, +0.5%."
+   ],
+   [
+    "Mean",
+    "0.3%."
+   ],
+   [
+    "Squares",
+    "0.49, 0.64, 2.89, 3.24, 0.04; sum 7.30."
+   ],
+   [
+    "Variance",
+    "7.30 ÷ 4 = 1.825."
+   ],
+   [
+    "Daily σ",
+    "1.35%."
+   ],
+   [
+    "Annual",
+    "× √252 = 21.4%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Minimum-variance hedge",
+   "tex": "h^*=\\rho\\,\\frac{\\sigma_p}{\\sigma_h},\\quad \\sigma_{res}=\\sigma_p\\sqrt{1-\\rho^2}",
+   "say": "The best hedge leaves the uncorrelated part of the risk.",
+   "vars": [
+    [
+     "\\rho",
+     "0.8"
+    ],
+    [
+     "\\sigma_p",
+     "20%"
+    ],
+    [
+     "\\sigma_h",
+     "16%"
+    ]
+   ],
+   "der": [
+    [
+     "Ratio.",
+     "0.8\\times20/16=1.0"
+    ],
+    [
+     "Residual.",
+     "20\\%\\times0.6=12\\%"
+    ],
+    [
+     "Dollars.",
+     "\\$20\\text{m}\\to\\$12\\text{m};\\ \\text{daily}\\ \\$0.76\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Beta-adjusted net",
+   "tex": "N_\\beta=\\sum L_i\\beta_i-\\sum S_j\\beta_j",
+   "say": "Dollar exposure scaled by each side’s market sensitivity.",
+   "vars": [
+    [
+     "L\\beta",
+     "1.85×1.2=2.22"
+    ],
+    [
+     "S\\beta",
+     "1.15×0.8=0.92"
+    ]
+   ],
+   "der": [
+    [
+     "Net.",
+     "\\$1.30\\text{bn}=130\\%"
+    ],
+    [
+     "10% fall.",
+     "\\approx-\\$130\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Parametric VaR",
+   "tex": "\\text{VaR}=z\\,\\sigma\\,V\\sqrt{T}",
+   "say": "Normal-distribution loss at a confidence level.",
+   "vars": [
+    [
+     "z",
+     "2.33"
+    ],
+    [
+     "\\sigma",
+     "1.5%"
+    ],
+    [
+     "V",
+     "$100m"
+    ]
+   ],
+   "der": [
+    [
+     "One day.",
+     "\\$3.49\\text{m}"
+    ],
+    [
+     "Ten days.",
+     "3.49\\times3.16\\approx\\$11.0\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s beta-adjusted exposure",
+   "tag": "Illustrative (primer ch. 7)",
+   "lines": [
+    "Longs **$1.85bn**, high-beta tech, β 1.2 → $2.22bn.",
+    "Shorts **$1.15bn**, utilities and staples, β 0.8 → $0.92bn.",
+    "Beta-adjusted net **$1.30bn (130%)** vs dollar net 70%.",
+    "A 10% market fall costs about **$130m, 13%** of the fund."
+   ],
+   "r": "Dollar-neutral is not market-neutral."
+  },
+  {
+   "t": "Historical against parametric VaR",
+   "tag": "Illustrative (primer ch. 7)",
+   "lines": [
+    "Parametric 99%: **$3.49m** on $100m.",
+    "Historical: apply the last 500 S&P 500 daily returns; the 5th-worst loss sets the 99% number.",
+    "Fat tails: historical is usually larger, and expected shortfall larger still."
+   ],
+   "r": "Models built on the normal curve under-count bad days."
+  },
+  {
+   "t": "Volatility by hand from five daily returns",
+   "tag": "Primer ch. 7, 7.2 Volatility",
+   "lines": [
+    "**Set-up.** A stock’s daily returns over five days are +1.0%, −0.5%, +2.0%, −1.5% and +0.5%.",
+    "Average: (1.0 − 0.5 + 2.0 − 1.5 + 0.5) ÷ 5 = 1.5 ÷ 5 = 0.3%.",
+    "Distances from the average: 0.7, −0.8, 1.7, −1.8 and 0.2.",
+    "Squared distances: 0.49, 0.64, 2.89, 3.24 and 0.04. Squaring makes every distance positive and weights large moves heavily.",
+    "Sum: 7.30. Divide by n − 1 = 4: variance = 1.825.",
+    "Square root: daily volatility = √1.825 = 1.35%.",
+    "Annual volatility: 1.35% × √252 = 1.35% × 15.87 = 21.4%."
+   ],
+   "src": "Primer ch. 7, 7.2 Volatility"
+  },
+  {
+   "t": "Hedging a $100m portfolio with a 0.8-correlated index future",
+   "tag": "Primer ch. 7, 7.3 Correlation and diversification",
+   "lines": [
+    "Hedge ratio: 0.8 × 20% ÷ 16% = 1.0. Sell $1.00 of futures for every $1.00 of stock: $100m notional.",
+    "Residual volatility: 20% × √(1 − 0.82) = 20% × √0.36 = 20% × 0.6 = 12%.",
+    "In dollars: annual one-standard-deviation risk falls from $20m to $12m. Daily, $12m ÷ √252 = $0.76m.",
+    "The hedge removes only 40% of the volatility, even though 0.8 sounds like a high correlation. To halve volatility needs a correlation of 0.87; to remove 90% of it needs 0.995."
+   ],
+   "src": "Primer ch. 7, 7.3 Correlation and diversification"
+  },
+  {
+   "t": "One-day 99% VaR of a $100m portfolio",
+   "tag": "Primer ch. 7, 7.5 Measuring losses",
+   "lines": [
+    "Parametric, daily volatility 1.5%: 2.33 × 1.5% × $100m = $3.49m. On 99 days in 100 the portfolio should lose less than about $3.5m.",
+    "Ten-day horizon by the square-root rule: $3.49m × √10 = $3.49m × 3.16 ≈ $11.0m.",
+    "Historical, on real data: hold $100m of the S&P 500 and apply its 500 daily returns from November 2024 to 5 November 2026. 1% of 500 days is 5 days, so the 99% VaR is the fifth-worst loss. The five worst days were −5.97% (4 April 2025), −4.84% (3 April 2025), −4.36% (5 November 2026), −3.46% (10 April 2025) and −2.95% (18 December 2024). Historical VaR = $2.95m.",
+    "Parametric on the same window: daily volatility was 1.03%, so VaR = 2.33 × 1.03% × $100m = $2.40m. The historical figure is about 23% higher because the window contains fat-tailed days."
+   ],
+   "src": "Primer ch. 7, 7.5 Measuring losses"
+  }
+ ],
+ "table": {
+  "t": "Correlation needed to remove risk",
+  "h": [
+   "ρ",
+   "Residual σ / σ",
+   "Removed"
+  ],
+  "r": [
+   [
+    "0.5",
+    "87%",
+    "13%"
+   ],
+   [
+    "0.8",
+    "60%",
+    "40%"
+   ],
+   [
+    "0.87",
+    "50%",
+    "50%"
+   ],
+   [
+    "0.95",
+    "31%",
+    "69%"
+   ],
+   [
+    "0.995",
+    "10%",
+    "90%"
+   ]
+  ],
+  "cap": "Computed from σ_res = σ√(1 − ρ²), primer ch. 7."
+ },
+ "desk": [
+  "Geometric average ≈ arithmetic − ½σ²: volatility drags compounded returns.",
+  "Portfolio variance = w_A²σ_A² + w_B²σ_B² + 2 w_A w_B ρ σ_A σ_B.",
+  "Kestrel’s longs (β 1.2) and shorts (β 0.8): a 10% market fall costs about $130m, 13% of the fund, before stock-specific moves.",
+  "S&P 500 daily moves 2016–2026 show far more 3σ+ days than a normal distribution predicts: fat tails.",
+  "Expected shortfall averages the losses beyond VaR, so it sees the tail VaR ignores.",
+  "Risk managers quote vol annualised, VaR one-day 99%, and exposures beta-adjusted. ‘What’s the residual?’ asks how much risk is left after the hedge.",
+  "**On the desk.** Correlations are not stable. In a crisis investors sell whatever they can, correlations between risky assets jump towards one and diversification fails just when it is needed. Risk managers therefore also run portfolios with ‘stressed correlations’, and large prime brokers’ margin models typically refuse full credit for offsets that only look reliable in calm data. Chapter 52 shows how house margin models treat these offsets. (Primer ch. 7)",
+  "**How experts say it.** ‘What’s the beta-adjusted net?’ asks for market exposure after allowing for how sensitive the longs and shorts are, not the dollar net. ‘Correlations went to one’ means everything fell together and diversification failed. ‘How many days of volume is that?’ asks how long the position would take to sell at a normal participation rate. ‘VaR’s fine, show me the stress’ means the recent-history number is not enough; the speaker wants scenario losses. (Primer ch. 7)"
+ ],
+ "wrong": [
+  "**Trap.** Reading a high correlation as a near-perfect hedge. At 0.8 the residual risk is still 60% of the original.",
+  "**Scaling volatility by √time in a crisis.** That holds only if returns are independent and volatility stable; in crises neither is true and tails are fat."
+ ],
+ "links": [
+  "MK10",
+  "HF7",
+  "RK2",
+  "MG3"
+ ],
+ "recall": [
+  [
+   "Annual vol from 1.35% daily?",
+   "21.4%."
+  ],
+  [
+   "Residual at ρ = 0.8?",
+   "60% of the original."
+  ],
+  [
+   "Kestrel β-net?",
+   "130%."
+  ],
+  [
+   "99% z-score?",
+   "2.33."
+  ]
+ ],
+ "mem": {
+  "cue": "Vol grows with √time, hedges with ρ²",
+  "idea": "Correlation buys less hedge than it sounds.",
+  "pic": "seesaw"
+ }
+}

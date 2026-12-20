@@ -1,0 +1,220 @@
+{
+ "why": "A share no longer trades in one place. This chapter follows Halden’s 5 million shares across the NYSE book and auctions, 17 other exchanges and about half off exchange; shows why each kind of trader picks its venue; reviews what the studies found about fragmentation; compares **internalisation, preferencing and internal crossing**; and sets out **Regulation NMS** as it stands in November 2026, including round lots, access-fee caps and the consolidated feed. The thread: off-exchange trading still **prices off the lit quote**.\n\n**Why it matters.** A prime broker’s clients trade on every venue in this chapter, and the bank stands between them and the venues. Northbridge’s smart order router decides where each piece of a client’s order goes; its agency desk owes clients best execution across dozens of venues; and its own dark pool, its central risk book and, in Europe and the UK, its systematic internalisers are venues in their own right (Chapters 139 to 141). The fees and rebates that venues charge and pay pass through (Primer ch. 3L)",
+ "flow": {
+  "h": "12,000 shares of buying in a minute",
+  "s": [
+   [
+    "Retail 4,000",
+    "Routed by retail brokers to wholesalers; filled at $40.4085."
+   ],
+   [
+    "Institutional 3,000",
+    "Midpoint orders in dark pools at $40.405."
+   ],
+   [
+    "Urgent 5,000",
+    "Lift displayed offers at $40.41."
+   ],
+   [
+    "Pricing",
+    "Every fill derived from the displayed quotes."
+   ],
+   [
+    "Next minute",
+    "Displayed sellers repost; the lit book refreshes."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Venue share",
+   "tex": "s_v=\\frac{Q_v}{\\sum_v Q_v}",
+   "say": "Fraction of the day’s shares on each venue.",
+   "vars": [
+    [
+     "Q_{NYSE\\ book}",
+     "450,000"
+    ],
+    [
+     "\\sum Q",
+     "5,000,000"
+    ]
+   ],
+   "der": [
+    [
+     "NYSE book.",
+     "9\\%"
+    ],
+    [
+     "NYSE auctions.",
+     "550{,}000=11\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Displayed share of fills",
+   "tex": "\\phi=\\frac{Q_{lit}}{Q}",
+   "say": "How much of the buying the displayed sellers actually traded.",
+   "vars": [
+    [
+     "Q_{lit}",
+     "5,000"
+    ],
+    [
+     "Q",
+     "12,000"
+    ]
+   ],
+   "der": [
+    [
+     "Share.",
+     "42\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Taker’s all-in price",
+   "tex": "P^{all}=P+f",
+   "say": "Displayed price plus the access fee.",
+   "vars": [
+    [
+     "P",
+     "$40.41"
+    ],
+    [
+     "f",
+     "$0.0030→$0.0010"
+    ]
+   ],
+   "der": [
+    [
+     "Today.",
+     "\\$40.4130"
+    ],
+    [
+     "From Nov 2027.",
+     "\\$40.4110"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Why traders choose different venues",
+   "tag": "Illustrative (primer ch. 3L, Table 3L.2)",
+   "lines": [
+    "**Maya** (100 shares): a wholesaler; low-information flow wins price improvement.",
+    "**Saltmarsh** (600,000): dark pools, conditional orders, Northbridge’s block desk; size without showing it.",
+    "**Avocet**: lit books; rebates and speed.",
+    "**Kestrel’s algorithm**: everywhere, by router."
+   ],
+   "r": "Venue choice follows what each trader needs most."
+  },
+  {
+   "t": "What the studies found",
+   "tag": "Observed (primer ch. 3L, Table 3L.3)",
+   "lines": [
+    "**O’Hara and Ye (2011)**, 262 US shares, 2008: more fragmentation, lower costs, faster execution.",
+    "**Foucault and Menkveld**: Dutch shares’ combined book deeper after a rival arrived.",
+    "Linked venues behave like one market; segmented ones do not."
+   ],
+   "r": "Fragmentation helps when venues are linked."
+  },
+  {
+   "t": "Who traded against 12,000 shares of buying",
+   "tag": "Illustrative, Primer ch. 3L, 3L.2 Internalisation, preferencing and crossing, in brief",
+   "lines": [
+    "Retail buy orders for 4,000 shares went to wholesalers, which filled them at $40.4085, 0.15 cents better than the displayed offer.",
+    "Institutions’ midpoint orders bought 3,000 shares in dark pools at $40.405.",
+    "The remaining 5,000 shares, mostly urgent orders that found nothing in the dark, bought from the displayed offers at $40.41.",
+    "Every one of the 12,000 shares was priced from the displayed quotes: the wholesalers’ price, the midpoint and the offer itself all depended on them. The displayed sellers traded 5,000 shares, 42% of the total.",
+    "A minute after the displayed sellers’ trades, the mid had risen by 0.6 cents. They earned half the spread, 0.5 cents a share, and lost 0.6 cents to the move. A minute after the wholesalers’ trades the mid had not moved, so they kept their 0.35 cents a share."
+   ],
+   "src": "Primer ch. 3L, 3L.2 Internalisation, preferencing and crossing, in brief"
+  },
+  {
+   "t": "Buying 8,000 Halden shares in two milliseconds",
+   "tag": "Illustrative, Primer ch. 3L, 3L.3 The US national market system",
+   "lines": [
+    "In the first millisecond the router sends orders to buy at the midpoint to two dark pools, Northbridge’s own pool and Dark pool B, each to be filled at once or cancelled. Northbridge’s pool fills 2,000 shares and Dark pool B 1,000, both at $40.405.",
+    "In the second millisecond the router sends four orders to take displayed offers at $40.41: 800 shares on Exchange I, 600 on Exchange F, 2,500 on Exchange M and 1,100 on the NYSE.",
+    "It goes to I first because I pays it a rebate, then to F because F charges only 10 mils. M and the NYSE both charge 30 mils; the router chooses them over the three other exchanges because they show the largest offers, which are the least likely to vanish before the orders arrive.",
+    "All 8,000 shares are bought within about two milliseconds. The NYSE still shows 1,900 shares offered at $40.41 and the three other exchanges 3,700, so 5,600 shares remain offered at $40.41."
+   ],
+   "src": "Primer ch. 3L, 3L.3 The US national market system"
+  }
+ ],
+ "table": {
+  "t": "Regulation NMS, November 2026",
+  "h": [
+   "Rule",
+   "Does",
+   "Status"
+  ],
+  "r": [
+   [
+    "600",
+    "Definitions incl. round lot",
+    "100/40/10/1 shares by price since 3 Nov 2025"
+   ],
+   [
+    "603",
+    "Quotes to SIPs on fair terms",
+    "Processors carry more data since 27 Apr 2026"
+   ],
+   [
+    "610",
+    "Access-fee cap",
+    "30 mils; 10 mils from Nov 2027"
+   ],
+   [
+    "611",
+    "Order protection",
+    "No trade-throughs of protected quotes"
+   ]
+  ],
+  "cap": "Primer ch. 3L, Table 3L.5."
+ },
+ "desk": [
+  "O’Hara and Ye (2011): more fragmented US shares had lower costs and faster execution, slightly higher short-term volatility.",
+  "Foucault and Menkveld: the combined Dutch book was deeper after a rival venue arrived.",
+  "Internalisation: a dealer fills its own client from its own account at or better than the NBBO; the concern is that the least informed orders never reach the public book.",
+  "Rule 611 protects displayed quotes against trade-throughs; Rule 610 caps access fees; Rule 603 feeds the SIPs; Rule 600 defines round lots.",
+  "‘Where did it print?’ asks for the venue split; ‘how much was lit?’ is the question regulators ask. A prime’s DMA and internalisation desks report both.",
+  "**On the desk.** Northbridge meets the venue map in six places. The venue table. Northbridge’s router team keeps a table of every venue it can reach: its fees and rebates for each order type and volume tier, how often orders sent there are filled, and how the price moves after fills there, the markouts of Section 3J.7. A venue whose fills are often followed by adverse moves is ranked lower however cheap it is. The table is reviewed every month and whenever a venue changes its prices. Best execution and its own pool. The best-execution committee reviews each quarter how much of clients’ flow went to Northbridge’s own dark pool and to venues that pay rebates, and whether clients were well served, under the duty of Section 3D.8. Northbridge publishes its Rule 606 routing reports, and produces the client-specific reports that clients sending orders not held may request (Section 3L.7). Commission terms. Clients choose between all-in and cost-plus commissions. Kestrel pays all-in, so Northbridge’s router must show that rebates do not steer its choices; Harbour Point’s central risk team pays cost-plus. Clients that trade through direct market access or sponsored access choose their own venues and pay the venues’ fees through Northbridge, which still applies its risk checks to every order (Chapter 124). Europe and the UK. Northbridge Europe SE tracks each share’s position against the 7% cap and ESMA’s list of suspended shares, each share’s LIS threshold and tick band, and the trading obligation for shares with an EEA ISIN. Northbridge International plc runs an SI in UK shares and publishes its quotes and trades under the SI rules (Chapters 141, 173 and 174). The rule changes. A project team is preparing for November 2027: half-cent ticks reassigned twice a year, the 10-mil cap, new rebate schedules and router logic, and transaction-cost reports that compare like with like across the change. A second team keeps the router ready for either outcome of the Rule 611 proposal. Fast clients. Avocet and Larch care most about queue position, fee tiers and the speed of their connections. As Avocet’s clearing broker, Northbridge clears its trades, passes through its exchange fees and rebates, and finances its positions (Chapter 49), so a change in the tick or the fee cap changes the economics of a client the bank lends to. (Primer ch. 3L)",
+  "**How experts say it.** ‘Is that all-in or cost-plus?’ asks whether venue fees and rebates are inside the commission or passed through. ‘Post on the invert’ means rest an order on an inverted venue to fill sooner; ‘take on the invert’ means take liquidity there and earn the taker’s rebate. ‘Send it as an ISO’ means mark the order as an intermarket sweep order, so a venue may fill it without checking other venues’ protected quotes. ‘Ping the dark first’ means send orders that must fill at once or be cancelled to dark pools before taking displayed quotes. ‘The name’s capped’ means trading under the reference price waiver is suspended in that share in the EU. ‘That’s LIS’ means an order is large enough to stay dark under the large-in-scale waiver. ‘It’s tick-constrained’ or ‘it’s a large-tick name’ means the spread is pinned at one tick and the queue is what matters. ‘Net of fees’ means all-in, after the venue’s fee or rebate. ‘The protected quote’ is the best displayed price on an exchange, which other venues must not trade through. ‘Toxic flow’ is order flow that is often followed by adverse price moves, so that the market makers who trade with it lose. (Primer ch. 3L)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming off-exchange trading free-rides without consequence. If too little trades lit, displayed quotes widen and every off-exchange price, which is derived from them, gets worse.",
+  "**Assuming off-exchange means dark.** It includes wholesalers, ATSs and single-dealer platforms with different reporting and priority, and in the third quarter of 2026 it was 50.4% of US share volume."
+ ],
+ "links": [
+  "MK5",
+  "MK20",
+  "IN1",
+  "IN2"
+ ],
+ "recall": [
+  [
+   "Share of Halden off exchange?",
+   "About half."
+  ],
+  [
+   "Round lot above $10,000?",
+   "One share."
+  ],
+  [
+   "Access-fee cap from Nov 2027?",
+   "10 mils."
+  ],
+  [
+   "Fragmented vs segmented?",
+   "Linked venues vs orders that can’t meet."
+  ]
+ ],
+ "mem": {
+  "cue": "Split venues, one price",
+  "idea": "The lit quote is the anchor every dark fill uses.",
+  "pic": "anchor"
+ }
+}

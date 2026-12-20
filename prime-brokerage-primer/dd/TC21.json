@@ -1,0 +1,179 @@
+{
+ "why": "Each child order is a choice: **post or cross**. This chapter prices that choice, models fills, and covers **dark pools** and **VWAP/POV**.\n\n**Why it matters.** Chapter 126C decided how many shares the pod should sell in each part of the day. Someone still has to sell them, a few hundred at a time, and each of those small orders can pay the spread or earn it, pay a venue’s fee or collect its rebate, go to a lit exchange or to a dark pool, and be filled or left behind. Northbridge’s algorithms make that choice millions of times a day for its clients, and most of the commercial differences between brokers’ algorithms lie in how they make it (Section 126.2). For anyone heading into high-frequency trading, a seller that posts limit orders faces the problem of a market maker quoting on one side only (Chapter 49E), and the same measurements, fill probabilities, markouts and queue imbalance, decide both. For a prime broker, the answers decide what its clients’ orders really cost, where conflicts of interest hide in routing, and what its own desk should do when it closes out a defaulted client’s positions. (Primer ch. 126D)",
+ "flow": {
+  "h": "Child order",
+  "s": [
+   [
+    "Choose",
+    "Post or cross."
+   ],
+   [
+    "Post",
+    "Earn half spread + rebate."
+   ],
+   [
+    "Risk",
+    "Price moves away."
+   ],
+   [
+    "Dark",
+    "Midpoint, hidden."
+   ],
+   [
+    "Target",
+    "VWAP/POV."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Posting cost",
+   "tex": "E=p(-h-r)+(1-p)(h+f+d)",
+   "say": "Expected cost of a resting order.",
+   "vars": [
+    [
+     "p",
+     "55%"
+    ],
+    [
+     "h",
+     "0.5c"
+    ],
+    [
+     "r",
+     "0.25c"
+    ],
+    [
+     "f",
+     "0.3c"
+    ],
+    [
+     "d",
+     "1.4c"
+    ]
+   ],
+   "der": [
+    [
+     "E.",
+     "0.58\\text{c}"
+    ]
+   ]
+  },
+  {
+   "n": "Fill chance",
+   "tex": "P=1-e^{-\\lambda(\\delta)h}",
+   "say": "Within h seconds.",
+   "vars": [
+    [
+     "\\lambda(\\delta)",
+     "A·e^(−kδ)"
+    ]
+   ],
+   "der": [
+    [
+     "Further out.",
+     "lower P"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Posting Halden",
+   "tag": "Illustrative (primer ch. 126D)",
+   "lines": [
+    "Posting one child order of Halden Suppose an offer at $40.41 has a 55% chance of being filled within a minute, and that when it is not filled the bid has fallen by 1.4 cents on average by the end of the minute.",
+    "Both numbers are close to what Microsoft’s book showed (Section 126D.2).",
+    "If filled: −0.5 − 0.25 = −0.75 cents a share.",
+    "If not filled: 0.5 + 0.3 + 1.4 = 2.2 cents a share.",
+    "Expected cost of posting: 0.55 × (−0.75) + 0.45 × 2.2 = 0.58 cents a share, against 0.8 cents for selling at once.",
+    "Posting saves 0.22 cents a share: about $117 on the slice of 53,100 shares and about $2,200 on the pod’s million.",
+    "Posting pays only if the chance of a fill is above d ÷ (2h + r + f + d) = 1.4 ÷ 2.95, about 47%.",
+    "A queue so long that the chance falls below that should be skipped."
+   ],
+   "r": "Post when fills are likely."
+  },
+  {
+   "t": "Data",
+   "tag": "Observed (primer ch. 126D, Table 126D.2)",
+   "lines": [
+    "The test uses LOBSTER order-book data for **Microsoft** and **Intel**.",
+    "About **4,000 virtual orders** are placed in the historical book and tracked to see whether and when they would fill.",
+    "Posting saves the spread when filled but suffers drift when not.",
+    "Crossing pays the spread but trades with certainty."
+   ],
+   "r": "The choice depends on the stock: in large-tick names with deep queues, posting often fails to fill before the price moves."
+  },
+  {
+   "t": "The pod’s slice at 13:12",
+   "tag": "Primer ch. 126D, 126D.4 Adding market orders, and keeping to a schedule",
+   "lines": [
+    "**Set-up.** The pod’s schedule asks for 53,100 Halden shares between 13:00 and 13:30, about 1,770 a minute, and Northbridge’s placement logic is set to cross when it falls more than 2,000 shares behind its path.",
+    "By 13:12 the path says 21,240 shares should be sold. The resting offers have been filled more slowly than usual, because the queues at $40.41 are long, and only 19,000 have been sold: 2,240 behind.",
+    "The shortfall is over the threshold, so the logic sells 1,000 shares at once at $40.40, sending marketable limit orders to every venue showing a bid at that price at the same moment, and leaves its resting offers where they are. The shortfall falls to 1,240 shares.",
+    "Selling the 1,000 shares at the bid costs 0.8 cents a share against the mid with the fee, $8; had they been sold through the resting offers they would have earned about 0.75 cents a share, $7.50. The difference, about $15.50, is the price of staying on the schedule this time.",
+    "At 13:14 the best bid queue across venues has shrunk to 1,500 shares against 9,000 at the offer, a sign that the bid is about to give way. The logic cancels part of its resting offers and sells another 800 shares at $40.40 before the price ticks down."
+   ],
+   "src": "Primer ch. 126D, 126D.4 Adding market orders, and keeping to a schedule"
+  }
+ ],
+ "table": {
+  "t": "Four ways to sell",
+  "h": [
+   "Choice",
+   "Price"
+  ],
+  "r": [
+   [
+    "Hit bid",
+    "$40.40"
+   ],
+   [
+    "Post offer",
+    "$40.41 if filled"
+   ],
+   [
+    "Midpoint dark",
+    "$40.405 if filled"
+   ]
+  ],
+  "cap": "Primer ch. 126D, Table 126D.1."
+ },
+ "desk": [
+  "Halden at $40.40 bid, $40.41 offered; Exchange M fees 30 mils, rebates 25 mils.",
+  "Tests on Microsoft and Intel: 4,000 virtual orders.",
+  "Dark pools reduce information leakage but fill uncertainly.",
+  "VWAP follows the volume curve; POV a fixed share.",
+  "Desk shorthand: Algos ‘work’ orders.",
+  "**On the desk.** Northbridge’s head of electronic execution asks five questions about any placement logic, its own or a competitor’s. What is the passive fill rate, and from which queues? Fills from short queues and from long ones are different products (Sections 126D.2 and 126D.7). What happens to the orders that are not filled? The cost of non-execution, and the rule for crossing or chasing (Sections 126D.1 and 126D.4). Who is on the other side? Markouts by venue and by order type, including the bank’s own pools (Section 126D.5 and Chapter 139). Who keeps the rebate? Whether posting is chosen for the client’s benefit or the broker’s (Section 126D.8). What changes in November 2027? The half-cent tick and the lower fee cap rewrite every table of fill rates, fees and rebates (Section 126D.7). (Primer ch. 126D)",
+  "**How experts say it.** ‘Passive’, ‘resting’, ‘posting’ and ‘providing liquidity’ describe orders that wait; ‘aggressive’, ‘taking’, ‘crossing the spread’ and ‘marketable’ describe orders that trade at once. ‘Placement logic’, ‘order placement’, ‘micro-placement’ and ‘tactics’ all describe the second layer of an algorithm, below the scheduler. ‘Fill probability’, ‘execution probability’ and ‘hit rate’ mean the chance of a fill; ‘fill rate’ often means instead the share of an order that was filled. ‘Cost of non-execution’, ‘opportunity cost’ and ‘non-fill cost’ mean the same thing. ‘Depth’ is Cartea, Jaimungal and Penalva’s word for the distance of a quote from the mid-price, which this book calls the distance. ‘Toxic’ describes a venue or a counterparty whose fills are followed by moves against the filled order; ‘picked off’ describes a resting order filled just before a price change it could not react to in time. ‘POV’, ‘participation’ and ‘inline’ describe algorithms that follow the market’s volume as it trades. ‘VWAP slippage’, ‘VWAP deviation’ and ‘VWAP tracking error’ are used for the difference between an order’s average price and the market’s VWAP, either for one order or as its standard deviation. ‘Guaranteed VWAP’, ‘VWAP guarantee’ and ‘VWAP risk bid’ name the same service. (Primer ch. 126D)"
+ ],
+ "wrong": [
+  "**Trap.** Always posting to save the spread. If the fill chance is low, the price drift when unfilled costs more.",
+  "**Ignoring adverse selection on fills.** A passive order fills most often when the price is about to move against it, so a high fill rate can still lose money."
+ ],
+ "links": [
+  "TC20",
+  "MP19",
+  "MP21"
+ ],
+ "recall": [
+  [
+   "Post cost?",
+   "0.58c."
+  ],
+  [
+   "Break-even?",
+   "47%."
+  ],
+  [
+   "POV?",
+   "Fixed volume share."
+  ]
+ ],
+ "mem": {
+  "cue": "Post if fills beat break-even",
+  "idea": "Post if the fill probability beats the break-even; otherwise cross the spread.",
+  "pic": "scale"
+ }
+}

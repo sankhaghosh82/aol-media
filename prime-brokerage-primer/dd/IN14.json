@@ -1,0 +1,168 @@
+{
+ "why": "Internal supply is the prime’s cheapest borrow. This chapter measures **lending internalisation**, values it by **bucket** and applies the **140% cap**.\n\n**Why it matters.** A prime broker that can lend a client the shares it already holds for another client does not pay an outside lender, does not post cash collateral and does not wait for a delivery. That one fact explains much of the economics of prime brokerage: why the largest primes earn the widest lending spreads, why they court long-only and long-biased clients as eagerly as short sellers, and why a head of securities lending spends as much time on the box as on the street. It also explains several of the industry’s sharpest conflicts and enforcement cases, because internal supply is someone else’s property. This chapter shows how the supply is found, valued, capped and shared out. (Primer ch. 143)",
+ "flow": {
+  "h": "Covering a short",
+  "s": [
+   [
+    "Client shorts",
+    "Need shares."
+   ],
+   [
+    "Box",
+    "Client longs."
+   ],
+   [
+    "Inventory",
+    "Firm’s own."
+   ],
+   [
+    "Street",
+    "Agent lenders."
+   ],
+   [
+    "Cap",
+    "140% of debit."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Grossed-up fee",
+   "tex": "f_{ext}=f_{blend}\\times\\frac{17}{14}",
+   "say": "Fee on what is actually borrowed.",
+   "vars": [
+    [
+     "f_{blend}",
+     "18.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Special.",
+     "22.46\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Reuse cap",
+   "tex": "C=1.4\\times D",
+   "say": "Rule 15c3-3 limit.",
+   "vars": [
+    [
+     "D",
+     "$200m"
+    ]
+   ],
+   "der": [
+    [
+     "C.",
+     "\\$280\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Wagtail",
+   "tag": "Illustrative (primer ch. 143)",
+   "lines": [
+    "Wagtail holds $500m of long margin securities at Northbridge Securities LLC and owes a $200m debit.",
+    "Northbridge has lent $250m of Wagtail’s longs to cover other clients’ shorts, all in names where Wagtail is the main internal source.",
+    "Reusable limit: 1.4 × $200m = $280m.",
+    "The $250m lent is within it, with $30m of capacity unused.",
+    "Excess margin securities: $500m − $280m = $220m, held in segregation in Wagtail’s name.",
+    "Wagtail receives a subscription and repays $100m in cash.",
+    "Its debit falls to $100m and its longs stay at $500m."
+   ],
+   "r": "If it cannot, they face a recall of their own borrow (Chapter 59)."
+  },
+  {
+   "t": "The value of internalising $10bn of shorts at different fee levels",
+   "tag": "Illustrative, Primer ch. 143, 143.4 Economics",
+   "lines": [
+    "**Set-up.** External fees come from Chapter 64. GC costs 8.6bp. For the scarce buckets, Chapter 64’s blended sourcing costs (warm 0.25%, hard to borrow 4.0%, special 18.5%) are averages over all $17bn, including the $3bn covered internally at no cost. The fee paid on the $14bn actually borrowed is therefore the blended cost × 17 ÷ 14.",
+    "External fees: warm 0.25% × 17 ÷ 14 = 0.3036%; hard to borrow (HTB) 4.0% × 17 ÷ 14 = 4.8571%; special 18.5% × 17 ÷ 14 = 22.4643%.",
+    "Check against Chapter",
+    "In proportion to the buckets ($10bn warm, $5bn HTB, $2bn special), fees on the $14bn borrowed are $595.0m, a blended 4.25%; fees avoided on the internal $3bn are $127.5m, Chapter 64’s ‘about $128m’.",
+    "Value of covering $10bn internally for a year, by bucket: GC $10bn × 0.086% = $8.6m (8.6bp of notional); warm $30.36m (30.4bp); HTB $485.71m (485.7bp); special $2,246.43m (2,246.4bp). Each step up the fee ladder multiplies the value, and a special is worth about 260 times GC.",
+    "Desk spread, external against internal (clients pay 30bp, 1.0%, 6.0% and 22.5%): GC 21.4bp against 30bp; warm 69.6bp against 100bp; HTB 114.3bp against 600bp; special 3.6bp against 2,250bp. On an external special the desk is close to a pass-through; almost all its margin in specials comes from internal cover.",
+    "The same $10bn at Northbridge’s book mix: GC $9.0bn covered 53.6% internally ($4.8235bn); warm $0.5882bn, HTB $0.2941bn and special $0.1176bn, each covered 17.6% internally ($0.1765bn in all). Internal cover is $5.0bn, worth $4.148m (GC) + $7.500m (scarce) = $11.648m a year, 11.6bp of the $10bn.",
+    "Scaling to the whole book: $11.648m × 17 = $198.0m, which reconciles exactly to Chapter 64’s $198m of avoided fees ($70.5m GC plus $127.5m scarce). Covered fully internally at the same mix, the $10bn would be worth $50.24m; across the book, covering all $170bn outside would cost $50.24m × 17 = $854.1m, of which internal cover avoids 23.2% by value (Chapter 147).",
+    "Funding: the $5.0bn of internal cover keeps $5.0bn of short proceeds in-house, a $5.0m funding credit at 10bp.",
+    "Balance sheet: borrowing the whole $10bn outside against cash means posting $10.2bn (102%), adding about $6.47bn of leverage exposure (Chapter 64’s $55bn ÷ $85bn) and, at the 4% capital target of Chapter 13, $258.8m of capital. Internal cover adds none. At the book’s 50% internal share, $3.24bn of exposure and $129.4m of capital are avoided.",
+    "Who keeps it: Northbridge, in full. Clients pay $77.0m on the $10bn (77bp, Chapter 64’s 0.77%) whatever the source; outside lenders receive $38.6m ($656m across the book, Chapter 64’s $61.1m GC plus $595m scarce); the desk nets $38.4m ($652.8m across the book), of which the $11.6m is the internal saving."
+   ],
+   "src": "Primer ch. 143, 143.4 Economics"
+  },
+  {
+   "t": "Allocating internal supply in Company P",
+   "tag": "Illustrative, Primer ch. 143, 143.7 Allocating internal supply",
+   "lines": [
+    "**Set-up.** Company P is a US stock that has gone special: clients pay 22.5% a year to borrow it, and the outside fee is 22.4643%, the special rate of worked example",
+    "Northbridge has $60m of internal supply in P. Wagtail wants to short $50m and Wigeon $40m: $90m of demand.",
+    "Value of the internal supply: $60m × 22.4643% = $13.48m a year saved against borrowing it outside.",
+    "The $30m shortfall is borrowed outside at 22.4643% and lent on at 22.5%, a margin of 3.6bp: $30m × 0.0357% = $10,714 a year.",
+    "Clients pay $90m × 22.5% = $20.25m a year in total; the desk keeps $13.50m on the internal $60m plus $0.01m on the external $30m, $13.51m.",
+    "Pro rata: Wagtail receives 50 ÷ 90 × $60m = $33.3m of internal supply and $16.7m from outside; Wigeon $26.7m internal and $13.3m outside.",
+    "By wallet: if Northbridge gives priority to its larger client relationship, Wagtail receives all $50m internally and Wigeon $10m internally and $30m from outside.",
+    "Price: both pay 22.5% under either method, so the allocation does not move revenue between clients. It moves risk. External supply in a special is the first to be recalled when the lender sells or wants to vote, so the client with more external supply carries more risk of a recall and a buy-in (Chapter 59).",
+    "Who keeps the saving: Northbridge, the whole $13.48m. The internal source, whether a box client or the firm’s own hedge, receives nothing for the use of its shares beyond its existing terms."
+   ],
+   "src": "Primer ch. 143, 143.7 Allocating internal supply"
+  }
+ ],
+ "table": {
+  "t": "Measures",
+  "h": [
+   "Measure",
+   "Formula"
+  ],
+  "r": [
+   [
+    "Lending rate",
+    "Internal ÷ shorts"
+   ],
+   [
+    "Funding measure",
+    "Internal ÷ debits"
+   ]
+  ],
+  "cap": "Primer ch. 143."
+ },
+ "desk": [
+  "Blended external cost on $14bn borrowed: 4.25%.",
+  "Buckets: $10bn warm, $5bn HTB, $2bn special.",
+  "Internal cover also frees balance sheet.",
+  "Excess securities must be in possession or control.",
+  "Desk shorthand: ‘Box supply’.",
+  "**On the desk.** A short-biased fund such as Wigeon asks its primes different questions. Is my borrow in this name open or term, and does the term match my holding period? If you cover me internally, what happens to my borrow when the long client sells, and how much notice will I get? Do you allocate scarce supply pro rata or by relationship, and is that written down? What fee will I pay if you replace my supply from the street at a higher rate: is the rate reset, and from when? A prime that answers these clearly is easier to run a short book with, whatever its internalisation rate. (Primer ch. 143)"
+ ],
+ "wrong": [
+  "**Trap.** Treating box supply as permanent. It shrinks the moment clients repay debits.",
+  "**Relying on one account for a name’s box supply.** If that client sells or repays its debit, the 140% cap shrinks and the internal cover disappears overnight."
+ ],
+ "links": [
+  "IN5",
+  "IN15",
+  "SL9"
+ ],
+ "recall": [
+  [
+   "Cap?",
+   "140%."
+  ],
+  [
+   "Special value?",
+   "$2,246m."
+  ],
+  [
+   "Return?",
+   "$110m."
+  ]
+ ],
+ "mem": {
+  "cue": "Box is free, capped",
+  "idea": "The box is the cheapest borrow, but reuse is capped at 140% of the client’s debit.",
+  "pic": "vault"
+ }
+}

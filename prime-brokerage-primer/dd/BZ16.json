@@ -1,0 +1,133 @@
+{
+ "why": "Ranking the Big Three needs a method. This chapter builds **one comparable column** across scope, level, growth, mix and period.\n\n**Why it matters.** Chapters 151 to 153 described each of the Big Three on its own terms. A client choosing primes, a bank strategist and an equity analyst all want the next step: a single table that says who is biggest, who is growing fastest and who clients like best. Such a table is easy to build and easy to misread. The three firms report prime in three different ways, the market-share numbers count funds rather than dollars, and the best-known client survey is unweighted. This chapter builds the comparison carefully and labels what each number can bear. (Primer ch. 154)",
+ "flow": {
+  "h": "Comparable column",
+  "s": [
+   [
+    "Scope",
+    "Same line."
+   ],
+   [
+    "Level",
+    "Dollars."
+   ],
+   [
+    "Growth",
+    "On year."
+   ],
+   [
+    "Mix",
+    "Share of equities."
+   ],
+   [
+    "Period",
+    "Quarter, 9M, year."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Lead",
+   "tex": "\\Delta=R_{MS}-R_{GS}",
+   "say": "Level gap.",
+   "vars": [
+    [
+     "R_{MS}",
+     "3,430"
+    ],
+    [
+     "R_{GS}",
+     "3,365"
+    ]
+   ],
+   "der": [
+    [
+     "\\Delta.",
+     "\\$65\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "3Q26",
+   "tag": "Observed (primer ch. 154)",
+   "lines": [
+    "Building one comparable column An analyst wants one row that ranks the Big Three on prime revenue in 3Q26.",
+    "Morgan has no prime line.",
+    "Its Equity Markets line of $4,954m includes cash and derivatives, so it is dropped from the ranking and shown as “not disclosed”, not as zero and not as an estimate.",
+    "Morgan Stanley’s Financing ($3,430m) leads Goldman Sachs’s Equities financing ($3,365m) by $65m, about 1.9% (our calculation).",
+    "Goldman Sachs leads on growth: +96.1% on 3Q25 against +62.6% at Morgan Stanley.",
+    "Morgan Stanley leads on financing as a share of its equities line, 59.1% against 52.2%.",
+    "Over 9M26 Morgan Stanley leads by only $33m ($9,265m against $9,232m)."
+   ],
+   "r": "The honest column has two numbers, one “not disclosed” and a footnote."
+  },
+  {
+   "t": "Periods",
+   "tag": "Observed (primer ch. 154)",
+   "lines": [
+    "Over 9M26 Morgan Stanley’s financing line leads Goldman Sachs by only **$33m** ($9,265m against $9,232m).",
+    "In 2025 it led by **$615m** ($7,810m against $7,195m).",
+    "On growth Goldman leads: **+96.1%** on 3Q25 against +62.6% at Morgan Stanley.",
+    "On mix Morgan Stanley leads: financing is 59.1% of its equities line against 52.2%."
+   ],
+   "r": "The gap is narrowing and the leader depends on the window, so every ranking must name its period, source and scope."
+  }
+ ],
+ "table": {
+  "t": "Mix",
+  "h": [
+   "Firm",
+   "Financing ÷ equities"
+  ],
+  "r": [
+   [
+    "Morgan Stanley",
+    "59.1%"
+   ],
+   [
+    "Goldman Sachs",
+    "52.2%"
+   ]
+  ],
+  "cap": "Primer ch. 154 (our calculation)."
+ },
+ "desk": [
+  "Global Custodian scores on a seven-point scale.",
+  "Form ADV: 2,025 (34.2%), 1,751 (29.6%) and 1,700 (28.8%) of 5,913 funds name each firm as prime.",
+  "FCM customer funds are a disclosed platform measure.",
+  "Capital compared from each 10-Q.",
+  "Desk shorthand: ‘Who is number one?’",
+  "**On the desk.** A hedge fund’s chief operating officer does not choose primes from a league table. The treasury team scores its own primes each quarter on margin terms, financing spreads, locate fill rates, operations breaks and the stability of terms in stress (Chapter 22), and allocates balances accordingly (Chapter 159). Public surveys and awards enter that process as a prompt for questions: ‘Your Asset Safety score fell; what changed?’ A prime’s coverage team reads the same survey to find which categories its own clients marked down. (Primer ch. 154)",
+  "**How experts say it.** ‘On a like-for-like basis it is a two-horse race in the disclosure, and the horses swap places depending on the quarter.’ ‘Counts are not balances: J.P. Morgan is third by fund count and first by gross assets of the funds naming it.’ ‘Every share I quote has a period, a source and a scope, or I do not quote it.’ ‘The survey is unweighted, and the big banks get a less curated respondent base.’ ‘Headroom is the strategic number. The bank with 1pp of cushion and the fastest growth has the hardest choices next year.’ (Primer ch. 154)"
+ ],
+ "wrong": [
+  "**Trap.** Ranking with JPM at zero. A missing line is not a zero.",
+  "**Comparing lines as if they were defined the same way.** Goldman’s Equities financing, Morgan Stanley’s Financing and J.P. Morgan’s Equity Markets each charge funding differently; the definitional gaps can exceed the gap in level."
+ ],
+ "links": [
+  "BZ15",
+  "BZ1",
+  "BZ2"
+ ],
+ "recall": [
+  [
+   "Level?",
+   "MS."
+  ],
+  [
+   "Growth?",
+   "GS."
+  ],
+  [
+   "JPM?",
+   "Not disclosed."
+  ]
+ ],
+ "mem": {
+  "cue": "Five steps",
+  "idea": "Who leads depends on the measure and the period: level, growth and mix give different winners.",
+  "pic": "scale"
+ }
+}

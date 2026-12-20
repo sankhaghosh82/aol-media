@@ -1,1 +1,166 @@
-{"why": "A securities loan **transfers full legal title** to the borrower, who owes **equivalent securities** back; the lender becomes a **secured creditor**, not a shareholder. The lender keeps the **price exposure**, dividends (as **manufactured payments**) and the **right to recall**; it gives up the **vote** unless it recalls. Collateral is **102%** for same-currency loans and **105%** cross-currency. Lenders lend for incremental return: Saltmarsh earns **$5.1m** a year, **2.1bp on $24bn**. **Fees, not balances, drive revenue**: global lending revenue was **$5,354m** in Q3 2026 on $4.19tn on loan from $55.76tn lendable (EquiLend), and Asian equities earned $1,902m at 1.66%.", "flow": {"h": "What a loan transfers", "s": [["Title", "To borrower."], ["Collateral", "102% / 105%."], ["Price risk", "Stays with lender."], ["Dividends", "Manufactured."], ["Vote", "Lost unless recalled."], ["Recall", "Any time."]]}, "maths": [{"n": "Daily loan cash flows", "tex": "f_d=N\\cdot\\frac{fee}{360},\\quad R_d=C\\cdot\\frac{OBFR-fee}{360}", "say": "Fee on non-cash; rebate on cash collateral.", "vars": [["N", "$20.0m"], ["C", "$20.4m (102%)"], ["fee", "2.00%"]], "der": []}, {"n": "Lender return", "tex": "y=\\frac{(1-a)\\,G}{L}", "say": "Gross revenue after the agent's split over lendable.", "vars": [["a", "15%"], ["G", "$6.0m"], ["L", "$24bn"]], "der": [["Saltmarsh.", "\\$5.1\\text{m}=2.1\\text{bp}"]]}], "ex": [{"t": "A loan at a 2% fee against cash", "tag": "Illustrative (primer ch. 56)", "lines": ["Saltmarsh via Thornfield lends 500,000 Pellham at $40.00 ($20.0m) to Northbridge.", "Fee 2.00%; cash collateral 102%: $20,400,000.", "OBFR 3.88%; Thornfield reinvests at 3.93%.", "Northbridge charges Kestrel 2.50%.", "Saltmarsh recalls 200,000 to vote; returned next day."], "r": "The lender keeps the economics, gives up the vote until it recalls."}], "table": {"t": "Lending market, Q3 2026", "h": ["Measure", "Value"], "r": [["Revenue", "$5,354m"], ["On loan", "$4.19tn"], ["Lendable", "$55.76tn"], ["Asian equities", "$1,902m at 1.66%"]], "cap": "EquiLend, The Purple, issue 23; primer ch. 56."}, "desk": ["Fees, not balances, drive revenue.", "Recall before record date to vote.", "Cross-currency collateral needs 105%."], "wrong": ["**Assuming a lent share still votes.**", "**Treating the lender as a shareholder.** It is a secured creditor."], "links": ["SL1", "SL3", "SL6", "LG4"], "recall": [["Same/cross-currency collateral?", "102% / 105%."], ["Saltmarsh's return?", "2.1bp on $24bn."], ["Q3 2026 global revenue?", "$5,354m."]], "mem": {"cue": "Title goes, economics stay", "idea": "Lending transfers title; the lender keeps price risk and recall.", "pic": "key"}}
+{
+ "why": "A securities loan **transfers full legal title** to the borrower, who owes **equivalent securities** back; the lender becomes a **secured creditor**, not a shareholder. The lender keeps the **price exposure**, dividends (as **manufactured payments**) and the **right to recall**; it gives up the **vote** unless it recalls. Collateral is **102%** for same-currency loans and **105%** cross-currency. Lenders lend for incremental return: Saltmarsh earns **$5.1m** a year, **2.1bp on $24bn**. **Fees, not balances, drive revenue**: global lending revenue was **$5,354m** in Q3 2026 on $4.19tn on loan from $55.76tn lendable (EquiLend), and Asian equities earned $1,902m at 1.66%.",
+ "flow": {
+  "h": "What a loan transfers",
+  "s": [
+   [
+    "Title",
+    "To borrower."
+   ],
+   [
+    "Collateral",
+    "102% / 105%."
+   ],
+   [
+    "Price risk",
+    "Stays with lender."
+   ],
+   [
+    "Dividends",
+    "Manufactured."
+   ],
+   [
+    "Vote",
+    "Lost unless recalled."
+   ],
+   [
+    "Recall",
+    "Any time."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Daily loan cash flows",
+   "tex": "f_d=N\\cdot\\frac{fee}{360},\\quad R_d=C\\cdot\\frac{OBFR-fee}{360}",
+   "say": "Fee on non-cash; rebate on cash collateral.",
+   "vars": [
+    [
+     "N",
+     "$20.0m"
+    ],
+    [
+     "C",
+     "$20.4m (102%)"
+    ],
+    [
+     "fee",
+     "2.00%"
+    ]
+   ],
+   "der": [
+    [
+     "Non-cash loan: $20.0m of shares at a 2.00% fee.",
+     "f_d=20.0\\text{m}\\times\\frac{2.00\\%}{360}=\\$1{,}111\\ \\text{a day}"
+    ],
+    [
+     "Cash loan: $20.4m collateral (102%), OBFR 3.92%.",
+     "R_d=20.4\\text{m}\\times\\frac{3.92\\%-2.00\\%}{360}=\\$1{,}088\\ \\text{a day}"
+    ],
+    [
+     "The lender pays the rebate and keeps the reinvestment return above it.",
+     "\\text{lender}=\\text{reinvest}-R_d"
+    ]
+   ]
+  },
+  {
+   "n": "Lender return",
+   "tex": "y=\\frac{(1-a)\\,G}{L}",
+   "say": "Gross revenue after the agent's split over lendable.",
+   "vars": [
+    [
+     "a",
+     "15%"
+    ],
+    [
+     "G",
+     "$6.0m"
+    ],
+    [
+     "L",
+     "$24bn"
+    ]
+   ],
+   "der": [
+    [
+     "Saltmarsh.",
+     "\\$5.1\\text{m}=2.1\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A loan at a 2% fee against cash",
+   "tag": "Illustrative (primer ch. 56)",
+   "lines": [
+    "Saltmarsh via Thornfield lends 500,000 Pellham at $40.00 ($20.0m) to Northbridge.",
+    "Fee 2.00%; cash collateral 102%: $20,400,000.",
+    "OBFR 3.88%; Thornfield reinvests at 3.93%.",
+    "Northbridge charges Kestrel 2.50%.",
+    "Saltmarsh recalls 200,000 to vote; returned next day."
+   ],
+   "r": "The lender keeps the economics, gives up the vote until it recalls."
+  }
+ ],
+ "table": {
+  "t": "Lending market, Q3 2026",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "Revenue",
+    "$5,354m"
+   ],
+   [
+    "On loan",
+    "$4.19tn"
+   ],
+   [
+    "Lendable",
+    "$55.76tn"
+   ],
+   [
+    "Asian equities",
+    "$1,902m at 1.66%"
+   ]
+  ],
+  "cap": "EquiLend, The Purple, issue 23; primer ch. 56."
+ },
+ "desk": [
+  "Fees, not balances, drive revenue.",
+  "Recall before record date to vote.",
+  "Cross-currency collateral needs 105%."
+ ],
+ "wrong": [
+  "**Assuming a lent share still votes.**",
+  "**Treating the lender as a shareholder.** It is a secured creditor."
+ ],
+ "links": [
+  "SL1",
+  "SL3",
+  "SL6",
+  "LG4"
+ ],
+ "recall": [
+  [
+   "Same/cross-currency collateral?",
+   "102% / 105%."
+  ],
+  [
+   "Saltmarsh's return?",
+   "2.1bp on $24bn."
+  ],
+  [
+   "Q3 2026 global revenue?",
+   "$5,354m."
+  ]
+ ],
+ "mem": {
+  "cue": "Title goes, economics stay",
+  "idea": "Lending transfers title; the lender keeps price risk and recall.",
+  "pic": "key"
+ }
+}

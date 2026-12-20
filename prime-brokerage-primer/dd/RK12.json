@@ -1,0 +1,168 @@
+{
+ "why": "How much would it cost to **close out** a client? This chapter measures **liquidity**, applies **impact**, works Linnet’s book and adds **concentration and crowding**.\n\n**Why it matters.** A margin call becomes a loss only if the collateral cannot be sold for what the margin model assumed. That depends on three things the credit officer measures every night: how long each position takes to sell, how much of the issuer and of the bank’s own book it represents, and who else holds it and might sell at the same time. These analytics set the liquidity and crowding add-ons in house margin (Chapter 52), the crowded bucket in the house severe scenario (Chapter 88) and several early-warning signals (Chapter 89). They also raise questions of confidentiality, because the prime broker’s most valuable risk data is information about its clients. (Primer ch. 87)",
+ "flow": {
+  "h": "Close-out analytics",
+  "s": [
+   [
+    "Position",
+    "Q."
+   ],
+   [
+    "Volume",
+    "V (ADTV)."
+   ],
+   [
+    "Vol",
+    "σ."
+   ],
+   [
+    "Impact",
+    "Yσ√(Q/V)."
+   ],
+   [
+    "Cost",
+    "Q × impact."
+   ],
+   [
+    "Compare",
+    "Against margin."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Close-out cost",
+   "tex": "C=Q\\,Y\\sigma\\sqrt{Q/V}",
+   "say": "Square-root impact cost.",
+   "vars": [
+    [
+     "Q",
+     "$18m"
+    ],
+    [
+     "V",
+     "$12m"
+    ],
+    [
+     "\\sigma",
+     "3.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Impact.",
+     "4.29\\%"
+    ],
+    [
+     "C.",
+     "\\$0.77\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Linnet’s book",
+   "tag": "Illustrative (primer ch. 87)",
+   "lines": [
+    "Company M: Q ÷ V = $18m ÷ $12m = 1.5.",
+    "Impact = 1 × 3.5% × √1.5 = 4.29%.",
+    "Cost = $18m × 4.29% = $0.77m.",
+    "Company K: Q ÷ V = $8m ÷ $14m = 0.571.",
+    "Impact = 2.5% × √0.571 = 1.89%.",
+    "Cost = $8m × 1.89% = $0.15m.",
+    "All 17 named positions: $6.68m."
+   ],
+   "r": "What cannot be done in five days at 20%: $10.0m of Company H ($35m less 5 × 20% × $25m), $6.0m of Company M ($18m less 5 × 20% × $12m) and about $8.9m of the smaller positions in the 5–10 day bucket, $24.9m in all, would have to be sold at a higher participation rate."
+  },
+  {
+   "t": "Stress volume",
+   "tag": "Primer ch. 87",
+   "lines": [
+    "Days to liquidate = position ÷ (ADTV × participation); Northbridge uses 20% participation.",
+    "In stress ADTV available to the seller falls, because others are selling the same names.",
+    "If usable volume halves, days to liquidate double, and the square-root cost rises by √2, about 41%.",
+    "Linnet’s base case: 63% sellable in two days, 92% in five, five-day close-out cost about $16.0m (1.46% of GMV), with $24.9m unsellable in five days."
+   ],
+   "r": "Stress the denominator: margin set on normal-day volume understates the close-out cost."
+  },
+  {
+   "t": "Crowding add-on in Company K, Chapter 52’s schedule",
+   "tag": "Illustrative, Primer ch. 87, 87.3 Crowding across clients",
+   "lines": [
+    "**Set-up.** Northbridge’s illustrative house convention applies the Section 52.3 schedule (0% on the first two days, 5% on days 2–5, 10% on days 5–10, 20% on days 10–20, 30% beyond) at 20% participation, first to the client’s own position and then, as a crowding add-on, to all Northbridge clients’ same-side holdings, allocated pro rata.",
+    "Linnet alone: $8m at $2.8m a day = 2.86 days. Days 2–2.86: $2.4m × 5% = $0.12m.",
+    "All Northbridge clients long: $31m = 11.07 days. Days 2–5: $8.4m × 5% = $0.42m; days 5–10: $14m × 10% = $1.40m; days 10–11.07: $3m × 20% = $0.60m. Total $2.42m, 7.8% of $31m.",
+    "Linnet’s share: $8m × 7.8% = $0.62m, about five times the stand-alone $0.12m."
+   ],
+   "src": "Primer ch. 87, 87.3 Crowding across clients"
+  }
+ ],
+ "table": {
+  "t": "Named positions",
+  "h": [
+   "Name",
+   "Days",
+   "Cost $m"
+  ],
+  "r": [
+   [
+    "A Japan",
+    "3.00",
+    "0.67"
+   ],
+   [
+    "H HK",
+    "7.00",
+    "1.33"
+   ],
+   [
+    "G HK",
+    "0.64",
+    "0.34"
+   ],
+   [
+    "B Japan",
+    "0.83",
+    "0.22"
+   ]
+  ],
+  "cap": "Primer ch. 87, Table 87.1."
+ },
+ "desk": [
+  "Close-out cost is compared with margin to check coverage.",
+  "Crowding: overlap of Northbridge clients and HF holdings in the same names.",
+  "Concentration add-ons follow days to liquidate.",
+  "Stress ADTV assumptions matter more than base ones.",
+  "‘Liquidation horizon’ and ‘impact cost’.",
+  "**On the desk.** How a credit officer reads the crowding pack on a bad morning: first the clients whose crowding component rose most overnight, and why; then firm-wide names above their market’s soft limit (Chapter 86), especially any that are also pledged collateral; then, before any call, a whole-fund position report under the information covenant; and last, which positions the client could cut voluntarily, which is far cheaper than a close-out. (Primer ch. 87)"
+ ],
+ "wrong": [
+  "**Trap.** Using average volume in stress. Volume falls when everyone sells, so days to liquidate rise.",
+  "**Measuring concentration only against shares outstanding.** Free float and the bank’s own book, including swap hedges, inventory and collateral, decide how much can actually be sold."
+ ],
+ "links": [
+  "RK11",
+  "MP14",
+  "MG6"
+ ],
+ "recall": [
+  [
+   "Total?",
+   "$16.0m."
+  ],
+  [
+   "Share of margin?",
+   "7.3%."
+  ],
+  [
+   "Participation?",
+   "20%."
+  ]
+ ],
+ "mem": {
+  "cue": "Size × vol × √(size/volume)",
+  "idea": "Cost to exit is roughly Y × σ × √(Q ÷ V): it rises with volatility and with size relative to volume.",
+  "pic": "funnel"
+ }
+}

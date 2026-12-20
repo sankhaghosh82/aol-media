@@ -1,0 +1,193 @@
+{
+ "why": "Market structure is the set of rules that decide **who may trade, what, when, where, how orders become trades and what each participant can see**. The answers differ by market: a US share, a Hong Kong share and a US corporate bond trade under three different structures. The chapter shows why **auctions** concentrate liquidity at the open and close, why choosing an **execution system** is choosing how much **immediacy** to buy, why traders see the same market at different depths and speeds, how **ticks** shape prices, and how floors became screens and left behind the **give-up**.\n\n**Why it matters.** Market structure decides what a prime broker must do and when. A prime broker, the part of a bank that finances hedge funds, holds their assets and settles their trades, also lets them send orders to exchanges under its name through direct market access (DMA), so it must check every order before it leaves (Chapter 124). Those checks must run whenever any market its clients use is open, which from December 2026 means nearly round the clock for US shares. The closing auction sets the official closing price at which the prime broker values its clients’ positions and works out the margin each must hold, the collateral a client posts against its borrowing and its positions (Chapter 8). Where a trade was done decides whom the prime broker relies on until it settles: on an exchange, the other side is a clearing house, an organisation that stands between buyer and seller and guarantees the trade; with a dealer, it is the dealer. And some of a prime broker’s daily routines were inherited from trading floors. The best known is the give-up. A fund trades through an executing broker of its choice, and that broker gives up the trade, passing it to the fund’s prime broker, which settles it. The word comes from the floor, where a broker who traded for another firm gave up that firm’s name to the other side so that the trade would be booked and settled by it (Section 3B.6, Chapter 107). (Primer ch. 3B)",
+ "flow": {
+  "h": "Halden opens after overnight news",
+  "s": [
+   [
+    "07:00",
+    "Better results; pre-market trades 60,000 shares at $40.20–$40.90 on thin books."
+   ],
+   [
+    "To 09:29",
+    "Opening auction collects buys for 230,000 and sells for 200,000; indicative price published."
+   ],
+   [
+    "09:30",
+    "Auction matches 170,000 at $40.48, the price that maximises volume."
+   ],
+   [
+    "After",
+    "Continuous trading starts from one widely seen price."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Auction clearing price",
+   "tex": "p^*=\\arg\\max_p\\ \\min\\{D(p),S(p)\\}",
+   "say": "The single price at which the most shares can trade.",
+   "vars": [
+    [
+     "D(p)",
+     "buys at ≥ p"
+    ],
+    [
+     "S(p)",
+     "sells at ≤ p"
+    ]
+   ],
+   "der": [
+    [
+     "Halden.",
+     "p^*=\\$40.48,\\ 170{,}000\\ \\text{shares}"
+    ]
+   ]
+  },
+  {
+   "n": "Cost of immediacy",
+   "tex": "C_{bp}=\\frac{m-\\bar P}{m}\\times10^4",
+   "say": "How far below the mid each route sells.",
+   "vars": [
+    [
+     "m",
+     "$40.02"
+    ],
+    [
+     "\\bar P",
+     "$39.80 risk bid"
+    ]
+   ],
+   "der": [
+    [
+     "Dollars.",
+     "300{,}000\\times0.22=\\$66{,}000"
+    ],
+    [
+     "Basis points.",
+     "66{,}000/1{,}200.60=55\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Block broker average",
+   "tex": "\\bar P=\\frac{250{,}000\\times39.95+50{,}000\\times39.97}{300{,}000}",
+   "say": "Two blocks found over hours.",
+   "vars": [
+    [
+     "\\bar P",
+     "$39.953"
+    ]
+   ],
+   "der": [
+    [
+     "Cost.",
+     "\\$20{,}000=16.7\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Selling 300,000 Halden four ways",
+   "tag": "Illustrative (primer ch. 3B, Table 3B.3)",
+   "lines": [
+    "**Risk bid** $39.80: **$66,000, 55bp**, seconds.",
+    "**RFQ to five** $39.86: **$48,000, 40bp**, under a minute; four losers learn.",
+    "**Block broker** $39.95 on 250,000 and $39.97 on 50,000: **$20,000, 16.7bp**, hours.",
+    "**Algorithm** ≈$39.94: **≈$24,000, 20bp**, a day."
+   ],
+   "r": "The cheaper the route, the more time and information risk Saltmarsh keeps."
+  },
+  {
+   "t": "What three traders see",
+   "tag": "Illustrative (primer ch. 3B, Table 3B.4)",
+   "lines": [
+    "**Maya:** best bid and offer and a chart from the consolidated feed via her broker.",
+    "**Kestrel’s EMS:** every exchange’s quote several levels deep, time and sales, auction imbalances.",
+    "**Avocet’s computers:** every order on every exchange from direct feeds, fastest available."
+   ],
+   "r": "Transparency is a ladder that speed and money climb."
+  }
+ ],
+ "table": {
+  "t": "Main sessions, November 2026",
+  "h": [
+   "Market",
+   "Local time",
+   "Hong Kong time"
+  ],
+  "r": [
+   [
+    "Tokyo morning (opens with auction)",
+    "09:00–11:30",
+    "08:00–10:30"
+   ],
+   [
+    "Tokyo afternoon + close",
+    "12:30–15:30",
+    "11:30–14:30"
+   ],
+   [
+    "HKEX morning",
+    "09:30–12:00",
+    "09:30–12:00"
+   ],
+   [
+    "HKEX afternoon",
+    "13:00–16:00",
+    "13:00–16:00"
+   ],
+   [
+    "HKEX closing auction",
+    "16:00–16:08/10",
+    "same"
+   ]
+  ],
+  "cap": "Primer ch. 3B, Table 3B.2."
+ },
+ "desk": [
+  "Tokyo opens 09:00 with an auction, breaks 11:30–12:30, closes with a 15:25–15:30 auction; London and New York have no lunch break.",
+  "A US corporate bond market is a dealer market: thousands of separate bonds, many trading rarely, by telephone or platform.",
+  "Tick size sets the minimum price step; prices cluster on round numbers when ticks are small relative to the price.",
+  "Give-ups began on floors, where a broker executing for another firm gave up that firm’s name; prime brokerage inherited the word.",
+  "Screens replaced most floors because they are cheaper, faster and anonymous; floor brokers survive in a few auctions and options pits.",
+  "Desk shorthand: ‘show me a risk bid’ (one dealer, now), ‘put it out for RFQ’ (several dealers, fast, leaky), ‘work it in the close’ (auction liquidity, price set by everyone).",
+  "**On the desk.** For Northbridge’s prime brokerage desk in Hong Kong, the new hours fall in the working day. Hedge funds in Asia that want to trade US shares during their own day, until now possible only on a few ATSs, will be able to reach five exchanges, and some will ask to do so through Northbridge’s DMA platform. Its pre-trade risk checks (Chapter 125) must run in every session, and their price limits must match the overnight bands. Someone must be watching, with the authority to stop a client’s trading, at 03:00 in New York as well as at 15:00 (Chapter 124). Margin is usually calculated once a day, on positions valued at the closing price. A client that builds a large position overnight therefore carries it for most of a day before the next calculation catches up, so Northbridge’s credit officers must decide whether to check margin during the night as well (Chapters 51 and 52). The trade date of an overnight trade is the next day, so trades booked on Monday evening in New York, Tuesday morning in Hong Kong, settle on Wednesday. Confirmations, the messages that tell the client what it has traded, and the stock loans that cover short sales (Chapter 55) must follow the same calendar. (Primer ch. 3B)",
+  "**On the desk.** Suppose Kestrel, rather than Saltmarsh, had 300,000 Halden to sell, held in its account at Northbridge. Each route would leave a different trail. If Kestrel sold through an executing broker other than Northbridge, an algorithm in the order book would produce many small fills, which the executing broker would add up into one trade at the average price and give up to Northbridge by the end of the day (Section 3B.6). A risk bid would arrive as one large trade with the dealer’s name on the other side. Either way, a sale of that size changes the balance of Kestrel’s long and short positions, and with it the margin Kestrel must hold and the cash Northbridge lends it (Chapter 8). (Primer ch. 3B)",
+  "**How experts say it.** ‘What’s your market?’ or ‘Make me a market’ asks a dealer for a bid and an offer at once. ‘Give me a risk price on 300,000’ asks a dealer to buy or sell the whole block now, taking the risk. ‘It’s in comp with four others’ means a request for quote has gone to five dealers. ‘Upstairs’ means negotiated away from the exchange, usually by a block desk. ‘The tape’ is the consolidated record of trades, named after the paper ticker tape on which trades were once printed. ‘Lit’ means displayed in an order book; ‘dark’ means not displayed before the trade. ‘MOC imbalance’ is the surplus of market-on-close orders on one side of the closing auction. ‘Give it up to my prime’ tells an executing broker to pass the trade to the client’s prime broker. ‘We have a DK’ means one side does not recognise a trade the other has reported; ‘DK’ stands for ‘don’t know’. It is the screen-era cousin of the out-trade. ‘The figure’ in foreign exchange is the nearest round number, where orders cluster. ‘Fat finger’ means a keying error, such as an extra zero in the quantity. (Primer ch. 3B)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the cheapest route is best. The block broker’s 16.7bp saves $46,000 over the risk bid only if a buyer is found before the price moves.",
+  "Assuming the closing price is just the last trade. On most exchanges it is a call auction, which is why index funds and swap resets concentrate there."
+ ],
+ "links": [
+  "MK3",
+  "MK20",
+  "MK23",
+  "MK6",
+  "AS11"
+ ],
+ "recall": [
+  [
+   "What is a call auction?",
+   "Orders collected, then matched at once at one volume-maximising price."
+  ],
+  [
+   "Three execution systems?",
+   "Quote-driven, order-driven, brokered."
+  ],
+  [
+   "Risk bid cost for Saltmarsh?",
+   "$66,000, 55bp."
+  ],
+  [
+   "Where did ‘give-up’ come from?",
+   "Trading floors: giving up the client firm’s name."
+  ]
+ ],
+ "mem": {
+  "cue": "Pay for speed, or pay with time and risk",
+  "idea": "Every route to market prices immediacy differently.",
+  "pic": "hourglass"
+ }
+}

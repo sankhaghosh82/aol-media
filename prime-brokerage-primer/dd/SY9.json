@@ -1,0 +1,146 @@
+{
+ "why": "Many ways to get exposure without owning: **CFDs**, **P-notes**, **LEPOs**, **ELNs** and synthetic access in Asia. This chapter compares them and studies Korea’s **2023 unwind**.\n\n**Why it matters.** A portfolio swap (Chapter 66) is the main synthetic product a prime broker sells, but it is not the only wrapper. Where a fund cannot or will not hold shares in its own name, because of a tax on transfers, a licence it does not have, an ownership cap or a market that will not open an account for it in time, the bank offers the same delta-one exposure in another legal form: a contract for difference, a participatory note, a warrant with an exercise price of almost nothing, or a note. Each wrapper moves the same three things, the economic exposure, the credit risk and the shareholder rights, to different people. Harbour Point pays its primes an illustrative 75bp access premium on $6bn of Asian swaps, $45.0m a year, precisely for this service (Chapter 47). For each one, a practitioner must know who holds the shares, who carries whose credit risk, who votes and which regulator cares. (Primer ch. 67)",
+ "flow": {
+  "h": "Wrappers",
+  "s": [
+   [
+    "CFD",
+    "TRS with daily reset."
+   ],
+   [
+    "P-note",
+    "Offshore India access."
+   ],
+   [
+    "LEPO / certificate",
+    "Near-zero strike warrants."
+   ],
+   [
+    "ELN",
+    "Note-wrapped exposure."
+   ],
+   [
+    "Asia",
+    "China, Taiwan, Vietnam."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stamp saving",
+   "tex": "S=0.5\\%\\times N",
+   "say": "UK SDRT avoided by CFD.",
+   "vars": [
+    [
+     "N",
+     "$20m"
+    ]
+   ],
+   "der": [
+    [
+     "S.",
+     "\\$100{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Korea 2023",
+   "tag": "Observed (primer ch. 67 case study)",
+   "lines": [
+    "Korea’s 2023 CFD unwind On 24 April 2023 eight Korean stocks hit their daily limit-down after heavy selling through Société Générale, which the market linked to margin calls on clients’ CFDs; a Korean securities firm had reportedly brokered the CFDs and Société Générale executed them.",
+    "About 96.5% of CFD investors were individuals, but orders placed by a foreign securities firm were recorded as foreign trades.",
+    "The FSC’s response (Section 67.1) addressed each weakness: real investor types, published balances, a 40% minimum margin and in-person checks on professional investors."
+   ],
+   "r": "For a prime broker the episode is a reminder that a CFD provider’s book is concentrated wherever its retail clients are, and that the hedge bank sees the concentration only in aggregate."
+  },
+  {
+   "t": "Retail rules",
+   "tag": "Primer ch. 67, Table 67.1",
+   "lines": [
+    "ESMA imposed retail CFD restrictions in **2018**, the FCA in **2019** and ASIC in **2021**.",
+    "Leverage is capped, for example at **5:1** on single shares and **20:1** on major indices.",
+    "Positions are closed out when margin falls to **50%** of the requirement.",
+    "Negative balance protection means a retail client cannot lose more than the account."
+   ],
+   "r": "Retail protections are standard; professional and institutional CFDs sit outside these caps."
+  },
+  {
+   "t": "An illustrative $20m UK long: CFD against buying the shares",
+   "tag": "Illustrative, Primer ch. 67, 67.1 Contracts for difference (CFDs)",
+   "lines": [
+    "**Set-up.** A fund wants a $20m long in a mid-sized UK listed company for some months. To keep the arithmetic in one currency, all sterling amounts are shown in dollar equivalents. All terms are illustrative except the benchmark rate.",
+    "Buying the shares: SDRT at 0.5% × $20m = $100,000, paid once at purchase. Nothing is paid on the sale. The fund pays for the shares with its own cash, which would otherwise earn an illustrative 25bp below the Sterling Overnight Index Average (SONIA) in its prime account.",
+    "CFD: no SDRT. Following the local-currency convention (Chapter 66), a sterling CFD long is financed at SONIA plus a spread. Bank Rate rose from 3.75% to 4.00% on 5 November 2026, and SONIA fixes just below Bank Rate (3.7335% on 4 November against 3.75%); take SONIA as 3.98%. With an illustrative spread of 50bp the long pays 4.48% a year on $20m, on an actual/365 day count: $20m × 4.48% ÷ 365 = $2,455 a day.",
+    "Margin: the provider asks for an illustrative 10% initial margin, $2m, posted in cash. Because the margin is the fund’s own cash and still earns SONIA − 25bp, the fund keeps all $20m earning interest under the CFD.",
+    "The gross view, often quoted: $100,000 ÷ $2,455 = 40.7 days. If the fund compares the stamp saved with the whole financing bill, the CFD is cheaper only for about six weeks.",
+    "The economic view: the shares would have used $20m of cash earning 3.73%. The CFD leaves that cash in place, so its true extra cost is the financing rate less the deposit rate, 4.48% − 3.73% = 75bp, or $20m × 0.75% ÷ 365 = $411 a day. Break-even is $100,000 ÷ $411 = 243 days, about eight months."
+   ],
+   "src": "Primer ch. 67, 67.1 Contracts for difference (CFDs)"
+  }
+ ],
+ "table": {
+  "t": "Retail CFD rules",
+  "h": [
+   "Jurisdiction",
+   "Shares",
+   "Index"
+  ],
+  "r": [
+   [
+    "EU (ESMA)",
+    "5:1",
+    "20:1"
+   ],
+   [
+    "UK (FCA)",
+    "5:1",
+    "20:1"
+   ],
+   [
+    "Australia (ASIC)",
+    "5:1",
+    "20:1"
+   ]
+  ],
+  "cap": "Primer ch. 67, Table 67.1."
+ },
+ "desk": [
+  "ESMA product intervention agreed 23 March 2018; FCA PS19/18 from 1 August 2019; ASIC from 29 March 2021.",
+  "Singapore (MAS) uses margin tables rather than leverage caps.",
+  "P-notes are regulated through SEBI’s ODI rules.",
+  "In 2023 Société Générale executed the Korean CFDs; margin calls drove the selling.",
+  "Desk shorthand: ‘P-note flows’ are watched in India.",
+  "**On the desk.** When a CFD provider buys shares to hedge a client, the trade goes through the market in the provider’s name, and the provider holds or borrows the shares. That is why a CFD long can still move the price and why, in thin stocks, a provider may refuse a large CFD it cannot hedge. A prime broker financing a CFD provider looks at the provider’s concentrations across all its clients, not at any single CFD. (Primer ch. 67)",
+  "**On the desk.** Access pricing has four parts: the funding spread, hedge execution cost (including local taxes), a charge for using the bank’s local registration or quota, and the structuring margin. Prime brokers call the third part the ‘access premium’. Harbour Point’s illustrative 75bp on $6bn of swaps in India, China, Korea and Taiwan is $45.0m a year across its primes; Northbridge’s $2bn of it pays $15.0m (Chapter 47). (Primer ch. 67)"
+ ],
+ "wrong": [
+  "**Trap.** Treating a CFD as a share. The holder has price exposure but no vote and pays financing on the full notional.",
+  "**Ignoring local caps on synthetic access.** India’s ODIs were 2.07% of FPI assets at the end of August 2026, and Korea’s 2023 unwind showed how fast regulators can close a wrapper."
+ ],
+ "links": [
+  "SY3",
+  "SY7",
+  "SY10"
+ ],
+ "recall": [
+  [
+   "SDRT?",
+   "0.5%."
+  ],
+  [
+   "Retail share cap?",
+   "5:1."
+  ],
+  [
+   "Korea stocks?",
+   "Eight."
+  ]
+ ],
+ "mem": {
+  "cue": "Same exposure, different wrapper",
+  "idea": "The same exposure comes in different wrappers (CFD, P-note, LEPO, ELN); tax and market access decide which.",
+  "pic": "key"
+ }
+}

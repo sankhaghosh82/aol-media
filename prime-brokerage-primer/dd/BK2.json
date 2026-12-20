@@ -1,1 +1,151 @@
-{"why": "**Harbour Point Partners** is a **$20bn multi-manager platform** and Northbridge's largest client. It pays **$201.9m** and books **$150.0m** (7.7% of Northbridge's booked revenue): **78.6bp** of $14.0bn netted LE, RoE **14.7%**, economic profit **+$4.1m**. With the **$32.0m** wallet credit, total contribution is $182.0m. Its wallet is about **$562m** a year across all primes. Its debit runs at about SOFR + 30bp. Stress exposure is **$140m of a $300m** limit.", "flow": {"h": "Harbour Point's P&L", "s": [["Pays", "$201.9m."], ["Books", "$150.0m."], ["On LE", "78.6bp."], ["RoE", "14.7%."], ["EP", "+$4.1m."]]}, "maths": [{"n": "Return on LE", "tex": "r=\\frac{Rev-Cost}{LE}", "say": "Booked revenue less cost per dollar of netted LE.", "vars": [["LE", "\\$14.0bn"]], "der": [["Return.", "(150-40)/14{,}000=78.6\\text{bp}"], ["Over hurdle.", "78.6-64-11.7=+2.9\\text{bp}"]]}], "ex": [{"t": "Harbour Point's year", "tag": "Illustrative (primer ch. 157)", "lines": ["Eleven payment lines total **$201.9m**: HTB fees $53.2m the largest.", "Less funding and sourcing: **$150.0m** booked.", "78.6bp on $14.0bn LE; RoE 14.7%; EP **+$4.1m**.", "Plus $32.0m wallet credit: contribution $182.0m."], "r": "The biggest client barely clears the hurdle."}, {"t": "The book's stress table", "tag": "Illustrative (primer ch. 88)", "lines": ["Harbour Point HF-2: $140m of $300m (47%).", "Heron Bay HF-4: $104m of $120m (87%).", "Osprey HF-5: $92m of $75m (**123%**).", "Shearwater HF-4: $70m of $120m. Larch HF-3: $55m of $200m. Linnet HF-5: $45m of $75m.", "Kestrel HF-5: $12m of $75m (16%). Top ten **$593m**, 74% of $800m."], "r": "Harbour Point is large but well inside its limit."}], "desk": ["Price platforms on LE, not balances.", "Watch pod-level crowding.", "Share of wallet: $150m of ~$562m."], "wrong": ["**Treating the largest client as the most profitable.** EP is +$4.1m.", "**Ignoring pod crowding inside one client.**"], "links": ["HF2", "BZ8", "BZ6", "RK4"], "recall": [["Harbour Point booked revenue?", "$150.0m (7.7%)."], ["Return on LE?", "78.6bp."], ["Stress exposure?", "$140m of $300m."]], "mem": {"cue": "Biggest, not richest", "idea": "Platform clients are large but thin over the hurdle.", "pic": "layers"}}
+{
+ "why": "**Harbour Point Partners** is a **$20bn multi-manager platform** and Northbridge's largest client. It pays **$201.9m** and books **$150.0m** (7.7% of Northbridge's booked revenue): **78.6bp** of $14.0bn netted LE, RoE **14.7%**, economic profit **+$4.1m**. With the **$32.0m** wallet credit, total contribution is $182.0m. Its wallet is about **$562m** a year across all primes. Its debit runs at about SOFR + 30bp. Stress exposure is **$140m of a $300m** limit.",
+ "flow": {
+  "h": "Harbour Point's P&L",
+  "s": [
+   [
+    "Pays",
+    "$201.9m."
+   ],
+   [
+    "Books",
+    "$150.0m."
+   ],
+   [
+    "On LE",
+    "78.6bp."
+   ],
+   [
+    "RoE",
+    "14.7%."
+   ],
+   [
+    "EP",
+    "+$4.1m."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Return on LE",
+   "tex": "r=\\frac{Rev-Cost}{LE}",
+   "say": "Booked revenue less cost per dollar of netted LE.",
+   "vars": [
+    [
+     "LE",
+     "$14.0bn"
+    ]
+   ],
+   "der": [
+    [
+     "Return.",
+     "(150-40)/14{,}000=78.6\\text{bp}"
+    ],
+    [
+     "Over hurdle.",
+     "78.6-64-11.7=+2.9\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Harbour Point's year",
+   "tag": "Illustrative (primer ch. 157)",
+   "lines": [
+    "Eleven payment lines total **$201.9m**: HTB fees $53.2m the largest.",
+    "Less funding and sourcing: **$150.0m** booked.",
+    "78.6bp on $14.0bn LE; RoE 14.7%; EP **+$4.1m**.",
+    "Plus $32.0m wallet credit: contribution $182.0m."
+   ],
+   "r": "The biggest client barely clears the hurdle."
+  },
+  {
+   "t": "The book's stress table",
+   "tag": "Illustrative (primer ch. 88)",
+   "lines": [
+    "Harbour Point HF-2: $140m of $300m (47%).",
+    "Heron Bay HF-4: $104m of $120m (87%).",
+    "Osprey HF-5: $92m of $75m (**123%**).",
+    "Shearwater HF-4: $70m of $120m. Larch HF-3: $55m of $200m. Linnet HF-5: $45m of $75m.",
+    "Kestrel HF-5: $12m of $75m (16%). Top ten **$593m**, 74% of $800m."
+   ],
+   "r": "Harbour Point is large but well inside its limit."
+  }
+ ],
+ "desk": [
+  "Price platforms on LE, not balances.",
+  "Watch pod-level crowding.",
+  "Share of wallet: $150m of ~$562m."
+ ],
+ "wrong": [
+  "**Treating the largest client as the most profitable.** EP is +$4.1m.",
+  "**Ignoring pod crowding inside one client.**"
+ ],
+ "links": [
+  "HF2",
+  "BZ8",
+  "BZ6",
+  "RK4"
+ ],
+ "recall": [
+  [
+   "Harbour Point booked revenue?",
+   "$150.0m (7.7%)."
+  ],
+  [
+   "Return on LE?",
+   "78.6bp."
+  ],
+  [
+   "Stress exposure?",
+   "$140m of $300m."
+  ]
+ ],
+ "mem": {
+  "cue": "Biggest, not richest",
+  "idea": "Platform clients are large but thin over the hurdle.",
+  "pic": "layers"
+ },
+ "table": {
+  "t": "Harbour Point’s client P&L at Northbridge, year to 30 September 2026 ($m, illustrative)",
+  "h": [
+   "Line",
+   "Client payments",
+   "Funding and sourcing",
+   "Net",
+   "Share of net"
+  ],
+  "r": [
+   [
+    "Cash financing",
+    "21.0",
+    "7.0",
+    "14.0",
+    "9.3%"
+   ],
+   [
+    "Swap financing, long",
+    "20.2",
+    "3.4",
+    "16.8",
+    "11.2%"
+   ],
+   [
+    "Swap financing, short",
+    "18.9",
+    "1.6",
+    "17.3",
+    "11.5%"
+   ],
+   [
+    "Hard-to-borrow fees",
+    "53.2",
+    "12.0",
+    "41.2",
+    "27.5%"
+   ]
+  ],
+  "cap": "Primer ch. 157, Table 157.1."
+ }
+}

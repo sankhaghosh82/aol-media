@@ -1,0 +1,183 @@
+{
+ "why": "Archegos is the defining prime failure. This chapter covers the **positions**, **margin erosion**, **disclosure** gaps, the **week**, a worked 5× swap and **losses**.\n\n**Why it matters.** Every conversation about synthetic prime brokerage since 2021 has had Archegos in the room. When a credit officer asks a client for its positions at other primes, when a margin model charges extra for days to liquidate, when a portfolio swap resets monthly instead of running as a two-year bullet, and when a term sheet gives the bank the right to raise margin on one day’s notice, the reason is the same week in March 2021. The case is worth learning in detail because nothing in it was exotic: the instruments were plain equity swaps on large listed stocks, the risk was visible in the banks’ own systems, and the losses came from ordinary mechanics (leverage, concentration and a race to sell) that every prime broker still has to manage. (Primer ch. 71)",
+ "flow": {
+  "h": "How it failed",
+  "s": [
+   [
+    "Build",
+    "Concentrated swaps at many primes."
+   ],
+   [
+    "Erode",
+    "Static IA shrinks as prices rise."
+   ],
+   [
+    "Hide",
+    "Swaps not disclosed."
+   ],
+   [
+    "Shock",
+    "ViacomCBS −52%."
+   ],
+   [
+    "Default",
+    "Calls unmet."
+   ],
+   [
+    "Race",
+    "Primes sell blocks."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Margin erosion",
+   "tex": "m_t=\\frac{IA_0}{N_t}",
+   "say": "Static IA as a share of a rising notional.",
+   "vars": [
+    [
+     "IA_0",
+     "$200m"
+    ],
+    [
+     "N_t",
+     "$2.5bn"
+    ]
+   ],
+   "der": [
+    [
+     "m.",
+     "8\\%"
+    ],
+    [
+     "Leverage.",
+     "12.5\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Shortfall",
+   "tex": "S=\\max(0,\\ \\text{loss}-IA)",
+   "say": "Prime’s exposure after IA.",
+   "vars": [
+    [
+     "loss",
+     "$750m"
+    ]
+   ],
+   "der": [
+    [
+     "Static.",
+     "\\$550\\text{m}"
+    ],
+    [
+     "Dynamic 35%.",
+     "-\\$125\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Losses",
+   "tag": "Observed (primer ch. 71, Table 71.3)",
+   "lines": [
+    "**Credit Suisse** lost about **CHF 5.0bn**.",
+    "**Nomura** lost about **$2.9bn**.",
+    "**Morgan Stanley** lost **$911m** in the first quarter of 2021 and **UBS** **$774m**.",
+    "Banks that sold early in block trades lost little or nothing."
+   ],
+   "r": "Speed of exit decided the losses: the same book cost one prime billions and another almost nothing."
+  },
+  {
+   "t": "Disclosure",
+   "tag": "Primer ch. 71, Table 71.2",
+   "lines": [
+    "The US response was partial.",
+    "The SEC’s security-based swap reporting rule (Regulation SBSR) has required trade reporting to swap data repositories since November 2021, with public dissemination from 14 February 2022.",
+    "In December 2021 the SEC proposed Rule 10B-1 to require public reporting of large security-based swap positions; it withdrew the proposal on 12 June 2025."
+   ],
+   "r": "On 10 October 2023 it amended Schedules 13D and 13G, shortening the initial 13D deadline from ten days to five business days and giving guidance that some cash-settled derivatives may make the holder a beneficial owner of the reference shares."
+  },
+  {
+   "t": "A 5x concentrated swap: how a 30% fall wipes out a 20% margin",
+   "tag": "Illustrative, Primer ch. 71, 71.3 The week of 22 March 2021",
+   "lines": [
+    "**Set-up.** A client buys a swap on 25 million shares of a ViacomCBS-like stock at $40: notional $1.0bn. It posts a 20% IA of $200m, so its leverage on this prime is $1.0bn ÷ $200m = 5 times.",
+    "The stock falls 30% straight away. The loss is 30% × $1.0bn = $300m. The IA covers $200m; the prime is short $100m unless the client pays the variation margin. The break-even fall is the IA rate: 20%.",
+    "Now suppose the stock first rises to $100, as ViacomCBS did. The notional is $2.5bn and the client has received $1.5bn of gains as variation margin, which it may withdraw. A static IA is still $200m: 8% of the position, leverage 12.5 times.",
+    "A 30% fall from $100 to $70 loses 25m × $30 = $750m. Static margin leaves the prime $550m short. A dynamic 20% IA on the current $2.5bn ($500m) leaves it $250m short; a dynamic rate of 35% with a concentration add-on ($875m) covers the loss with $125m to spare.",
+    "The real path was worse: ViacomCBS fell from $100.34 at the close on 22 March to $48.23 at the close on 26 March, a 52% fall. Measured from $100, the loss at $48.23 is 25m × $51.77 ≈ $1,294m. Static margin leaves $1,094m uncovered; even 35% dynamic margin leaves $419m. The lesson is that a margin rate set for normal volatility protects against normal moves. When the client owns half the company, the move on default is set by the forced sale itself, and the add-on for concentration has to be sized against that (Chapters 84 and 87)."
+   ],
+   "src": "Primer ch. 71, 71.3 The week of 22 March 2021"
+  },
+  {
+   "t": "First mover, last mover and pro-rata selling",
+   "tag": "Illustrative, Primer ch. 71, 71.4 Who lost what",
+   "lines": [
+    "**Set-up.** Three primes each hedge a swap on 100 million shares of the same stock (300 million in all, about Archegos’s 286 million ViacomCBS shares). The stock is $66 when the client defaults; each swap’s notional is $6.6bn and each prime holds 15% margin, $990m. Assume the price falls in a straight line as shares are sold, so that selling all 300 million takes it 39% lower, to about $40.26. The average price of a tranche from share a to share b (in millions) is $66 × (1 − 0.39 × (a + b) ÷ 600).",
+    "Sell in turn. Prime 1 sells shares 0–100m at an average $61.71: loss $429m, covered by margin, with $561m of margin left over, which belongs to the client’s estate. Prime 2 sells 100–200m at $53.13: loss $1,287m, $297m after margin. Prime 3 sells 200–300m at $44.55: loss $2,145m, $1,155m after margin. Banks lose $1,452m in total.",
+    "Sell pro rata. Each prime sells a third of every tranche and so gets the overall average of $53.13. Each loses $1,287m, or $297m after margin: $891m in total.",
+    "Sell pro rata and more slowly, so that the price impact halves (19.5% in all). Each loses $643.5m before margin and nothing after it. Pro-rata selling does not change the total loss on the shares ($3,861m); it changes who bears it and lets all the margin absorb it. Sequential selling leaves $561m of excess margin at the first seller and pushes the losses onto the last. This is why the primes that sold first lost little, why a standstill was rational for the group, and why it failed: each bank could do better for itself by selling first (Figure 71.3)."
+   ],
+   "src": "Primer ch. 71, 71.4 Who lost what"
+  }
+ ],
+ "table": {
+  "t": "The 5× swap",
+  "h": [
+   "Path",
+   "Loss",
+   "Static IA gap"
+  ],
+  "r": [
+   [
+    "−30% from $40",
+    "$300m",
+    "$100m"
+   ],
+   [
+    "$100 then −30%",
+    "$750m",
+    "$550m"
+   ]
+  ],
+  "cap": "Primer ch. 71 (illustrative)."
+ },
+ "desk": [
+  "US 13D threshold 5%, five business days since 2023; cash-settled swaps generally not counted.",
+  "Rule 10B-1 swap reporting was withdrawn in June 2025.",
+  "Archegos’ top ten holdings mixed cash and swaps.",
+  "Lessons: dynamic margin, concentration add-ons, cross-prime visibility, family-office due diligence.",
+  "Risk committees now ask ‘who else is in it?’",
+  "**On the desk.** At Northbridge today, the Monday-morning question for any concentrated swap client is ‘what is our share of the client’s book, and what is the client’s share of the company?’ Harbour Point’s $13bn of swap GMV at Northbridge is 32.5% of its $40bn across five primes (Chapter 47; illustrative). Northbridge knows that because Harbour Point reports its total exposure under its information covenant; for a client that will not report, the credit officer assumes the worst and prices or limits accordingly. The desk also checks the bank’s own hedge: Northbridge’s $10bn net long hedge book (Chapter 9) is run against issuer and days-to-liquidate limits, so that no single name it holds for clients would take more than a few days to sell. (Primer ch. 71)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking leverage was visible. Each prime saw only its slice, and static margin let leverage rise as prices rose.",
+  "**Treating Archegos as a disclosure failure only.** Static margin let leverage rise as prices rose: Credit Suisse’s average swap margin was 5.9% in September 2020, against 15–20% at other primes."
+ ],
+ "links": [
+  "SY7",
+  "MG6",
+  "RK6"
+ ],
+ "recall": [
+  [
+   "CS loss?",
+   "CHF 5.0bn."
+  ],
+  [
+   "Fall?",
+   "52%."
+  ],
+  [
+   "Erosion?",
+   "Fixed IA shrinks."
+  ]
+ ],
+ "mem": {
+  "cue": "Concentrated, synthetic, static",
+  "idea": "No prime saw the whole Archegos book: concentrated, synthetic and margined statically.",
+  "pic": "bolt"
+ }
+}

@@ -1,1 +1,172 @@
-{"why": "A **single prime** gives the best netting, cheapest operations and strongest relationship pricing. **Multi-prime** gives **safety, capacity, access, price competition and resilience**. At 30 June 2026 the top ten funds averaged **25 creditors** (12 in 2013), funds 11–50 had **15**, and the rest **3**. The three largest creditors supply **40.3%** of top-ten borrowing. Prime brokerage borrowing was **$3.688tn**, up **23.3%** in a year. Multi-prime has costs: **lost cross-margin**, duplicated operations, weaker pricing, and **concentration each prime cannot see**.", "flow": {"h": "Single vs multi", "s": [["Single", "Netting, price."], ["Multi", "Safety, capacity."], ["Top ten", "25 creditors."], ["11–50", "15."], ["51+", "3."]]}, "maths": [{"n": "Average share per creditor", "tex": "\\bar s=\\frac{S_{top3}}{3},\\quad \\bar s_{rest}=\\frac{1-S_{top3}}{n-3}", "say": "Split the top three from the tail.", "vars": [["S_{top3}", "40.3\\%"], ["n", "25"]], "der": [["Top three each.", "13.4\\%"], ["Others each.", "2.7\\%"], ["2013 top three each.", "20.2\\%"]]}, {"n": "Growth", "tex": "g=\\frac{3.688}{2.992}-1", "say": "Prime borrowing, year on year.", "vars": [], "der": [["Growth.", "23.3\\%"]]}], "ex": [{"t": "Reading the Form PF tables", "tag": "OFR; our calculation (primer ch. 159)", "lines": ["Top ten: top three supply 40.3% (13.4% each); the other 22 share 59.7% (2.7% each).", "Funds 11–50: top three 57.5% (19.2% each); others 3.5% each.", "Funds 51+: three creditors supply **93.9%**: one or two primes plus a repo or futures counterparty.", "Prime borrowing **$3.688tn** vs $2.992tn a year earlier: +23.3%."], "r": "Large funds diversify; small funds depend on one or two primes."}], "desk": ["Ask for the client's street exposure across all primes.", "Price the lost cross-margin when a client adds a prime.", "Small funds' single prime is a resilience risk."], "wrong": ["**Assuming multi-prime removes concentration.** A fund can still lose most of its financing if its largest prime cuts.", "**Reading creditor count as safety.** Shares matter more."], "links": ["BZ7", "RG2", "CS3", "RK5"], "recall": [["Top-ten funds' average creditors?", "25 (12 in 2013)."], ["Top-three creditor share, top ten?", "40.3%."], ["Prime borrowing growth?", "+23.3% to $3.688tn."]], "mem": {"cue": "More primes, less netting", "idea": "Multi-prime buys safety at the cost of cross-margin and visibility.", "pic": "chain"}}
+{
+ "why": "A **single prime** gives the best netting, cheapest operations and strongest relationship pricing. **Multi-prime** gives **safety, capacity, access, price competition and resilience**. At 30 June 2026 the top ten funds averaged **25 creditors** (12 in 2013), funds 11–50 had **15**, and the rest **3**. The three largest creditors supply **40.3%** of top-ten borrowing. Prime brokerage borrowing was **$3.688tn**, up **23.3%** in a year. Multi-prime has costs: **lost cross-margin**, duplicated operations, weaker pricing, and **concentration each prime cannot see**.",
+ "flow": {
+  "h": "Single vs multi",
+  "s": [
+   [
+    "Single",
+    "Netting, price."
+   ],
+   [
+    "Multi",
+    "Safety, capacity."
+   ],
+   [
+    "Top ten",
+    "25 creditors."
+   ],
+   [
+    "11–50",
+    "15."
+   ],
+   [
+    "51+",
+    "3."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Average share per creditor",
+   "tex": "\\bar s=\\frac{S_{top3}}{3},\\quad \\bar s_{rest}=\\frac{1-S_{top3}}{n-3}",
+   "say": "Split the top three from the tail.",
+   "vars": [
+    [
+     "S_{top3}",
+     "40.3%"
+    ],
+    [
+     "n",
+     "25"
+    ]
+   ],
+   "der": [
+    [
+     "Top three each.",
+     "13.4\\%"
+    ],
+    [
+     "Others each.",
+     "2.7\\%"
+    ],
+    [
+     "2013 top three each.",
+     "20.2\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Growth",
+   "tex": "g=\\frac{3.688}{2.992}-1",
+   "say": "Prime borrowing, year on year.",
+   "vars": [],
+   "der": [
+    [
+     "Growth.",
+     "23.3\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Reading the Form PF tables",
+   "tag": "OFR; our calculation (primer ch. 159)",
+   "lines": [
+    "Top ten: top three supply 40.3% (13.4% each); the other 22 share 59.7% (2.7% each).",
+    "Funds 11–50: top three 57.5% (19.2% each); others 3.5% each.",
+    "Funds 51+: three creditors supply **93.9%**: one or two primes plus a repo or futures counterparty.",
+    "Prime borrowing **$3.688tn** vs $2.992tn a year earlier: +23.3%."
+   ],
+   "r": "Large funds diversify; small funds depend on one or two primes."
+  }
+ ],
+ "desk": [
+  "Ask for the client's street exposure across all primes.",
+  "Price the lost cross-margin when a client adds a prime.",
+  "Small funds' single prime is a resilience risk."
+ ],
+ "wrong": [
+  "**Assuming multi-prime removes concentration.** A fund can still lose most of its financing if its largest prime cuts.",
+  "**Reading creditor count as safety.** Shares matter more."
+ ],
+ "links": [
+  "BZ7",
+  "RG2",
+  "CS3",
+  "RK5"
+ ],
+ "recall": [
+  [
+   "Top-ten funds' average creditors?",
+   "25 (12 in 2013)."
+  ],
+  [
+   "Top-three creditor share, top ten?",
+   "40.3%."
+  ],
+  [
+   "Prime borrowing growth?",
+   "+23.3% to $3.688tn."
+  ]
+ ],
+ "mem": {
+  "cue": "More primes, less netting",
+  "idea": "Multi-prime buys safety at the cost of cross-margin and visibility.",
+  "pic": "chain"
+ },
+ "table": {
+  "t": "Three primes on two treasurers’ scorecards (illustrative scores 1–7)",
+  "h": [
+   "Survey heading",
+   "Prime A (bank)",
+   "Prime B (custody-led)",
+   "Prime C (mid-tier)"
+  ],
+  "r": [
+   [
+    "Asset safety",
+    "5",
+    "7",
+    "5"
+   ],
+   [
+    "Financing",
+    "6",
+    "5",
+    "5"
+   ],
+   [
+    "Borrow",
+    "6",
+    "5",
+    "5"
+   ],
+   [
+    "Technology",
+    "5",
+    "5",
+    "6"
+   ],
+   [
+    "Client service",
+    "4",
+    "6",
+    "7"
+   ],
+   [
+    "Capital introduction",
+    "6",
+    "3",
+    "4"
+   ],
+   [
+    "Weighted, safety first",
+    "5.40",
+    "5.60",
+    "5.25"
+   ]
+  ],
+  "cap": "Primer ch. 159, Table 159.2."
+ }
+}

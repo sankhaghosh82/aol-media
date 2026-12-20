@@ -1,0 +1,152 @@
+{
+ "why": "US supply is deep but conditional. This chapter sizes **margin debt**, sets **break-even utilisation** and prices an **exclusive**.\n\n**Why it matters.** In the United States general collateral (GC) is almost free and almost unlimited, so a US prime broker does not win or lose on finding ordinary stock. It wins or loses on two things: the few names that go special, where a stable source of supply is worth many times its cost, and the balance sheet that every loan, debit and hedge consumes, whose price is set in Washington. The local head of prime will talk about the box, fully paid programmes and exclusives in the same breath as the eSLR, the G-SIB surcharge and the Treasury clearing deadline. A stock-loan trader cares about which source will be recalled first; the chief operating officer of a hedge fund cares about what a special costs per day; the regulator cares about where client assets sit and who reports what. This chapter puts those conversations on one page each. (Primer ch. 169)",
+ "flow": {
+  "h": "Sourcing",
+  "s": [
+   [
+    "Margin debt",
+    "140% reuse."
+   ],
+   [
+    "Fully paid",
+    "Retail programmes."
+   ],
+   [
+    "Agent lenders",
+    "Custodians."
+   ],
+   [
+    "Exclusive",
+    "Guaranteed fee."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even",
+   "tex": "u^*=\\frac{c}{f}",
+   "say": "Utilisation needed to cover cost.",
+   "vars": [
+    [
+     "c",
+     "0.25%"
+    ],
+    [
+     "f",
+     "3.0%"
+    ]
+   ],
+   "der": [
+    [
+     "u^*.",
+     "8.3\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Retail pool",
+   "tag": "Observed (primer ch. 169)",
+   "lines": [
+    "margin debt and the retail pool 1.",
+    "Debit balances in customers’ securities margin accounts, September 2026: $1,480,054m (FINRA).",
+    "The most that may be rehypothecated under Rule 15c3-3 is 140% of the debit: 1.40 × $1,480,054m = $2,072,076m, about $2.07tn.",
+    "This is a ceiling, not an inventory figure: it assumes every margin customer holds at least 140% of its debit in securities, and it covers retail brokers’ margin books as well as prime brokers’.",
+    "US equities on loan averaged $973bn in the third quarter of 2026 (S&P Global Market Intelligence).",
+    "The ceiling is $2,072bn ÷ $973bn = 2.1 times the whole market’s on-loan balance.",
+    "Retail fully paid lending: Robinhood had $111.6bn of customer equity enrolled in its fully paid securities lending programme at the end of the third quarter of 2026, with 7.3 million funded customers enrolled.",
+    "What limits a prime broker is the supply of the few names everyone wants to short."
+   ],
+   "r": "The lesson: GC supply is not the constraint in the US."
+  },
+  {
+   "t": "Stint",
+   "tag": "Illustrative (primer ch. 169)",
+   "lines": [
+    "Stint Pension Plan, a US public pension plan, lends through its custodian’s agent-lending programme.",
+    "On Monday 9 November 2026 Northbridge Securities LLC agrees a one-year exclusive on Stint’s $2bn pool of US small- and mid-cap shares, paying a guaranteed 0.25% a year on the whole pool.",
+    "Cost: c × I = 0.25% × $2,000m = $5.0m a year, paid whatever Northbridge borrows.",
+    "Revenue: Northbridge’s clients borrow 12% of the pool (u) at an average fee of 3.0% (f): 0.12 × $2,000m × 3.0% = $7.2m a year.",
+    "Net revenue: $7.2m − $5.0m = $2.2m a year.",
+    "Break-even utilisation: u* = 0.25% ÷ 3.0% = 8.3%.",
+    "Sensitivity: at 5% utilisation, 0.05 × $2,000m × 3.0% − $5.0m = −$2.0m; at 20%, $12.0m − $5.0m = $7.0m."
+   ],
+   "r": "The collateral overage above 100% is a small extra cost, ignored here and priced in Worked example 169.3."
+  },
+  {
+   "t": "Worked example 169.3: the economics of a US hard-to-borrow short (illustrative fee)",
+   "tag": "Illustrative, Primer ch. 169, 169.5 Economics for the prime broker",
+   "lines": [
+    "**Set-up.** On Monday 9 November 2026 Kestrel sells short $10m of a US small cap that has gone special. The street fee is 30% a year. Northbridge borrows the shares from an agent lender against 102% cash collateral, $10.2m, for 30 days, on an actual/360 basis. OBFR is 3.88% and SOFR 3.92% (5 November 2026).",
+    "Lender’s rebate: 3.88% − 30% = −26.12%. Northbridge pays the lender $10.2m × 26.12% × 30 ÷ 360 = $222,020 for 30 days instead of earning interest on the collateral.",
+    "The gross fee: $10m × 30% × 30 ÷ 360 = $250,000. The lender’s total of rebate received plus interest earned on reinvesting the cash is the fee on the $10.2m it holds.",
+    "Kestrel is charged 32%, 2 points over the street (illustrative), through its rebate on the $10m of short proceeds: SOFR 3.92% − 30bp − 32% = −28.38%. Kestrel pays $10m × 28.38% × 30 ÷ 360 = $236,500.",
+    "Northbridge’s spread: $236,500 − $222,020 = $14,480.",
+    "Funding the overage: the $0.2m by which the collateral exceeds Kestrel’s proceeds is funded at SOFR + 10bp = 4.02%: $0.2m × 4.02% × 30 ÷ 360 = $670.",
+    "Net: $14,480 − $670 = $13,810 for the month, before the capital the loan uses, the risk of a recall and the cost of a buy-in if the lender recalls and no replacement is found (Chapter 59).",
+    "Contrast: the same $10m of a GC name at 25bp costs $10m × 0.25% × 30 ÷ 360 = $2,083 a month. The special costs $250,000 ÷ $2,083 = 120 times as much."
+   ],
+   "src": "Primer ch. 169, 169.5 Economics for the prime broker"
+  }
+ ],
+ "table": {
+  "t": "Sensitivity",
+  "h": [
+   "Utilisation",
+   "Net"
+  ],
+  "r": [
+   [
+    "5%",
+    "−$2.0m"
+   ],
+   [
+    "12%",
+    "$2.2m"
+   ],
+   [
+    "20%",
+    "$7.0m"
+   ]
+  ],
+  "cap": "Primer ch. 169."
+ },
+ "desk": [
+  "7.3 million Robinhood customers enrolled.",
+  "The 140% ceiling is not an inventory figure.",
+  "Recycling limits: short-swing rules and reporting.",
+  "Northbridge posts cash collateral on the exclusive.",
+  "Desk shorthand: ‘Exclusive’.",
+  "**How experts say it.** ‘It’s gone special’ means the borrow fee has jumped well above GC, usually because demand to short has outrun lendable supply. ‘We’re long the box in that name’ means clients’ margin positions hold enough of the stock to cover shorts internally. ‘The exclusive is paying for itself’ means utilisation is above break-even. ‘Negative rebate’ means the fee exceeds the overnight rate, so the borrower pays interest on its own collateral. ‘Recall risk is the trade’ means the fee is attractive only if the source stays on loan. (Primer ch. 169)",
+  "**On the desk.** What a US head of prime worries about, in order: concentration of revenue in a few specials and the recall risk that goes with it; the cost of balance sheet, which is now set more by the G-SIB surcharge than by the leverage ratio after the eSLR change; the Treasury clearing build, which competes for the same technology and capital budget; and the slow arrival of public lending data under Rule 10c-1a, which will make US borrow fees visible to clients from 2029. Fails and buy-ins matter in specials, pre-funding and foreign exchange (FX) do not, and there are no ownership caps or short-selling bans to plan around in the US today. (Primer ch. 169)"
+ ],
+ "wrong": [
+  "**Trap.** Reading the 140% ceiling as available supply. It assumes every margin customer holds enough securities.",
+  "**Signing an exclusive on fee alone.** At a 0.25% guarantee and a 3.0% average fee, break-even utilisation is 8.3%; at 5% utilisation the $2bn exclusive loses $2.0m a year."
+ ],
+ "links": [
+  "GM10",
+  "IN14",
+  "SL11"
+ ],
+ "recall": [
+  [
+   "Debt?",
+   "$1.48tn."
+  ],
+  [
+   "u*?",
+   "c ÷ f."
+  ],
+  [
+   "At 12%?",
+   "$2.2m."
+  ]
+ ],
+ "mem": {
+  "cue": "Cost over fee",
+  "idea": "An exclusive pays only when utilisation times the fee beats the guaranteed cost.",
+  "pic": "seesaw"
+ }
+}

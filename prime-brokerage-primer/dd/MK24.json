@@ -1,0 +1,204 @@
+{
+ "why": "Almost everyone trades through a broker because a broker sells **access, credit, search, negotiation and anonymity, and attention** cheaper than a client could build them. The chapter follows a trade from execution through **clearing, custody and credit**, shows a retail **margin account** being called, compares **agency, principal and riskless principal** fills of the same order, sets out how brokers are paid (**commission, mark-up, PFOF, financing**) and where the client’s and broker’s interests can part.\n\n**Why it matters.** A prime broker is a broker before it is anything else. Northbridge’s prime brokerage business settles the trades that its clients make through other brokers, lends them money and shares, and holds their assets, and each of those services is a broker’s service grown large (Chapter 10). Its trading desks compete with other brokers for the same clients’ orders, and the commissions that the clients pay help decide how much of each client’s business Northbridge keeps (Section 5.3). Its clearing business stands behind the trades of firms such as Avocet, which reach the exchanges under Northbridge’s name. And the duties that a broker owes its client, to act in the client’s interest, to seek the best terms for its orders and not to trade on what it knows of them, apply to every order that passes through Northbridge’s systems: those that reach the market through its direct market access (DMA) gateways (Chapter 124), those its algorithms work and those it fills from its own book (Section 148.3). A prime broker that does not understand brokers can neither price its services, nor manage its risks, nor explain to a client why a trade made through another firm settles in the client’s account at Northbridge. (Primer ch. 3D)",
+ "flow": {
+  "h": "Larch without brokers",
+  "s": [
+   [
+    "Register",
+    "Its own broker-dealer and FINRA membership."
+   ],
+   [
+    "Join",
+    "Several exchanges and the clearing house, or hire a clearer."
+   ],
+   [
+    "Connect",
+    "Every venue; build routers and algorithms."
+   ],
+   [
+    "Collateral",
+    "Post margin to the CCP every day."
+   ],
+   [
+    "Instead",
+    "Send orders to several brokers for fractions of a cent and settle everything at Northbridge."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Margin call price",
+   "tex": "P^*=\\frac{L}{n\\,(1-m)}",
+   "say": "Equity falls to the maintenance fraction m of value.",
+   "vars": [
+    [
+     "L",
+     "$4,000"
+    ],
+    [
+     "n",
+     "200"
+    ],
+    [
+     "m",
+     "25%"
+    ]
+   ],
+   "der": [
+    [
+     "Call price.",
+     "4{,}000/(200\\times0.75)=\\$26.67"
+    ],
+    [
+     "At $24.",
+     "\\text{equity}\\ \\$800=16.7\\%;\\ \\text{add}\\ \\$400"
+    ]
+   ]
+  },
+  {
+   "n": "Agency fill cost",
+   "tex": "C=Q\\,P+Q\\,c",
+   "say": "Market price plus commission per share.",
+   "vars": [
+    [
+     "Q",
+     "150,000"
+    ],
+    [
+     "P",
+     "$40.44"
+    ],
+    [
+     "c",
+     "1.5c"
+    ]
+   ],
+   "der": [
+    [
+     "Total.",
+     "6{,}066{,}000+2{,}250=\\$6{,}068{,}250"
+    ]
+   ]
+  },
+  {
+   "n": "Wholesaler’s edge",
+   "tex": "e=(P_{fill}-m)-\\text{PFOF}",
+   "say": "Sold above the mid, less what it pays the retail broker.",
+   "vars": [
+    [
+     "P_{fill}-m",
+     "0.35c"
+    ],
+    [
+     "\\text{PFOF}",
+     "0.12c"
+    ]
+   ],
+   "der": [
+    [
+     "Per share.",
+     "0.23\\text{c}"
+    ],
+    [
+     "100 shares.",
+     "23\\text{c}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Larch’s 150,000 Halden in three capacities",
+   "tag": "Illustrative (primer ch. 3D, Table 3D.4)",
+   "lines": [
+    "**Agency (Fieldfare):** market $40.44 + 1.5¢ = **$6,068,250**; Larch bears risk.",
+    "**Principal (risk price):** **$40.47** net = **$6,070,500**; Northbridge bears risk.",
+    "**Riskless principal:** **$40.455** net, 1.5¢ mark-up = **$6,068,250**; Larch bears risk."
+   ],
+   "r": "The capacity decides who holds the risk while the order fills."
+  },
+  {
+   "t": "Maya buys 100 Halden through Pipit",
+   "tag": "Illustrative (primer ch. 3D)",
+   "lines": [
+    "13:02:10, quote **$40.40 × $40.41**, mid $40.405.",
+    "Wholesaler fills at **$40.4085**: 15 cents price improvement; no commission.",
+    "Wholesaler pays Pipit **0.12¢** a share; keeps about **0.23¢** if it buys back at mid."
+   ],
+   "r": "Zero commission is paid for inside the spread."
+  }
+ ],
+ "table": {
+  "t": "How brokers are paid",
+  "h": [
+   "Way",
+   "Who pays",
+   "Typical 2026 size"
+  ],
+  "r": [
+   [
+    "Commission",
+    "Client",
+    "1.7¢ low-touch, 3.4¢ high-touch (US institutional)"
+   ],
+   [
+    "Spread / mark-up",
+    "Client, inside price",
+    "6.5¢ in Larch’s risk price"
+   ],
+   [
+    "Payment for order flow",
+    "Wholesaler",
+    "Fraction of a cent"
+   ],
+   [
+    "Financing",
+    "Client",
+    "Margin interest, stock loan"
+   ]
+  ],
+  "cap": "Primer ch. 3D, Table 3D.5."
+ },
+ "desk": [
+  "Kinds of broker: retail (Pipit), full-service institutional, agency-only (Fieldfare), prime (Northbridge), clearing and introducing brokers.",
+  "Maya’s 100-share market order: wholesaler fills at $40.4085 against a $40.41 offer, pays Pipit 0.12¢ a share; Maya pays no commission.",
+  "A clearing firm stands behind its clients’ trades at the CCP with its own capital and guarantee: that is the credit a broker sells.",
+  "Principal–agent temptations: trade more, route where paid most, front-run, or do the minimum; protections are best execution, Reg BI, TCA and disclosure.",
+  "‘Is that net or plus commission?’ separates a principal price from an agency one. Retail brokers live on PFOF and interest on client cash; institutional brokers on commission, risk prices and, for primes, financing.",
+  "**How experts say it.** ‘Agency only’ describes a broker that never trades for its own account, as Fieldfare markets itself. ‘Risk price’ or ‘risk bid’ is a dealer’s firm price for a whole block; ‘working it’ means filling an order gradually as agent. ‘Net’ means a single price with the broker’s pay inside it; ‘all-in’ means the average price including commission. ‘Give it up to’ a prime broker means that the executing broker passes the trade to the prime broker for settlement; the prime broker ‘DKs’ a trade it does not recognise. ‘A trade-away’ is a trade executed by a broker other than the fund’s prime broker; ‘the ticket fee’ is what the prime broker charges to settle it. ‘High-touch’ means orders handled by a person; ‘low-touch’ means orders handled by algorithms or DMA. ‘The wheel’ is a random rotation of orders among approved brokers’ algorithms; ‘the vote’ is the broker vote. ‘CSA’ is a commission sharing agreement; ‘hard dollars’ means paying for research directly, and ‘soft dollars’ through commissions. ‘Wholesaler’ is a market maker that fills retail orders; ‘PFOF’ is payment for order flow. ‘Held’ and ‘not held’ describe how much discretion the client has given (Section 3A.4); ‘Manning’ is the duty not to trade ahead of a held customer order. ‘Best ex’ is best execution; ‘regular and rigorous’ is FINRA’s phrase for the review that brokers must carry out. (Primer ch. 3D)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking zero commission means free. Maya pays inside the spread and through the wholesaler’s edge; Pipit is paid by order flow and interest on her cash.",
+  "**Measuring a retail fill only against the quoted spread.** Price improvement against the NBBO can look good while the wholesaler still earns an edge from benign flow."
+ ],
+ "links": [
+  "MK3",
+  "MK20",
+  "MK7",
+  "MG2",
+  "TC4"
+ ],
+ "recall": [
+  [
+   "Five things a broker supplies?",
+   "Access, credit, search, negotiation and anonymity, attention."
+  ],
+  [
+   "Maya’s call price?",
+   "$26.67."
+  ],
+  [
+   "Principal price for Larch?",
+   "$40.47 net."
+  ],
+  [
+   "Wholesaler’s edge after PFOF?",
+   "0.23¢ a share."
+  ]
+ ],
+ "mem": {
+  "cue": "Agent takes a fee, principal takes the risk",
+  "idea": "Brokers sell access and credit; capacity decides who carries the risk.",
+  "pic": "bridge"
+ }
+}

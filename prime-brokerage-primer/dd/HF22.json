@@ -1,0 +1,223 @@
+{
+ "why": "The prime relationship evolves with the fund. This chapter follows a fund from **pre-launch** to **launch, growth, maturity, stress and wind-down**, with Kestrel’s 15% drawdown, Credit Suisse’s static margining of Archegos, and Wren Point’s final return of excess.\n\n**Why it matters.** Every service in Volumes I and II is sold to a fund at a particular moment in its life: consulting before the fund has a single dollar, term financing once it has billions, a margin call or an account transfer when something has gone wrong. A prime broker that sees its clients as a series of stages can invest early in the right managers, price each stage for the resources it uses, and see risk coming before it arrives. This chapter joins the pieces into one life story, told through two clients: Wren Point Capital, the launch manager of Chapter 25, and Kestrel Capital, the mature multi-prime fund of Volume I. (Primer ch. 30)",
+ "flow": {
+  "h": "Lifecycle",
+  "s": [
+   [
+    "Pre-launch",
+    "Introductions, legal, ops build."
+   ],
+   [
+    "Launch",
+    "Onboarding, financing, cap intro."
+   ],
+   [
+    "Growth",
+    "Swaps, multi-asset, more balance sheet."
+   ],
+   [
+    "Maturity",
+    "Multi-prime competition; optimisation."
+   ],
+   [
+    "Stress",
+    "Leverage drift; triggers; calls."
+   ],
+   [
+    "Wind-down",
+    "Unwind; reserve; staged release."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Leverage drift",
+   "tex": "L=\\frac{GMV}{E}",
+   "say": "Equity falls faster than the book.",
+   "vars": [
+    [
+     "Before",
+     "1,800/600"
+    ],
+    [
+     "After",
+     "1,758/510"
+    ]
+   ],
+   "der": [
+    [
+     "Before.",
+     "300\\%"
+    ],
+    [
+     "After.",
+     "345\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Excess after drawdown",
+   "tex": "X=E-(m\\,GMV+a)",
+   "say": "Equity over the requirement.",
+   "vars": [
+    [
+     "m",
+     "18%"
+    ],
+    [
+     "a",
+     "$66m"
+    ]
+   ],
+   "der": [
+    [
+     "Requirement.",
+     "\\$382.4\\text{m}"
+    ],
+    [
+     "Excess.",
+     "\\$127.6\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Wind-down release",
+   "tex": "R_1=C-(K+B)",
+   "say": "Cash less known items and a buffer.",
+   "vars": [
+    [
+     "C",
+     "$182m"
+    ],
+    [
+     "K+B",
+     "$4.8+2.0m"
+    ]
+   ],
+   "der": [
+    [
+     "Release.",
+     "\\$175.2\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel through a 15% drawdown",
+   "tag": "Illustrative (primer ch. 30)",
+   "lines": [
+    "NAV **$1bn → $850m** over six weeks.",
+    "At Northbridge: equity **$600m → $510m**; GMV $1,758m.",
+    "Old terms: no call; but the **90-day lock-up** ends on the NAV trigger."
+   ],
+   "r": "Triggers give the prime options."
+  },
+  {
+   "t": "Credit Suisse and Archegos",
+   "tag": "Observed (primer ch. 30 case study)",
+   "lines": [
+    "Margined swaps **statically**, set at inception.",
+    "Systems did not support dynamic margin.",
+    "Exposure grew with prices while margin did not."
+   ],
+   "r": "Static margin is a stress amplifier."
+  },
+  {
+   "t": "Wren Point’s final return of excess",
+   "tag": "Illustrative, Primer ch. 30, 30.6 Wind-down and closure",
+   "lines": [
+    "**Set-up.** An illustrative case: some years after launch, Wren Point decides to close after a period of poor performance and returns all capital to investors. Its book at Northbridge has been unwound, leaving $182m of cash and no positions. All figures are illustrative.",
+    "Outstanding items: three unsettled trades worth $4.0m net, interest and fees accrued for the month of $0.6m, a manufactured dividend still to be charged on a short closed last week of $0.2m, and a pending tax reclaim and a dividend claim with an expected value of $0.4m.",
+    "Northbridge holds a reserve of $4.0m + $0.6m + $0.2m = $4.8m against the known items, plus a buffer of $2.0m against unknown claims, for a total of $6.8m.",
+    "First release: $182m − $6.8m = $175.2m, paid the next business day.",
+    "When the trades settle and the accruals are charged, $2.0m of buffer and the reclaim proceeds remain. They are paid out with the final statement, and the accounts are closed."
+   ],
+   "src": "Primer ch. 30, 30.6 Wind-down and closure"
+  }
+ ],
+ "table": {
+  "t": "Relationship map",
+  "h": [
+   "Stage",
+   "Fund needs",
+   "Prime offers"
+  ],
+  "r": [
+   [
+    "Pre-launch",
+    "Advice, introductions",
+    "Consulting, cap intro"
+   ],
+   [
+    "Launch",
+    "Onboarding, financing",
+    "Ops support"
+   ],
+   [
+    "Growth",
+    "Products, capacity",
+    "Swaps, balance sheet"
+   ],
+   [
+    "Maturity",
+    "Price, efficiency",
+    "Optimisation"
+   ],
+   [
+    "Stress",
+    "Stability",
+    "Lock-ups, judgement"
+   ],
+   [
+    "Wind-down",
+    "Clean exit",
+    "Staged return of excess"
+   ]
+  ],
+  "cap": "Primer ch. 30, Table 30.1."
+ },
+ "desk": [
+  "Stress: longs $1,110m → $1,044m (−$66m), shorts $690m → $714m (−$24m).",
+  "Lock-ups typically end if NAV falls by an agreed amount, letting the prime reprice.",
+  "Credit Suisse margined Archegos swaps statically at inception; its systems did not support dynamic margin.",
+  "Relationship map: each stage has different needs, offers and people at the prime.",
+  "Coverage teams talk in stages: ‘they’re a growth account’, ‘they’re in stress’, each with a playbook.",
+  "**On the desk.** Primes ration pre-launch support. A coverage team keeps a pipeline of perhaps dozens of prospective launches and ranks them by expected day-one capital, pedigree, seed investors and the strategy’s appetite for balance sheet. A manager with $250m of committed capital from a known seeder gets the full consulting programme; a manager still hoping to raise $50m may get advice by telephone and a suggestion to start on a smaller prime (Chapter 155). (Primer ch. 30)",
+  "**How experts say it.** ‘They’re our anchor client in the region’ means a mature client whose balances justify the prime broker’s investment in a market. ‘We locked up the core book for 90 days’ means the fund has term on the stable part of its financing and leaves the rest overnight. ‘They’re optimising us out’ means the client’s treasury software is moving balances to cheaper primes every day. (Primer ch. 30)",
+  "**On the desk.** The best prime brokers have the stress conversation before the stress. In the annual review the credit officer and the client’s treasurer walk through what happens in a 15% or 25% drawdown: which triggers fire, what the margin model would do to the requirement, which positions would be cut first and where the cash would come from. A client that has rehearsed this rarely misses a call. A prime broker that has rehearsed it rarely has to choose between closing out a client and taking an unhedged loss. (Primer ch. 30)"
+ ],
+ "wrong": [
+  "**Trap.** Reading a no-call drawdown as safe. Equity falls faster than the book, leverage rises, and NAV triggers can free the prime to tighten terms.",
+  "**Treating relationship stages as one-way.** Stress can interrupt any stage after launch, and as a fund adds second and third primes the lead prime loses sight of part of the book."
+ ],
+ "links": [
+  "HF3",
+  "HF15",
+  "MG4",
+  "MG5"
+ ],
+ "recall": [
+  [
+   "Leverage after drawdown?",
+   "345%."
+  ],
+  [
+   "Excess?",
+   "$127.6m."
+  ],
+  [
+   "Wind-down reserve?",
+   "$6.8m."
+  ],
+  [
+   "First release?",
+   "$175.2m."
+  ]
+ ],
+ "mem": {
+  "cue": "Plant, grow, optimise, defend, close",
+  "idea": "The relationship changes with the fund’s life.",
+  "pic": "cycle"
+ }
+}

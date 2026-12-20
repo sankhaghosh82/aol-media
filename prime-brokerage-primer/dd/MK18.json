@@ -1,0 +1,326 @@
+{
+ "why": "A prime broker does three things for a fund: **lends it money**, **lends it securities** and **holds its assets**. All three rest on this chapter. **Leverage** is why the fund wants the service; **margin and collateral** are how the prime protects itself; **netting** and the **reuse of collateral** are why the business pays. The chapter fixes the measures (gross, net, balance-sheet, economic, embedded), walks every cash flow of a short sale, shows how a 2× book can lose 39.5% on a 20% market fall when the hedge fails, and prices the value of an enforceable netting agreement.",
+ "flow": {
+  "h": "Kestrel shorts 1 million shares at $50",
+  "s": [
+   [
+    "1. Locate",
+    "Northbridge confirms the shares can be borrowed (Reg SHO 203(b)(1))."
+   ],
+   [
+    "2. Borrow",
+    "Saltmarsh Pension Fund lends 1m shares through its agent lender."
+   ],
+   [
+    "3. Collateral",
+    "Northbridge posts 102% cash, $51m, and pays a fee."
+   ],
+   [
+    "4. Sell",
+    "Kestrel sells and delivers 1m shares at $50 at T+1."
+   ],
+   [
+    "5. Proceeds",
+    "$50m stays with Northbridge as security."
+   ],
+   [
+    "6. Rebate",
+    "Kestrel earns benchmark − fee on the proceeds."
+   ],
+   [
+    "7. Dividend",
+    "Kestrel pays a manufactured dividend to the lender."
+   ],
+   [
+    "8. Close",
+    "Buy back, return the shares, collateral comes back."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Short rebate",
+   "tex": "R=P\\,(b-f)\\,\\frac{d}{360}",
+   "say": "The fund earns the benchmark on its proceeds less the borrow fee; a high fee turns it negative.",
+   "vars": [
+    [
+     "P",
+     "$50m"
+    ],
+    [
+     "b",
+     "4.00%"
+    ],
+    [
+     "f",
+     "0.25% or 8.00%"
+    ],
+    [
+     "d",
+     "30"
+    ]
+   ],
+   "der": [
+    [
+     "Easy to borrow.",
+     "50\\text{m}\\times3.75\\%\\times30/360=+\\$156{,}250"
+    ],
+    [
+     "Fee alone.",
+     "50\\text{m}\\times0.25\\%\\times30/360=\\$10{,}417"
+    ],
+    [
+     "Hard to borrow.",
+     "50\\text{m}\\times(-4.00\\%)\\times30/360=-\\$166{,}667"
+    ]
+   ]
+  },
+  {
+   "n": "Collateral ratio and haircut",
+   "tex": "h=1-\\frac{1}{c}",
+   "say": "A 102% collateral ratio is the same buffer as a 1.96% haircut.",
+   "vars": [
+    [
+     "c",
+     "1.02"
+    ]
+   ],
+   "der": [
+    [
+     "Haircut.",
+     "1-1/1.02=1.96\\%"
+    ],
+    [
+     "After a rise to $55.",
+     "55\\text{m}\\times1.02=56.1\\text{m};\\ +\\$5.1\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Equity after the hedge fails",
+   "tex": "E=C+L'-S'",
+   "say": "Cash plus marked longs minus marked shorts.",
+   "vars": [
+    [
+     "C",
+     "$40m"
+    ],
+    [
+     "L'",
+     "130×0.75=97.5"
+    ],
+    [
+     "S'",
+     "70×1.10=77"
+    ]
+   ],
+   "der": [
+    [
+     "Equity.",
+     "40+97.5-77=\\$60.5\\text{m}"
+    ],
+    [
+     "Loss.",
+     "-39.5\\%"
+    ],
+    [
+     "New gross.",
+     "(97.5+77)/60.5=2.9\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Wipe-out move",
+   "tex": "x^*=\\frac{1}{\\text{gross leverage}}",
+   "say": "If every position moves against the fund at once.",
+   "vars": [
+    [
+     "\\text{gross}",
+     "2, 5, 10"
+    ]
+   ],
+   "der": [
+    [
+     "Results.",
+     "50\\%,\\ 20\\%,\\ 10\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Value of close-out netting",
+   "tex": "V=(G_{owed}-\\rho\\,G_{claim})-N",
+   "say": "Gross outflow without netting, less recovery, against the single net payment.",
+   "vars": [
+    [
+     "G_{owed}",
+     "$55m"
+    ],
+    [
+     "G_{claim}",
+     "$50m"
+    ],
+    [
+     "\\rho",
+     "40%"
+    ],
+    [
+     "N",
+     "$5m"
+    ]
+   ],
+   "der": [
+    [
+     "Without netting.",
+     "55-0.4\\times50=\\$35\\text{m}"
+    ],
+    [
+     "Value.",
+     "35-5=\\$30\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Margin through a 20% fall: a $100m 2× book",
+   "tag": "Illustrative (primer ch. 8, Section 8.4)",
+   "lines": [
+    "**Day 0:** longs $130m, shorts $70m, cash +$40m; GMV $200m; house margin 25% = **$50m**; excess $50m.",
+    "**Hedge works (both −20%):** longs $104m, shorts $56m; equity **$88m**; required $40m; excess $48m.",
+    "**Hedge fails:** longs −25% to $97.5m, shorts +10% to $77m; equity **$60.5m** (−39.5%); GMV $174.5m; required at 25% **$43.6m**; excess $16.9m.",
+    "Volatility doubles and the model raises the rate: the excess shrinks further and a call follows."
+   ],
+   "r": "Leverage rose to 2.9× without a single trade."
+  },
+  {
+   "t": "Close-out netting in Kestrel’s default",
+   "tag": "Illustrative (primer ch. 8, Section 8.5)",
+   "lines": [
+    "Swap A: Kestrel owes **$50m**. Swaps B and C: Northbridge owes **$40m** and **$15m**.",
+    "**Netted:** −50 + 40 + 15 = **+$5m** paid to the estate.",
+    "**Cherry-picked:** pay $55m, claim $50m unsecured, recover 40% = $20m; net outflow **$35m**."
+   ],
+   "r": "Netting is worth $30m here, and it is why prime balances shrink on the balance sheet."
+  },
+  {
+   "t": "Kestrel’s leverage five ways",
+   "tag": "Illustrative (primer ch. 8, Table 8.1)",
+   "lines": [
+    "Gross ($1.85bn + $1.15bn) ÷ $1bn = **300%**.",
+    "Net ($1.85bn − $1.15bn) ÷ $1bn = **70%**.",
+    "Long $1.85bn ÷ $1bn = **185%**.",
+    "Balance-sheet, cash netted ($1.85bn + $0.30bn) ÷ $1bn = **2.15×**."
+   ],
+   "r": "The same fund looks modest or heavy depending on the measure."
+  },
+  {
+   "t": "Shorting 1 million shares at $50 for 30 days",
+   "tag": "Illustrative, Primer ch. 8, 8.2 Why a short needs a borrow",
+   "lines": [
+    "**Set-up.** Illustrative numbers: an overnight benchmark rate of 4.00% a year, interest on an actual/360 basis (Chapter 6).",
+    "Proceeds: 1,000,000 × $50 = $50m, held by Northbridge. Collateral posted to the lender at 102%: $50m × 1.02 = $51m.",
+    "Easy-to-borrow stock, borrow fee 0.25%. Rebate to Kestrel = 4.00% − 0.25% = 3.75%. Over 30 days: $50m × 3.75% × 30 ÷ 360 = $156,250 received. The fee alone costs $50m × 0.25% × 30 ÷ 360 = $10,417.",
+    "Hard-to-borrow stock, fee 8.00%. Rebate = 4.00% − 8.00% = −4.00%, a negative rebate: Kestrel pays $50m × 4.00% × 30 ÷ 360 = $166,667 instead of receiving interest.",
+    "The company pays a $0.50 dividend. Kestrel pays a manufactured dividend of 1,000,000 × $0.50 = $500,000.",
+    "The price rises to $55. The loan is marked to market: the lender now needs $55m × 1.02 = $56.1m of collateral, $5.1m more, and Kestrel’s own margin on the short rises too.",
+    "The price instead falls to $45 and Kestrel buys back and returns the shares. Gross gain $5m; with the easy-to-borrow rebate and the dividend, net gain = $5,000,000 + $156,250 − $500,000 = $4,656,250."
+   ],
+   "src": "Primer ch. 8, 8.2 Why a short needs a borrow"
+  },
+  {
+   "t": "Close-out netting when a fund defaults Illustrative numbers",
+   "tag": "Illustrative, Primer ch. 8, 8.5 Netting",
+   "lines": [
+    "**Set-up.** Kestrel defaults with three swaps open with Northbridge: on swap A Kestrel owes Northbridge $50m; on swaps B and C Northbridge owes Kestrel $40m and $15m.",
+    "With close-out netting: net = −$50m + $40m + $15m = +$5m. Northbridge pays Kestrel’s estate $5m and the matter is closed.",
+    "Without netting, the estate’s administrator could ‘cherry-pick’: demand the $55m Northbridge owes on B and C and leave Northbridge to claim $50m on A as an unsecured creditor. If unsecured creditors recover 40 cents in the dollar, Northbridge receives $20m.",
+    "Northbridge’s net outflow without netting is $55m − $20m = $35m, against $5m with netting. The difference, $30m, is the value of an enforceable netting agreement in this default."
+   ],
+   "src": "Primer ch. 8, 8.5 Netting"
+  }
+ ],
+ "table": {
+  "t": "Illustrative collateral schedule",
+  "h": [
+   "Collateral",
+   "Haircut",
+   "Main reason"
+  ],
+  "r": [
+   [
+    "Cash, account currency",
+    "0%",
+    "No price risk"
+   ],
+   [
+    "G7 government bonds, short",
+    "1–3%",
+    "Small price moves"
+   ],
+   [
+    "Large-cap index shares",
+    "10–20%",
+    "Equity volatility"
+   ],
+   [
+    "Small-cap or EM shares",
+    "25–50%",
+    "Volatility, illiquidity"
+   ],
+   [
+    "Concentrated or illiquid",
+    "50–100%",
+    "Cannot be sold quickly"
+   ]
+  ],
+  "cap": "Primer ch. 8, Table 8.4."
+ },
+ "desk": [
+  "Regulation SHO Rule 203(b)(1): no short sale order without a borrow, an arrangement to borrow or reasonable grounds to believe the stock can be borrowed (a locate).",
+  "Illustrative haircuts: cash 0%, short G7 bonds 1–3%, large-cap shares 10–20%, small-cap or EM 25–50%, concentrated or illiquid 50–100%.",
+  "Margin call life: mark, call, cure period, then default and liquidation, each step set by the prime brokerage agreement.",
+  "Without netting an administrator could cherry-pick: collect the $55m owed on two swaps and leave $50m as an unsecured claim recovering 40 cents.",
+  "Archegos grew from about $10bn to $160bn of exposure in a year, largely through swaps on static margin (SEC).",
+  "Margin desks rarely argue about the headline haircut on a liquid stock; they argue about the **concentration grid**, **liquidity thresholds in days of ADTV** and whether the prime can change them at short notice. ‘What’s your rehyp limit?’ asks how much collateral the prime may reuse; ‘those are in seg’ means it may not. ‘The longs fund the shorts and the shorts fund the longs’ describes internal matching.",
+  "**On the desk.** Margin desks rarely argue about the headline haircut on a liquid stock. The negotiation is about the add-ons: the concentration grid, the liquidity thresholds measured in days of ADTV, and whether the prime broker can change them at short notice. A fund treasurer who wins a low base rate and gives away the right to reset add-ons overnight has won little. (Primer ch. 8)",
+  "**How experts say it.** ‘What’s your rehyp limit?’ asks how much of the fund’s collateral the prime broker may reuse under the agreement. ‘Those are in seg’ means the assets are held in a segregated account and may not be reused. ‘The longs fund the shorts and the shorts fund the longs’ describes a prime broker matching client positions internally rather than borrowing outside. (Primer ch. 8)"
+ ],
+ "wrong": [
+  "**Trap.** Reading 300% gross as three times the risk of a long-only fund. At 70% net, a uniform fall hurts Kestrel less than a 100% long fund; the danger is the hedge failing, not the gross number.",
+  "**Forgetting that shorts can be recalled.** Lenders can recall shares at any time, and a recall that cannot be covered by a new borrow forces a buy-in whatever the fund’s view."
+ ],
+ "links": [
+  "MK2",
+  "MG1",
+  "MG3",
+  "SL1",
+  "RK2"
+ ],
+ "recall": [
+  [
+   "Three kinds of leverage?",
+   "Balance-sheet, economic, embedded."
+  ],
+  [
+   "Rebate with an 8% fee and 4% benchmark?",
+   "−4%: the fund pays."
+  ],
+  [
+   "102% collateral equals what haircut?",
+   "About 1.96%."
+  ],
+  [
+   "US reuse limit?",
+   "140% of the client’s debit balance."
+  ],
+  [
+   "Netting value in the Kestrel default?",
+   "$30m."
+  ]
+ ],
+ "mem": {
+  "cue": "Gross is size, net is bet",
+  "idea": "Leverage measures size; the hedge decides the loss.",
+  "pic": "seesaw"
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "why": "‘Internalisation’ hides six different things. This chapter separates them, gives **three questions** and runs one sale **six ways**.\n\n**Why it matters.** ‘We internalise most of it’ is one of the most common sentences in a bank’s pitch to a hedge fund, and one of the least precise. An electronic-trading head means that client orders met each other in the bank’s dark pool; a securities-lending head means that one client’s short was covered from another client’s long; a treasurer means that short-sale cash funded somebody else’s margin loan. Each claim is about a different cost, saved by a different desk, kept by a different party and governed by different rules. A fund’s chief operating officer, a regulator or a bank’s own management who cannot tell the six apart will misjudge prices, conflicts and risks. This chapter gives the map that the rest of Volume XI fills in. (Primer ch. 138)",
+ "flow": {
+  "h": "Testing a claim",
+  "s": [
+   [
+    "Need",
+    "What the client wants."
+   ],
+   [
+    "Inside",
+    "Which resource meets it."
+   ],
+   [
+    "Cost avoided",
+    "Fees, impact, borrow."
+   ],
+   [
+    "Paid how",
+    "Price, commission, spread."
+   ],
+   [
+    "Who keeps",
+    "Client or bank."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Square-root benchmark",
+   "tex": "I=Y\\sigma\\sqrt{Q/V}",
+   "say": "Impact if all on exchanges.",
+   "vars": [
+    [
+     "Y",
+     "0.8"
+    ],
+    [
+     "\\sigma",
+     "1.5%"
+    ],
+    [
+     "Q/V",
+     "5%"
+    ]
+   ],
+   "der": [
+    [
+     "I.",
+     "26.8\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Backwards flywheel",
+   "tag": "Primer ch. 138",
+   "lines": [
+    "With every order on the exchanges, a market maker in Company D breaks even at a **2.0-cent** spread.",
+    "Internalise the retail orders away from the exchange and the lit book sees a more informed mix: break-even rises to **2.9 cents**.",
+    "Cross the patient institutional orders as well and it rises to **4.0 cents**.",
+    "Evidence agrees: in Australia dark trading began to harm price discovery at about **10%** of dollar volume, and minimum price-improvement rules cut dark trading by about a third."
+   ],
+   "r": "Toxic flow costs everyone: the more benign flow is taken off the exchange, the wider the spread the remaining traders pay."
+  },
+  {
+   "t": "One client’s sale internalised six ways Set-up",
+   "tag": "Illustrative, Primer ch. 138, 138.8 How the six connect",
+   "lines": [
+    "**Set-up.**. Company D is an invented New York Stock Exchange (NYSE) listed US industrial at $40.00, with an NBBO of $39.99/$40.01, 20-day average daily traded volume (ADTV) of 5 million shares and volatility of 1.5% a day. On Monday 9 November 2026 Lapwing Capital, an illustrative US long/short fund and Northbridge prime client, sells 250,000 shares ($10.0m, 5% of ADTV) through Northbridge’s high-touch desk. The arrival price, the benchmark for the whole order, is the $40.00 midpoint when the order arrives.",
+    "Benchmark, all on exchanges. Chapter 3’s square-root law, impact = Y × σ × √(Q ÷ V) with the constant Y set at 0.8 here, estimates impact at 0.8 × 1.5% × √0.05 = 26.8bp, about $26,800.",
+    "Meaning (Chapter 139). Northbridge’s ATS crosses 60,000 shares at the $40.00 midpoint against Greenshank, which is buying D through Northbridge’s algorithm. Proceeds $2,400,000; cost against arrival $0.",
+    "Meaning (Chapters 140–141). The CRB buys 50,000 shares at a $39.94 risk price, 15bp below arrival: proceeds $1,997,000, a cost of $3,000.",
+    "Meaning (Chapter 144). Larch Systematic opens a $0.8m long swap in D the same day, so the delta-one desk needs 20,000 shares of hedge. The CRB passes 20,000 of its shares across internally at $39.94 ($798,800). Its residual is 30,000 shares ($1.198m): 0.006 days of ADTV and about 4.8% of Table 86.4’s $25m single-name limit.",
+    "Market. The other 140,000 shares (2.8% of ADTV) go to the algorithm. The square-root estimate is 0.8 × 1.5% × √0.028 = 20.1bp; assume an average of $39.92, 20bp below arrival, a cost of $11,200, for proceeds of $5,588,800.",
+    "Totals. Proceeds $2,400,000 + $1,997,000 + $5,588,800 = $9,985,800, an average of $39.9432. The implementation shortfall, the cost against the arrival price, is $14,200, or 14.2bp, against about $26,800 all on exchanges.",
+    "Commission. Chapter 5’s high-touch rate of 3.4 cents a share applies to the 200,000 agency shares (crossed and market): $6,800. The CRB fill is priced net, so its 15bp is the price and carries no commission. All-in cost $14,200 + $6,800 = $21,000 (21.0bp), against about $35,300 (35.3bp: $26,800 of impact plus $8,500 of commission on 250,000 shares) all on exchanges. The internalisation rate is 110,000 ÷ 250,000 = 44%: 24% agency cross and 20% principal.",
+    "Meaning (Chapter 143). Northbridge had used 80,000 of Lapwing’s box shares ($3.2m) to cover another prime client’s short. The sale removes that cover. If another client’s box shares replace it, the cost is nil; if an outside lender does, at the 8.6bp GC fee, it costs $3.2m × 0.086% = $2,752 a year.",
+    "Meaning (Chapter 145). Those short proceeds had funded debits at the 4bp internal cost. An outside borrow needs cash collateral of 102% ($3.264m), so the $3.2m of debits must now be funded at the 20bp street rate: 16bp × $3.2m = $5,120 a year more. (The extra $64,000 of collateral above 100% would add about $128 a year at 20bp; the example leaves it out.)",
+    "Settlement is on Tuesday 10 November (T+1, one business day after the trade; Chapter 112). Lapwing’s debit falls by its net proceeds, $9,985,800 − $6,800 = $9,979,000.",
+    "Meaning (Chapter 142) does not apply. Northbridge has no retail wholesaling business, and an institutional sale never reaches retail internalisation. Retail orders in D that day are filled by wholesalers elsewhere."
+   ],
+   "src": "Primer ch. 138, 138.8 How the six connect"
+  },
+  {
+   "t": "Company D’s displayed bid, before and after",
+   "tag": "Illustrative, Primer ch. 138, 138.9 Who benefits and who worries",
+   "lines": [
+    "**Set-up.** Take the thought experiment of Section 3J.4 to Company D. By the close the share will turn out to be worth either $39.90 or $40.10, with equal chances, and an informed trader knows which. Of every 100 sell orders that arrive wanting to trade at once, 10 come from informed traders. The other 90 are uninformed: 30 from retail investors, 20 from institutions willing to wait in a midpoint pool and 40 from other investors, such as Saltmarsh and Kestrel.",
+    "Every order on the exchanges. By Glosten and Milgrom’s rule, the spread is the informed share times the gap of 20 cents between the two values: 10% × 20 cents = 2 cents, the $39.99/$40.01 quote of Section 138.2. A trader showing a bid at $39.99 earns half the spread, 1 cent, on every share it buys. After an uninformed sale the mid does not move on average; after an informed one it falls 10 cents by the close. Its average markout is 10% × −10 = −1 cent, which half the spread just pays for: it breaks even, which is why competition settles the spread there.",
+    "Retail orders internalised (meaning 3). Wholesalers fill the 30 retail orders. The 70 left include all 10 informed ones, 14.3%. The average markout becomes 14.3% × −10 = −1.43 cents, more than the 1 cent the bid earns, so at $39.99 the displayed buyer loses 0.43 cents a share. It breaks even only at a spread of 2 × 1.43, about 2.9 cents.",
+    "Patient orders crossed as well (meaning 1). A midpoint pool also crosses the 20 institutional orders. The 50 left are 20% informed, the average markout is −2.0 cents, and the displayed buyer loses 1.0 cent a share at $39.99. The break-even spread, the spread at which half the spread just covers the average markout, is now 4.0 cents.",
+    "Who pays. Retail sellers are filled 0.35 cents below the mid (Section 3J.8) instead of 1 cent, and the crossed orders trade at the mid. The 40 uninformed orders still on the exchanges sell at half of a 4-cent spread, 2 cents below the mid, instead of",
+    "Informed sellers gain 8 cents a share instead of",
+    "The total. Counting one share from each order, the 90 uninformed orders paid 90 × 1 = 90 cents before and pay 30 × 0.35 + 40 × 2 = 90.5 cents after. Retail and crossed orders pay 10.5 cents instead of 50, and the orders left on the exchanges 80 instead of",
+    "Informed traders gain 10 × 8 = 80 cents instead of 90, and wholesalers keep the other 10.5, from which they pay retail brokers for the orders."
+   ],
+   "src": "Primer ch. 138, 138.9 Who benefits and who worries"
+  }
+ ],
+ "table": {
+  "t": "Meanings",
+  "h": [
+   "#",
+   "Inside"
+  ],
+  "r": [
+   [
+    "1",
+    "Client vs client"
+   ],
+   [
+    "2",
+    "Bank book"
+   ],
+   [
+    "3",
+    "Wholesaler"
+   ],
+   [
+    "4",
+    "Lending"
+   ],
+   [
+    "5",
+    "Swap vs swap"
+   ],
+   [
+    "6",
+    "Debit vs cash"
+   ]
+  ],
+  "cap": "Primer ch. 138, Table 138.1."
+ },
+ "desk": [
+  "3 Retail: wholesaler; 5 Synthetic: hedging and borrow.",
+  "Commission on 200,000 agency shares at 3.4 cents: 6.8bp.",
+  "All-in 21.0bp.",
+  "Glossary in ch. 149 lists owning chapters.",
+  "Desk shorthand: Ask ‘which meaning?’",
+  "**On the desk.** A broker’s algorithm usually checks its own pool first. When a parent order arrives, the algorithm places a midpoint order in the broker’s ATS, often with a minimum quantity so that it trades only with a counterparty of meaningful size, and sends conditional orders (indications that become firm only when a match is found) to block venues. Only what does not cross is worked on lit markets. A client can switch the pool off, restrict it to certain counterparty tiers, or exclude the bank’s own principal book; a good sales trader explains these settings before the client asks. (Primer ch. 138)",
+  "**On the desk.** On a high-touch desk, the sales trader’s first move with a large order is to ‘check the book’: is there a natural in the crossing engine or an indication of interest from another client, will the CRB make a risk price on part of it, and does the swap desk have an opposite need? Only then does the remainder go to an algorithm. The best-execution record has to show that the client was offered the choice and that each slice was priced fairly, which is why the CRB’s price is quoted to the client as a separate, net risk price. (Primer ch. 138)",
+  "**How experts say it.** ‘Internalising what, against what?’ The first question to ask when anyone quotes an internalisation rate. ‘We crossed 24% at mid’ means meaning 1: client-to-client crosses at the midpoint, agency, commission charged. ‘The CRB took 50k on risk’ means meaning 2: the bank bought 50,000 shares for its own book at a quoted risk price, net of commission. ‘Half the shorts are self-funded’ is meaning 4, Chapter 64’s self-funding ratio: shorts covered from the box and inventory. ‘The swap book nets 83%’ is meaning 5 on the two-leg measure: $58bn of $70bn needs no hedge. ‘The box funds two-thirds of the debits’ is meaning 6: short proceeds funding margin loans. ‘That’s not dark, that’s SI flow’ corrects someone who calls principal internalisation dark-pool trading. ‘The lit market is left with the toxic flow’ is the cream-skimming complaint: toxic flow means orders likely to be informed, which leave displayed quotes with losing markouts. (Primer ch. 138)"
+ ],
+ "wrong": [
+  "**Trap.** Treating internalisation as one thing. Six distinct needs, costs and payment routes hide under the one word.",
+  "**Assuming internalisation is free for everyone else.** When the least informed orders are filled away from exchanges, displayed quotes face more informed flow, and the break-even spread in the Company D example rises from 2.0 to 4.0 cents."
+ ],
+ "links": [
+  "IN1",
+  "IN11",
+  "IN13"
+ ],
+ "recall": [
+  [
+   "Six?",
+   "Listed."
+  ],
+  [
+   "Cost?",
+   "14.2bp."
+  ],
+  [
+   "Questions?",
+   "Three."
+  ]
+ ],
+ "mem": {
+  "cue": "Six needs inside",
+  "idea": "Six different things hide under the word internalisation; for each, ask what was matched and who keeps the saving.",
+  "pic": "pie"
+ }
+}

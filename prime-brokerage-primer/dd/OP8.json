@@ -1,0 +1,143 @@
+{
+ "why": "Resilience is service delivery under disruption. This chapter covers **rules**, **third parties**, **outages**, **services** and a **failover test**.\n\n**Why it matters.** A prime broker sells continuity. A hedge fund can live with a wide financing spread; it cannot live with a prime that misses a margin call, fails to settle or goes dark on a day the market falls 4%. Every failure in this chapter arrived through a supplier, on a busy day, or both. Regulators from Brussels to Hong Kong now ask the same question: when it breaks, how long can your clients bear it, and can you prove you will be back before then? (Primer ch. 117)",
+ "flow": {
+  "h": "Failover",
+  "s": [
+   [
+    "Fail",
+    "Site A down."
+   ],
+   [
+    "Invoke",
+    "DR."
+   ],
+   [
+    "Failover",
+    "Site B."
+   ],
+   [
+    "Replay",
+    "RPO window."
+   ],
+   [
+    "Batch",
+    "At reduced capacity."
+   ],
+   [
+    "Deliver",
+    "Within tolerance."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "DR batch",
+   "tex": "T_{DR}=\\frac{T}{c}",
+   "say": "Batch time at reduced capacity.",
+   "vars": [
+    [
+     "T",
+     "4.5h"
+    ],
+    [
+     "c",
+     "50%"
+    ]
+   ],
+   "der": [
+    [
+     "T_DR.",
+     "9h"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "ION 2023",
+   "tag": "Observed (primer ch. 117, Table 117.2)",
+   "lines": [
+    "Cyber incident at a clearing-software vendor.",
+    "CFTC COT due 3 Feb, issued 24 Feb.",
+    "One vendor under many brokers."
+   ],
+   "r": "Third-party concentration."
+  },
+  {
+   "t": "Scenario",
+   "tag": "Illustrative (primer ch. 117)",
+   "lines": [
+    "It is the morning after the 5 November sell-off (the S&P 500 fell 4.36%;",
+    "Northbridge expects about 180 margin calls totalling $2.6bn.",
+    "The overnight batch starts at 19:00 New York on Thursday, 08:00 on Friday in Hong Kong.",
+    "19:12 New York (08:12 Hong Kong).",
+    "A chiller failure at Site A, run by an outside operator, takes the margin servers down 12 minutes into the batch.",
+    "The operator cannot promise restoration within an hour, so Northbridge invokes DR.",
+    "Failover to Site B is planned at two hours but takes 2 hours 45 minutes, because one data feed is not entitled there: live at 23:00."
+   ],
+   "r": "Calls are issued by 11:45 against a 14:00 limit, 2 hours 15 minutes to spare (00:45 Saturday in Hong Kong)."
+  }
+ ],
+ "table": {
+  "t": "Rules",
+  "h": [
+   "Item",
+   "HKMA OR-2",
+   "MAS BCM"
+  ],
+  "r": [
+   [
+    "Issued",
+    "31 May 2022",
+    "6 June 2022"
+   ],
+   [
+    "Unit",
+    "Critical operation",
+    "Critical business service"
+   ],
+   [
+    "Metric",
+    "Tolerance",
+    "SRTO"
+   ]
+  ],
+  "cap": "Primer ch. 117, Table 117.1."
+ },
+ "desk": [
+  "One vendor under many clearing brokers is a concentration risk.",
+  "MAS uses service recovery time objectives (SRTO).",
+  "The 5 November sell-off: S&P 500 −4.36% (the scenario backdrop).",
+  "Recovery points determine replay work.",
+  "Desk shorthand: ‘Impact tolerance’ and ‘IBS’.",
+  "**On the desk.** The vocabulary differs between banks. ‘Invoke DR’ means formally switching to the recovery site; ‘running on the B side’ means production is there; ‘Sev 1’ is the top incident severity; a ‘tabletop’ is a scenario test run as a discussion. (Primer ch. 117)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming DR equals resilience. Capacity, entitlements and data replay decide whether tolerances are met.",
+  "**Treating an impact tolerance as a system recovery target.** It is a board-set limit on harm to clients and markets, applied at peak volumes, and it can be breached while every system is technically back up."
+ ],
+ "links": [
+  "OP4",
+  "TC13",
+  "OP6"
+ ],
+ "recall": [
+  [
+   "HKMA deadline?",
+   "31 May 2026."
+  ],
+  [
+   "Tolerance?",
+   "14:00 NY."
+  ],
+  [
+   "DR batch?",
+   "9h."
+  ]
+ ],
+ "mem": {
+  "cue": "Service, tolerance, test",
+  "idea": "Resilience is measured: name each important service, set its impact tolerance and test it at peak volume.",
+  "pic": "shield"
+ }
+}

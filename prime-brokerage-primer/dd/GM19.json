@@ -1,0 +1,130 @@
+{
+ "why": "The Gulf allows shorting under licence. This chapter values a **Dubai pool** and walks **Egret’s short**.\n\n**Why it matters.** Since 2023 the Gulf has been where hedge fund managers open offices, and a prime broker’s coverage team in Dubai or Abu Dhabi is now as busy as one in Singapore. Yet the stocks those managers trade are mostly elsewhere, and the local markets themselves are small, covered-short-only and capped for foreigners. A head of prime who confuses the two businesses will either over-invest in onshore plumbing that earns little or under-serve a fast-growing client base that pays well in London and New York. This chapter separates them: what the onshore markets allow, and how the hub business is actually booked. (Primer ch. 179)",
+ "flow": {
+  "h": "Gulf short",
+  "s": [
+   [
+    "Designated",
+    "Eligible names."
+   ],
+   [
+    "NIN",
+    "Investor number."
+   ],
+   [
+    "RSS broker",
+    "Approved."
+   ],
+   [
+    "Borrow",
+    "From prime."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even",
+   "tex": "u^*=\\frac{c}{f}",
+   "say": "Dubai.",
+   "vars": [
+    [
+     "c",
+     "0.5%"
+    ],
+    [
+     "f",
+     "3.0%"
+    ]
+   ],
+   "der": [
+    [
+     "u^*.",
+     "16.7\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Dubai pool",
+   "tag": "Illustrative (primer ch. 179)",
+   "lines": [
+    "Northbridge holds AED 50m of designated DFM shares as hedges of client long swaps (I = AED 50m, about $13.6m).",
+    "It lends 20% of the pool (u = 20%) at a 3.0% fee (f), and the pool costs 0.5% a year to hold after the swap revenue that pays for the hedge (c).",
+    "The fee and cost are illustrative: there is no public Gulf fee survey, and 3% sits between general collateral and hard to borrow in Chapter 58’s buckets, plausible for a market with few lenders.",
+    "Fee income: 0.20 × AED 50m × 3.0% = AED 0.30m a year.",
+    "Holding cost: 0.5% × AED 50m = AED 0.25m a year.",
+    "Net revenue: AED 0.30m − AED 0.25m = AED 0.05m a year.",
+    "Break-even utilisation: 0.5% ÷ 3.0% = 16.7%."
+   ],
+   "r": "At 10% utilisation the pool loses AED 0.10m; at 40% it makes AED 0.35m."
+  },
+  {
+   "t": "Egret",
+   "tag": "Illustrative (primer ch. 179)",
+   "lines": [
+    "Egret Capital, a DIFC-run fund whose Cayman master is a Northbridge client, shorts **AED 10m** (about $2.72m) of DFM-designated Company H for 30 days, borrowing from Northbridge International under clause 2.3.3 at an illustrative **3%** fee.",
+    "Locate: confirmed at 13:00 Hong Kong (09:00 UAE), before the 10:00 UAE open; the loan is registered with Dubai Clear as an off-market loan between professionals.",
+    "The order is flagged RSS and settles T+2; the shares must be in Egret’s account by the 10:15 settlement run.",
+    "Fee: AED 10m × 3% × 30 ÷ 365 = **AED 24,658**.",
+    "Limits: at AED 30m of daily volume, five days is AED 150m (about $40.8m), so the $25m single-name limit binds and the $2.72m short is well inside it.",
+    "If the borrow failed, delivery on T+3 would cost AED 10,000 (0.1%), on T+4 AED 50,000 (0.5%), and cash compensation a 1% fine of AED 100,000."
+   ],
+   "r": "In the Gulf the cost is in the permissions and the timing, not the fee: a missed step costs more than the month’s borrow."
+  }
+ ],
+ "table": {
+  "t": "GCC",
+  "h": [
+   "Market",
+   "Note"
+  ],
+  "r": [
+   [
+    "UAE",
+    "DFM, ADX"
+   ],
+   [
+    "Others",
+    "Qatar, Kuwait, Bahrain"
+   ]
+  ],
+  "cap": "Primer ch. 179, Table 179.1."
+ },
+ "desk": [
+  "AED 50m ≈ $13.6m.",
+  "Few lenders in the Gulf.",
+  "Hedge pool funded by swap revenue.",
+  "Qatar, Kuwait, Bahrain compared in Table 179.1.",
+  "Desk shorthand: ‘RSS’.",
+  "**How experts say it.** ‘Is it on the designated list?’ — can this UAE stock be shorted at all. ‘Which Dubai?’ — onshore DFM under the CMA, or the DIFC under the DFSA. ‘Check the room’ — look up the available foreign-ownership percentage before buying a hedge. ‘Book it in London’ — the hub client’s account sits at the UK entity, whatever the office address. ‘It’s a 2.3.3 loan’ — a foreign professional lending to its own professional client under a GMSLA in Dubai. (Primer ch. 179)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming any UAE stock can be shorted. Only designated securities qualify.",
+  "**Booking the borrow after the open.** On DFM the locate or confirmed borrow must be in place before the 10:00 UAE open, which is 01:00 in New York; a late borrow means a fail fine from T+3."
+ ],
+ "links": [
+  "GM18",
+  "GM17",
+  "IN15"
+ ],
+ "recall": [
+  [
+   "u*?",
+   "16.7%."
+  ],
+  [
+   "Eligible?",
+   "Designated."
+  ],
+  [
+   "ID?",
+   "NIN."
+  ]
+ ],
+ "mem": {
+  "cue": "Designated, approved, NIN",
+  "idea": "Gulf shorting needs a designated stock, an approved RSS broker and the client’s own investor number.",
+  "pic": "globe"
+ }
+}

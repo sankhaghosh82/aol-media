@@ -1,0 +1,230 @@
+{
+ "why": "An order is a set of instructions that **cannot be taken back** once the market has acted on it. A prime broker sees orders from both sides: through its **DMA** platform it carries clients’ orders, and through its stock loan and swap books it lives with their results. This chapter takes each order type apart: what a **market order** buys (speed, near-certain execution) and what it costs (spread, depth, price risk); why a **limit order** is a **free option** to the rest of the market; how market makers write those options and are paid; and how **stops** and **not-held** orders delegate judgement.\n\n**Why it matters.** Every trade starts as an order, and an order is a set of instructions that cannot be taken back once the market has acted on it. A prime broker, the part of a bank that finances hedge funds, holds their assets and settles their trades, sees orders from both sides. Its direct market access (DMA) platform, which lets clients send their own orders to exchanges, checks every client order before it leaves under the bank’s name, and the check depends on what the order says: a market order has no price limit, so the risk system must invent one; a sell order must say whether it is a short sale, a sale of borrowed shares, which needs the borrow arranged first. Its electronic market-making clients, the high-frequency traders of later volumes, live by placing and cancelling limit orders thousands of times a second, and the order types they choose decide whether they are paid or pay. A newcomer who cannot read an order cannot follow anything that happens after it. (Primer ch. 3A)",
+ "flow": {
+  "h": "One slice of Kestrel’s 200,000-share order at 10:00",
+  "s": [
+   [
+    "Side",
+    "Buy."
+   ],
+   [
+    "Size",
+    "2,000 shares (minimum 1,000)."
+   ],
+   [
+    "Price",
+    "Limit $40.02."
+   ],
+   [
+    "Time",
+    "Immediate-or-cancel."
+   ],
+   [
+    "Conditions",
+    "Dark pools only."
+   ],
+   [
+    "Result",
+    "Fills at the mid or not at all; the algorithm sends the next slice."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Cost of walking the book",
+   "tex": "C=\\sum_i q_i p_i-Q\\,m",
+   "say": "What a market order pays above the mid.",
+   "vars": [
+    [
+     "q_i p_i",
+     "320,240+400,400+480,600"
+    ],
+    [
+     "Q",
+     "30,000"
+    ],
+    [
+     "m",
+     "$40.02"
+    ]
+   ],
+   "der": [
+    [
+     "Paid.",
+     "\\$1{,}201{,}240"
+    ],
+    [
+     "At mid.",
+     "\\$1{,}200{,}600"
+    ],
+    [
+     "Cost.",
+     "\\$640=2.13\\text{c}=5.3\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Market maker break-even",
+   "tex": "(1-\\pi)\\,\\tfrac{s}{2}=\\pi\\,(\\Delta-\\tfrac{s}{2})",
+   "say": "Half-spread earned from uninformed traders pays for losses to informed ones.",
+   "vars": [
+    [
+     "s",
+     "2c"
+    ],
+    [
+     "\\Delta",
+     "5c"
+    ],
+    [
+     "\\pi",
+     "0.2"
+    ]
+   ],
+   "der": [
+    [
+     "Per 10 trades.",
+     "8\\times\\$10-2\\times\\$40=0"
+    ],
+    [
+     "At 30% informed.",
+     "7\\times10-3\\times40=-\\$50"
+    ]
+   ]
+  },
+  {
+   "n": "Stop slippage",
+   "tex": "S=n\\,(P_{stop}-P_{fill})",
+   "say": "A triggered stop sells at the next bid, not at the stop.",
+   "vars": [
+    [
+     "n",
+     "25"
+    ],
+    [
+     "P_{stop}",
+     "$38.00"
+    ],
+    [
+     "P_{fill}",
+     "$37.15"
+    ]
+   ],
+   "der": [
+    [
+     "Slippage.",
+     "25\\times0.85=\\$21.25"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Maya’s limit order is picked off",
+   "tag": "Illustrative (primer ch. 3A)",
+   "lines": [
+    "Buy 25 Halden, limit **$40.00**, GTC; Maya goes to work.",
+    "14:00 bad news: value about **$39.50**; sellers hit the first bids, including hers.",
+    "She owns 25 shares worth $39.50: **−$12.50** at once.",
+    "Good news instead (value $40.50): no one sells to her; she misses the rise."
+   ],
+   "r": "Other traders held the choice; Maya held the obligation."
+  },
+  {
+   "t": "Maya’s stop on a gap opening",
+   "tag": "Illustrative (primer ch. 3A)",
+   "lines": [
+    "Owns 25 at $40.03; sell stop **$38.00**.",
+    "Profit warning; open prints **$37.20**, triggering the stop.",
+    "Market sell fills at **$37.15**: $928.75 instead of $950.00.",
+    "Stop-limit $38.00 / $37.80: triggered but **not filled**."
+   ],
+   "r": "A stop guarantees a sale, not a price; a stop-limit guarantees a price, not a sale."
+  }
+ ],
+ "table": {
+  "t": "Common order types",
+  "h": [
+   "Order",
+   "Instruction",
+   "Risk"
+  ],
+  "r": [
+   [
+    "Market",
+    "Trade now at best prices",
+    "Price not controlled"
+   ],
+   [
+    "Limit",
+    "This price or better",
+    "May not fill; picked off"
+   ],
+   [
+    "Stop",
+    "Market order once trigger trades",
+    "Fills far below in a gap"
+   ],
+   [
+    "Stop-limit",
+    "Limit order once triggered",
+    "May not fill"
+   ],
+   [
+    "Iceberg",
+    "Shows part, refills",
+    "Loses priority each refill"
+   ],
+   [
+    "Pegged",
+    "Tracks a reference",
+    "Can be gamed by fast traders"
+   ]
+  ],
+  "cap": "Primer ch. 3, Table 3.3 and ch. 3A."
+ },
+ "desk": [
+  "Maya’s 25-share order is an odd lot; one slice of Kestrel’s 200,000 order reads: buy 2,000, limit $40.02, IOC, minimum 1,000, dark pools only.",
+  "Joining the bid at $40.01 puts Maya behind 6,000 shares; if filled she earns half the spread, if not she may pay $40.06 later.",
+  "A gap opening at $37.20 triggers a $38.00 stop, which fills at $37.15: 25 × $37.15 = $928.75 instead of $950.00.",
+  "Iceberg orders show part of their size and lose time priority on each refill; pegged orders track a reference such as the mid.",
+  "A not-held order gives the broker discretion over timing and price; the broker is judged on the result, not on each fill.",
+  "A not-held order hands the broker discretion over time and price; the desk then judges the whole fill against the benchmark, not each print. Algorithms send IOC slices with minimum quantities so the order’s size never shows.",
+  "**On the desk.** For a prime broker, the order message is where its risk begins. Northbridge’s gateway reads Side before anything else: a (short sale) must carry a valid locate, the broker’s confirmation that shares can be borrowed for the sale (Chapter 55), and an unmarked short sale is a regulatory breach for the broker, not just the client. It checks Price against a collar, rejecting buy limits more than a set percentage above a reference price (Section 124.3), and for a market order, which has no price, it must invent one to check the order against the client’s credit limit. It knows which order types are native at each exchange, offered by the exchange itself, and simulates the rest, holding stops in its own systems (Section 124.5). It adjusts open orders for dividends under Rule 5330, and must know which clients’ stops it is holding when a share gaps at the open. For Avocet and the other high-frequency clients the prime broker clears, the order type is the strategy. Quotes go in as post-only limit orders so that they always earn the maker rebate, the payment an exchange makes to the order that offered liquidity (Section 3A.8); orders that reduce risk, its hedges, go out as IOC orders; sweeps across exchanges go as intermarket sweep orders. Queue position is measured continuously, and most orders are cancelled rather than filled, which is why the prime broker sets message throttles, limits on how many messages a client may send each second (Chapter 124), and watches each client’s ratio of orders to trades. (Primer ch. 3A)",
+  "**How experts say it.** ‘Join the bid’ means rest a buy at the best bid; ‘hit the bid’ means sell to it at once; ‘lift the offer’ or ‘take it’ means buy from the best offer at once. ‘It’s marketable’ means a limit order is priced at or through the other side and will trade on arrival. ‘Work it, not held’ gives the broker time and price discretion. ‘My stop got elected’ means the stop price was reached and the stop became a market order. ‘Show 2k, the rest in reserve’ describes an iceberg with a display quantity of 2,000 shares. ‘Peg it to the mid’ asks for a midpoint-peg order, usually in a dark pool. ‘We got picked off’ means a resting order traded at a stale price just before the market moved. ‘Sweep it’ means take every protected quote up to a limit at once, with intermarket sweep orders. ‘Firm up’ means turn a conditional order into a firm one when a venue reports a possible match. (Primer ch. 3A)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking a stop order guarantees the stop price. It becomes a market order when triggered and fills at whatever the market offers next.",
+  "‘Limit orders are free.’ They earn the half-spread only by writing an option to better-informed traders; the losses show up as adverse selection."
+ ],
+ "links": [
+  "MK3",
+  "MK20",
+  "MK4",
+  "MK23",
+  "TC6"
+ ],
+ "recall": [
+  [
+   "Five parts of an order?",
+   "Side, size, price, time, conditions."
+  ],
+  [
+   "Cost of 30,000 market buy vs mid?",
+   "$640, 5.3bp."
+  ],
+  [
+   "Two risks of a limit order?",
+   "Non-execution and adverse selection."
+  ],
+  [
+   "What does a stop become when triggered?",
+   "A market order."
+  ]
+ ],
+ "mem": {
+  "cue": "A market order buys certainty; a limit order sells an option",
+  "idea": "Every resting order is a promise others can exercise.",
+  "pic": "key"
+ }
+}

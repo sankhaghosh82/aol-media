@@ -1,1 +1,162 @@
-{"why": "After Archegos, regulators focused on **leverage providers**. US qualifying hedge funds in Q2 2026: gross assets **$13.86tn**, net **$5.51tn** (2.5×), gross notional exposure **$45.19tn**, prime borrowing **$3.69tn**. FSOC: **G-SIBs supply about 80% of secured lending** to hedge funds, and **three provide over 40%**. The Bank of England (July 2026): equity prime balances are at **record levels, up about 40%** in a year. The response is a patchwork: **Basel/FSB counterparty-risk guidance** (dynamic margin, aggregate exposure); **SEC Rule 13f-2 and Form SHO** (deferred); **Rule 10c-1a** (2028); **Form PF** changes; and **security-based swap position reporting** (Rule 10B-1, contested).", "flow": {"h": "Closing the Archegos gaps", "s": [["Due diligence", "Know the street gross."], ["Margin", "Dynamic, concentration."], ["Exposure", "Stress across primes."], ["Limits", "Enforced."], ["Data", "Client reports."], ["Close-out", "Ready."]]}, "maths": [{"n": "Gap priority score", "tex": "S_k=F_k\\times G_k", "say": "How badly it failed at Archegos lenders times the remaining gap.", "vars": [["F,G", "1 to 3"]], "der": [["Due diligence.", "3\\times3=9"], ["Total.", "30"]]}, {"n": "Street concentration add-on", "tex": "A=(P-0.05\\,E)\\times r(\\text{street}/NAV)", "say": "Rate set by the client's gross across all primes.", "vars": [["E", "\\$600m"], ["r", "20/35/50\\%"]], "der": [["Aurora.", "(90-30)\\times50\\%=\\$30.0\\text{m}"], ["Brightline.", "(75-30)\\times35\\%=\\$15.75\\text{m}"], ["Increase.", "\\$24.75\\text{m}"]]}], "ex": [{"t": "Northbridge's d588 gap review", "tag": "Illustrative (primer ch. 119)", "lines": ["Scores: due diligence 9; margining 6; exposure and stress 6; data 4; limits 3; close-out 2 → total **30**.", "New rule: Kestrel reports gross per name across all primes. Aurora is $250m street (25% of NAV) → 50% rate; Brightline $160m (16%) → 35%.", "Add-on rises **$24.75m**; requirement $390m → **$414.75m**; excess $210m → **$185.25m**.", "Restoring excess means cutting GMV by ≈ **$114m**.", "Refusing to report: top band everywhere, $90m add-on, requirement **$444m**."], "r": "Data beats discretion: reporting is cheaper than refusing."}], "table": {"t": "Leverage provider data", "h": ["Measure", "Value"], "r": [["Gross / net assets", "$13.86tn / $5.51tn"], ["GNE", "$45.19tn"], ["Prime borrowing", "$3.69tn"], ["G-SIB share", "~80%; top 3 >40%"], ["Equity prime balances", "+~40% y/y (BoE)"]], "cap": "Primer ch. 119."}, "desk": ["Ask every concentrated client for street gross.", "Price non-disclosure as the worst case.", "Watch 10c-1a (2028) and Form PF timelines."], "wrong": ["**Assuming Archegos produced one new rule.** The response is guidance, disclosure and margin practice.", "**Thinking own-book margin captures street concentration.** It cannot without client data."], "links": ["CS3", "RK5", "MG4", "RG1"], "recall": [["G-SIB share of HF secured lending?", "About 80%."], ["Kestrel's requirement under the street add-on?", "$414.75m."], ["Top-scoring d588 gap?", "Due diligence (9)."]], "mem": {"cue": "See the street, not the slice", "idea": "Post-Archegos margin needs the client's gross across every prime.", "pic": "lens"}}
+{
+ "why": "After Archegos, regulators focused on **leverage providers**. US qualifying hedge funds in Q2 2026: gross assets **$13.86tn**, net **$5.51tn** (2.5×), gross notional exposure **$45.19tn**, prime borrowing **$3.69tn**. FSOC: **G-SIBs supply about 80% of secured lending** to hedge funds, and **three provide over 40%**. The Bank of England (July 2026): equity prime balances are at **record levels, up about 40%** in a year. The response is a patchwork: **Basel/FSB counterparty-risk guidance** (dynamic margin, aggregate exposure); **SEC Rule 13f-2 and Form SHO** (deferred); **Rule 10c-1a** (2028); **Form PF** changes; and **security-based swap position reporting** (Rule 10B-1, contested).",
+ "flow": {
+  "h": "Closing the Archegos gaps",
+  "s": [
+   [
+    "Due diligence",
+    "Know the street gross."
+   ],
+   [
+    "Margin",
+    "Dynamic, concentration."
+   ],
+   [
+    "Exposure",
+    "Stress across primes."
+   ],
+   [
+    "Limits",
+    "Enforced."
+   ],
+   [
+    "Data",
+    "Client reports."
+   ],
+   [
+    "Close-out",
+    "Ready."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Gap priority score",
+   "tex": "S_k=F_k\\times G_k",
+   "say": "How badly it failed at Archegos lenders times the remaining gap.",
+   "vars": [
+    [
+     "F,G",
+     "1 to 3"
+    ]
+   ],
+   "der": [
+    [
+     "Due diligence.",
+     "3\\times3=9"
+    ],
+    [
+     "Total.",
+     "30"
+    ]
+   ]
+  },
+  {
+   "n": "Street concentration add-on",
+   "tex": "A=(P-0.05\\,E)\\times r(\\text{street}/NAV)",
+   "say": "Rate set by the client's gross across all primes.",
+   "vars": [
+    [
+     "E",
+     "$600m"
+    ],
+    [
+     "r",
+     "20/35/50%"
+    ]
+   ],
+   "der": [
+    [
+     "Aurora.",
+     "(90-30)\\times50\\%=\\$30.0\\text{m}"
+    ],
+    [
+     "Brightline.",
+     "(75-30)\\times35\\%=\\$15.75\\text{m}"
+    ],
+    [
+     "Increase.",
+     "\\$24.75\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Northbridge's d588 gap review",
+   "tag": "Illustrative (primer ch. 119)",
+   "lines": [
+    "Scores: due diligence 9; margining 6; exposure and stress 6; data 4; limits 3; close-out 2 → total **30**.",
+    "New rule: Kestrel reports gross per name across all primes. Aurora is $250m street (25% of NAV) → 50% rate; Brightline $160m (16%) → 35%.",
+    "Add-on rises **$24.75m**; requirement $390m → **$414.75m**; excess $210m → **$185.25m**.",
+    "Restoring excess means cutting GMV by ≈ **$114m**.",
+    "Refusing to report: top band everywhere, $90m add-on, requirement **$444m**."
+   ],
+   "r": "Data beats discretion: reporting is cheaper than refusing."
+  }
+ ],
+ "table": {
+  "t": "Leverage provider data",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "Gross / net assets",
+    "$13.86tn / $5.51tn"
+   ],
+   [
+    "GNE",
+    "$45.19tn"
+   ],
+   [
+    "Prime borrowing",
+    "$3.69tn"
+   ],
+   [
+    "G-SIB share",
+    "~80%; top 3 >40%"
+   ],
+   [
+    "Equity prime balances",
+    "+~40% y/y (BoE)"
+   ]
+  ],
+  "cap": "Primer ch. 119."
+ },
+ "desk": [
+  "Ask every concentrated client for street gross.",
+  "Price non-disclosure as the worst case.",
+  "Watch 10c-1a (2028) and Form PF timelines."
+ ],
+ "wrong": [
+  "**Assuming Archegos produced one new rule.** The response is guidance, disclosure and margin practice.",
+  "**Thinking own-book margin captures street concentration.** It cannot without client data."
+ ],
+ "links": [
+  "CS3",
+  "RK5",
+  "MG4",
+  "RG1"
+ ],
+ "recall": [
+  [
+   "G-SIB share of HF secured lending?",
+   "About 80%."
+  ],
+  [
+   "Kestrel's requirement under the street add-on?",
+   "$414.75m."
+  ],
+  [
+   "Top-scoring d588 gap?",
+   "Due diligence (9)."
+  ]
+ ],
+ "mem": {
+  "cue": "See the street, not the slice",
+  "idea": "Post-Archegos margin needs the client's gross across every prime.",
+  "pic": "lens"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "why": "FPGAs put trading logic into wiring. This chapter builds an FPGA from **LUTs** and **flip-flops**, shows **parallelism** and **pipelining**, prices a **nine-tick** path and a hardware **risk gateway**.\n\n**Why it matters.** A prime broker that clears and gives market access to principal trading firms has to put its own risk checks in the path of their orders without becoming the slowest part of it. Those clients measure their reaction time in nanoseconds, and a broker whose checks add tens of microseconds will not win the mandate. Field-programmable gate arrays (FPGAs) are how the industry squares that circle: Northbridge’s sponsored-access gateway in co-location runs on one. Knowing what the chip can and cannot do lets a prime brokerage executive talk with an FPGA engineer about cost and risk, judge a client’s technology claims, and answer the head of market-access controls who asks whether a check in hardware is as good as a check in software. (Primer ch. 128)",
+ "flow": {
+  "h": "Design flow",
+  "s": [
+   [
+    "HDL",
+    "Describe."
+   ],
+   [
+    "Simulate",
+    "Test."
+   ],
+   [
+    "Synthesise",
+    "Netlist."
+   ],
+   [
+    "Place and route",
+    "Map to chip."
+   ],
+   [
+    "Close timing",
+    "At 644 MHz."
+   ],
+   [
+    "Bitstream",
+    "Load."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Pipeline latency",
+   "tex": "L=n\\times\\frac{1000}{f_{\\text{MHz}}}\\ \\text{ns}",
+   "say": "Ticks times period.",
+   "vars": [
+    [
+     "n",
+     "9"
+    ],
+    [
+     "f",
+     "644.53"
+    ]
+   ],
+   "der": [
+    [
+     "L.",
+     "13.96\\ \\text{ns}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Nine ticks",
+   "tag": "Illustrative (primer ch. 128)",
+   "lines": [
+    "2 + 2 + 1 + 1 + 1 + 2 = 9.",
+    "13.96 ns logic.",
+    "< 17 ns with SerDes."
+   ],
+   "r": "Deterministic."
+  },
+  {
+   "t": "Risk gateway",
+   "tag": "Illustrative (primer ch. 128)",
+   "lines": [
+    "Avocet Trading, the market maker that Northbridge clears (Chapter 49), has intraday limits of $10bn gross and $1bn net.",
+    "During the morning its running exposure, held in the gateway’s registers, is $9.92bn gross and $0.95bn net long.",
+    "Headroom before the orders: gross $10bn − $9.92bn = $80m; net $1bn − $0.95bn = $50m.",
+    "Order A: buy 10,000 shares at $50.00.",
+    "A DSP block multiplies price by quantity: notional $500,000.",
+    "On the same tick two comparators test $500,000 ≤ $80m (gross) and $500,000 ≤ $50m (net, because it is a buy).",
+    "Both pass, along with the size, collar and duplicate checks running alongside."
+   ],
+   "r": "Had Order B arrived first, against the original $0.95bn, net would have reached $1.01bn and the result would have been the same: a reject by $10m."
+  }
+ ],
+ "table": {
+  "t": "Four chips",
+  "h": [
+   "Chip",
+   "Reaction"
+  ],
+  "r": [
+   [
+    "CPU",
+    "100s ns to µs"
+   ],
+   [
+    "GPU",
+    "Batch throughput"
+   ],
+   [
+    "FPGA",
+    "ns, reconfigurable"
+   ],
+   [
+    "ASIC",
+    "ns, fixed"
+   ]
+  ],
+  "cap": "Primer ch. 128, Table 128.1."
+ },
+ "desk": [
+  "Halving the clock to 322 MHz doubles latency to 27.93 ns but eases timing closure.",
+  "CPU: hundreds of ns to µs; ASIC: fastest but fixed.",
+  "High-level synthesis compiles C-like code to hardware.",
+  "Exposure updates in registers each order.",
+  "Desk shorthand: ‘We closed at 644’.",
+  "**On the desk.** FPGA teams separate the ‘data plane’ from the ‘control plane’. The data plane is the pipeline that touches every message and must never stall. The control plane is ordinary software on the host server that loads limits, symbol tables and strategy parameters into the chip over PCIe, reads counters and logs, and raises alarms. A risk manager who changes a client’s limit is talking to the control plane, which writes the new value into block RAM between messages. Ask any vendor how long a limit change takes to reach the data plane and whether it is acknowledged. (Primer ch. 128)",
+  "**On the desk.** Engineers distinguish ‘cut-through’ from ‘store-and-forward’. A store-and-forward design waits for the whole packet to arrive and be checked before acting; a cut-through design starts work on the first bytes while the rest are still arriving, and LDA’s page describes its offload as cut-through. In a trading FPGA, the parser often knows the price and side before the packet has finished arriving, and the decision logic can be ready to fire before the last byte lands. STAC-T0, the industry’s tick-to-trade benchmark (Section 128.7), measures from the last bit needed for the decision for exactly this reason. (Primer ch. 128)",
+  "**On the desk.** For a prime broker the commercial case is rarely about Northbridge’s own trading. It is about market access and clearing for principal trading firms, where an FPGA gateway is the price of entry, and about market-data and time-stamping infrastructure that the whole platform uses. The risk case runs the other way: the hardware gateway is now a control that regulators expect to be as complete as the software one, so the head of market-access controls will ask for its specification, test evidence and change log. ‘It’s in hardware’ is an answer to ‘how fast?’, not to ‘how do you know it works?’. (Primer ch. 128)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking a faster clock is always better. If the design cannot close timing, it cannot run safely at that speed.",
+  "**Assuming an FPGA is easy to change.** Logic changes need a new build and timing closure, so strategies and risk limits must be designed for slower change cycles."
+ ],
+ "links": [
+  "TC22",
+  "TC17",
+  "TC27"
+ ],
+ "recall": [
+  [
+   "Tick?",
+   "1.5515 ns."
+  ],
+  [
+   "Nine ticks?",
+   "13.96 ns."
+  ],
+  [
+   "Timing closure?",
+   "All paths settle in one period."
+  ]
+ ],
+ "mem": {
+  "cue": "Wire the decision",
+  "idea": "An FPGA wires the decision into hardware, so every check runs in one clock tick.",
+  "pic": "gear"
+ }
+}

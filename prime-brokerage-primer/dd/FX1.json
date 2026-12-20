@@ -1,1 +1,157 @@
-{"why": "A **repo** is a sale with an agreed repurchase. **Title passes**, so the lender can sell or reuse the bonds and close out quickly on default (GMRA 2011, SIFMA MRA). The **haircut** is the borrower's own money; daily margin covers moves beyond it. **GC rates price cash; specials price a bond.** Sponsored hedge fund borrowing averaged **6.9bp over SOFR**; MMF lending **5.0bp under**. The US repo market is **$12.7tn**; hedge fund repo borrowing was **$3.38tn** in Q2 2026 (Form PF). **September 2019** showed intermediation can stop when reserves are scarce; **March 2020** showed futures margin and dealer balance sheet can force basis unwinds.", "flow": {"h": "One repo", "s": [["Start", "Deliver bonds, get cash."], ["Haircut", "Own money."], ["Daily margin", "Price moves."], ["End", "Repay with interest."], ["Default", "Close out."]]}, "maths": [{"n": "Cash lent", "tex": "C=MV\\times(1-h)", "say": "Market value less haircut.", "vars": [["MV", "\\$1{,}000m"], ["h", "2\\%"]], "der": [["Cash.", "\\$980\\text{m}"], ["Haircut.", "\\$20\\text{m}"]]}, {"n": "Repo interest", "tex": "I=C\\times r\\times\\frac{d}{360}", "say": "ACT/360.", "vars": [["r", "4.00\\%"], ["d", "30"]], "der": [["Interest.", "\\$3{,}266{,}667"], ["Repurchase.", "\\$983{,}266{,}667"]]}], "ex": [{"t": "Repo-financing $1bn of Treasuries", "tag": "Illustrative (primer ch. 73)", "lines": ["Shearwater repos $1bn of notes in FICC-sponsored repo through Northbridge for a month at 4.00% (SOFR 3.92% + 8bp).", "Cash **$980m**; haircut **$20m**.", "Interest on 30 days ACT/360: **$3,266,667**; repurchase $983,266,667.", "If the notes fall a point to 99.00, collateral is $990m and Shearwater must post margin to restore the 2% haircut."], "r": "The haircut is the borrower's equity in the trade."}], "table": {"t": "Repo markers", "h": ["Measure", "Value"], "r": [["US repo market", "$12.7tn"], ["HF repo borrowing, Q2 2026", "$3.38tn"], ["Sponsored HF borrowing", "SOFR + 6.9bp"], ["MMF lending", "SOFR − 5.0bp"], ["Quarter-end SOFR jumps, 2026", "2–6bp"]], "cap": "Primer ch. 73."}, "desk": ["Know who holds title and who can reuse.", "Watch reserve scarcity around quarter-ends.", "Specials trade below GC: the bond is scarce, not the cash."], "wrong": ["**Thinking a zero haircut means no risk for the dealer.** It relies on daily VM and fast close-out; gaps become dealer losses.", "**Treating repo as unsecured.** Title passes."], "links": ["ST6", "FX2", "FX3", "LG3"], "recall": [["Cash on $1bn at 2% haircut?", "$980m."], ["HF repo borrowing Q2 2026?", "$3.38tn."], ["Sponsored HF spread?", "SOFR + 6.9bp."]], "mem": {"cue": "Title passes, haircut stays", "idea": "Repo is a sale with a promise; the haircut is your skin.", "pic": "cycle"}}
+{
+ "why": "A **repo** is a sale with an agreed repurchase. **Title passes**, so the lender can sell or reuse the bonds and close out quickly on default (GMRA 2011, SIFMA MRA). The **haircut** is the borrower's own money; daily margin covers moves beyond it. **GC rates price cash; specials price a bond.** Sponsored hedge fund borrowing averaged **6.9bp over SOFR**; MMF lending **5.0bp under**. The US repo market is **$12.7tn**; hedge fund repo borrowing was **$3.38tn** in Q2 2026 (Form PF). **September 2019** showed intermediation can stop when reserves are scarce; **March 2020** showed futures margin and dealer balance sheet can force basis unwinds.",
+ "flow": {
+  "h": "One repo",
+  "s": [
+   [
+    "Start",
+    "Deliver bonds, get cash."
+   ],
+   [
+    "Haircut",
+    "Own money."
+   ],
+   [
+    "Daily margin",
+    "Price moves."
+   ],
+   [
+    "End",
+    "Repay with interest."
+   ],
+   [
+    "Default",
+    "Close out."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Cash lent",
+   "tex": "C=MV\\times(1-h)",
+   "say": "Market value less haircut.",
+   "vars": [
+    [
+     "MV",
+     "$1,000m"
+    ],
+    [
+     "h",
+     "2%"
+    ]
+   ],
+   "der": [
+    [
+     "Cash.",
+     "\\$980\\text{m}"
+    ],
+    [
+     "Haircut.",
+     "\\$20\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Repo interest",
+   "tex": "I=C\\times r\\times\\frac{d}{360}",
+   "say": "ACT/360.",
+   "vars": [
+    [
+     "r",
+     "4.00%"
+    ],
+    [
+     "d",
+     "30"
+    ]
+   ],
+   "der": [
+    [
+     "Interest.",
+     "\\$3{,}266{,}667"
+    ],
+    [
+     "Repurchase.",
+     "\\$983{,}266{,}667"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Repo-financing $1bn of Treasuries",
+   "tag": "Illustrative (primer ch. 73)",
+   "lines": [
+    "Shearwater repos $1bn of notes in FICC-sponsored repo through Northbridge for a month at 4.00% (SOFR 3.92% + 8bp).",
+    "Cash **$980m**; haircut **$20m**.",
+    "Interest on 30 days ACT/360: **$3,266,667**; repurchase $983,266,667.",
+    "If the notes fall a point to 99.00, collateral is $990m and Shearwater must post margin to restore the 2% haircut."
+   ],
+   "r": "The haircut is the borrower's equity in the trade."
+  }
+ ],
+ "table": {
+  "t": "Repo markers",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "US repo market",
+    "$12.7tn"
+   ],
+   [
+    "HF repo borrowing, Q2 2026",
+    "$3.38tn"
+   ],
+   [
+    "Sponsored HF borrowing",
+    "SOFR + 6.9bp"
+   ],
+   [
+    "MMF lending",
+    "SOFR − 5.0bp"
+   ],
+   [
+    "Quarter-end SOFR jumps, 2026",
+    "2–6bp"
+   ]
+  ],
+  "cap": "Primer ch. 73."
+ },
+ "desk": [
+  "Know who holds title and who can reuse.",
+  "Watch reserve scarcity around quarter-ends.",
+  "Specials trade below GC: the bond is scarce, not the cash."
+ ],
+ "wrong": [
+  "**Thinking a zero haircut means no risk for the dealer.** It relies on daily VM and fast close-out; gaps become dealer losses.",
+  "**Treating repo as unsecured.** Title passes."
+ ],
+ "links": [
+  "ST6",
+  "FX2",
+  "FX3",
+  "LG3"
+ ],
+ "recall": [
+  [
+   "Cash on $1bn at 2% haircut?",
+   "$980m."
+  ],
+  [
+   "HF repo borrowing Q2 2026?",
+   "$3.38tn."
+  ],
+  [
+   "Sponsored HF spread?",
+   "SOFR + 6.9bp."
+  ]
+ ],
+ "mem": {
+  "cue": "Title passes, haircut stays",
+  "idea": "Repo is a sale with a promise; the haircut is your skin.",
+  "pic": "cycle"
+ }
+}

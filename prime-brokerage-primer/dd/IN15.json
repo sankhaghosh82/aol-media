@@ -1,0 +1,143 @@
+{
+ "why": "Swap books hold shares that can be lent. This chapter **nets** swaps by name and **recycles** hedges.\n\n**Why it matters.** A prime broker’s synthetic book is two businesses that look like one. The first sells clients total return swaps and earns a spread. The second, hidden behind it, decides how little the bank needs to buy, borrow and fund to stay flat. Where clients take opposite sides of the same share, the desk buys nothing; where it must hold shares, it lends them to other clients and lets their short-sale cash fund the position. That is synthetic internalisation, meaning 5 of Chapter 138’s six meanings, and it is the largest single line in Northbridge’s synthetic profit and loss (P&L). It also concentrates the bank’s own holdings in the names hedge funds like most, often in markets that cap what a foreigner may own. A delta-one head, a securities-lending head, a market-risk manager and a regulator all look at the same hedge book and ask different questions of it. This chapter answers them. (Primer ch. 144)",
+ "flow": {
+  "h": "Synthetic loop",
+  "s": [
+   [
+    "Long swaps",
+    "Need hedge."
+   ],
+   [
+    "Short swaps",
+    "Offset."
+   ],
+   [
+    "Residual",
+    "Hedge."
+   ],
+   [
+    "Lend",
+    "To shorts."
+   ],
+   [
+    "Credit",
+    "Funding."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Residual",
+   "tex": "R_n=\\sum L_n-\\sum S_n",
+   "say": "Per name.",
+   "vars": [
+    [
+     "L, S",
+     "client swaps"
+    ]
+   ],
+   "der": [
+    [
+     "Hedge.",
+     "buy if R>0"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "What recycling the hedges is worth (illustrative; Chapter 69’s numbers)",
+   "tag": "Illustrative, Primer ch. 144, 144.2 Hedge inventory as lendable supply",
+   "lines": [
+    "The whole book. Chapter 69 values lending its $11bn of long hedges at $28.24m a year (line 5) and the funding credit, at the desk’s funding spread of 10bp over the Secured Overnight Financing Rate (SOFR), at $11.0m (line 6).",
+    "The Asia sub-book’s $1bn hedge, illustratively 95% GC and 5% hard to borrow: $0.95bn × 0.086% = $0.817m plus $0.05bn × 3.5% = $1.75m, $2.567m of lending value, and $1bn × 0.10% = $1.0m of funding credit.",
+    "Per dollar of hedge, the Asia book earns $2.567m ÷ $1bn = 25.7bp a year from lending, the same as the whole book ($28.24m ÷ $11bn = 25.7bp), because it has the same hard-to-borrow mix."
+   ],
+   "src": "Primer ch. 144, 144.2 Hedge inventory as lendable supply"
+  },
+  {
+   "t": "One short sale covered from the hedge",
+   "tag": "Illustrative, Primer ch. 144, 144.2 Hedge inventory as lendable supply",
+   "lines": [
+    "**Set-up.** Kestrel’s Asia portfolio manager sells short $20m of a Japanese exporter in Kestrel’s cash prime account. The name is general collateral, and Northbridge’s Asia hedge book holds it against clients’ long swaps.",
+    "Kestrel pays its usual GC fee of 30bp a year whatever the source of the shares: $20m × 0.30% = $60,000 a year.",
+    "Had the lending desk borrowed the shares outside, it would have paid about 8.6bp: $20m × 0.086% = $17,200 a year. Delivering hedge shares saves that, and the bank keeps it.",
+    "Kestrel’s $20m of short-sale proceeds stays with Northbridge as collateral and replaces $20m of the desk’s funding at SOFR + 10bp, a funding credit of $20m × 0.10% = $20,000 a year.",
+    "Who pays: the outside lender loses $17,200 of fee income it would have earned; Kestrel pays the same and gives up nothing, except that its borrow now depends on another client’s swap staying on."
+   ],
+   "src": "Primer ch. 144, 144.2 Hedge inventory as lendable supply"
+  },
+  {
+   "t": "How netting stretches A-share capacity",
+   "tag": "Illustrative, Primer ch. 144, 144.3 Market-access inventory",
+   "lines": [
+    "**Set-up.** An A-share company has a market capitalisation of $2bn. Northbridge’s illustrative internal cap for a single A-share is 4% of shares, below the 5% short-swing and disclosure thresholds (Section 144.5) and well below the 10% cap on a single qualified foreign investor (QFI): $2bn × 4% = $80m of shares.",
+    "Clients ask for $150m of long swaps and $90m of short swaps in the name.",
+    "Hedged gross, the desk would need $150m of shares, 7.5% of the company: over its 4% cap and over the 5% thresholds. It would also need to borrow $90m onshore for the shorts, where borrow is scarce.",
+    "Netted, it holds only the $60m residual: 60 ÷ 2,000 = 3.0% of the company, inside the cap with $20m to spare. The $90m of client shorts needs no borrow at all.",
+    "Capacity for more longs is now set by the shorts: each extra $1m of client short swaps lets the desk accept an extra $1m of client long swaps within the same cap."
+   ],
+   "src": "Primer ch. 144, 144.3 Market-access inventory"
+  }
+ ],
+ "table": {
+  "t": "Asia sub-book",
+  "h": [
+   "Part",
+   "Value"
+  ],
+  "r": [
+   [
+    "GC",
+    "$0.817m"
+   ],
+   [
+    "HTB",
+    "$1.75m"
+   ],
+   [
+    "Funding",
+    "$1.0m"
+   ]
+  ],
+  "cap": "Primer ch. 144."
+ },
+ "desk": [
+  "Kestrel pays its 30bp GC fee whatever the source.",
+  "Funding at SOFR + 10bp.",
+  "Net delta ≈ client delta + hedge delta.",
+  "Netting is name by name, not portfolio.",
+  "Desk shorthand: ‘Recycle the hedge’.",
+  "**On the desk.** The delta-one trader’s morning sheet has one row per name: client longs, client shorts, the offset, the hedge required, the hedge held, and the difference. A difference is either a trade to do or a break to explain. The trader also watches the offset’s fragility: a name where one client supplies most of the offset is flagged, because if that client leaves the desk must hedge the other side at once (Section 144.7). (Primer ch. 144)",
+  "**On the desk.** Compliance at a large prime broker typically runs one aggregated holdings report for every listed company in which the group holds shares: hedges, inventory, the central risk book and collateral that could become the bank’s on a client default, by legal entity and in total, against every threshold that applies in that market. The report is measured in shares, not dollars, because thresholds are. When a name approaches a buffer, the desk stops accepting new long swaps in it, quotes shorts only, or hedges new longs with an index future and accepts the basis risk. (Primer ch. 144)",
+  "**On the desk.** The controls for recall risk are simple to list and hard to run. Concentration of the offset: for every name, what share of the offset comes from the largest single client. Pre-arranged borrow for the short side where that share is high. Unwind clauses: swap terms that let the bank reset or close a client’s swap if it cannot maintain the hedge, set out in the confirmation rather than discovered in a dispute (Chapter 65). Pricing: an access or concentration premium for positions the bank cannot hedge at size. And a daily conversation between the delta-one desk and the lending desk about which hedge shares are out on loan. (Primer ch. 144)"
+ ],
+ "wrong": [
+  "**Trap.** Netting across names. Swaps offset only in the same share; a sector hedge is not internalisation.",
+  "**Selling a hedge that is out on loan.** The shares behind a client’s long swap may have been lent; they must be recalled before they can be sold, or the desk fails."
+ ],
+ "links": [
+  "IN14",
+  "SY7",
+  "IN16"
+ ],
+ "recall": [
+  [
+   "Residual?",
+   "L − S."
+  ],
+  [
+   "Per $?",
+   "25.7bp."
+  ],
+  [
+   "Saved?",
+   "$17,200."
+  ]
+ ],
+ "mem": {
+  "cue": "Lend the hedge",
+  "idea": "Net client swaps name by name, then lend the hedge shares that remain.",
+  "pic": "cycle"
+ }
+}

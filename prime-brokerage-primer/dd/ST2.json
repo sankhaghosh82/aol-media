@@ -1,1 +1,194 @@
-{"why": "Long/short equity buys stocks expected to outperform and shorts those expected to underperform. **Gross** sets how much capital is at work; **net** sets market direction; **beta-adjusted net** is the true market bet. Kestrel runs **300% gross, 70% net** on $1bn. Equity hedge held **$1.72tn** at end-Q3 2026 and returned **+17.3%** in 2025, its best since 2020, but fundamental long/short lost **3.5%** in Goldman's prime book in October 2026. For a prime it is the core client: debits on the longs, **borrow** on the shorts, swaps for access markets, and short rebates that fund part of the book.", "flow": {"h": "A pair trade from idea to exit", "s": [["Idea", "Calder beats, Vantor loses."], ["Size long", "Risk budget on idio vol."], ["Size short", "Neutralise beta."], ["Locate", "GC borrow routine."], ["Finance", "Debit vs rebate."], ["Exit", "Realise alpha net of carry."]]}, "maths": [{"n": "Beta-adjusted net", "tex": "N_\\beta=\\sum L_i\\beta_i-\\sum S_j\\beta_j", "say": "The true market bet once betas are counted.", "vars": [["L", "120% at β 1.1"], ["S", "80% at β 1.2"]], "der": [["Long side.", "132\\%"], ["Short side.", "96\\%"], ["Net.", "36\\%"]]}, {"n": "Sizing on idiosyncratic risk", "tex": "L=\\frac{b\\,NAV}{\\sigma_{idio}},\\quad S=\\frac{L\\,\\beta_L}{\\beta_S}", "say": "Size the long on its risk budget, then the short to cancel beta.", "vars": [["b", "1% of NAV"], ["\\sigma_{idio}", "25%"], ["\\beta", "1.2 and 1.5"]], "der": [["Long.", "1\\%\\times\\$1\\text{bn}/25\\%=\\$40\\text{m}"], ["Short.", "\\$48\\text{m}/1.5=\\$32\\text{m}"]]}, {"n": "Short P&L", "tex": "\\pi_S=-\\Delta P\\cdot n+\\text{rebate}-\\text{manufactured dividends}", "say": "The financing side of a short.", "vars": [], "der": []}], "ex": [{"t": "A Kestrel pair trade", "tag": "Illustrative (primer ch. 32)", "lines": ["Long Calder (β 1.2, idio vol 25%): **$40m**, 4% of NAV; stop review at −15% ($6.0m).", "Short Vantor (β 1.5): **$32m** to neutralise $48m of beta; GC, routine locate.", "Over 120 days: market +5%, Calder +15%, Vantor +4%.", "Long +$6.00m; short −$1.28m.", "Debit at 4.32% (SOFR 3.92% + 40bp): $40m × 4.32% × 120/360 = $0.576m."], "r": "The prime earns on the debit and the borrow; the fund earns the spread."}], "table": {"t": "Kestrel's book shape", "h": ["Measure", "Value"], "r": [["NAV", "$1bn"], ["Gross", "300%"], ["Net", "70%"], ["Equity hedge assets, Q3 2026", "$1.72tn"], ["2025 return (HFR EH)", "+17.3%"]], "cap": "Primer ch. 32."}, "desk": ["Long/short is the core prime client: debit, borrow, swaps, rebates.", "Watch beta-adjusted net, not dollar net.", "Crowded longs and shorts can de-gross together."], "wrong": ["**Treating 70% net as 70% market exposure.** High-beta longs vs low-beta shorts can push beta-net above 100%.", "**Ignoring carry.** Debit and borrow come off the alpha."], "links": ["ST1", "ST3", "ST4", "MP1"], "recall": [["Kestrel's gross and net?", "300% and 70%."], ["Beta-net of 120% at 1.1 less 80% at 1.2?", "36%."], ["Equity hedge assets end-Q3 2026?", "$1.72tn."]], "mem": {"cue": "Gross for capital, net for direction, beta for truth", "idea": "Beta-adjusted net is the real market bet.", "pic": "seesaw"}}
+{
+ "why": "Long/short equity buys stocks expected to outperform and shorts those expected to underperform. **Gross** sets how much capital is at work; **net** sets market direction; **beta-adjusted net** is the true market bet. Kestrel runs **300% gross, 70% net** on $1bn. Equity hedge held **$1.72tn** at end-Q3 2026 and returned **+17.3%** in 2025, its best since 2020, but fundamental long/short lost **3.5%** in Goldman's prime book in October 2026. For a prime it is the core client: debits on the longs, **borrow** on the shorts, swaps for access markets, and short rebates that fund part of the book.",
+ "flow": {
+  "h": "A pair trade from idea to exit",
+  "s": [
+   [
+    "Idea",
+    "Calder beats, Vantor loses."
+   ],
+   [
+    "Size long",
+    "Risk budget on idio vol."
+   ],
+   [
+    "Size short",
+    "Neutralise beta."
+   ],
+   [
+    "Locate",
+    "GC borrow routine."
+   ],
+   [
+    "Finance",
+    "Debit vs rebate."
+   ],
+   [
+    "Exit",
+    "Realise alpha net of carry."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Beta-adjusted net",
+   "tex": "N_\\beta=\\sum L_i\\beta_i-\\sum S_j\\beta_j",
+   "say": "The true market bet once betas are counted.",
+   "vars": [
+    [
+     "L",
+     "120% at β 1.1"
+    ],
+    [
+     "S",
+     "80% at β 1.2"
+    ]
+   ],
+   "der": [
+    [
+     "Long side.",
+     "132\\%"
+    ],
+    [
+     "Short side.",
+     "96\\%"
+    ],
+    [
+     "Net.",
+     "36\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Sizing on idiosyncratic risk",
+   "tex": "L=\\frac{b\\,NAV}{\\sigma_{idio}},\\quad S=\\frac{L\\,\\beta_L}{\\beta_S}",
+   "say": "Size the long on its risk budget, then the short to cancel beta.",
+   "vars": [
+    [
+     "b",
+     "1% of NAV"
+    ],
+    [
+     "\\sigma_{idio}",
+     "25%"
+    ],
+    [
+     "\\beta",
+     "1.2 and 1.5"
+    ]
+   ],
+   "der": [
+    [
+     "Long.",
+     "1\\%\\times\\$1\\text{bn}/25\\%=\\$40\\text{m}"
+    ],
+    [
+     "Short.",
+     "\\$48\\text{m}/1.5=\\$32\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Short P&L",
+   "tex": "\\pi_S=-\\Delta P\\cdot n+\\text{rebate}-\\text{manufactured dividends}",
+   "say": "The financing side of a short.",
+   "vars": [],
+   "der": [
+    [
+     "Short 100,000 shares at $50 ($5m); price falls $2.",
+     "-\\Delta P\\cdot n=2\\times100{,}000=\\$200{,}000"
+    ],
+    [
+     "Rebate for 30 days at 3.92% − 0.30% fee.",
+     "5\\text{m}\\times3.62\\%\\times30/360=\\$15{,}083"
+    ],
+    [
+     "Manufactured dividend of $0.50.",
+     "0.50\\times100{,}000=\\$50{,}000"
+    ],
+    [
+     "Short P&L.",
+     "\\pi_S=200{,}000+15{,}083-50{,}000=\\$165{,}083"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A Kestrel pair trade",
+   "tag": "Illustrative (primer ch. 32)",
+   "lines": [
+    "Long Calder (β 1.2, idio vol 25%): **$40m**, 4% of NAV; stop review at −15% ($6.0m).",
+    "Short Vantor (β 1.5): **$32m** to neutralise $48m of beta; GC, routine locate.",
+    "Over 120 days: market +5%, Calder +15%, Vantor +4%.",
+    "Long +$6.00m; short −$1.28m.",
+    "Debit at 4.32% (SOFR 3.92% + 40bp): $40m × 4.32% × 120/360 = $0.576m."
+   ],
+   "r": "The prime earns on the debit and the borrow; the fund earns the spread."
+  }
+ ],
+ "table": {
+  "t": "Kestrel's book shape",
+  "h": [
+   "Measure",
+   "Value"
+  ],
+  "r": [
+   [
+    "NAV",
+    "$1bn"
+   ],
+   [
+    "Gross",
+    "300%"
+   ],
+   [
+    "Net",
+    "70%"
+   ],
+   [
+    "Equity hedge assets, Q3 2026",
+    "$1.72tn"
+   ],
+   [
+    "2025 return (HFR EH)",
+    "+17.3%"
+   ]
+  ],
+  "cap": "Primer ch. 32."
+ },
+ "desk": [
+  "Long/short is the core prime client: debit, borrow, swaps, rebates.",
+  "Watch beta-adjusted net, not dollar net.",
+  "Crowded longs and shorts can de-gross together."
+ ],
+ "wrong": [
+  "**Treating 70% net as 70% market exposure.** High-beta longs vs low-beta shorts can push beta-net above 100%.",
+  "**Ignoring carry.** Debit and borrow come off the alpha."
+ ],
+ "links": [
+  "ST1",
+  "ST3",
+  "ST4",
+  "MP1"
+ ],
+ "recall": [
+  [
+   "Kestrel's gross and net?",
+   "300% and 70%."
+  ],
+  [
+   "Beta-net of 120% at 1.1 less 80% at 1.2?",
+   "36%."
+  ],
+  [
+   "Equity hedge assets end-Q3 2026?",
+   "$1.72tn."
+  ]
+ ],
+ "mem": {
+  "cue": "Gross for capital, net for direction, beta for truth",
+  "idea": "Beta-adjusted net is the real market bet.",
+  "pic": "seesaw"
+ }
+}

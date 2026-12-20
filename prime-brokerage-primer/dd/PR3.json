@@ -1,1 +1,204 @@
-{"why": "A practitioner needs the formula **they half remember, in the form the other side uses**, with one worked number. **Financing**: interest = debit × rate × days ÷ 360; all-in cost = Σ(balance × spread) + margin × shadow price (Kestrel **$15.153m**). **Lending**: fee per day = MV × fee ÷ 360 (Corvid **$3,667**); rebate = benchmark − fee. **Futures**: F = S(1 + rt/360) − D, and the implied spread. **Repo**: cash = MV(1 − h). **Capital**: break-even spread = [hurdle × capital ÷ (1 − t) + costs] ÷ balance (**81bp**). The **funding** blend is **10.12bp**. **Optimal control**: the Halden sale costs **$157,187** beyond the fixed $67,500.", "flow": {"h": "The formula sheet by family", "s": [["Financing", "Debit × rate × d/360."], ["Lending", "MV × fee/360."], ["Futures", "Implied spread."], ["Capital", "Break-even spread."], ["Execution", "Value function."]]}, "maths": [{"n": "All-in financing cost", "tex": "C=\\sum_i B_i s_i+M\\,\\lambda", "say": "Spreads on balances plus margin times its shadow price.", "vars": [["\\lambda", "2.0\\%"]], "der": [["Spreads.", "2.040+1.863+3.450=\\$7.353\\text{m}"], ["Margin.", "390\\times2\\%=\\$7.800\\text{m}"], ["All-in.", "\\$15.153\\text{m}"]]}, {"n": "Break-even spread", "tex": "s^*=\\frac{hK/(1-t)+C}{B}", "say": "Hurdle on capital grossed up for tax, plus costs, per dollar.", "vars": [["hK", "\\$20.16m"], ["C", "\\$5.6m"], ["B", "\\$4bn"]], "der": [["Spread.", "(26.88+5.6)/4{,}000=81\\text{bp}"]]}, {"n": "Implied financing spread", "tex": "s=\\Big(\\frac{F+D}{S}-1\\Big)\\frac{360}{t}-SOFR", "say": "What the futures price implies for financing.", "vars": [["F", "6{,}052"], ["D", "17.95"], ["S", "6{,}000"], ["t", "91"]], "der": [["Rate.", "4.61\\%"], ["Spread.", "SOFR+69\\text{bp}"]]}, {"n": "Day-count conversion", "tex": "r_{360}=r_{365}\\times\\frac{360}{365}", "say": "Put USD and GBP rates on one basis.", "vars": [], "der": [["SONIA.", "3.7335\\%\\to3.6824\\%"]]}], "ex": [{"t": "Worked numbers from the sheet", "tag": "Primer ch. 201", "lines": ["Corvid's $12m short at 11%: **$3,667 a day** (was $2,667 at 8%).", "Skua shorts a $20m special at 25%: rebate 3.92% − 25% = −21.08%: pays **$11,711 a day**.", "Kestrel all-in: **$15.153m** a year.", "Halden optimal sale: **$157,187** beyond the fixed $67,500."], "r": "Every formula comes with one number you can check."}], "desk": ["Always state the day count.", "Quote spreads over the funding cost.", "Use the counterpart's form of the formula."], "wrong": ["**Mixing ACT/360 and ACT/365 when comparing USD and GBP rates.**", "**Ignoring the shadow price of margin.**"], "links": ["MK8", "SL4", "SY2", "BS5", "TC8"], "recall": [["Corvid's daily fee?", "$3,667."], ["Break-even spread on $4bn?", "81bp."], ["Kestrel all-in cost?", "$15.153m."]], "mem": {"cue": "Formula, form, number", "idea": "Carry each formula in the counterpart's form with one worked number.", "pic": "key"}}
+{
+ "why": "A practitioner needs the formula **they half remember, in the form the other side uses**, with one worked number. **Financing**: interest = debit × rate × days ÷ 360; all-in cost = Σ(balance × spread) + margin × shadow price (Kestrel **$15.153m**). **Lending**: fee per day = MV × fee ÷ 360 (Corvid **$3,667**); rebate = benchmark − fee. **Futures**: F = S(1 + rt/360) − D, and the implied spread. **Repo**: cash = MV(1 − h). **Capital**: break-even spread = [hurdle × capital ÷ (1 − t) + costs] ÷ balance (**81bp**). The **funding** blend is **10.12bp**. **Optimal control**: the Halden sale costs **$157,187** beyond the fixed $67,500.",
+ "flow": {
+  "h": "The formula sheet by family",
+  "s": [
+   [
+    "Financing",
+    "Debit × rate × d/360."
+   ],
+   [
+    "Lending",
+    "MV × fee/360."
+   ],
+   [
+    "Futures",
+    "Implied spread."
+   ],
+   [
+    "Capital",
+    "Break-even spread."
+   ],
+   [
+    "Execution",
+    "Value function."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "All-in financing cost",
+   "tex": "C=\\sum_i B_i s_i+M\\,\\lambda",
+   "say": "Spreads on balances plus margin times its shadow price.",
+   "vars": [
+    [
+     "\\lambda",
+     "2.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Spreads.",
+     "2.040+1.863+3.450=\\$7.353\\text{m}"
+    ],
+    [
+     "Margin.",
+     "390\\times2\\%=\\$7.800\\text{m}"
+    ],
+    [
+     "All-in.",
+     "\\$15.153\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Break-even spread",
+   "tex": "s^*=\\frac{hK/(1-t)+C}{B}",
+   "say": "Hurdle on capital grossed up for tax, plus costs, per dollar.",
+   "vars": [
+    [
+     "hK",
+     "$20.16m"
+    ],
+    [
+     "C",
+     "$5.6m"
+    ],
+    [
+     "B",
+     "$4bn"
+    ]
+   ],
+   "der": [
+    [
+     "Spread.",
+     "(26.88+5.6)/4{,}000=81\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Implied financing spread",
+   "tex": "s=\\Big(\\frac{F+D}{S}-1\\Big)\\frac{360}{t}-SOFR",
+   "say": "What the futures price implies for financing.",
+   "vars": [
+    [
+     "F",
+     "6,052"
+    ],
+    [
+     "D",
+     "17.95"
+    ],
+    [
+     "S",
+     "6,000"
+    ],
+    [
+     "t",
+     "91"
+    ]
+   ],
+   "der": [
+    [
+     "Rate.",
+     "4.61\\%"
+    ],
+    [
+     "Spread.",
+     "SOFR+69\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Day-count conversion",
+   "tex": "r_{360}=r_{365}\\times\\frac{360}{365}",
+   "say": "Put USD and GBP rates on one basis.",
+   "vars": [],
+   "der": [
+    [
+     "SONIA.",
+     "3.7335\\%\\to3.6824\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Worked numbers from the sheet",
+   "tag": "Primer ch. 201",
+   "lines": [
+    "Corvid's $12m short at 11%: **$3,667 a day** (was $2,667 at 8%).",
+    "Skua shorts a $20m special at 25%: rebate 3.92% − 25% = −21.08%: pays **$11,711 a day**.",
+    "Kestrel all-in: **$15.153m** a year.",
+    "Halden optimal sale: **$157,187** beyond the fixed $67,500."
+   ],
+   "r": "Every formula comes with one number you can check."
+  }
+ ],
+ "desk": [
+  "Always state the day count.",
+  "Quote spreads over the funding cost.",
+  "Use the counterpart's form of the formula."
+ ],
+ "wrong": [
+  "**Mixing ACT/360 and ACT/365 when comparing USD and GBP rates.**",
+  "**Ignoring the shadow price of margin.**"
+ ],
+ "links": [
+  "MK8",
+  "SL4",
+  "SY2",
+  "BS5",
+  "TC8"
+ ],
+ "recall": [
+  [
+   "Corvid's daily fee?",
+   "$3,667."
+  ],
+  [
+   "Break-even spread on $4bn?",
+   "81bp."
+  ],
+  [
+   "Kestrel all-in cost?",
+   "$15.153m."
+  ]
+ ],
+ "mem": {
+  "cue": "Formula, form, number",
+  "idea": "Carry each formula in the counterpart's form with one worked number.",
+  "pic": "key"
+ },
+ "table": {
+  "t": "Worked numbers from the formula sheet",
+  "h": [
+   "Case",
+   "Formula",
+   "Answer"
+  ],
+  "r": [
+   [
+    "Corvid’s $12m short at 11%",
+    "Balance × fee ÷ 360",
+    "$3,667 a day ($2,667 at 8%)"
+   ],
+   [
+    "Skua’s $20m special at 25%",
+    "Rebate 3.92% − 25% = −21.08%",
+    "Pays $11,711 a day"
+   ],
+   [
+    "Kestrel all-in",
+    "Debit + borrow + margin at shadow cost",
+    "$15.153m a year"
+   ],
+   [
+    "Halden optimal sale",
+    "Almgren–Chriss beyond fixed cost",
+    "$157,187 beyond $67,500"
+   ]
+  ],
+  "cap": "Primer ch. 201; illustrative."
+ }
+}

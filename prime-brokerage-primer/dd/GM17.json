@@ -1,0 +1,133 @@
+{
+ "why": "Turkey and Israel combine high rates, bans and index events. This chapter prices **lending**, **funding** and **TA-125** inclusion.\n\n**Why it matters.** In Turkey a prime broker’s lending and swap book in the largest shares can be switched off overnight by the regulator, with lira funding at rates that would be a crisis elsewhere. In Israel the large names trade mostly in New York, and the small Tel Aviv line matters chiefly at index changes. A desk that understands both can price a Turkish swap, explain a ban to a client and size an index trade in a dual-listed name. (Primer ch. 177)",
+ "flow": {
+  "h": "Turkey",
+  "s": [
+   [
+    "Hedges",
+    "BIST 50."
+   ],
+   [
+    "Lend",
+    "Via Takasbank."
+   ],
+   [
+    "Fund",
+    "Lira rates."
+   ],
+   [
+    "Ban",
+    "Risk."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Funding",
+   "tex": "F=Nr\\frac{d}{365}",
+   "say": "Lira carry.",
+   "vars": [
+    [
+     "r",
+     "37.46%"
+    ],
+    [
+     "d",
+     "30"
+    ]
+   ],
+   "der": [
+    [
+     "F.",
+     "\\text{TL }3.08\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "TA-125",
+   "tag": "Illustrative (primer ch. 177)",
+   "lines": [
+    "At a 0.5% weight, passive buying is 0.5% × NIS 50bn = NIS 250m, executed on TASE at the closing auction.",
+    "Against an illustrative NIS 50m a day in Tel Aviv, that is 5 days of average daily trading volume (money) in one auction.",
+    "Arbitrageurs buy in New York and move the shares to Tel Aviv, or short technically against shares held abroad; the prime broker finances and lends in the US line."
+   ],
+   "r": "Passive flow."
+  },
+  {
+   "t": "Inventory economics in a BIST 50 name (illustrative, TL)",
+   "tag": "Illustrative, Primer ch. 177, 177.1 Turkey",
+   "lines": [
+    "**Set-up.** I = TL 100m of BIST 50 swap hedges; half is lent (u = 50%) at an illustrative 3.0% a year (no public fee statistics were found; 3% is plausible for a name in demand when lira cash yields over 35%). Less Takasbank’s one-year 0.48%, f = 2.52%. The cost of holding it for lending, c, is an illustrative 1.0% of I.",
+    "Net revenue = 0.5 × TL 100m × 2.52% − 1.0% × TL 100m = TL 1.26m − TL 1.00m = TL 0.26m a year.",
+    "Break-even utilisation u* = 1.0% ÷ 2.52% = 39.7%.",
+    "In a ban u = 0 and the desk loses TL 1.0m a year: a four-month ban, as in 2026, costs about TL 0.33m, more than a year’s net revenue."
+   ],
+   "src": "Primer ch. 177, 177.1 Turkey"
+  },
+  {
+   "t": "Carrying a financed Turkish long for 30 days",
+   "tag": "Illustrative, Primer ch. 177, 177.1 Turkey",
+   "lines": [
+    "A TL 100m long financed at 37.46% for 30 days (interest on actual days over a 365-day year) costs TL 100m × 37.46% × 30 ÷ 365 = TL 3.08m, or 3.1% of the position.",
+    "At the CBRT’s 36% it costs TL 2.96m; one point of lira rates is about TL 0.08m a month on TL 100m.",
+    "The stock must rise 3.1% in lira in the month just to cover funding. Lira short proceeds earn a correspondingly high rebate, which a ban that shrinks the shorts takes away."
+   ],
+   "src": "Primer ch. 177, 177.1 Turkey"
+  }
+ ],
+ "table": {
+  "t": "Lending",
+  "h": [
+   "Item",
+   "Value"
+  ],
+  "r": [
+   [
+    "Fee",
+    "2.52% net"
+   ],
+   [
+    "u*",
+    "39.7%"
+   ]
+  ],
+  "cap": "Primer ch. 177."
+ },
+ "desk": [
+  "One point of lira rates ≈ TL 0.08m a month on TL 100m.",
+  "CBRT rate 36% in the example.",
+  "Lira short proceeds earn a high rebate.",
+  "TA-125 inclusion trades at the close.",
+  "Desk shorthand: ‘Takasbank’."
+ ],
+ "wrong": [
+  "**Trap.** Ignoring funding in high-rate markets. A 3.1% monthly hurdle dwarfs most alpha.",
+  "**Assuming a Turkish lending book is permanent.** The SPK has banned shorts in 2019–20, 2023–24, 2025 and 2026; a ban turns TL 0.26m of lending income into a loss overnight."
+ ],
+ "links": [
+  "GM7",
+  "GM18",
+  "GM14"
+ ],
+ "recall": [
+  [
+   "Funding?",
+   "3.1%."
+  ],
+  [
+   "u*?",
+   "39.7%."
+  ],
+  [
+   "TA-125?",
+   "NIS 250m."
+  ]
+ ],
+ "mem": {
+  "cue": "Rates and bans",
+  "idea": "In Turkey and Israel, high funding rates, sudden bans and index events decide the trade more than the stock does.",
+  "pic": "umbrella"
+ }
+}

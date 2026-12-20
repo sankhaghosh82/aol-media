@@ -1,0 +1,157 @@
+{
+ "why": "Distance is time, so venues rent proximity. This chapter covers what is rented, the **sites**, **fairness** rules and the **NSE case**.\n\n**Why it matters.** A market maker that clears through a prime broker will not route its orders through the broker’s main office if that adds a few hundred microseconds; it wants its servers in the exchange’s building and the broker’s checks beside them. A prime broker that cannot offer co-location, sponsored access and hardware risk checks in the same halls loses the clearing, financing and stock-borrow revenue of the fastest clients, and a broker that offers them badly takes on intraday credit risk it cannot see. Co-location is therefore not an engineering detail: it decides which clients a prime broker can serve, what it must spend on space and links, and where its controls under Rule 15c3-5 physically run. (Primer ch. 129)",
+ "flow": {
+  "h": "Renting proximity",
+  "s": [
+   [
+    "Rack",
+    "Space and power."
+   ],
+   [
+    "Cross-connect",
+    "To the engine."
+   ],
+   [
+    "Equal cable",
+    "Same latency."
+   ],
+   [
+    "Feeds",
+    "Direct data."
+   ],
+   [
+    "Gateway",
+    "Prime’s DMA."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Cable delay",
+   "tex": "t=\\ell\\times4.897\\ \\text{ns/m}",
+   "say": "Fibre inside the hall.",
+   "vars": [
+    [
+     "\\ell",
+     "60 m"
+    ]
+   ],
+   "der": [
+    [
+     "t.",
+     "293.8\\ \\text{ns}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "US triangle",
+   "tag": "Primer ch. 129, Table 129.2",
+   "lines": [
+    "**NYSE** runs its matching engines in **Mahwah**, New Jersey.",
+    "**Nasdaq** runs in **Carteret**, New Jersey, NY11.",
+    "**CME** runs in **Aurora**, Illinois.",
+    "Futures lead cash prices, so the Aurora–New Jersey links carry the most valuable latency."
+   ],
+   "r": "Primes need all three: the US equity and futures market lives in a triangle of data centres."
+  },
+  {
+   "t": "NSE case",
+   "tag": "Case study (primer ch. 129)",
+   "lines": [
+    "The NSE co-location case, India, 2019–2026 The Securities and Exchange Board of India (SEBI) issued its order in the NSE co-location matter on 30 April 2019.",
+    "It alleged that NSE had failed to exercise due diligence in setting up its network, giving high-frequency traders unfair access to some servers and preferential access to some brokers using its co-location facility.",
+    "On 23 January 2023 the Securities Appellate Tribunal (SAT) set aside the disgorgement of ‘nearly 11 billion rupees’, finding that NSE ‘has not indulged in any unethical act or has unjustly enriched itself’, but held that it ‘has not adhered to its own norms and guidelines’ and ordered a 1-billion-rupee ($12.3m) penalty for system lapses.",
+    "The matter later widened to dark-fibre and leased-line connectivity.",
+    "NSE paid ₹1,491.21 crore under SEBI’s consent mechanism, and on 18 September 2026 the Supreme Court permitted the settlement, while NSE’s initial public offering was open for subscription."
+   ],
+   "r": "The lesson for a broker is that fairness in co-location is judged on the venue’s actual network design and its records, not on its marketing; an exchange that cannot show equal treatment can face years of litigation, and members who benefited can be drawn in."
+  },
+  {
+   "t": "A Frankfurt footprint for Northbridge Europe SE",
+   "tag": "Illustrative, Primer ch. 129, 129.6 Costs and procurement",
+   "lines": [
+    "**Set-up.** Northbridge Europe SE, the group’s EU entity, wants a small Frankfurt footprint for its European direct market access (DMA) clients: one cabinet and four cross-connects.",
+    "One 4kVA cabinet at €2,870 a month: €2,870 × 12 = €34,440 a year.",
+    "Four cross-connects at €150 a month: 4 × €150 × 12 = €7,200 a year.",
+    "Total housing cost: €34,440 + €7,200 = €41,640 a year, about $46,637 at an illustrative €1 = $1.12.",
+    "This excludes Deutsche Börse’s own connection fees for its trading and market-data networks, which are priced separately and are not reproduced here, plus servers, switches, carrier links and staff.",
+    "The cabinet is the smallest part of the bill. A broker budgets the venue’s port fees, the market-data licences (Chapter 123) and the engineers who run the site as the larger items."
+   ],
+   "src": "Primer ch. 129, 129.6 Costs and procurement"
+  },
+  {
+   "t": "Where Avocet’s risk check sits",
+   "tag": "Illustrative, Primer ch. 129, 129.7 Co-location for brokers and prime clients",
+   "lines": [
+    "**Set-up.** Avocet updates its offer in Company N (FIX symbol tag 55=CPYN, Chapter 124) on Nasdaq. Its order leaves its server in Carteret.",
+    "Direct design: Avocet’s cabinet → cross-connect (perhaps 20 metres, 20 × 4.897 = 98 ns) → Northbridge’s FPGA risk gateway (under 1 µs) → Nasdaq’s order port. Northbridge’s contribution is under 1 µs one way.",
+    "Alternative design: send the order over the metro link to Northbridge’s Secaucus hub for checking and back to Carteret. The fibre alone adds about 2 × 200 µs = 400 µs one way (2 × 41 km × 4.897 = 401.5 µs).",
+    "Compare: 400 µs ÷ 1 µs = 400. The detour costs 400 times the gateway itself, before adding the software gateway’s 15 µs median and 40 µs p99.",
+    "Round trip: the acknowledgement must come back too, so the detour adds about 800 µs to every order-and-acknowledgement cycle (4 × 41 km × 4.897 = 803 µs).",
+    "Commercial result: Avocet would not accept the detour. It would clear and check elsewhere, and Northbridge would lose about $6.7m a year of clearing, financing and borrow revenue (Chapter 49: $5.04m + $1.05m + $0.63m)."
+   ],
+   "src": "Primer ch. 129, 129.7 Co-location for brokers and prime clients"
+  }
+ ],
+ "table": {
+  "t": "Co-lo vs proximity",
+  "h": [
+   "Feature",
+   "Co-location",
+   "Proximity"
+  ],
+  "r": [
+   [
+    "Where",
+    "Venue building",
+    "Nearby"
+   ],
+   [
+    "Contract",
+    "Venue",
+    "Data-centre operator"
+   ]
+  ],
+  "cap": "Primer ch. 129, Table 129.4."
+ },
+ "desk": [
+  "SEC described co-location in 2010.",
+  "JPX: co-location cuts time to ‘about a few microseconds’.",
+  "Proximity hosting: third-party contract.",
+  "Fairness rules make co-location a regulated service.",
+  "Desk shorthand: ‘The cage’.",
+  "**On the desk.** A co-location manager at an exchange talks in power, not in metres. A typical request from a broker’s infrastructure team reads: two additional 8kW cabinets adjacent to the existing cage, A and B feeds, four single-mode cross-connects to the meet-me room, one PTP drop, install by the end of the month. The questions back are equally practical: is the hall’s power budget available, does the cage have room to extend, who signs the order form, and who will receive the equipment at the loading dock. (Primer ch. 129)",
+  "**How experts say it.** ‘We’re in the cage at NY11, cross-connected to the Nasdaq handoff’ means the firm’s servers are in Carteret and wired straight to the venue’s port. ‘Order a 12-pair LCX to the MMR’ means a bundle of twelve fibre pairs from the cabinet to the carriers’ room at Mahwah. ‘We’re power-bound, not space-bound’ means the cabinets have empty slots but no spare kilowatts. ‘That’s a hub, not the engine’ is the correction when someone confuses NY4 with Cboe’s NY5. ‘Coil it to match’ means cut the cable to the house length and take up the slack, so the new cabinet sees the same delay as the old. (Primer ch. 129)",
+  "**On the desk.** When a market maker asks a prime broker for sponsored access, the first meeting is with the infrastructure team, not with sales. The questions are: which buildings, which venue ports and how many sessions; whether the broker’s hardware gateway is already in each building or must be installed; the gateway’s latency at the median and p99 under load, measured how; which limits are enforced in hardware and which in software; and how quickly the broker can raise a limit intraday. A broker that answers with a plan and dates wins the mandate; one that answers ‘we can route you through our hub’ does not. (Primer ch. 129)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming co-location buys priority. It buys distance; equal cabling makes all co-located clients equal.",
+  "**Co-locating at one venue only.** Primes and fast clients need presence at every matching engine they trade, plus the links between them."
+ ],
+ "links": [
+  "TC22",
+  "TC25",
+  "TC16"
+ ],
+ "recall": [
+  [
+   "Nasdaq?",
+   "NY11."
+  ],
+  [
+   "Fairness?",
+   "Equal cables."
+  ],
+  [
+   "NSE?",
+   "2019."
+  ]
+ ],
+ "mem": {
+  "cue": "Same building, same cable",
+  "idea": "Co-location rents distance fairly: same building, equal cable lengths for every client.",
+  "pic": "anchor"
+ }
+}

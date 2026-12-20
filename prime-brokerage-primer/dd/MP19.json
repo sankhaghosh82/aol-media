@@ -1,0 +1,186 @@
+{
+ "why": "Fills depend on the **queue**. This chapter treats a queue as a **birth–death process**, derives life and survival, the **fill probability** and the value of **position**.\n\n**Why it matters.** Whether a waiting order is filled, and what the price does next, is the whole economics of supplying liquidity. Avocet’s income depends on reaching the front of queues and on how often its fills are followed by moves against it, so Northbridge’s credit officers watch both. Northbridge’s execution algorithms decide, order by order, whether Kestrel’s shares should wait in a queue or pay the spread, and that decision needs a chance of being filled. Larch’s simulators must reproduce fills that come just before adverse moves, or they will flatter its passive strategies. For anyone heading into high-frequency trading, a place in the queue is an asset with a value in cents a share, and this chapter shows how that value is measured. (Primer ch. 49D)",
+ "flow": {
+  "h": "Queue dynamics",
+  "s": [
+   [
+    "Arrive",
+    "λ new orders."
+   ],
+   [
+    "Consume",
+    "μ market orders."
+   ],
+   [
+    "Cancel",
+    "c cancellations."
+   ],
+   [
+    "Drift",
+    "λ − μ − c."
+   ],
+   [
+    "Fill",
+    "τ/(τ + T)."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Queue life",
+   "tex": "\\bar T=\\frac{V_0}{\\mu+c-\\lambda}",
+   "say": "Average time to deplete.",
+   "vars": [
+    [
+     "V_0",
+     "initial size"
+    ]
+   ],
+   "der": [
+    [
+     "Shrinks if.",
+     "\\mu+c>\\lambda"
+    ]
+   ]
+  },
+  {
+   "n": "Fill probability",
+   "tex": "p=\\frac{\\tau}{\\tau+T}",
+   "say": "Race between price move and queue consumption.",
+   "vars": [
+    [
+     "\\tau",
+     "60 s"
+    ],
+    [
+     "T",
+     "45 s"
+    ]
+   ],
+   "der": [
+    [
+     "Back.",
+     "0.57"
+    ],
+    [
+     "Front.",
+     "0.92"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Front is worth money",
+   "tag": "Illustrative (primer ch. 49D)",
+   "lines": [
+    "The front and the back of Microsoft’s queue 1.",
+    "The fill probability is 0.65 and the adverse selection 0.63 ticks, so the value is 0.65 × (0.8 − 0.63) = +0.11 ticks.",
+    "The fill probability is 0.43 and the adverse selection 1.01 ticks, so the value is 0.43 × (0.8 − 1.01) = −0.09 ticks.",
+    "The back of the queue loses money on average, because its fills come too often just before the price moves.",
+    "A place at the front is worth 0.20 ticks more than one at the back: a fifth of a cent a share.",
+    "Allowing for the luck of which 10,000 moments were sampled, the difference is very likely to lie between 0.15 and 0.26 ticks.",
+    "With a liquidity premium of half a tick, the values are −0.08 and −0.22 ticks, and the front is still worth 0.13 ticks more."
+   ],
+   "r": "Being near the front rather than the back is then worth about 0.2 cents × 100 million = $200,000 a day, or about $50 million over a year of 252 trading days."
+  },
+  {
+   "t": "Kestrel’s chance of a fill in Halden In this illustration",
+   "tag": "Primer ch. 49D, 49D.3 The probability of a fill",
+   "lines": [
+    "**Set-up.** Halden’s best offer gives way, and buyers move the best bid up to $40.41, on average once a minute, so τ is 60 seconds. 60 seconds. Market sales and cancellations of orders ahead of Kestrel’s together use up about 100 shares a second.",
+    "At the back. Kestrel’s order needs 4,000 shares ahead and its own 500 to be used up: 4,500 shares at 100 a second, so T is 45 seconds. The fill probability is 60 ÷ (60 + 45) = 0.57.",
+    "At the front. If Kestrel’s order were first in the queue, it would need only the next market sale or two, about 5 seconds. The fill probability would be 60 ÷ (60 + 5) = 0.92.",
+    "Twice as far back. With 9,000 shares ahead, T is 95 seconds and the fill probability 60 ÷ (60 + 95) = 0.39."
+   ],
+   "src": "Primer ch. 49D, 49D.3 The probability of a fill"
+  },
+  {
+   "t": "The race in Halden",
+   "tag": "Primer ch. 49D, 49D.5 Two queues racing",
+   "lines": [
+    "Bid 6,000, offer 2,000. The ratio is 3, and the angle whose tangent is 3 is 71.6 degrees. The chance of a rise is 71.6 ÷ 90 = 0.795: the price rises next about four times in five.",
+    "Equal queues. The ratio is 1, the angle 45 degrees and the chance 0.5.",
+    "Bid 4,000, offer 2,000. The angle whose tangent is 2 is 63.4 degrees, so the chance of a rise is 0.705.",
+    "Bid 2,000, offer 6,000. The angle is 18.4 degrees and the chance of a rise 0.205: the first case turned round.",
+    "Bid 600, offer 200. The ratio is again 3 and the chance again 0.795. In this model only the ratio of the two queues matters, not their size."
+   ],
+   "src": "Primer ch. 49D, 49D.5 Two queues racing"
+  },
+  {
+   "t": "Microsoft’s volatility from its queues",
+   "tag": "Primer ch. 49D, 49D.6 After the race",
+   "lines": [
+    "The rate of moves. The reference price moved 1,526 times in the 23,400 seconds of the day, 0.0652 times a second.",
+    "The continuation factor. With p = 0.527, p ÷ (1 − p) = 0.527 ÷ 0.473 = 1.115.",
+    "The variance a second. Multiplying the two, 0.0652 × 1.115 = 0.073 square ticks a second, a tick being one cent.",
+    "A day. Over the 23,400 seconds of the trading day the variance is 0.073 × 23,400, about 1,700 square ticks, a standard deviation of 41 ticks: 41 cents, 1.35% of the price of $30.55.",
+    "The check. Measured from the reference price over ten-minute intervals, the variance was 0.096 square ticks a second, or 0.089 after removing the day’s steady fall. Formula (49D.9) accounts for three-quarters to four-fifths of it. For Intel it gives 0.053 against 0.056, or 0.049 after removing the trend."
+   ],
+   "src": "Primer ch. 49D, 49D.6 After the race"
+  }
+ ],
+ "table": {
+  "t": "Fill probability",
+  "h": [
+   "Position",
+   "T (s)",
+   "p"
+  ],
+  "r": [
+   [
+    "Front",
+    "5",
+    "0.92"
+   ],
+   [
+    "Back",
+    "45",
+    "0.57"
+   ],
+   [
+    "Twice back",
+    "95",
+    "0.39"
+   ]
+  ],
+  "cap": "Primer ch. 49D."
+ },
+ "desk": [
+  "Survival ≈ V₀ ÷ √(πλt) when arrivals and departures balance.",
+  "Balance size V* = (λ − μ) ÷ ν.",
+  "Queue-ratio models: only the ratio of bid and offer queues matters (3:1 → 0.795 chance of a rise).",
+  "Speed matters most where queues are long: large-tick shares.",
+  "Traders say ‘I’m at the back of a fat queue’.",
+  "**On the desk.** Northbridge meets the queues of this chapter in five places. Execution. Northbridge’s algorithms estimate, for each child order, the chance of a fill from its place in the queue and the race between the two best queues, and compare waiting with paying the spread, as in Section 49D.3. Its transaction-cost analysis measures the markouts of passive fills (Section 3J.7), so that the savings from waiting are not overstated by fills that come just before falls (Chapter 126). Routing. The router counts the shares ahead on each venue and compares queues, fees and rebates before posting an order: a short queue on one venue can be worth more than a rebate on another (Sections 3L.6 and 3L.7). Simulators. When Larch backtests a passive strategy, Northbridge’s risk team asks whether the simulator puts each order at the back of its queue, counts the shares ahead and lets fills come before adverse moves. A simulator that fills an order whenever the price touches it flatters passive strategies, because it ignores both the queue and the adverse selection of Section 49D.8. Credit. Avocet’s profit depends on its share of fills at the front of queues and on its markouts. The credit officer covering Avocet watches both, and asks what the half-cent tick due in November 2027, which halves the cents that a place at the front is worth, would do to Avocet’s income (Section 3L.8). Latency. Northbridge’s risk gateway sits between Avocet and the exchanges. Gaps are filled within about a millisecond, so every microsecond the gateway adds can cost Avocet places at the front of new queues. That is why Northbridge builds its checks before each order to run in microseconds (Chapters 124 and 127). (Primer ch. 49D)",
+  "**How experts say it.** ‘Queue position’ or ‘place in line’ means the shares ahead of an order at its price; ‘top of the queue’ or ‘first in line’ means the front. ‘Joining the back’ means placing a new order at the best price. ‘Fill rate’ or ‘fill ratio’ means the share of orders, or of shares, that are filled. A ‘passive fill’ is a fill of a waiting order; ‘aggressive’ or ‘taking’ means trading at once against waiting orders. ‘Getting picked off’ means being filled just before the price moves against the order; ‘toxic flow’ means orders that tend to do this. ‘Depletion’ means the emptying of a best queue; a ‘refill’ is a new order at the same price just after. ‘AES’ is the average event size, and the ‘QR model’ is the queue-reactive model. ‘Pegging’ means an order that follows the best price automatically, rejoining each new best queue at the back. ‘Imbalance’ usually means queue imbalance, b ÷ (a + b), and ‘the race’ the contest between the two best queues. ‘Touch value’ is Moallemi and Yuan’s name for the value of an order at the very front of the queue. (Primer ch. 49D)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming a resting order will fill because the price touches it. The queue ahead must clear first.",
+  "**Measuring a resting order’s fill rate without its markouts.** The fills that do arrive at the back of the queue are disproportionately the ones just before an adverse move."
+ ],
+ "links": [
+  "MP18",
+  "MP20",
+  "MP22"
+ ],
+ "recall": [
+  [
+   "Fill formula?",
+   "τ/(τ + T)."
+  ],
+  [
+   "Back p?",
+   "0.57."
+  ],
+  [
+   "Front value/year?",
+   "$50m."
+  ]
+ ],
+ "mem": {
+  "cue": "Front fills, back waits",
+  "idea": "An order at the front of the queue fills; one at the back waits and is more likely to be picked off.",
+  "pic": "queue"
+ }
+}

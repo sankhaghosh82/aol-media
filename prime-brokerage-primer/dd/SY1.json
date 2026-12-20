@@ -1,1 +1,211 @@
-{"why": "An **equity swap** pays the receiver the **price change and a share of dividends**, in return for a **financing leg of benchmark plus spread on the notional**. The notional is only a measuring stick: the fund posts only the **independent amount (IA)**, so a long swap is a **leveraged purchase without title or votes**. **Resets** pay the accrued legs in cash and re-strike; **bullet** swaps let exposure build up, as Archegos showed. **Termination rights matter more than maturity**: the fund can usually exit daily, while the dealer often keeps a no-reason notice right (30 business days in UBS–Archegos). On 5 November 2026 the dollar long rate was SOFR 3.92% + 30bp = **4.22%**. If the hedge suffers 15.315% withholding, a Japanese swap pays **84.685%** of the dividend. The ISDA Equity Definitions (VE) went live on 26 October 2026.", "flow": {"h": "A swap's cash flows", "s": [["Fund posts IA", "% of notional."], ["Dealer hedges", "Buys or borrows shares."], ["Performance", "Price change."], ["Dividends", "Share paid."], ["Financing", "Benchmark ± spread."], ["Reset", "Settle and re-strike."]]}, "maths": [{"n": "Long swap P&L", "tex": "\\Pi=\\Delta P\\cdot n+\\delta\\,D-(r+s)\\,N\\frac{d}{360}", "say": "Price change plus dividends less financing.", "vars": [["r+s", "3.92\\%+0.30\\%"]], "der": []}, {"n": "Dealer gap loss", "tex": "L=\\max(0,\\ N\\cdot fall-IA)", "say": "The dealer loses what the fall exceeds the IA by.", "vars": [["N", "25\\text{m sh}\\times\\$40=\\$1\\text{bn}"], ["IA", "20\\%"], ["fall", "30\\%"]], "der": [["Loss.", "300-200=\\$100\\text{m}"]]}, {"n": "Short swap month", "tex": "\\Pi=N\\cdot fall+N\\,r_s\\frac{d}{365}-N_{HTB}\\,f\\frac{d}{365}", "say": "Performance plus financing received less hard-to-borrow fee.", "vars": [["N", "¥5.0bn"], ["r_s", "0.877\\%"], ["f", "3\\%"]], "der": [["Performance.", "¥150.00\\text{m}"], ["Financing.", "¥3.72\\text{m}"], ["HTB fee.", "¥2.55\\text{m}"], ["Net.", "¥151.18\\text{m}"]]}], "ex": [{"t": "One month of a short yen swap", "tag": "Illustrative except TONA (primer ch. 65)", "lines": ["Larch is short ¥5.0bn of Japanese shares at TONA − 35bp: 1.227% − 0.35% = **0.877%** received.", "¥1.0bn is hard to borrow at 3% over GC.", "Shares fall 3% over 31 days: performance **¥150.00m**; financing ¥3.72m; HTB fee ¥2.55m.", "Net to Larch **¥151.18m**. Northbridge hedges by borrowing and selling the shares."], "r": "A short swap receives financing and pays borrow."}], "desk": ["Read termination rights before tenor.", "Reset frequency sets how much MTM credit builds up.", "Dividend share follows the hedge's withholding."], "wrong": ["**Treating swap exposure as invisible risk.** Several dealers can each hedge the same concentration without seeing the total (Archegos).", "**Assuming the fund owns the shares.** No title, no votes."], "links": ["SY2", "SY4", "SY5", "CS3", "LG2"], "recall": [["Dollar long rate on 5 Nov 2026?", "4.22% (SOFR + 30bp)."], ["Archegos-style gap loss on $1bn with 20% IA and 30% fall?", "$100m."], ["Larch's net on the short yen swap?", "¥151.18m."]], "mem": {"cue": "Performance for financing", "idea": "A swap swaps the return of the shares for the cost of carrying them.", "pic": "seesaw"}}
+{
+ "why": "An **equity swap** pays the receiver the **price change and a share of dividends**, in return for a **financing leg of benchmark plus spread on the notional**. The notional is only a measuring stick: the fund posts only the **independent amount (IA)**, so a long swap is a **leveraged purchase without title or votes**. **Resets** pay the accrued legs in cash and re-strike; **bullet** swaps let exposure build up, as Archegos showed. **Termination rights matter more than maturity**: the fund can usually exit daily, while the dealer often keeps a no-reason notice right (30 business days in UBS–Archegos). On 5 November 2026 the dollar long rate was SOFR 3.92% + 30bp = **4.22%**. If the hedge suffers 15.315% withholding, a Japanese swap pays **84.685%** of the dividend. The ISDA Equity Definitions (VE) went live on 26 October 2026.",
+ "flow": {
+  "h": "A swap's cash flows",
+  "s": [
+   [
+    "Fund posts IA",
+    "% of notional."
+   ],
+   [
+    "Dealer hedges",
+    "Buys or borrows shares."
+   ],
+   [
+    "Performance",
+    "Price change."
+   ],
+   [
+    "Dividends",
+    "Share paid."
+   ],
+   [
+    "Financing",
+    "Benchmark ± spread."
+   ],
+   [
+    "Reset",
+    "Settle and re-strike."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Long swap P&L",
+   "tex": "\\Pi=\\Delta P\\cdot n+\\delta\\,D-(r+s)\\,N\\frac{d}{360}",
+   "say": "Price change plus dividends less financing.",
+   "vars": [
+    [
+     "r+s",
+     "3.92%+0.30%"
+    ]
+   ],
+   "der": [
+    [
+     "Long swap on $10m; price up 2%.",
+     "\\Delta P\\cdot n=\\$200{,}000"
+    ],
+    [
+     "Dividends passed through.",
+     "\\delta D=\\$30{,}000"
+    ],
+    [
+     "Financing for 30 days at 3.92% + 0.30%.",
+     "4.22\\%\\times10\\text{m}\\times30/360=\\$35{,}167"
+    ],
+    [
+     "P&L.",
+     "\\Pi=200{,}000+30{,}000-35{,}167=\\$194{,}833"
+    ]
+   ]
+  },
+  {
+   "n": "Dealer gap loss",
+   "tex": "L=\\max(0,\\ N\\cdot fall-IA)",
+   "say": "The dealer loses what the fall exceeds the IA by.",
+   "vars": [
+    [
+     "N",
+     "25m sh×$40=$1bn"
+    ],
+    [
+     "IA",
+     "20%"
+    ],
+    [
+     "fall",
+     "30%"
+    ]
+   ],
+   "der": [
+    [
+     "Loss.",
+     "300-200=\\$100\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Short swap month",
+   "tex": "\\Pi=N\\cdot fall+N\\,r_s\\frac{d}{365}-N_{HTB}\\,f\\frac{d}{365}",
+   "say": "Performance plus financing received less hard-to-borrow fee.",
+   "vars": [
+    [
+     "N",
+     "¥5.0bn"
+    ],
+    [
+     "r_s",
+     "0.877%"
+    ],
+    [
+     "f",
+     "3%"
+    ]
+   ],
+   "der": [
+    [
+     "Performance.",
+     "¥150.00\\text{m}"
+    ],
+    [
+     "Financing.",
+     "¥3.72\\text{m}"
+    ],
+    [
+     "HTB fee.",
+     "¥2.55\\text{m}"
+    ],
+    [
+     "Net.",
+     "¥151.18\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "One month of a short yen swap",
+   "tag": "Illustrative except TONA (primer ch. 65)",
+   "lines": [
+    "Larch is short ¥5.0bn of Japanese shares at TONA − 35bp: 1.227% − 0.35% = **0.877%** received.",
+    "¥1.0bn is hard to borrow at 3% over GC.",
+    "Shares fall 3% over 31 days: performance **¥150.00m**; financing ¥3.72m; HTB fee ¥2.55m.",
+    "Net to Larch **¥151.18m**. Northbridge hedges by borrowing and selling the shares."
+   ],
+   "r": "A short swap receives financing and pays borrow."
+  }
+ ],
+ "desk": [
+  "Read termination rights before tenor.",
+  "Reset frequency sets how much MTM credit builds up.",
+  "Dividend share follows the hedge's withholding."
+ ],
+ "wrong": [
+  "**Treating swap exposure as invisible risk.** Several dealers can each hedge the same concentration without seeing the total (Archegos).",
+  "**Assuming the fund owns the shares.** No title, no votes."
+ ],
+ "links": [
+  "SY2",
+  "SY4",
+  "SY5",
+  "CS3",
+  "LG2"
+ ],
+ "recall": [
+  [
+   "Dollar long rate on 5 Nov 2026?",
+   "4.22% (SOFR + 30bp)."
+  ],
+  [
+   "Archegos-style gap loss on $1bn with 20% IA and 30% fall?",
+   "$100m."
+  ],
+  [
+   "Larch's net on the short yen swap?",
+   "¥151.18m."
+  ]
+ ],
+ "mem": {
+  "cue": "Performance for financing",
+  "idea": "A swap swaps the return of the shares for the cost of carrying them.",
+  "pic": "seesaw"
+ },
+ "table": {
+  "t": "Key terms",
+  "h": [
+   "Term",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "Equity Definitions VE",
+    "ISDA’s versionable edition of the 2002 equity definitions"
+   ],
+   [
+    "Master confirmation agreement",
+    "Standing terms for a family of trades"
+   ],
+   [
+    "Credit Support Annex (CSA)",
+    "Collateral terms under the ISDA"
+   ],
+   [
+    "Mark-to-market (MTM)",
+    "Current value of the accrued legs"
+   ],
+   [
+    "Funding valuation adjustment (FVA)",
+    "Charge for funding the uncollateralised part of a trade"
+   ],
+   [
+    "Funds transfer pricing (FTP)",
+    "The bank’s internal cost of funds by currency and term"
+   ],
+   [
+    "Composite swap",
+    "Foreign shares, dollar notional and financing"
+   ]
+  ],
+  "cap": "Primer ch. 65, glossary."
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "why": "A prime’s client is a legal entity, and choosing the right one decides who owns the assets and who owes the debit. This chapter explains **partnerships, companies and the investment manager**, Cayman vehicles, **master–feeder** structures and how results flow through them, European **UCITS** constraints, US registered alternatives, Asian and Middle Eastern vehicles, **share classes** with currency hedging, and **which entity faces the prime**.\n\n**Why it matters.** A prime broker never lends to ‘a hedge fund’ in the abstract. It lends to one named legal entity, takes security over that entity’s assets, and relies on that entity’s constitutional documents, its directors and the authority it has given its manager. If the wrong entity signs, if the manager signs without authority, or if the credit officer assumes that assets in one fund stand behind the debts of another, the prime broker’s protection can fail exactly when it is needed. Onboarding, margin, netting, default and close-out all start from one question: which entity faces us? This chapter answers it from first principles. (Primer ch. 18)",
+ "flow": {
+  "h": "Building Kestrel’s structure",
+  "s": [
+   [
+    "IM",
+    "Kestrel Capital Management LP, registered adviser."
+   ],
+   [
+    "Onshore feeder",
+    "Delaware LP for US taxable investors."
+   ],
+   [
+    "Offshore feeder",
+    "Cayman Ltd for non-US and tax-exempt."
+   ],
+   [
+    "Master",
+    "Cayman master fund holds all positions."
+   ],
+   [
+    "Primes",
+    "Master signs PBAs, ISDAs, GMSLAs; IM countersigns."
+   ],
+   [
+    "Classes",
+    "Feeders issue USD and EUR-hedged classes."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Master–feeder allocation",
+   "tex": "P_f=w_f\\,P_M",
+   "say": "Each feeder takes its ownership share of the master’s result.",
+   "vars": [
+    [
+     "P_M",
+     "$15m"
+    ],
+    [
+     "w_{on},w_{off}",
+     "30%, 70%"
+    ]
+   ],
+   "der": [
+    [
+     "Onshore.",
+     "\\$4.5\\text{m}"
+    ],
+    [
+     "Offshore.",
+     "\\$10.5\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "UCITS absolute VaR",
+   "tex": "\\text{VaR}_{20}=\\text{VaR}_1\\sqrt{20}\\le20\\%\\,NAV",
+   "say": "Square-root scaling to the 20-day horizon.",
+   "vars": [
+    [
+     "VaR_1",
+     "$3.5m"
+    ],
+    [
+     "NAV",
+     "$250m"
+    ]
+   ],
+   "der": [
+    [
+     "20-day.",
+     "\\$15.65\\text{m}=6.26\\%"
+    ],
+    [
+     "Relative.",
+     "15.65/9=1.74\\times<2"
+    ]
+   ]
+  },
+  {
+   "n": "Forward for a hedged class",
+   "tex": "F=S\\,\\frac{1+r_{\\$}t}{1+r_{€}t}",
+   "say": "Interest parity sets the hedge rate.",
+   "vars": [
+    [
+     "S",
+     "1.1000"
+    ],
+    [
+     "r_\\$",
+     "3.92%"
+    ],
+    [
+     "r_€",
+     "1.90%"
+    ],
+    [
+     "t",
+     "30/360"
+    ]
+   ],
+   "der": [
+    [
+     "Forward.",
+     "1.1018"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Euro hedged class",
+   "tag": "Illustrative (primer ch. 18)",
+   "lines": [
+    "Class €92m = **$101.2m** at 1.1000; sells $101.2m forward at 1.1018 for **€91.85m**.",
+    "Master +2.0%; dollar weakens to **1.1500**.",
+    "Unhedged: **€89.76m (−2.4%)**. Hedged: **€93.61m (+1.75%)**."
+   ],
+   "r": "The hedge cost is the rate differential plus hedging the gain."
+  },
+  {
+   "t": "Kestrel’s accounts across three primes",
+   "tag": "Illustrative (primer ch. 18)",
+   "lines": [
+    "Equity **$600m / $200m / $200m**; debit $510m / $170m / $170m.",
+    "Master signs all agreements; give-ups are three-way.",
+    "Offshore feeder has **no** securities account at any prime."
+   ],
+   "r": "Map every account to the master."
+  },
+  {
+   "t": "Allocating a month’s result through",
+   "tag": "Illustrative, Primer ch. 18, 18.3 Master–feeder",
+   "lines": [
+    "**Set-up.** Kestrel’s structure Illustrative split: the onshore feeder owns 30% of the master ($300m) and the offshore feeder 70% ($700m).",
+    "In October the master’s portfolio earns $15m after financing costs: a 1.5% return on $1bn.",
+    "The master allocates the result by ownership: $15m × 30% = $4.5m to the onshore feeder and $15m × 70% = $10.5m to the offshore feeder.",
+    "Each feeder then accrues its own fees. At an illustrative 1.5% a year management fee, the onshore feeder accrues $300m × 1.5% ÷ 12 = $375,000 and the offshore feeder $700m × 1.5% ÷ 12 = $875,000, for a total of $1.25m paid to the manager.",
+    "The prime brokers see none of step",
+    "Their client’s equity rose by $15m; fee accruals, investor flows and share classes all sit in the feeders."
+   ],
+   "src": "Primer ch. 18, 18.3 Master–feeder"
+  },
+  {
+   "t": "Checking a UCITS version of Kestrel against the VaR limit",
+   "tag": "Illustrative, Primer ch. 18, 18.5 European vehicles",
+   "lines": [
+    "**Set-up.** Illustrative: Kestrel launches a $250m UCITS version of its strategy, with shorts held through portfolio swaps.",
+    "The risk system reports a one-day 99% VaR of $3.5m.",
+    "Scaling to 20 days with the square-root-of-time rule: $3.5m × √20 = $3.5m × 4.472 = $15.65m.",
+    "Absolute VaR as a share of NAV: $15.65m ÷ $250m = 6.26%, well inside the 20% limit.",
+    "Under the relative approach, with a reference portfolio whose 20-day VaR is $9m: $15.65m ÷ $9m = 1.74 times, inside the limit of 2 times."
+   ],
+   "src": "Primer ch. 18, 18.5 European vehicles"
+  },
+  {
+   "t": "Mapping a manager’s six entities to prime accounts",
+   "tag": "Primer ch. 18, 18.9 Which entity faces the prime broker",
+   "lines": [
+    "**Set-up.** Kestrel’s six entities and what each does at its prime brokers. Balances use Kestrel’s canonical numbers; the SMA’s $116m is Saltmarsh’s allocation from Chapter 26.",
+    "Kestrel Capital Master Fund Ltd owns the portfolio. It holds accounts at all three primes: at Northbridge, equity $600m, gross market value (GMV) $1.8bn and a debit of $510m; at each of the other two, equity $200m, GMV $600m and a debit of $170m. Check: $600m + $200m + $200m = $1bn of equity, and $510m + $170m + $170m = $850m of debit.",
+    "The master signs, through authorised signatories appointed by its board, each prime brokerage agreement, each ISDA Master Agreement and each securities lending agreement. Kestrel Capital Management LP countersigns as investment manager and agent.",
+    "Give-up agreements are three-way: the executing broker, the prime broker and the client. Kestrel Capital Management signs as investment manager for the master (and for the Saltmarsh account) listed in a schedule.",
+    "Kestrel Capital Offshore Fund Ltd has no securities account at the primes. If it runs the euro hedged class, it signs its own ISDA Master Agreement or FX give-up for the hedges, with Kestrel Capital Management as agent.",
+    "Kestrel Capital Fund LP and Kestrel Capital GP LLC sign nothing at the primes. Their documents are the feeder’s subscription into the master and the partnership agreement.",
+    "Saltmarsh Pension Fund’s SMA has a separate account at Northbridge in Saltmarsh’s name, with $116m of equity (Chapter 26 shows how Saltmarsh sized it). Saltmarsh signs the prime brokerage agreement as principal; Kestrel Capital Management signs as Saltmarsh’s investment manager. Northbridge’s exposure to Saltmarsh is underwritten on Saltmarsh’s credit and is never netted with the master’s."
+   ],
+   "src": "Primer ch. 18, 18.9 Which entity faces the prime broker"
+  }
+ ],
+ "table": {
+  "t": "Cayman funds, Q3 2026",
+  "h": [
+   "Category",
+   "Number"
+  ],
+  "r": [
+   [
+    "Registered (s.4(3))",
+    "9,151"
+   ],
+   [
+    "Master funds",
+    "3,206"
+   ],
+   [
+    "Limited investor",
+    "546"
+   ],
+   [
+    "Administered",
+    "245"
+   ],
+   [
+    "Licensed",
+    "39"
+   ],
+   [
+    "Total",
+    "13,187"
+   ]
+  ],
+  "cap": "Primer ch. 18, Table 18.1 (CIMA)."
+ },
+ "desk": [
+  "UCITS: no uncovered shorts (Art. 89), so shorts go through swaps or CFDs; global exposure ≤ 100% of NAV or a VaR limit.",
+  "Relative VaR test: $15.65m ÷ $9m reference = 1.74×, inside 2×.",
+  "Unhedged, a euro investor loses 2.4% when the dollar falls to 1.15 despite a 2% gain; hedged, it earns 1.75%.",
+  "Kestrel’s six accounts across three primes: equity $600m + $200m + $200m = $1bn; debit $510m + $170m + $170m = $850m.",
+  "The offshore feeder has no securities account at the primes.",
+  "Onboarding asks ‘who is the principal?’: the master, with the IM as agent; the feeders are investors in the master, not clients.",
+  "**On the desk.** When a master–feeder fund onboards, the prime broker’s know-your-customer team asks for documents on every entity in the chain, not just the master: the feeders’ offering documents, the register of the master’s shareholders (often just the two feeders), the directors of each company and the investment management agreements. The credit team asks a different question: how much of the master’s NAV could leave on the next dealing day? Feeder liquidity terms are master credit terms in disguise. (Primer ch. 18)",
+  "**How experts say it.** ‘It’s a fund of one, not an SMA’ means the investor holds shares in a vehicle, so the prime is facing a fund entity rather than the investor itself. ‘The platform owns the paper’ means the managed-account platform negotiated the prime brokerage agreement and the manager cannot change primes on its own. ‘Allocations are pro rata to NAV’ means each order is split between the master, any parallel funds and SMAs in proportion to their size. (Primer ch. 18)",
+  "**On the desk.** A useful onboarding test is to ask, for each entity on the schedule, three questions. Who owns the assets? Who can sign, and where is the evidence? What can we do to this entity’s assets, and only this entity’s assets, if it fails to pay? If the answers differ across the funds on an umbrella schedule, the credit file should say so in plain words. (Primer ch. 18)"
+ ],
+ "wrong": [
+  "**Trap.** Onboarding the feeder or the manager as the prime’s client. The master owns the assets and owes the debit; KYC, credit and documents must name it.",
+  "Getting the client entity wrong leaves the prime with a claim against an entity that holds no assets."
+ ],
+ "links": [
+  "HF1",
+  "HF11",
+  "LG1",
+  "LG2"
+ ],
+ "recall": [
+  [
+   "Which entity faces the prime?",
+   "The master fund."
+  ],
+  [
+   "Cayman master funds Q3 2026?",
+   "3,206."
+  ],
+  [
+   "UCITS short sales?",
+   "Synthetic only."
+  ],
+  [
+   "Hedged class return?",
+   "1.75%."
+  ]
+ ],
+ "mem": {
+  "cue": "Feeders in, master signs",
+  "idea": "Map every account to the entity that owns the assets.",
+  "pic": "tree"
+ }
+}

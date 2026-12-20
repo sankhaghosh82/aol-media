@@ -1,0 +1,172 @@
+{
+ "why": "DMA is the most common electronic prime service. This chapter defines it against **sponsored access**, budgets **latency** and follows an order end to end.\n\n**Why it matters.** DMA is where the prime broker’s two worlds meet. A prime broker, or prime for short, is the part of a bank that lends hedge funds cash and shares, holds their assets and settles their trades. On one side is execution: the broker lends a hedge fund its exchange membership, its connections and its pre-trade checks, the checks every order must pass before it leaves, for a commission of a cent or two a share. On the other side is prime brokerage: every share the fund buys becomes a long position, a holding, that the prime finances, and every short sale, a sale of borrowed shares, needs a locate, the broker’s confirmation that the shares can be borrowed, and then the borrow itself. A fund chooses a prime partly on the quality of its electronic access, and the prime carries the legal responsibility for every order that leaves under its name. A head of electronic trading who cannot follow an order hop by hop, and say which rule governs each hop, cannot price the service, defend it to a regulator or explain a lost fill to a portfolio manager. (Primer ch. 124)",
+ "flow": {
+  "h": "DMA path",
+  "s": [
+   [
+    "EMS",
+    "600 µs network."
+   ],
+   [
+    "Risk",
+    "15 µs."
+   ],
+   [
+    "SOR",
+    "20 µs."
+   ],
+   [
+    "Fibre",
+    "200 µs."
+   ],
+   [
+    "Exchange",
+    "40 µs."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Latency budget",
+   "tex": "L=\\sum_k t_k",
+   "say": "One-way sum of hops.",
+   "vars": [
+    [
+     "t",
+     "600,15,20,200,40 μ s"
+    ]
+   ],
+   "der": [
+    [
+     "L.",
+     "875\\ \\mu s"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Sponsored access",
+   "tag": "Primer ch. 124",
+   "lines": [
+    "The client’s orders go to the exchange under the broker’s membership without passing through the broker’s order systems.",
+    "The broker remains responsible for every order under Rule 15c3-5.",
+    "Its credit, capital and erroneous-order checks must sit in the path and be under its direct and exclusive control.",
+    "Naked access, with no broker checks, has been effectively banned since 2011."
+   ],
+   "r": "15c3-5 applies whichever route the order takes: speed cannot remove the broker’s controls."
+  },
+  {
+   "t": "Following a 10,000-share DMA order",
+   "tag": "Illustrative, Primer ch. 124, 124.3 What happens at each hop",
+   "lines": [
+    "**Set-up.** Monday 9 November 2026, 10:15:00.000 New York (15:15 London, 23:15 Hong Kong). Kestrel’s PM-A buys 10,000 shares of Company N, an invented Nasdaq-listed technology stock trading at about $50.00 with a 20-day average daily trading volume (ADTV) of 2 million shares. The FIX symbol CPYN is invented and is not a real Nasdaq symbol. The national best bid and offer (NBBO) is $49.99 bid, $50.01 offer.",
+    "Order. The EMS sends a NewOrderSingle (35=D) on the KESTRELEMS–NBSECFIX session: buy (54=1) 10,000 shares, limit (40=2) $50.02, day (59=0), ClOrdID (client order identifier, the client’s own reference for the order) KST-PMA-1109-0007.",
+    "Checks in the risk gateway. Value at the limit: 10,000 × $50.02 = $500,200, below the $2m soft warning and the $5m maximum. Size: 10,000 ÷ 2,000,000 = 0.5% of ADTV, below the 10% ceiling. Price: the reference is the NBBO midpoint, ($49.99 + $50.01) ÷ 2 = $50.00; the limit is 0.04% above it, inside the 5% collar, which would reject buys above $52.50. Restricted list, duplicate check and throttle: clear. Daily gross notional, the value of everything bought and sold so far today: well inside $250m.",
+    "Route. The router sees 8,000 shares offered at $50.01 on Nasdaq and the next offer at $50.03, so it sends the whole order to Nasdaq, where the unfilled part can rest. Northbridge assigns OrderID NB-1109-000123.",
+    "Match. At 10:15:00.000875 the order reaches Nasdaq and buys the 8,000 shares displayed at $50.01, taking liquidity. The remaining 2,000 rest as the best bid at $50.02, with the next offer at $50.03.",
+    "Reports. Northbridge’s acknowledgement (35=8 with ExecType 0, New) reaches the EMS about 1.24 ms after sending, and the first fill (ExecType F, Trade) about 1.75 ms after sending. Later fills add liquidity, as the resting order that others trade against: 1,200 at $50.02 at 10:16:40 and 800 at $50.02 at 10:19:05.",
+    "Totals. 8,000 × $50.01 + 1,200 × $50.02 + 800 × $50.02 = $400,080 + $60,024 + $40,016 = $500,120.00, an average price (FIX AvgPx, tag 6) of $500,120 ÷ 10,000 = $50.0120.",
+    "Drop copies. Each ExecutionReport is copied in real time to Kestrel’s OMS and to Northbridge’s prime middle office, which updates the position and the margin estimate, the collateral Kestrel must keep with Northbridge, as each fill arrives.",
+    "Commission. 1.7 cents × 10,000 = $170.00, which is 3.4 basis points (bp), hundredths of a percentage point, of the gross consideration, the total value of the shares. The take fee, the exchange’s charge to an order that takes liquidity, on the 8,000 shares is at most 8,000 × $0.003 = $24.00. A buy pays no Section 31 fee, a small fee on sales that funds the SEC (Section 124.7).",
+    "Allocation. At 16:05 New York, which is 21:05 in Coordinated Universal Time (UTC), Kestrel sends an AllocationInstruction (35=J) splitting the block pro rata to net asset value, in proportion to each account’s assets less its debts: $1bn for the master fund, the main fund in which investors’ money is pooled, and $116m for the Saltmarsh separately managed account (SMA), an account Kestrel runs on the same strategy for a single investor. 10,000 × 1,000 ÷ 1,116 = 8,960.57, rounded to 8,961 for KST-MASTER, leaving 1,039 for KST-SALTSMA (Chapter 112’s rule). Principal, the value of the shares before commission, is 8,961 × $50.012 = $448,157.53 and 1,039 × $50.012 = $51,962.47; commission splits 170 × 8,961 ÷ 10,000 = $152.34 and $17.66. Table 124.2 shows the result.",
+    "Settlement. T+1, Tuesday 10 November 2026, through NSCC’s CNS and DTC. Wednesday 11 November is Veterans Day, when nothing settles in the US (Chapter 112)."
+   ],
+   "src": "Primer ch. 124, 124.3 What happens at each hop"
+  },
+  {
+   "t": "The economics of one DMA order",
+   "tag": "Illustrative, Primer ch. 124, 124.7 DMA, algorithms and high-touch",
+   "lines": [
+    "Commission: 10,000 × $0.017 = $170.00, or 170 ÷ 500,120 = 3.4bp.",
+    "Exchange take fee at the current cap: 8,000 × $0.003 = $24.00 at most; at the deferred 10-mil cap it would be $8.00.",
+    "Section 31 fee on a buy: nil.",
+    "Gross margin before technology, market data, clearing and capital: at least $170.00 − $24.00 = $146.00 on a $500,120 order, since $24.00 is the most the take fee can be.",
+    "Compare the high-touch alternative: $340.00 of commission, but a sales trader’s time and a share of the research budget behind it."
+   ],
+   "src": "Primer ch. 124, 124.7 DMA, algorithms and high-touch"
+  },
+  {
+   "t": "Kestrel’s order executed away and given up to Northbridge",
+   "tag": "Illustrative, Primer ch. 124, 124.8 DMA for prime clients",
+   "lines": [
+    "**Set-up.** Suppose Kestrel sends the same order, a day limit buy of 10,000 Company N at $50.02, to an unnamed executing broker, Broker X, instead of to Northbridge, and Broker X fills it at the same prices.",
+    "Execution: Broker X buys 10,000 shares on Nasdaq under its own membership, at an average of $50.0120, $500,120.00 in all. Broker X’s own Rule 15c3-5 controls, not Northbridge’s, check the order, because Broker X has the market access.",
+    "Notice: Broker X reports the trade to Northbridge as a give-up for Kestrel’s prime account, and Kestrel sends its allocation, 8,961 shares to KST-MASTER and 1,039 to KST-SALTSMA.",
+    "Affirmation: Northbridge’s middle office matches Broker X’s details with Kestrel’s allocation, checks the trade against Kestrel’s margin and limits, and affirms it through DTCC on trade date, Monday 9 November, before the 21:00 cut-off.",
+    "Settlement: on T+1, Tuesday 10 November, Northbridge takes the shares from Broker X and pays $500,120.00 against delivery, that is, as the shares arrive; Kestrel’s accounts show the long positions and the debit Northbridge finances.",
+    "Charges: Kestrel pays Broker X’s commission, $170 at 1.7 cents. Northbridge, which settled the trade but did not execute it, charges an illustrative ticket fee, a fixed charge per booking, of $10 for each allocation it books, $20 in all.",
+    "If Northbridge had refused the trade, because Kestrel’s equity had fallen below the letter’s minimum, for example, Broker X would have kept it and settled with Kestrel directly or sold the shares. Even after affirming, Northbridge could have disaffirmed until 17:00 on Tuesday 10 November, sending the trade back to Broker X for settlement that day if it did so by 13:30, or the next business day if later."
+   ],
+   "src": "Primer ch. 124, 124.8 DMA for prime clients"
+  }
+ ],
+ "table": {
+  "t": "Budget",
+  "h": [
+   "Hop",
+   "µs"
+  ],
+  "r": [
+   [
+    "EMS → gateway",
+    "600"
+   ],
+   [
+    "Risk",
+    "15"
+   ],
+   [
+    "SOR",
+    "20"
+   ],
+   [
+    "Fibre",
+    "200"
+   ],
+   [
+    "Exchange",
+    "40"
+   ]
+  ],
+  "cap": "Primer ch. 124, Table 124.1."
+ },
+ "desk": [
+  "Sponsored access: client’s orders go under the broker’s ID but not through its systems.",
+  "Times: 10:15 New York = 15:15 London = 23:15 Hong Kong.",
+  "CPYN is an invented symbol.",
+  "DMA is a prime service, often bundled with financing.",
+  "Desk shorthand: ‘DMA’ vs ‘SA’.",
+  "**On the desk.** On the electronic-trading floor the path is split by ownership. ‘Client connectivity’ or ‘onboarding’ owns the FIX session and the certification of each client’s EMS. ‘Electronic-trading risk’ owns the limits and the kill switches, which stop a client’s trading at once (Section 124.9). ‘Market access’ or ‘exchange connectivity’ owns the exchange gateways and the cages. ‘Middle office’ owns the drop copies, allocations and breaks. When a fill goes missing, the first question on the call is always ‘which hop?’, and every team checks its own logs against the same time stamp. (Primer ch. 124)",
+  "**On the desk.** Connectivity is sold in pairs. A serious client has a primary and a backup line, ideally through different carriers and different buildings, and tests failover, the automatic switch to the backup, before it needs it. The phrase ‘we lost the primary and failed over to the backup’ should end with ‘and the sessions recovered with no gaps’. If it does not, the next question is whether cancel-on-disconnect, the setting that cancels a client’s resting orders when its session drops, pulled them (Section 124.9). (Primer ch. 124)",
+  "**On the desk.** Electronic-trading sales teams talk about ‘flow’, a client’s orders, and ‘stickiness’, how hard the client would find it to move them. A client on DMA with hosted algorithms, cancel-on-disconnect (COD) configured and certified drop copies to its OMS is expensive to move: the next broker must certify everything again. That switching cost, more than the commission rate, is what the business sells. (Primer ch. 124)"
+ ],
+ "wrong": [
+  "**Trap.** Believing sponsored access exempts the broker. Rule 15c3-5 makes the broker responsible for controls either way.",
+  "**Confusing DMA with sponsored access.** In DMA orders pass through the broker’s systems; in sponsored access the client connects directly, but the broker’s own pre-trade controls must still sit in the path."
+ ],
+ "links": [
+  "TC4",
+  "TC17",
+  "TC12"
+ ],
+ "recall": [
+  [
+   "Latency?",
+   "875 µs."
+  ],
+  [
+   "Biggest hop?",
+   "600 µs."
+  ],
+  [
+   "Risk gateway?",
+   "15 µs."
+  ]
+ ],
+ "mem": {
+  "cue": "Client keys, broker checks",
+  "idea": "The client holds the keys, the broker runs the checks, and the exchange sees only the broker.",
+  "pic": "pipe"
+ }
+}

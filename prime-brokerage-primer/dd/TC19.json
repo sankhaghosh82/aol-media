@@ -1,0 +1,177 @@
+{
+ "why": "How much does a large order move the price? This chapter separates **reaction** and **prediction**, measures **Kyle’s lambda** and the **square-root law**.",
+ "flow": {
+  "h": "Metaorder impact",
+  "s": [
+   [
+    "Start",
+    "Arrival price."
+   ],
+   [
+    "Trade",
+    "Impact grows √Q."
+   ],
+   [
+    "Finish",
+    "Peak impact."
+   ],
+   [
+    "After",
+    "Reverts or stays."
+   ],
+   [
+    "Latent",
+    "Hidden liquidity appears."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Square-root law",
+   "tex": "I\\approx Y\\sigma\\left(\\frac{Q}{V}\\right)^{\\delta},\\ \\delta\\approx\\tfrac12",
+   "say": "Concave impact.",
+   "vars": [
+    [
+     "Q/V",
+     "10%"
+    ],
+    [
+     "\\sigma",
+     "60.6c"
+    ]
+   ],
+   "der": [
+    [
+     "I.",
+     "\\approx19\\text{c}"
+    ]
+   ]
+  },
+  {
+   "n": "Kyle lambda",
+   "tex": "\\Delta P=\\lambda\\,\\text{OI}",
+   "say": "Linear aggregate impact.",
+   "vars": [
+    [
+     "\\lambda",
+     "0.064c/1,000"
+    ],
+    [
+     "OI",
+     "19,575"
+    ]
+   ],
+   "der": [
+    [
+     "\\Delta P.",
+     "1.25\\text{c}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three buyers",
+   "tag": "Illustrative (primer ch. 126B)",
+   "lines": [
+    "On three different days, three buyers each buy 500,000 Halden shares, a tenth of a day’s volume, steadily from 09:30 to 13:30, starting from a price of $40.40.",
+    "While they buy, the price rises by about 19 cents in each case, the impact that Section 126B.3’s square-root law predicts for an order of that size.",
+    "An index fund buys because Halden has just joined an index the fund tracks.",
+    "It has no view on the price at all.",
+    "Its observed impact is all reaction impact, and over the following days most of the 19 cents fades away.",
+    "Larch buys because its model forecasts that Halden will rise by about 0.3%, about 12 cents, over the day, as other investors react to news.",
+    "If the model is right, the 12 cents arrives whether Larch buys or not."
+   ],
+   "r": "If Kestrel is right, the reward comes over months, far too slowly and noisily to show in an execution report."
+  },
+  {
+   "t": "Studies",
+   "tag": "Primer ch. 126B, Table 126B.3",
+   "lines": [
+    "Almgren, Thum, Hauptmann and Li measured the impact of Citigroup’s orders.",
+    "Moro and co-authors rebuilt parent orders in Madrid and London; Tóth and co-authors measured a futures fund’s orders and linked the square root to latent liquidity.",
+    "Zarinelli, Bacry, Bucci and co-authors tested the law on millions of institutional orders.",
+    "Across studies the exponent δ is close to **½**."
+   ],
+   "r": "A near-universal law: across markets and decades impact rises with about the square root of size."
+  },
+  {
+   "t": "Kestrel buys 500,000 Halden",
+   "tag": "Illustrative, Primer ch. 126B, 126B.4 The path of impact, during and after",
+   "lines": [
+    "**Set-up.** At 09:25 Kestrel’s portfolio manager decides to buy 500,000 Halden shares, a tenth of a day’s volume, because Kestrel’s research says the company is worth more than its price. Northbridge’s algorithm buys a steady 125,000 shares an hour from 09:30 to 13:30, about 16% of the market’s volume if trading is spread evenly through the day. The price is $40.40 when the order arrives, and Y =",
+    "Table 126B.4 follows the order hour by hour.",
+    "After the first hour Kestrel has 125,000 shares, 2.5% of a day’s volume, and the price has risen by about 1.5% × √0.025 ≈ 0.24%, or 9.6 cents.",
+    "By 13:30 it has all 500,000, and the price has risen by about 1.5% × √0.1 ≈ 0.47%, or 19.2 cents, to about $40.59: the peak impact.",
+    "Its average price is about two-thirds of the way up: $40.40 plus two-thirds of 19.2 cents, about $40.53. Its cost against the arrival price is about 12.8 cents a share, 32bp, or about $64,000 on the $20.2m it spends."
+   ],
+   "src": "Primer ch. 126B, 126B.4 The path of impact, during and after"
+  },
+  {
+   "t": "Larch’s best size",
+   "tag": "Illustrative, Primer ch. 126B, 126B.8 What it means for Northbridge",
+   "lines": [
+    "**Set-up.** Larch’s forecast is α = 0.3%, about 12 cents on a $40.40 share; Halden’s daily volatility is 1.5%, its daily volume 5 million shares, and Y =",
+    "The best size is 5,000,000 × (0.3% ÷ 1.5%)² = 5,000,000 × 0.04 = 200,000 shares, 4% of a day’s volume. Its peak impact is 12 cents, its average cost 8 cents and its profit 4 cents a share, about $8,080 in all.",
+    "Half the size, 100,000 shares: the average cost is about 5.7 cents and the profit about 6.4 cents a share, about $6,400 in all.",
+    "Twice the size, 400,000 shares: the average cost is about 11.4 cents and the profit about 0.7 cents a share, about $2,800 in all.",
+    "At 450,000 shares, 9% of a day’s volume, the average cost equals the forecast and the profit is zero. Selling the shares later costs impact too, which a full calculation would add, and which makes the best size smaller."
+   ],
+   "src": "Primer ch. 126B, 126B.8 What it means for Northbridge"
+  }
+ ],
+ "table": {
+  "t": "Impact types",
+  "h": [
+   "Type",
+   "Source"
+  ],
+  "r": [
+   [
+    "Reaction",
+    "Order itself"
+   ],
+   [
+    "Prediction",
+    "Coincident news"
+   ]
+  ],
+  "cap": "Primer ch. 126B."
+ },
+ "desk": [
+  "Square-root law holds across markets and decades (Almgren, Tóth and others).",
+  "Latent liquidity: orders not in the book that appear as price moves.",
+  "Single market orders: impact rises less than proportionally with size.",
+  "Used for pre-trade cost estimates and margin close-out.",
+  "Desk shorthand: Pre-trade TCA uses √ law.",
+  "**On the desk.** Northbridge’s head of execution research asks five questions whenever the square-root law is used to price, schedule or margin a trade. Which regime is the order in? Its participation rate against the crossover of about 0.3%, and its size against the range of about a tenth of 1% to a tenth of a day’s volume where the evidence is strong (Sections 126B.3 and 126B.6). Are the inputs today’s? The volatility and volume expected while the order is worked, with a Y fitted to the bank’s own orders for estimates, or a cautious one for margin (Sections 126B.3 and 126B.8). How much of the move is the client’s forecast? Reversion at the close and over the following days, which separates reaction impact from prediction impact (Sections 126B.1 and 126B.4). Who else is on the same side? The net flow of all same-side orders, measured by the risk team from all clients’ positions and not shown to the trading desks (Sections 87.3, 126B.8 and 148.1). How close is the client to its capacity? For a client’s strategy, the size at which the peak impact equals the forecast, and how near the client’s growth has brought its trades to it (Section 126B.8). (Primer ch. 126B)"
+ ],
+ "wrong": [
+  "**Trap.** Scaling impact linearly. A ten-times larger order costs about three times as much per share, not ten.",
+  "**Using the square root for tiny orders.** Bucci’s group found that for very small participation the square root gives way to a straight line."
+ ],
+ "links": [
+  "TC18",
+  "TC20",
+  "RK12"
+ ],
+ "recall": [
+  [
+   "δ?",
+   "½."
+  ],
+  [
+   "λ Intel?",
+   "0.064c/1,000."
+  ],
+  [
+   "Parts?",
+   "Reaction + prediction."
+  ]
+ ],
+ "mem": {
+  "cue": "Square root of size",
+  "idea": "Impact grows with the square root of size: Y × σ × √(Q ÷ V).",
+  "pic": "stairs"
+ }
+}

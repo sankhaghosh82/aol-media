@@ -1,0 +1,237 @@
+{
+ "why": "Decisions about primes are taken against a **map**: who the providers are, how big and where the business is moving. This chapter explains why market share is hard to measure, shows the **Big Three’s** lead and the 2026 **challengers**, quantifies **client concentration**, sketches the regional pictures and the **forces of 2026**, including the US **eSLR** change.\n\n**Why it matters.** Decisions about prime brokers are taken against a map of who the providers are, how big they are and where the business is moving. Chapter 12 sized the industry and Chapter 14 described the business models that firms use. This chapter puts names on that map as it stands on 7 November 2026: who leads, who is catching up, who the clients are, where they sit and what is changing. A reader should finish able to read a league table critically and say what could change the order. (Primer ch. 15)",
+ "flow": {
+  "h": "Reading market share",
+  "s": [
+   [
+    "Form ADV",
+    "Relationships named by SEC-registered advisers."
+   ],
+   [
+    "Surveys",
+    "Billion Dollar Club and HFM: large managers."
+   ],
+   [
+    "Bank results",
+    "Prime mixed into equities lines."
+   ],
+   [
+    "Coalition",
+    "Revenue rankings, not public detail."
+   ],
+   [
+    "Synthesis",
+    "Big Three ahead; challengers growing fast in 2026."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Share by count",
+   "tex": "s=\\frac{n_{firm}}{n_{all}}",
+   "say": "Relationships, not balances.",
+   "vars": [
+    [
+     "n",
+     "530; 120"
+    ],
+    [
+     "N",
+     "5,913; 589"
+    ]
+   ],
+   "der": [
+    [
+     "Form ADV.",
+     "9.0\\%"
+    ],
+    [
+     "Billion Dollar Club.",
+     "20.4\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Capacity from the eSLR change",
+   "tex": "\\Delta LE=\\frac{(k_0-k_1)\\,LE}{k_1}",
+   "say": "Capital freed divided by the new ratio.",
+   "vars": [
+    [
+     "k_0,k_1",
+     "6%, 4%"
+    ],
+    [
+     "LE",
+     "$1.5tn"
+    ]
+   ],
+   "der": [
+    [
+     "Freed.",
+     "\\$30\\text{bn}"
+    ],
+    [
+     "Capacity.",
+     "\\$750\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Client concentration",
+   "tex": "c=\\frac{R_{top10}}{R}",
+   "say": "Share of revenue from the ten largest clients.",
+   "vars": [
+    [
+     "R_{top10}",
+     "$1.05bn"
+    ],
+    [
+     "R",
+     "$3.0bn"
+    ]
+   ],
+   "der": [
+    [
+     "Share.",
+     "35\\%"
+    ],
+    [
+     "Largest.",
+     "182/3{,}000=6.1\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Situational Awareness, 2024–2026",
+   "tag": "Observed (primer ch. 15 case study)",
+   "lines": [
+    "Founded 2024; about **$45bn** at its peak.",
+    "Primes: BofA, Goldman Sachs, J.P. Morgan.",
+    "2026: sold most public equities to Citadel, repaid its primes."
+   ],
+   "r": "One client can move a prime’s balances."
+  },
+  {
+   "t": "Challengers in Q3 2026",
+   "tag": "Observed (primer ch. 15, Table 15.2)",
+   "lines": [
+    "**BofA:** equities +10% to $2.5bn, led by prime financing.",
+    "**Citi:** record prime balances, **+40%** y/y.",
+    "**Barclays:** fifth in liquid financing; equities +47%.",
+    "**BNP Paribas:** Equity & Prime Services **€1,459m**, +50.0%."
+   ],
+   "r": "2026 was a year of record financing."
+  },
+  {
+   "t": "Turning counts into a sense of share",
+   "tag": "Primer ch. 15, 15.1 Measuring market share",
+   "lines": [
+    "**Set-up.** Suppose a reader wants to know whether Barclays’ Form ADV share understates its economic weight.",
+    "Form ADV: Barclays is named by 530 of 5,913 funds with a prime broker, which is 530 ÷ 5,913 = 9.0%.",
+    "Billion Dollar Club: it is used by 120 of 589 large managers, which is 120 ÷ 589 = 20.4%.",
+    "The funds naming Barclays had gross assets of about $5.89tn, against $6.81tn for funds naming Goldman Sachs, so by gross assets of the funds named the gap is far smaller than the counts suggest.",
+    "Reading: Barclays’ business is weighted towards large managers. Its fund count ranks it sixth, but its revenue ranked fifth in the BCG Expand data. The same funds appear under several primes, so the gross-asset figures cannot be added up, and none of them says how much each prime actually finances."
+   ],
+   "src": "Primer ch. 15, 15.1 Measuring market share"
+  },
+  {
+   "t": "How much one large client matters to Northbridge Prime",
+   "tag": "Illustrative, Primer ch. 15, 15.4 Client concentration",
+   "lines": [
+    "**Set-up.** Northbridge Prime earns, say, $3.0bn a year of prime revenue. Its ten largest clients, led by Harbour Point Partners, pay $1.05bn between them. The figures are illustrative.",
+    "Top-ten share: $1.05bn ÷ $3.0bn = 35% of revenue.",
+    "The largest client pays about $200m gross, the top of the range reported for major clients. After funding and sourcing costs Northbridge keeps about $150m, and with its share of the execution the client brings (Chapter 157) about $182m: $182m ÷ $3.0bn = 6.1% of revenue.",
+    "If Harbour Point moves 30% of its balances to another prime and revenue moves in proportion, Northbridge loses about $182m × 30% = $55m, or 1.8% of revenue.",
+    "To replace $55m from funds the size of Alder Macro, each worth about $11m a year to Northbridge on the same basis (Chapter 157), Northbridge needs 55 ÷ 11 = 5 new clients of that size. Losing a slice of one platform costs as much as winning five mid-sized managers earns, which is why prime heads spend so much time on their largest relationships."
+   ],
+   "src": "Primer ch. 15, 15.4 Client concentration"
+  },
+  {
+   "t": "Capacity released by the eSLR change",
+   "tag": "Illustrative, Primer ch. 15, 15.6 Forces in 2026",
+   "lines": [
+    "**Set-up.** An illustrative US bank subsidiary has $1.5tn of total leverage exposure, and its method 1 surcharge is high enough that its new requirement is the 4% cap.",
+    "Old requirement: 6% × $1.5tn = $90bn of tier 1 capital. New: 4% × $1.5tn = $60bn.",
+    "If the leverage ratio was the binding constraint, $30bn of tier 1 capital is no longer required against that exposure.",
+    "At the new 4% ratio, $30bn of capital supports $30bn ÷ 4% = $750bn of additional leverage exposure.",
+    "In practice risk-based capital, liquidity rules and the holding-company requirement, where the reduction is far smaller, bind before this limit, so the realised extra capacity is much less. The example shows why the rule matters to prime brokerage: it relaxes a constraint on exactly the low-margin, balance-sheet-heavy business that primes run."
+   ],
+   "src": "Primer ch. 15, 15.6 Forces in 2026"
+  }
+ ],
+ "table": {
+  "t": "Measuring share: sources and limits",
+  "h": [
+   "Source",
+   "Counts",
+   "Limit"
+  ],
+  "r": [
+   [
+    "Form ADV Schedule D",
+    "Funds naming each prime",
+    "Relationships only"
+   ],
+   [
+    "Billion Dollar Club",
+    "Large managers’ primes",
+    "Large-manager bias"
+   ],
+   [
+    "Bank results",
+    "Reported revenue lines",
+    "Prime mixed with equities"
+   ],
+   [
+    "Coalition",
+    "Revenue rankings",
+    "Not public in detail"
+   ]
+  ],
+  "cap": "Primer ch. 15, Table 15.1."
+ },
+ "desk": [
+  "BofA equities up 10% to $2.5bn in Q3 2026, led by prime financing; Barclays fifth in liquid financing, 98 of its top 100 clients have financing.",
+  "Situational Awareness reached about $45bn, used BofA, Goldman and J.P. Morgan, then sold most public equities to Citadel in 2026 and repaid its primes.",
+  "Regional pictures: US primes dominate globally; Europe is led by the same banks plus BNP Paribas; Asia is fast-growing and shared with Japanese and local banks.",
+  "The eSLR change lowers the binding leverage requirement for some US bank subsidiaries to a 4% cap.",
+  "‘Where are you in their wallet?’ matters more than league tables: each fund ranks its primes by balances and revenue share.",
+  "**On the desk.** Ask a prime sales head in November 2026 what has changed and the answer is usually ‘capacity’. Clients that once rotated balances for a few basis points now ask whether a prime can commit financing for six months, whether it has room in Asian names, and how its risk team will treat them in a sharp sell-off. Price still matters, but availability matters more. (Primer ch. 15)",
+  "**How experts say it.** ‘We’re full in Asia’ means the prime has reached its internal limit for financing Asian positions and is rationing new balances. ‘They’re a top-five prime’ usually refers to revenue rankings from Coalition Greenwich or BCG Expand, not to Form ADV counts. ‘The platforms are price-setters’ means the largest multi-managers’ terms become the reference for everyone else. ‘eSLR relief’ is shorthand for the 2025 US leverage-ratio rule and the balance-sheet room it created. (Primer ch. 15)"
+ ],
+ "wrong": [
+  "**Trap.** Ranking primes by number of clients. Relationship counts favour firms serving many small funds; balances and revenue favour those serving the largest.",
+  "**Quoting one market-share number.** Form ADV counts relationships, Form PF publishes only aggregates and revenue analytics are partly estimated; name the measure with the figure."
+ ],
+ "links": [
+  "MK15",
+  "BZ1",
+  "BZ4",
+  "BZ7"
+ ],
+ "recall": [
+  [
+   "Barclays by count vs large managers?",
+   "9.0% vs 20.4%."
+  ],
+  [
+   "Northbridge top-ten share?",
+   "35%."
+  ],
+  [
+   "Capacity freed by eSLR on $1.5tn?",
+   "$750bn of LE."
+  ],
+  [
+   "Situational Awareness peak?",
+   "About $45bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Counts are not balances",
+  "idea": "Measure share by money, not by names.",
+  "pic": "globe"
+ }
+}

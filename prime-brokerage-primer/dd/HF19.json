@@ -1,0 +1,228 @@
+{
+ "why": "Regulation of hedge funds works through their **managers**. This chapter covers SEC registration and gross **RAUM**, **Form PF**, CFTC **CPO** status and the de minimis tests, **Schedule 13D/13G** deadlines after the 2023 amendments, **Form SHO** short reporting, and the UK, EU and Asian regimes.\n\n**Why it matters.** A prime broker does not regulate its clients, but it lives with the consequences of how they are regulated. The manager’s registration decides which documents onboarding asks for, which reports name the prime broker, and which events the manager must report within 72 hours, including a prime broker cutting its financing. Disclosure rules decide when a short book becomes public and when a swap counts towards a 5% stake; market-abuse rules decide what the bank’s desks may say to the fund; and the systemic-risk agenda decides what supervisors ask the bank about hedge fund exposures. Knowing the client’s rulebook lets a prime broker spot a compliance problem before it becomes a credit problem. (Primer ch. 27)",
+ "flow": {
+  "h": "Is Kestrel caught?",
+  "s": [
+   [
+    "RAUM",
+    "Gross ≈ $3.0bn: SEC-registered."
+   ],
+   [
+    "Form PF",
+    "Large hedge fund adviser thresholds."
+   ],
+   [
+    "CFTC",
+    "Margin 1.2%, notional 15%: 4.13(a)(3) exempt."
+   ],
+   [
+    "13D/13G",
+    "Watch every holding near 5%."
+   ],
+   [
+    "Form SHO",
+    "Monthly large short positions."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "RAUM",
+   "tex": "RAUM=\\sum\\text{gross assets}",
+   "say": "No deduction for debit or for borrowed shares owed.",
+   "vars": [
+    [
+     "Longs",
+     "$1.85bn"
+    ],
+    [
+     "Short cash",
+     "$1.15bn"
+    ]
+   ],
+   "der": [
+    [
+     "RAUM.",
+     "\\$3.0\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "De minimis tests",
+   "tex": "\\frac{IM}{NAV}\\le5\\%\\ \\ \\text{or}\\ \\ \\frac{N}{NAV}\\le100\\%",
+   "say": "CFTC tests for the CPO exemption.",
+   "vars": [
+    [
+     "Kestrel IM/NAV",
+     "12/1000"
+    ],
+    [
+     "Alder IM/NAV",
+     "360/4000"
+    ]
+   ],
+   "der": [
+    [
+     "Kestrel.",
+     "1.2\\%:\\ pass"
+    ],
+    [
+     "Alder.",
+     "9\\%:\\ fail"
+    ]
+   ]
+  },
+  {
+   "n": "Ownership trigger",
+   "tex": "o=\\frac{q}{N}\\ge5\\%",
+   "say": "Crossing 5% starts the five-business-day clock.",
+   "vars": [
+    [
+     "q",
+     "4.16m"
+    ],
+    [
+     "N",
+     "80m"
+    ]
+   ],
+   "der": [
+    [
+     "Ownership.",
+     "5.2\\%"
+    ],
+    [
+     "Then.",
+     "5.04/80=6.3\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "13D deadline",
+   "tag": "Illustrative (primer ch. 27)",
+   "lines": [
+    "Crosses **5.2%** of Fenwick on a Tuesday.",
+    "Activist intent: 13D due five business days later by 22:00 ET.",
+    "Buys to **6.3%** (+1.1pp): amendment within two business days."
+   ],
+   "r": "Five days, not ten."
+  },
+  {
+   "t": "Alder Macro must register",
+   "tag": "Illustrative (primer ch. 27)",
+   "lines": [
+    "$4bn macro fund, **$360m** initial margin: 9%.",
+    "Registers as CPO, joins NFA, files Form PQR and Form PF.",
+    "An August 2026 proposal may restore an exemption."
+   ],
+   "r": "Futures users must test every year."
+  },
+  {
+   "t": "Is Kestrel a large hedge fund adviser?",
+   "tag": "Primer ch. 27, 27.1 United States",
+   "lines": [
+    "Kestrel Capital Master Fund has a NAV of $1bn. Its balance sheet shows $1.85bn of long securities and $1.15bn of short sale proceeds held as cash collateral at its primes: gross assets of $3.0bn. Against them sit liabilities of $0.85bn of debit balance and $1.15bn of securities owed to stock lenders: $3.0bn − $2.0bn = $1.0bn of NAV.",
+    "RAUM is gross, so nothing is deducted for the $0.85bn debit or for the obligation to return the borrowed shares: the master fund counts as about $3.0bn of hedge fund assets. That this equals Kestrel’s gross market value (GMV) of $3.0bn is a coincidence of the example: RAUM adds long securities to short sale cash, GMV adds the market values of longs and shorts, and they agree only because every short here is a physical short whose proceeds equal its current value.",
+    "The $116m Saltmarsh Pension Fund account, held in Saltmarsh’s name at Northbridge, is not a private fund, but it runs side by side with the master fund in substantially the same positions (an assumption of the example). It is therefore a parallel managed account, and because it is smaller than the master fund, Form PF 3,5 requires it to be aggregated with the master fund for every threshold test. If it runs at the master’s ratio of gross assets to NAV (3.0 times; illustrative), it adds about $348m, taking hedge fund assets for the test to about $3.35bn: far above the $150m filing threshold and the $1.5bn large hedge fund adviser threshold.",
+    "The master fund, aggregated with its two feeders and the Saltmarsh account, has a NAV of about $1.1bn, above the $500m qualifying hedge fund test. Kestrel therefore files Form PF quarterly within 60 days of each quarter end, completes the detailed section for the master fund and is subject to 72-hour current reports. For the quarter ending December 2026, the filing is due by 1 March 2027 (60 days later).",
+    "Under the April 2026 proposal, about $3.35bn is above the new $1bn filing threshold but far below the new $10bn large adviser threshold. Kestrel would file once a year, within 120 days of its year end (30 April 2027 for a December year end), and no current reports: regulators would lose their 72-hour signal if Northbridge cut Kestrel’s lines."
+   ],
+   "src": "Primer ch. 27, 27.1 United States"
+  },
+  {
+   "t": "Kestrel and Alder Macro against the de minimis tests",
+   "tag": "Primer ch. 27, 27.1 United States",
+   "lines": [
+    "Kestrel hedges with equity index futures: illustratively $150m of net notional, with $12m of initial margin. Margin test: $12m ÷ $1,000m = 1.2%, below 5%. Notional test: $150m ÷ $1,000m = 15%, below 100%. Kestrel passes both and claims the Rule 4.13(a)(3) exemption, affirming it by 1 March 2027 for 2026.",
+    "Alder Macro, a $4bn macro fund, posts illustratively $360m of initial margin on its futures and options. Margin test: $360m ÷ $4,000m = 9%, above 5%. Its net notional is many times its NAV. Alder fails both tests and must register as a CPO, become an NFA member and file Form PQR quarterly as well as Form PF.",
+    "If the August 2026 proposal is adopted, Alder could instead rely on the restored exemption for an SEC-registered adviser with only qualified eligible persons as investors, because it already files Form PF."
+   ],
+   "src": "Primer ch. 27, 27.1 United States"
+  },
+  {
+   "t": "Testing Kestrel’s US shorts against Form SHO",
+   "tag": "Primer ch. 27, 27.1 United States",
+   "lines": [
+    "Kestrel is short 1.1m shares of Larkspur Retail, an invented SEC-reporting company with 40m shares outstanding, throughout January 2028. Percentage test: 1.1m ÷ 40m = 2.75%, above 2.5%. Value test: at an average price of $24 the position is worth 1.1m × $24 = $26.4m, above $10m. Either test alone would require a report.",
+    "Kestrel is also short $8m of a large-cap technology stock, about 0.4% of its shares. That is below both $10m and 2.5%, so no report is needed for that name, however large Kestrel’s short book is in total.",
+    "Kestrel files Form SHO for Larkspur by Monday 14 February 2028, giving the month-end position and daily net activity. The SEC publishes aggregated data within a month of the month’s end, so Larkspur’s aggregate January 2028 short position across all filers appears by the end of February 2028, without Kestrel’s name."
+   ],
+   "src": "Primer ch. 27, 27.1 United States"
+  }
+ ],
+ "table": {
+  "t": "13D and 13G deadlines",
+  "h": [
+   "Filer",
+   "Initial",
+   "Amendments"
+  ],
+  "r": [
+   [
+    "13D",
+    "5 business days after 5%",
+    "2 business days after 1% change"
+   ],
+   [
+    "13G passive",
+    "5 business days",
+    "Qtr + 45 days; 2 days on 10% or 5% change"
+   ],
+   [
+    "13G QII",
+    "Qtr + 45 days (5 bd after month-end above 10%)",
+    "Qtr + 45; 5 bd"
+   ],
+   [
+    "13G exempt",
+    "Qtr + 45 days",
+    "Qtr + 45 days"
+   ]
+  ],
+  "cap": "Primer ch. 27, Table 27.1."
+ },
+ "desk": [
+  "RAUM adds long securities and short-sale cash; it equals GMV only when every short is physical with proceeds held as cash.",
+  "Alder could rely on a restored exemption for SEC-registered advisers with only qualified eligible persons if the August 2026 proposal is adopted.",
+  "QII 13G filers report at quarter end plus 45 days, or five business days after month end above 10%.",
+  "Primes support compliance with position data, short reporting feeds and locate records.",
+  "Primes see regulation as data requests: position files for 13F and PF, short data for SHO, and stock-loan records.",
+  "**How experts say it.** ‘We’ve been wall-crossed on that name’: the fund has received inside information and the stock is on its restricted list. ‘Cleanse us before you go’: a request to the bank to publish the information, or confirm it is no longer inside, so that the fund can trade again. ‘That’s a chaperoned call’: an expert network consultation attended by compliance staff. ‘Restrict the peers as well’: after a wall-crossing, competitors of the company go on the restricted list too, because of shadow-trading risk. ‘Is the plan through its cooling-off?’: has the insider’s Rule 10b5-1 plan passed its compulsory wait, so that it can start selling? ‘We’re over a line in Milan’: a short position has crossed a disclosure threshold in Italy and needs a report. (Primer ch. 27)",
+  "**On the desk.** Onboarding pulls the manager’s Form ADV and checks its licences on the SFC, MAS or FCA registers against the account documents. Credit officers (Chapter 82) read Form 13F and Schedule 13D filings to gauge concentration. When a client hits a stress event, the prime broker assumes that a Form PF current report may have been filed and that the regulator may call. (Primer ch. 27)"
+ ],
+ "wrong": [
+  "**Trap.** Measuring a fund’s size for regulation on NAV. US RAUM is gross, so a levered fund crosses thresholds at a much smaller NAV.",
+  "**Forgetting that Form ADV is public.** It names each fund’s prime brokers, while Form PF is confidential and large advisers must file current reports within 72 hours if a prime terminates or restricts financing."
+ ],
+ "links": [
+  "HF6",
+  "RG1",
+  "RG2",
+  "SY3"
+ ],
+ "recall": [
+  [
+   "Kestrel RAUM?",
+   "$3.0bn."
+  ],
+  [
+   "CPO margin test?",
+   "5% of NAV."
+  ],
+  [
+   "13D initial deadline?",
+   "Five business days."
+  ],
+  [
+   "Alder’s margin ratio?",
+   "9%."
+  ]
+ ],
+ "mem": {
+  "cue": "Gross RAUM, five business days",
+  "idea": "Regulation reaches funds through managers.",
+  "pic": "shield"
+ }
+}

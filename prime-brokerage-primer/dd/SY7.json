@@ -1,0 +1,189 @@
+{
+ "why": "The synthetic platform runs on **portfolio swaps**. This chapter defines them, works **one month on an SDU**, explains hedging and **netting**, and builds the **spread**.\n\n**Why it matters.** At the largest prime brokers a growing share of hedge fund equity exposure no longer sits in a cash account at all. It sits on portfolio swaps: one contract per fund, holding the whole book, with the bank owning the shares. The Hong Kong regulator found that synthetic prime brokerage produced 46% of the prime services revenue it surveyed, more than securities lending and margin financing combined. Anyone who talks to a head of prime brokerage, a synthetic desk head or a fund treasurer must understand how that contract is marked, margined, priced and hedged, and why a bank with offsetting client flows can offer it more cheaply than a cash account. The same machinery, run badly, produced the largest prime brokerage losses of the past decade. (Primer ch. 66)",
+ "flow": {
+  "h": "Swap mechanics",
+  "s": [
+   [
+    "Trade",
+    "Each position a swap."
+   ],
+   [
+    "Mark",
+    "Daily VM."
+   ],
+   [
+    "Finance",
+    "Benchmark ± spread."
+   ],
+   [
+    "IA",
+    "% of GMV."
+   ],
+   [
+    "Reset",
+    "Monthly."
+   ],
+   [
+    "Hedge",
+    "Bank holds and nets."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Financing",
+   "tex": "F=\\frac{L(b+s_L)-S(b-s_S)}{B}",
+   "say": "Daily accrual.",
+   "vars": [
+    [
+     "b",
+     "3.92%"
+    ],
+    [
+     "s_L",
+     "30bp"
+    ],
+    [
+     "B",
+     "360"
+    ]
+   ],
+   "der": [
+    [
+     "Long $100m/day.",
+     "\\approx\\$11{,}700"
+    ]
+   ]
+  },
+  {
+   "n": "IA",
+   "tex": "IA=k\\,GMV",
+   "say": "Up-front margin.",
+   "vars": [
+    [
+     "k",
+     "15%"
+    ]
+   ],
+   "der": [
+    [
+     "IA.",
+     "\\$15\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Spread bridge",
+   "tag": "Illustrative (primer ch. 66, Table 66.2)",
+   "lines": [
+    "Table 66.2 bridges a long swap hedged with shares, per $100 of notional for a year.",
+    "It uses Northbridge’s funding at SOFR + 10bp (Chapters 32 and 53), the 8bp liquidity charge of Chapter 33, the 8.6bp of outside GC fees that internal supply avoids (Chapters 64 and 69), the 15% IA of Larch’s swap, and Chapter 13’s 4% leverage capital target and 12% after-tax hurdle; the execution cost is illustrative.",
+    "Chapter 97 explains how a bank treasury sets funds transfer pricing (FTP)."
+   ],
+   "r": "Spreads are built from costs."
+  },
+  {
+   "t": "One month on an SDU",
+   "tag": "Illustrative, Primer ch. 66, 66.1 What a portfolio swap is",
+   "lines": [
+    "**Set-up.** Inputs. Greenshank Asset Management, the long-only manager of Chapter 138, takes a long total return swap with Northbridge for its UCITS fund. The underlying is an SDU: a notional portfolio of 50 US shares of about $2m each, $100m in all, with Greenshank’s own portfolio manager as allocator. The notional is $100m. Financing is SOFR + 30bp, with SOFR at the 3.92% of Section 66.4, on an ACT/360 basis. The synthetic transaction charge is 0.05% (5bp) of the value of each notional trade, the IA is 15% of notional and the swap resets monthly.",
+    "Day one. Northbridge’s record lists each share with its quantity and closing price, and a cash line for dividends received and charges deducted, now nil. The portfolio is worth $100m. Greenshank posts an IA of 15% × $100m = $15m, and Northbridge hedges the portfolio (Section 66.3).",
+    "One change. In the second week Name P has risen to $2.10m, and the allocator replaces it with Name Q. Northbridge records a notional sale of $2.10m and a purchase of $2.10m at the closing prices the rules specify, and deducts 0.05% × ($2.10m + $2.10m) = $2,100 from the cash line. Its own hedge trades follow, and in this design their cost is Northbridge’s, not Greenshank’s.",
+    "The month’s changes. Altogether the allocator replaces 15 names, selling about $30m of shares and buying $30m of others: $60m of notional trades. Charges: 0.05% × $60m = $30,000.",
+    "Value at the reset, after 30 days. Price moves and dividends add $1.20m, so the portfolio is worth $100m + $1.20m − $0.03m = $101.17m.",
+    "Swap payments. The performance leg pays the change in value, +$1.17m, already received as VM during the month and now realised. The financing leg costs $100m × (3.92% + 0.30%) × 30 ÷ 360 = $351,667. Net for the month: $1,170,000 − $351,667 = $818,333 to the fund. The notional is re-struck at $101.17m.",
+    "The drag. The charges took $30,000, or 0.03% of notional, in one month. At that pace for a year they would take about $360,000, or 0.36% of notional, well below the 2.50% in the second row of J.P. Morgan’s table.",
+    "The comparison. On a portfolio swap the same changes would arrive as 30 separate fills, each swapped at its own price, and Greenshank would see every execution cost. On the SDU it sees one swap whose value is $30,000 lower. The economics can be similar; what the client sees is not."
+   ],
+   "src": "Primer ch. 66, 66.1 What a portfolio swap is"
+  },
+  {
+   "t": "A long/short portfolio swap: daily P&L, reset and margin",
+   "tag": "Illustrative, Primer ch. 66, 66.4 Pricing",
+   "lines": [
+    "**Set-up.** Inputs. Larch’s swap at Northbridge: Europe $1.875bn of GMV ($937.5m long, $937.5m short) and Japan $1.125bn ($562.5m long, $562.5m short); IA 15% of GMV, $0.45bn, in dollar cash earning SOFR − 20bp = 3.72%. Rates fixed for 5 November 2026: €STR 2.442%, TONA 1.227%, SOFR 3.92%. , , Conversions at €1 = $1.12 and ¥158 = $1, round illustrative rates. Euro notionals €837.05m each side; yen notionals ¥88.875bn each side. Day counts: euros ACT/ 360, yen ACT/365, one calendar day of accrual.",
+    "Moves (illustrative): euro longs +0.8%, euro shorts +0.5%; yen longs −0.4%, yen shorts −0.9%.",
+    "Europe mark: longs €837.05m × 0.8% = +€6,696,429; shorts −€837.05m × 0.5% = −€4,185,268; net +€2,511,161 = +$2,812,500.",
+    "Japan mark: longs −¥88.875bn × 0.4% = −¥355.5m; shorts +¥88.875bn × 0.9% = +¥799.875m; net +¥444.375m = +$2,812,500.",
+    "Day’s price P&L: +$5,625,000.",
+    "Euro financing: longs pay €837.05m × (2.442% + 0.30%) ÷ 360 = €63,756; shorts earn €837.05m × (2.442% − 0.35%) ÷ 360 = €48,642; net −€15,113 = −$16,927.",
+    "Yen financing: longs pay ¥88.875bn × (1.227% + 0.30%) ÷ 365 = ¥3,718,140; shorts earn ¥88.875bn × (1.227% − 0.35%) ÷ 365 = ¥2,135,435; net −¥1,582,705 = −$10,017.",
+    "Borrow on top: one euro short of €20m is hard to borrow at 6.0%: €20m × 6.0% ÷ 360 = €3,333 = $3,733.",
+    "Margin cash credit: $0.45bn × 3.72% ÷ 360 = $46,500.",
+    "Net accrual for the day: −$16,927 − $10,017 − $3,733 + $46,500 = +$15,823 to Larch, accrued to the reset.",
+    "New positions: longs $1,505.25m, shorts $1,499.625m, GMV $3,004.875m. IA required 15% × $3,004.875m = $450.73m, up $0.73m.",
+    "Next morning’s settlement: Northbridge pays Larch $5,625,000 of VM less the $731,250 IA increase, a net $4,893,750.",
+    "Monthly reset after 30 days (rates unchanged, illustrative month): euro longs +2.0%, shorts +0.9%, net + €9,207,589 = +$10,312,500; yen longs +0.5%, shorts +1.2%, net −¥622.125m = −$3,937,500. Price P&L of + $6,375,000, already received as VM, is realised; the VM balance falls to zero.",
+    "Financing settled at the reset: euro −€453,404 and HTB −€100,000, together −$619,813; yen −¥47,481,164 = − $300,514; margin cash +$1,395,000. Net +$474,674 paid to Larch.",
+    "Re-strike at reset prices: euro longs €853.79m, euro shorts €844.59m, yen longs ¥89.319bn, yen shorts ¥89.942bn; GMV $3,036.75m; IA $455.51m. Financing for the next month accrues on the new notionals.",
+    "Dividends. Larch is long 1,000,000 shares of a Japanese company paying ¥60: Northbridge’s hedge suffers 15.315% Japanese withholding, so the swap pays 84.685% of the gross, ¥50.811m, on the pay date (Chapter 65). Larch is short 400,000 shares of a German company paying €2.50: it pays 100% of the gross, €1.0m, because Northbridge’s short hedge must manufacture the full dividend to its lender (Chapter 70)."
+   ],
+   "src": "Primer ch. 66, 66.4 Pricing"
+  }
+ ],
+ "table": {
+  "t": "Spread bridge",
+  "h": [
+   "Element",
+   "bp"
+  ],
+  "r": [
+   [
+    "Hedge funding",
+    "10.0"
+   ],
+   [
+    "Liquidity",
+    "8.0"
+   ],
+   [
+    "Execution",
+    "2.0"
+   ],
+   [
+    "Internal lending",
+    "−8.6"
+   ]
+  ],
+  "cap": "Primer ch. 66, Table 66.2."
+ },
+ "desk": [
+  "Day-count: 360 for USD and EUR, 365 for JPY and GBP.",
+  "Synthetic as a service: the bank provides the platform, the fund the decisions.",
+  "Netting across clients lets the bank lend hedge shares internally.",
+  "Swaps hide beneficial ownership (see Archegos).",
+  "‘Synthetic’ means swap; ‘cash’ means custody prime.",
+  "**How experts say it.** ‘Put it on the swap’ means book the trade synthetically under the master confirmation rather than in the cash account. ‘Swapped at the fill’ means the swap’s initial price equals the hedge execution price, so the fund bears the execution. ‘Monthly reset, daily margin’ means P&L moves as collateral every day and is realised once a month. ‘Local-currency, local benchmark’ means each position is financed off its own currency’s overnight rate. ‘It nets internally’ means another client’s opposite swap hedges this one, so the desk buys nothing. (Primer ch. 66)",
+  "**On the desk.** The access desk’s first question on any new Asian swap is not the price but the hedge. Can the long be bought within the licence’s limits? Can the short be borrowed, and for how long? Will the name hit a foreign ownership limit? Large prime brokers typically maintain per-market capacity limits for synthetic shorts and allocate them across clients; the HTB fee and the access premium are how that scarce capacity is priced. In markets where the short cannot be hedged at all, the desk may offer only longs, or hedge client shorts against other clients’ longs and accept nothing it cannot internalise. (Primer ch. 66)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking a swap removes financing cost. The spread embeds the bank’s funding, liquidity and capital.",
+  "**Assuming the prime always buys the hedge.** If another client’s opposite swap offsets it, the desk nets internally and buys nothing; losing that internalisation is one of the SFC’s stress assumptions."
+ ],
+ "links": [
+  "SY2",
+  "SY8",
+  "SY10"
+ ],
+ "recall": [
+  [
+   "IA?",
+   "$15m."
+  ],
+  [
+   "Day count?",
+   "ACT/360."
+  ],
+  [
+   "Netting?",
+   "Across clients."
+  ]
+ ],
+ "mem": {
+  "cue": "VM, financing, IA",
+  "idea": "A portfolio swap holds a whole long/short book in one confirmation, with daily VM, a monthly reset and IA set by the prime.",
+  "pic": "layers"
+ }
+}

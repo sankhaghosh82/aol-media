@@ -1,1 +1,197 @@
-{"why": "Real order books show **fat tails** (S&P 500 daily excess kurtosis 16.1), **long memory in order signs** (autocorrelation 0.63) and **massive cancellation**: 89 of 100 shares joining a Microsoft best queue were cancelled. A **queue** is a birth–death process: fill probability is **65% at the front, 43% at the back** in Microsoft. Market makers set quotes around a **reservation price** that skews with inventory (Avellaneda–Stoikov). **Order-flow imbalance** explains **65%** of ten-second price changes but almost none of the next interval's. **Latency** turns into cost when prices move right after orders.", "flow": {"h": "Inside the book", "s": [["Queue", "Shares ahead."], ["Fill", "Race with price moves."], ["Quote", "Reservation price."], ["Skew", "By inventory."], ["OFI", "Moves price now."], ["Markout", "Adverse selection."]]}, "maths": [{"n": "Avellaneda–Stoikov", "tex": "r=s-q\\gamma\\sigma^2(T-t),\\quad \\delta^{*}\\approx\\frac1\\gamma\\ln\\!\\left(1+\\frac\\gamma k\\right)", "say": "Inventory skews the reservation price; fill curve sets the half-spread.", "vars": [["q", "inventory"], ["\\gamma", "risk aversion"]], "der": []}, {"n": "Fill probability", "tex": "p=\\frac{\\tau}{\\tau+T}", "say": "Chance the queue clears before the price moves away.", "vars": [["\\tau", "60s"], ["T", "time to clear ahead"]], "der": [["Back.", "60/105=0.57"], ["Front.", "60/65=0.92"], ["Twice as far.", "60/155=0.39"]]}, {"n": "OFI and Hawkes", "tex": "\\Delta P=\\beta\\,OFI,\\quad \\lambda(t)=\\mu+\\sum\\alpha e^{-\\beta(t-t_i)}", "say": "Imbalance moves price; order flow excites itself.", "vars": [], "der": []}], "ex": [{"t": "Kestrel's chance of a fill in Halden", "tag": "Illustrative (primer ch. 49D)", "lines": ["Price moves away once a minute: τ = 60 s; queue used at 100 shares a second.", "At the back: 4,500 shares, 45 s: **0.57**.", "At the front: ~5 s: **0.92**.", "Twice as far back: 95 s: **0.39**."], "r": "Queue position is worth money; latency loses it."}], "table": {"t": "Microstructure facts", "h": ["Fact", "Value"], "r": [["S&P 500 daily excess kurtosis", "16.1"], ["Order-sign autocorrelation", "0.63"], ["Microsoft fill, front / back", "65% / 43%"], ["Cancelled of 100 joining best queue", "89"], ["OFI R², 10 seconds", "65%"]], "cap": "Primer ch. 49C–49H."}, "desk": ["Check markouts, not fill rates, for client execution.", "Clients pay for latency: co-location and hardware.", "Volume clocks treat ticks alike across the day."], "wrong": ["**Reading a high fill rate as good execution.**", "**Using OFI to predict the next interval.**"], "links": ["MP7", "MK4", "TC3", "MK2"], "recall": [["Fill odds front/back (Microsoft)?", "65% / 43%."], ["OFI R² over ten seconds?", "65%."], ["Reservation price?", "s − qγσ²(T−t)."]], "mem": {"cue": "Front of the queue, ahead of the move", "idea": "Queue position and latency decide fills and markouts.", "pic": "queue"}}
+{
+ "why": "Real order books show **fat tails** (S&P 500 daily excess kurtosis 16.1), **long memory in order signs** (autocorrelation 0.63) and **massive cancellation**: 89 of 100 shares joining a Microsoft best queue were cancelled. A **queue** is a birth–death process: fill probability is **65% at the front, 43% at the back** in Microsoft. Market makers set quotes around a **reservation price** that skews with inventory (Avellaneda–Stoikov). **Order-flow imbalance** explains **65%** of ten-second price changes but almost none of the next interval's. **Latency** turns into cost when prices move right after orders.",
+ "flow": {
+  "h": "Inside the book",
+  "s": [
+   [
+    "Queue",
+    "Shares ahead."
+   ],
+   [
+    "Fill",
+    "Race with price moves."
+   ],
+   [
+    "Quote",
+    "Reservation price."
+   ],
+   [
+    "Skew",
+    "By inventory."
+   ],
+   [
+    "OFI",
+    "Moves price now."
+   ],
+   [
+    "Markout",
+    "Adverse selection."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Avellaneda–Stoikov",
+   "tex": "r=s-q\\gamma\\sigma^2(T-t),\\quad \\delta^{*}\\approx\\frac1\\gamma\\ln\\!\\left(1+\\frac\\gamma k\\right)",
+   "say": "Inventory skews the reservation price; fill curve sets the half-spread.",
+   "vars": [
+    [
+     "q",
+     "inventory"
+    ],
+    [
+     "\\gamma",
+     "risk aversion"
+    ]
+   ],
+   "der": [
+    [
+     "Reservation price shifts against inventory: long q shares, quote lower.",
+     "r=s-q\\gamma\\sigma^2(T-t)"
+    ],
+    [
+     "Fills arrive at a rate that falls with distance δ from the mid.",
+     "\\lambda(\\delta)=Ae^{-k\\delta}"
+    ],
+    [
+     "Maximising expected utility gives the optimal half-spread.",
+     "\\delta^{*}\\approx\\frac1\\gamma\\ln\\!\\left(1+\\frac\\gamma k\\right)"
+    ],
+    [
+     "Quotes sit at r ± δ*: inventory moves both, the fill curve sets the width.",
+     "\\text{bid}=r-\\delta^{*},\\ \\text{ask}=r+\\delta^{*}"
+    ]
+   ]
+  },
+  {
+   "n": "Fill probability",
+   "tex": "p=\\frac{\\tau}{\\tau+T}",
+   "say": "Chance the queue clears before the price moves away.",
+   "vars": [
+    [
+     "\\tau",
+     "60s"
+    ],
+    [
+     "T",
+     "time to clear ahead"
+    ]
+   ],
+   "der": [
+    [
+     "Back.",
+     "60/105=0.57"
+    ],
+    [
+     "Front.",
+     "60/65=0.92"
+    ],
+    [
+     "Twice as far.",
+     "60/155=0.39"
+    ]
+   ]
+  },
+  {
+   "n": "OFI and Hawkes",
+   "tex": "\\Delta P=\\beta\\,OFI,\\quad \\lambda(t)=\\mu+\\sum\\alpha e^{-\\beta(t-t_i)}",
+   "say": "Imbalance moves price; order flow excites itself.",
+   "vars": [],
+   "der": [
+    [
+     "Order-flow imbalance: net change in bid queue minus offer queue over an interval.",
+     "OFI=\\Delta q^{b}-\\Delta q^{a}"
+    ],
+    [
+     "Price moves in proportion.",
+     "\\Delta P=\\beta\\,OFI"
+    ],
+    [
+     "Each event raises the arrival rate, decaying at β.",
+     "\\lambda(t)=\\mu+\\sum\\alpha e^{-\\beta(t-t_i)}"
+    ],
+    [
+     "Branching ratio: events triggered per event.",
+     "n=\\alpha/\\beta"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel's chance of a fill in Halden",
+   "tag": "Illustrative (primer ch. 49D)",
+   "lines": [
+    "Price moves away once a minute: τ = 60 s; queue used at 100 shares a second.",
+    "At the back: 4,500 shares, 45 s: **0.57**.",
+    "At the front: ~5 s: **0.92**.",
+    "Twice as far back: 95 s: **0.39**."
+   ],
+   "r": "Queue position is worth money; latency loses it."
+  }
+ ],
+ "table": {
+  "t": "Microstructure facts",
+  "h": [
+   "Fact",
+   "Value"
+  ],
+  "r": [
+   [
+    "S&P 500 daily excess kurtosis",
+    "16.1"
+   ],
+   [
+    "Order-sign autocorrelation",
+    "0.63"
+   ],
+   [
+    "Microsoft fill, front / back",
+    "65% / 43%"
+   ],
+   [
+    "Cancelled of 100 joining best queue",
+    "89"
+   ],
+   [
+    "OFI R², 10 seconds",
+    "65%"
+   ]
+  ],
+  "cap": "Primer ch. 49C–49H."
+ },
+ "desk": [
+  "Check markouts, not fill rates, for client execution.",
+  "Clients pay for latency: co-location and hardware.",
+  "Volume clocks treat ticks alike across the day."
+ ],
+ "wrong": [
+  "**Reading a high fill rate as good execution.**",
+  "**Using OFI to predict the next interval.**"
+ ],
+ "links": [
+  "MP7",
+  "MK4",
+  "TC3",
+  "MK2"
+ ],
+ "recall": [
+  [
+   "Fill odds front/back (Microsoft)?",
+   "65% / 43%."
+  ],
+  [
+   "OFI R² over ten seconds?",
+   "65%."
+  ],
+  [
+   "Reservation price?",
+   "s − qγσ²(T−t)."
+  ]
+ ],
+ "mem": {
+  "cue": "Front of the queue, ahead of the move",
+  "idea": "Queue position and latency decide fills and markouts.",
+  "pic": "queue"
+ }
+}

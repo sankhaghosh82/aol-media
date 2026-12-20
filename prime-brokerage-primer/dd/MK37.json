@@ -1,0 +1,246 @@
+{
+ "why": "Treasurers choosing primes, banks deciding whether to stay in, and regulators asking where risk sits all ask **which business model** a prime runs. This chapter prices each: full-service bank prime, synthetic-led, agency and introducing, prime-of-prime, mid-tier and specialist, custody-led, FCM and OTC clearing, one-stop multi-asset and digital-asset primes, and ends with **break-even balances**.\n\n**Why it matters.** A hedge fund treasurer choosing prime brokers, a bank deciding whether to stay in the business and a regulator asking where risk sits are all asking the same question: which business model is this firm running? The answer tells you whose balance sheet funds the client, who holds the assets, who loses money if the client defaults, and what will happen to the service when capital gets scarce. Two firms can both call themselves ‘prime brokers’ and carry completely different risks. This chapter gives you the map. (Primer ch. 14)",
+ "flow": {
+  "h": "Choosing a model",
+  "s": [
+   [
+    "Balance sheet",
+    "How much will the firm commit?"
+   ],
+   [
+    "Breadth",
+    "Cash, synthetic, futures, FX, cap intro?"
+   ],
+   [
+    "Clients",
+    "Platforms and large funds, or small and emerging?"
+   ],
+   [
+    "Economics",
+    "Fixed cost and net margin."
+   ],
+   [
+    "Break-even",
+    "Fixed ÷ margin."
+   ],
+   [
+    "Moat",
+    "Netting, service, or capital-light partnership."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even balances",
+   "tex": "B^*=\\frac{F}{m}",
+   "say": "Balances needed to cover fixed costs.",
+   "vars": [
+    [
+     "F",
+     "$250m; $40m"
+    ],
+    [
+     "m",
+     "0.30%; 0.60%"
+    ]
+   ],
+   "der": [
+    [
+     "Full-service.",
+     "\\approx\\$83\\text{bn}"
+    ],
+    [
+     "Specialist.",
+     "\\approx\\$6.7\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Revenue on hedge balance sheet",
+   "tex": "y=\\frac{sN}{N-O}",
+   "say": "Swap spread earned on notional, per dollar of net hedge after offsets.",
+   "vars": [
+    [
+     "s",
+     "0.50%"
+    ],
+    [
+     "N",
+     "$1.11bn"
+    ],
+    [
+     "O",
+     "$0.36bn"
+    ]
+   ],
+   "der": [
+    [
+     "Revenue.",
+     "\\$5.55\\text{m}"
+    ],
+    [
+     "Yield.",
+     "5.55/750=0.74\\%"
+    ]
+   ]
+  },
+  {
+   "n": "FCM float income",
+   "tex": "I=B\\,(r_e-r_p)",
+   "say": "Earned on segregated balances less paid to clients.",
+   "vars": [
+    [
+     "B",
+     "$10bn"
+    ],
+    [
+     "r_e-r_p",
+     "1.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Income.",
+     "\\$100\\text{m}"
+    ],
+    [
+     "At 0.5%.",
+     "\\$50\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel at Northbridge: return on balance sheet",
+   "tag": "Illustrative (primer ch. 14)",
+   "lines": [
+    "Debit spread $510m × 0.30% = **$1.53m**.",
+    "GC lending $621m × 0.26% = **$1.615m**; HTB $69m × 1.50% = **$1.035m**.",
+    "Plus commissions; divided by ≈$1.2bn of balance sheet before netting."
+   ],
+   "r": "Full-service returns depend on netting across clients."
+  },
+  {
+   "t": "Introduced account economics",
+   "tag": "Illustrative (primer ch. 14)",
+   "lines": [
+    "$300m fund, $600m debit, spread 0.30% = $1.80m.",
+    "50:50 sharing: **$0.90m** each; the clearer carries the loan.",
+    "Introducer keeps ≈**$3.0m** commissions with almost no credit capital."
+   ],
+   "r": "Capital-light models sell service, not balance sheet."
+  },
+  {
+   "t": "The same long book, delivered synthetically",
+   "tag": "Illustrative, Primer ch. 14, 14.2 Synthetic-led and balance-sheet-light models",
+   "lines": [
+    "**Set-up.** Kestrel moves the $1.11bn of longs it holds at Northbridge from cash prime to a portfolio swap with Northbridge at a spread of 0.50% over the benchmark rate.",
+    "Swap spread revenue: $1.11bn × 0.50% = $5.55m a year.",
+    "Northbridge hedges by buying the shares. But other clients are short $0.36bn of the same names through swaps, so the internal positions offset and Northbridge needs to buy only $1.11bn − $0.36bn = $0.75bn.",
+    "Revenue per dollar of hedge balance sheet is $5.55m ÷ $0.75bn = 0.74%, against 0.50% if every swap had to be hedged one for one."
+   ],
+   "src": "Primer ch. 14, 14.2 Synthetic-led and balance-sheet-light models"
+  },
+  {
+   "t": "How an FCM earns on client float",
+   "tag": "Illustrative, Primer ch. 14, 14.6 Clearing-only, FCM and OTC clearing models",
+   "lines": [
+    "**Set-up.** An FCM holds $10bn of segregated client funds. It invests them in permitted assets, such as US Treasury bills and reverse repo, earning an assumed 4.0%, and pays clients an average of 3.0% on their balances.",
+    "Gross interest earned: $10bn × 4.0% = $400m a year.",
+    "Interest paid to clients: $10bn × 3.0% = $300m.",
+    "Net interest on float: $100m, or 1.0% of balances. Commissions and clearing fees come on top.",
+    "If competition forces it to pay clients 3.5%, net interest halves to $50m. Float income makes clearing businesses sensitive to rates and competition."
+   ],
+   "src": "Primer ch. 14, 14.6 Clearing-only, FCM and OTC clearing models"
+  },
+  {
+   "t": "Break-even client balances",
+   "tag": "Illustrative, Primer ch. 14, 14.9 Choosing a model",
+   "lines": [
+    "A full-service platform has fixed costs (technology, operations, risk, coverage) of $250m a year and earns a net margin of 0.30% on client balances. Break-even balances are $250m ÷ 0.30% ≈ $83bn.",
+    "A specialist prime has fixed costs of $40m a year and, serving smaller funds that pay more, earns 0.60%. Break-even balances are $40m ÷ 0.60% ≈ $6.7bn.",
+    "Beyond break-even, each extra dollar of balances is mostly profit for both. But the full-service platform’s extra balances also improve netting (Section 14.1), so its return per dollar rises as it grows, while the specialist’s does not."
+   ],
+   "src": "Primer ch. 14, 14.9 Choosing a model"
+  }
+ ],
+ "table": {
+  "t": "Models compared",
+  "h": [
+   "Model",
+   "Own balance sheet",
+   "Typical clients"
+  ],
+  "r": [
+   [
+    "Full-service bank",
+    "Very large",
+    "Large funds, platforms"
+   ],
+   [
+    "Synthetic-led",
+    "Large, in hedges",
+    "Funds wanting swaps"
+   ],
+   [
+    "Agency / introducing",
+    "Little",
+    "Small and emerging funds"
+   ],
+   [
+    "Custody-led",
+    "Moderate, rules-based",
+    "Long-only, 130/30"
+   ],
+   [
+    "FCM / clearing",
+    "Client float",
+    "Futures traders, CTAs"
+   ]
+  ],
+  "cap": "Primer ch. 14, Table 14.1."
+ },
+ "desk": [
+  "Kestrel at Northbridge: debit spread $510m × 0.30% = $1.53m; GC lending $621m × 0.26% = $1.615m; HTB $69m × 1.50% = $1.035m.",
+  "Prime-of-prime models give smaller FX and CFD brokers access to a bank prime’s credit.",
+  "Custody-led primes (custodian banks) offer financing under strict rules, often to long-only and 130/30 funds.",
+  "Digital-asset primes combine custody, lending and execution across crypto venues, with their own credit and segregation risks.",
+  "‘Who’s your clearer?’ tells you an introducing model; ‘we’re balance-sheet light’ a synthetic or agency one.",
+  "**On the desk.** Large primes typically review revenue per client each month against the balance sheet, RWA, liquidity and borrow it consumes; clients below the hurdle are repriced or ‘off-boarded’. Chapter 157 shows how the wallet is measured and Chapter 162 how resources are allocated. (Primer ch. 14)",
+  "**On the desk.** A $1bn fund such as Kestrel might keep 60% of its gross market value at a full-service bank prime such as Northbridge, 20% at a second bank prime for extra financing and short supply, and 20% at a mid-tier or custody-led prime for diversification and service. Its treasurer asks of each: whose balance sheet is this, who holds my assets, and what happens to my financing in a crisis? Chapter 22 and Chapter 159 describe how treasurers run multi-prime line-ups. (Primer ch. 14)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the biggest balance sheet always wins. Many funds want a specialist’s service level or a custody-led prime’s safety, and introduced models need almost no capital.",
+  "**Assuming synthetics remove risk.** Swaps move risk into the bank’s hedge book rather than removing it, as Archegos showed."
+ ],
+ "links": [
+  "MK15",
+  "BZ1",
+  "BZ5",
+  "SY2"
+ ],
+ "recall": [
+  [
+   "Full-service break-even?",
+   "≈$83bn."
+  ],
+  [
+   "Synthetic hedge after offsets?",
+   "$0.75bn of $1.11bn."
+  ],
+  [
+   "FCM float at 1%?",
+   "$100m on $10bn."
+  ],
+  [
+   "Introducer’s main revenue?",
+   "Commissions."
+  ]
+ ],
+ "mem": {
+  "cue": "Balance sheet or breadth",
+  "idea": "Every model chooses how much capital to commit.",
+  "pic": "layers"
+ }
+}

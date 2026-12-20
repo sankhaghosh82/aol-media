@@ -1,1 +1,111 @@
-{"why": "Each checklist has **forty items**, each a yes/no question or a number, with the section that explains it. **Onboarding** runs fund documents → manager → book → capital stability → operations → rating → KYC → documents → first trade (Heron Bay took **105 days**). **Risk review** runs board appetite → exposure → margin → concentration → own limits → stress → early warning → **a drilled close-out**. **Market entry** uses the sixteen-point template, the inventory method, limits and country stress caps; licences checked include **SFC Type 9, MAS CMS, FIEA and FSC**. **A failed check is a reason to open the cited section, not to improvise.**", "flow": {"h": "Onboarding checklist", "s": [["Documents", "OM, side pockets."], ["Manager", "Registration."], ["Book", "Gross, net, liquidity."], ["Stability", "Drawdowns."], ["KYC / docs", "Then first trade."]]}, "maths": [], "ex": [{"t": "Heron Bay against the onboarding checklist", "tag": "Illustrative (primer ch. 203)", "lines": ["OM allows side pockets up to 5% of NAV; none used.", "Manager founded 2013, SEC-registered, AUM $2.4bn; HK office SFC Type 9, checked.", "250% gross, 50% net; ~180 names; 75% sellable in one day at 20% of ADTV.", "Worst month −6.8% (Mar 2020); max drawdown −13.5% (2022).", "Approved: 105 days from first meeting to first trade."], "r": "Each answer cites the chapter that owns it."}], "desk": ["Drill the close-out; don't just document it.", "Check licences on the register, with a date.", "Escalate failed checks to the cited section."], "wrong": ["**Ticking 'close-out plan exists' without a drill.**", "**Improvising on a failed check.**"], "links": ["HF4", "RK2", "RK7", "BK3"], "recall": [["Items per checklist?", "40."], ["Heron Bay onboarding time?", "105 days."], ["Last risk-review item?", "A drilled close-out."]], "mem": {"cue": "Forty yeses", "idea": "Checklists point to sections; they don't replace judgment.", "pic": "queue"}}
+{
+ "why": "Each checklist has **forty items**, each a yes/no question or a number, with the section that explains it. **Onboarding** runs fund documents → manager → book → capital stability → operations → rating → KYC → documents → first trade (Heron Bay took **105 days**). **Risk review** runs board appetite → exposure → margin → concentration → own limits → stress → early warning → **a drilled close-out**. **Market entry** uses the sixteen-point template, the inventory method, limits and country stress caps; licences checked include **SFC Type 9, MAS CMS, FIEA and FSC**. **A failed check is a reason to open the cited section, not to improvise.**",
+ "flow": {
+  "h": "Onboarding checklist",
+  "s": [
+   [
+    "Documents",
+    "OM, side pockets."
+   ],
+   [
+    "Manager",
+    "Registration."
+   ],
+   [
+    "Book",
+    "Gross, net, liquidity."
+   ],
+   [
+    "Stability",
+    "Drawdowns."
+   ],
+   [
+    "KYC / docs",
+    "Then first trade."
+   ]
+  ]
+ },
+ "maths": [],
+ "ex": [
+  {
+   "t": "Heron Bay against the onboarding checklist",
+   "tag": "Illustrative (primer ch. 203)",
+   "lines": [
+    "OM allows side pockets up to 5% of NAV; none used.",
+    "Manager founded 2013, SEC-registered, AUM $2.4bn; HK office SFC Type 9, checked.",
+    "250% gross, 50% net; ~180 names; 75% sellable in one day at 20% of ADTV.",
+    "Worst month −6.8% (Mar 2020); max drawdown −13.5% (2022).",
+    "Approved: 105 days from first meeting to first trade."
+   ],
+   "r": "Each answer cites the chapter that owns it."
+  }
+ ],
+ "desk": [
+  "Drill the close-out; don't just document it.",
+  "Check licences on the register, with a date.",
+  "Escalate failed checks to the cited section."
+ ],
+ "wrong": [
+  "**Ticking 'close-out plan exists' without a drill.**",
+  "**Improvising on a failed check.**"
+ ],
+ "links": [
+  "HF4",
+  "RK2",
+  "RK7",
+  "BK3"
+ ],
+ "recall": [
+  [
+   "Items per checklist?",
+   "40."
+  ],
+  [
+   "Heron Bay onboarding time?",
+   "105 days."
+  ],
+  [
+   "Last risk-review item?",
+   "A drilled close-out."
+  ]
+ ],
+ "mem": {
+  "cue": "Forty yeses",
+  "idea": "Checklists point to sections; they don't replace judgment.",
+  "pic": "queue"
+ },
+ "table": {
+  "t": "Heron Bay against the onboarding checklist",
+  "h": [
+   "Check",
+   "Finding"
+  ],
+  "r": [
+   [
+    "Manager",
+    "Founded 2013, SEC-registered, AUM $2.4bn; Hong Kong office SFC Type 9, checked"
+   ],
+   [
+    "Book shape",
+    "250% gross, 50% net, about 180 names"
+   ],
+   [
+    "Liquidity",
+    "75% sellable in one day at 20% of ADTV"
+   ],
+   [
+    "Track record",
+    "Worst month −6.8% (March 2020); maximum drawdown −13.5% (2022)"
+   ],
+   [
+    "Side pockets",
+    "Allowed up to 5% of NAV; none used"
+   ],
+   [
+    "Outcome",
+    "Approved, 105 days from first meeting to first trade"
+   ]
+  ],
+  "cap": "Primer ch. 203; illustrative."
+ }
+}

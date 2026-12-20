@@ -1,0 +1,156 @@
+{
+ "why": "Client cash is the cheapest funding. This chapter builds the **funding stack** and tests **collateral transformation**.\n\n**Why it matters.** Funding is where internalisation turns into money that nobody sees. A crossed order shows up in a fill report and a box-covered short in a lending report, but the cash those trades leave behind quietly funds another client’s margin loan, and that is worth tens of millions of dollars a year to a large prime. A bank treasurer, a head of prime finance and a regulator all ask the same questions about it: whose cash is funding whose loan, what rule allows it, what happens when the cash leaves, and who keeps the saving. This chapter answers them with Northbridge’s numbers. (Primer ch. 145)",
+ "flow": {
+  "h": "Funding stack",
+  "s": [
+   [
+    "Credits",
+    "Short proceeds, free credits."
+   ],
+   [
+    "Internal",
+    "4bp."
+   ],
+   [
+    "Street",
+    "20bp."
+   ],
+   [
+    "Treasury",
+    "30bp."
+   ],
+   [
+    "Blend",
+    "10.12bp."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Blend",
+   "tex": "b=\\frac{\\sum s_k c_k}{100}",
+   "say": "Weighted cost.",
+   "vars": [
+    [
+     "s",
+     "68,22,10"
+    ],
+    [
+     "c",
+     "4,20,30"
+    ]
+   ],
+   "der": [
+    [
+     "b.",
+     "10.12\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Chapter 143’s $10bn reaches the funding stack",
+   "tag": "Illustrative, Primer ch. 145, 145.1 Client credits and short proceeds funding debits",
+   "lines": [
+    "**Set-up.** Chapter 143 values covering $10bn of client shorts internally rather than borrowing them. Suppose Northbridge covers $10bn more of client shorts from the box, shorts it previously borrowed from agent lenders. The short proceeds that used to go out as collateral now stay in the firm, and they replace $10bn of street funding.",
+    "New stack. Internal share 68 → 78; street 22 → 12; treasury unchanged at",
+    "Blended cost: (78 × 4 + 12 × 20 + 10 × 30) ÷ 100 = (312 + 240 + 300) ÷ 100 = 8.52bp, against 10.12bp.",
+    "Saving: 10.12 − 8.52 = 1.60bp on $100bn = $16.0m a year. Per dollar moved, it is 20bp − 4bp = 16bp on $10bn, the same $16.0m.",
+    "Lending saving on top (Chapter 143’s meaning 4): if the $10bn is general collateral (GC), the borrow fee no longer paid is 8.6bp × $10bn = $8.6m a year. Funding and lending together: $24.6m.",
+    "Balance sheet on top: borrowed outside against cash, the $10bn would have posted $10.2bn of collateral; at the book’s mix of cash and non-cash borrows it adds about $6.47bn of leverage exposure, or $258.8m of capital at the 4% target (Chapter 143). Internal cover adds none.",
+    "The reverse. A $10bn box recall (clients sell longs or move them to another prime) takes the internal share from 68 to 58 and the street share to 32: (58 × 4 + 32 × 20 + 10 × 30) ÷ 100 = 11.72bp. The cost rises 1.60bp, or $16.0m a year.",
+    "The larger move. The 28-point fall to 40% costs (16.0 − 10.12)bp × $100bn = $58.8m, about Chapter 53’s $60m. That is more than 2.8 × $16.0m = $44.8m because treasury’s share also rises, from 10 to 24 parts, at 10bp more than the street: 4.48bp + 1.40bp = 5.88bp."
+   ],
+   "src": "Primer ch. 145, 145.1 Client credits and short proceeds funding debits"
+  },
+  {
+   "t": "Transforming $1bn of client equities into Treasury bills, street against internal",
+   "tag": "Illustrative, Primer ch. 145, 145.2 Collateral transformation inside the bank",
+   "lines": [
+    "**Set-up.** Northbridge’s clients ask to swap $1.15bn of main-index US equities, all within their 140% reuse caps, for $1bn of Treasury bills (115% collateral) for three months. They pay an illustrative transformation fee of 30bp a year, $3.0m. Capital is charged at Chapter 97’s 64bp a year per dollar of leverage exposure; HQLA is charged at treasury’s 8bp a year of negative carry.",
+    "Street route. The prime desk lends the $1.15bn of equities to an outside lender and borrows $1bn of bills, at an illustrative three-month fee of 22bp: $2.2m a year.",
+    "Its leverage exposure. Lending $1.15bn of securities against $1bn received leaves Northbridge over-collateralised to the lender, and the leverage standard adds the excess, E* = max(0, $1.15bn − $1.0bn) = $0.15bn (Chapter 100). At 64bp: $0.96m a year. Passing the bills on to the clients against their equities adds nothing, since Northbridge holds more than it lends.",
+    "Street all-in: $2.2m + $0.96m = $3.16m. Against the $3.0m fee, the desk loses $0.16m a year.",
+    "Internal route. Treasury lends $1bn of bills from its buffer to the prime desk, which passes them to the clients; treasury takes the clients’ equities. Only the client leg faces an outside party, and it adds no leverage exposure.",
+    "Its liquidity cost. The bills leave the HQLA buffer. If treasury counts none of the equities as HQLA, the buffer falls by $1bn: at 8bp, $0.8m a year. If the shares qualify as Level 2B assets at a 50% haircut and within the caps, the buffer falls by $1bn − $0.575bn = $0.425bn: $0.34m a year.",
+    "Internal all-in (conservative): $0.8m. Saving against the street: $3.16m − $0.8m = $2.36m a year, 23.6bp of the $1bn.",
+    "Who keeps it. The desk earns $3.0m − $0.8m = $2.2m a year instead of losing $0.16m; the clients get a price the street route could not support. They give up the reuse of $1.15bn of their shares within their caps."
+   ],
+   "src": "Primer ch. 145, 145.2 Collateral transformation inside the bank"
+  },
+  {
+   "t": "Funding $1bn of swap hedges three ways",
+   "tag": "Illustrative, Primer ch. 145, 145.3 Internal repo and the treasury",
+   "lines": [
+    "**Set-up.** Northbridge’s delta-one desk holds $11bn of long hedges against client swaps (Chapter 69). Take $1bn of them, US main-index shares, and three ways to fund them for a year, at Northbridge’s layer costs over SOFR.",
+    "Treasury, unsecured, at the 30bp all-in of the treasury layer: $1bn × 0.30% = $3.0m a year.",
+    "Internal repo to the prime finance desk, which pledges the shares in street equity repo at the 20bp all-in of the street layer: $2.0m a year. Saving against treasury: $1.0m.",
+    "Lend the shares to cover client shorts, so that the short proceeds fund the hedge, at the 4bp of the box layer: $0.4m a year. Saving against treasury: 26bp, $2.6m.",
+    "The constraint. In Northbridge’s US broker-dealer the proceeds of a client short are customer credits and may not fund firm inventory (Section 145.1). Route 3 works only if the hedge is booked, or moved by an intercompany box swap, in an entity where the proceeds may fund it, such as Northbridge International plc, which takes client assets by title transfer (Chapter 101). The intercompany swap then counts in each entity’s own leverage ratio and large-exposure limits (Chapter 98).",
+    "Who keeps it. The bank. Inside it, FTP decides the split: the delta-one desk’s lower funding cost improves the swap spread it can quote (Chapter 68), and the prime desk is paid for the collateral it places."
+   ],
+   "src": "Primer ch. 145, 145.3 Internal repo and the treasury"
+  }
+ ],
+ "table": {
+  "t": "Layers",
+  "h": [
+   "Layer",
+   "Cost"
+  ],
+  "r": [
+   [
+    "Internal",
+    "4bp"
+   ],
+   [
+    "Street",
+    "20bp"
+   ],
+   [
+    "Treasury",
+    "30bp"
+   ]
+  ],
+  "cap": "Primer ch. 145."
+ },
+ "desk": [
+  "Free credits: sale proceeds, dividends, idle cash.",
+  "Capital charged at 64bp per dollar of leverage exposure.",
+  "HQLA negative carry 8bp.",
+  "Clients within 140% reuse caps.",
+  "Desk shorthand: ‘Credits fund debits’.",
+  "**On the desk.** A collateral desk does not ask ‘what is the best collateral?’ but ‘where is each piece worth most?’. Main-index stock is worth most covering a client short in the box, where it saves a borrow fee and funds a debit at 4bp; next in tri-party repo, where it raises cash cheaply; and least as collateral to an outside upgrade lender, which haircuts it heavily. Small caps and convertible bonds go where the street will take them at all. The allocation engines of Chapter 134 run this ranking through the day, and Chapter 99’s example shows that allocation alone saved $5.55m a year on $5bn of collateral. (Primer ch. 145)",
+  "**How experts say it.** ‘Put it through the box first’ means cover the client short from internal longs before borrowing, so the proceeds fund a debit. ‘Treasury’s moved the box credit’ means the internal rate treasury pays for box-generated cash has changed (Chapter 97). ‘That’s an entity problem, not a group problem’ means the constraint binds in one legal entity’s ratios, and an intercompany trade may relieve it. ‘We’re lending the buffer’ means treasury’s HQLA is being used for client transformation and is encumbered while it is out. (Primer ch. 145)",
+  "**On the desk.** A head of prime finance watches three numbers each morning: the internal share of debit funding (68% at Northbridge), the unused box (reusable longs not yet lent or pledged), and the gap between client credits and debits by entity and currency. The third shows cash in the wrong place, often why a bank borrows while it holds client cash (Chapter 99). (Primer ch. 145)"
+ ],
+ "wrong": [
+  "**Trap.** Funding debits from the street first. Internal client cash is the cheapest layer and should be used before the street.",
+  "**Assuming clients share the funding saving.** The saving is the bank’s; clients share it only through pricing tiers, and a US broker-dealer can use client credits only through the Rule 15c3-3 reserve formula."
+ ],
+ "links": [
+  "IN6",
+  "IN14",
+  "BS12"
+ ],
+ "recall": [
+  [
+   "Blend?",
+   "10.12bp."
+  ],
+  [
+   "After?",
+   "8.52bp."
+  ],
+  [
+   "Saving?",
+   "$16.0m."
+  ]
+ ],
+ "mem": {
+  "cue": "Cheapest layer first",
+  "idea": "Fund debits from client cash and the box first, then the street, then treasury.",
+  "pic": "layers"
+ }
+}

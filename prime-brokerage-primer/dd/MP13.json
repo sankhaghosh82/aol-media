@@ -1,0 +1,172 @@
+{
+ "why": "The **sum of pods** is a portfolio that needs managing. This chapter explains why, shows ten pods’ exposures, describes the **centre book**, works central **overlays** and their saving, **internal crossing**, unallocated capital against **stress margin**, alpha capture and central financing.\n\n**Why it matters.** A prime broker that finances a multi-manager platform does not face 120 small funds. It faces one master fund whose positions are the sum of all its pods, netted, hedged and partly crossed by a central team that the pods themselves rarely see. That centre decides how much index futures margin the platform posts, how much stock flows through the prime’s execution desk, how much cash is left unencumbered when margin rises, and whether a sudden de-grossing in October 2026 arrives at the prime as one orderly overlay trade or as hundreds of pod-level sales. Anyone who wants to talk with a platform’s chief risk officer, treasurer or head of execution, or with the prime’s coverage and risk teams, has to understand what the centre does and why. (Primer ch. 45)",
+ "flow": {
+  "h": "Centre book duties",
+  "s": [
+   [
+    "Measure",
+    "Net beta, sector, factor across pods."
+   ],
+   [
+    "Hedge",
+    "Futures, sector swaps, factor baskets on the net."
+   ],
+   [
+    "Cross",
+    "Match pods’ opposite trades internally."
+   ],
+   [
+    "Liquidity",
+    "Hold unallocated capital for margin."
+   ],
+   [
+    "Finance",
+    "Negotiate with primes centrally."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Platform volatility",
+   "tex": "\\sigma_P=\\sigma\\sqrt{\\tfrac1N+\\big(1-\\tfrac1N\\big)\\rho}",
+   "say": "Diversification limited by correlation.",
+   "vars": [
+    [
+     "N",
+     "120"
+    ],
+    [
+     "\\rho",
+     "0.05"
+    ]
+   ],
+   "der": [
+    [
+     "Floor.",
+     "\\sigma\\sqrt\\rho"
+    ]
+   ]
+  },
+  {
+   "n": "Overlay cost",
+   "tex": "C=\\sum_k c_k\\,|X_k^{net}|",
+   "say": "Hedge only the net exposure.",
+   "vars": [
+    [
+     "c",
+     "0.25%, 0.60%, 1.00%"
+    ]
+   ],
+   "der": [
+    [
+     "Pods alone.",
+     "\\$4.33\\text{m}"
+    ],
+    [
+     "Centre.",
+     "\\$3.15\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Ten pods’ exposures",
+   "tag": "Illustrative (primer ch. 45, Table 45.1)",
+   "lines": [
+    "Take the ten pods in Table 45.1 and suppose the platform wants each of the four exposures hedged to zero.",
+    "Exposures are treated as separate (in practice an optimiser solves the hedges jointly, because a technology swap also carries beta and momentum).",
+    "Annual all-in cost rates, covering roll, execution on rebalancing and margin at the treasury’s shadow price, are illustrative: 0.25% of notional for index futures, 0.60% for sector swaps and 1.00% for factor baskets.",
+    "The platform net is +$100m: US market +$75m (pods 1, 4, 7 and 9, plus pods 5, 8 and 10, whose books are assumed to be mainly US-listed), Japan +$20m (pod 3), Korea and Taiwan +$15m (pod 2), Hong Kong and China −$10m (pod 6).",
+    "The centre sells $75m of E-mini S&P 500 futures, $20m of Tokyo Stock Price Index (TOPIX) futures and $15m of Korea Composite Stock Price Index (KOSPI) 200 futures and buys $10m of Hang Seng China Enterprises Index (HSCEI) futures: $120m of notional.",
+    "Pods hedging alone would trade $150m, because pods 4 and 6 would buy futures while the others sell.",
+    "Every pod is long or flat, so netting saves nothing: the centre sells $210m of technology sector swaps, the same as the pods would in total.",
+    "Hedging alone they would trade $115m of value baskets in both directions; the centre trades $5m."
+   ],
+   "r": "Savings come only from disagreement."
+  },
+  {
+   "t": "Stress margin",
+   "tag": "Illustrative (primer ch. 45, Table 45.3)",
+   "lines": [
+    "Mercer, ‘Multi-Manager Platforms: A due diligence perspective’, May 2023. https://insightcommunity.mercer.com/api/v1/uploads/ Multi_Manager_Hedge_Funds_614b3c4909.pdf?public=true 2.",
+    "International Monetary Fund, ‘Global Financial Stability Report, October 2026, Chapter 2: Hedge Funds and Financial Stability’, October 2026. https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch2.pdf 3.",
+    "Hedgeweek, ‘Hedge funds slash leverage at fastest pace since March amid October losses’, November 2026. https://hedgeweek.com/ news/hedge-funds-slash-leverage-at-fastest-pace-since-march-amid-october-losses 4.",
+    "Hedgeweek, ‘Crowded trades trigger widespread hedge fund losses as October selloff extends’, November 2026. https:// hedgeweek.com/news/crowded-trades-trigger-widespread-hedge-fund-losses-as-october-selloff-extends 5.",
+    "Business Insider (Bradley Saacks), ‘Inside hedge funds’ never-ending hunt for an edge’, July 2026. https://www.businessinsider.com/ hedge-funds-investing-edge-alpha-capture-talent-war-2026-7 6.",
+    "Business Insider, ‘Here are the 10 hedge funds to watch in 2026’, December 2025. https://www.businessinsider.com/hedge-funds-to-watch-in-2026-millennium-point72-coatue-avantyr-2025-12 7.",
+    "Japan Exchange Group, ‘TOPIX Futures (Large Contracts)’, retrieved November 2026. https://www.jpx.co.jp/english/derivatives/ products/domestic/topix-futures/index.html 8.",
+    "European Securities and Markets Authority, ‘Questions and Answers On the Regulation on short selling and certain aspects of credit default swaps (SSR)’, ESMA70-145-408, version 6, November 2018, answers 6.2, 8.1 and 8.4. https://www.esma.europa.eu/sites/ default/files/library/esma70-145-408_qa_on_ssr.pdf"
+   ],
+   "r": "Liquidity reserve is a margin reserve."
+  }
+ ],
+ "table": {
+  "t": "Centre book vs bank CRB",
+  "h": [
+   "Feature",
+   "Platform centre book",
+   "Bank central risk book"
+  ],
+  "r": [
+   [
+    "Purpose",
+    "Hedge pods’ net exposures",
+    "Internalise client flow"
+   ],
+   [
+    "Source",
+    "Pods’ positions",
+    "Client orders"
+   ],
+   [
+    "P&L",
+    "Cost centre or own book",
+    "Revenue from spread"
+   ]
+  ],
+  "cap": "Primer ch. 45, Table 45.4."
+ },
+ "desk": [
+  "Ten pods: platform beta net +$100m; technology agrees across pods (+$210m), value nearly cancels.",
+  "Internal crossing between pods saves spread and commission but must be fair to both pods.",
+  "Alpha capture aggregates pods’ signals into a central book.",
+  "“Centre book” at a platform ≠ a bank’s central risk book, which internalises client orders.",
+  "Primes see centre-book hedges as large index futures and swap baskets alongside pods’ single-name books.",
+  "**On the desk.** A platform’s chief risk officer on a Monday in late October: ‘The pods are all inside their limits, and the platform is long the same thirty names. I’m selling the factor basket now, at the centre, before a hundred PMs try to do it one by one on Friday.’ (Primer ch. 45)",
+  "**How experts say it.** ‘What’s the centre running?’ means how large are the firm-level overlays and the centre book’s own risk. ‘We crossed it in-house’ means two pods’ orders were matched internally and only the residual went out. ‘The crowding charge’ is a platform’s cost charged back to pods whose exposures drive a crowded overlay. ‘He’s flat to the factor’ means a pod has no net exposure to a style factor such as momentum. ‘The centre’s lifting the overlay’ means the platform is unwinding a firm-level hedge. (Primer ch. 45)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming pod-level neutrality makes the platform neutral. Many pods tilted the same way add up to a large net exposure.",
+  "**Treating the centre’s overlay as free.** Hedging the residual tilt costs financing and margin, which flow back to the pods through pass-through and capital charges."
+ ],
+ "links": [
+  "MP4",
+  "MP12",
+  "MP14",
+  "SY4"
+ ],
+ "recall": [
+  [
+   "Centre saving?",
+   "27%."
+  ],
+  [
+   "Stress margin?",
+   "$15.3bn."
+  ],
+  [
+   "Technology net?",
+   "+$210m."
+  ],
+  [
+   "What is netted?",
+   "Opposing pod exposures."
+  ]
+ ],
+ "mem": {
+  "cue": "Net, hedge the rest, hold cash",
+  "idea": "Many neutral pods can add up to one large tilted portfolio, so the centre nets, hedges the rest and holds cash for stress.",
+  "pic": "layers"
+ }
+}

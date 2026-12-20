@@ -1,1 +1,101 @@
-{"why": "A BoJ hike and weak US data reversed the **yen carry trade** (about **¥40tn** by one estimate). On **5 August 2024** the **Nikkei fell 12.4%**, the KOSPI 8.77% and the Taiex 8.35%. Crowded long-Japan and momentum books de-grossed together. The legacy: **FX-funded leverage** in stress tests and crowding monitors by funding currency.", "flow": {"h": "How it unfolded", "s": [["BoJ hike", "Yen rises."], ["US data", "Weak."], ["Carry unwinds", "~¥40tn."], ["Nikkei −12.4%", "5 Aug 2024."], ["Legacy", "Funding-currency stress."]]}, "maths": [], "ex": [{"t": "5 August 2024", "tag": "Primer ch. 91", "lines": ["Nikkei **−12.4%**; KOSPI −8.77%; Taiex −8.35%.", "Yen carry estimated at ~**¥40tn**.", "Long-Japan and momentum books de-grossed together."], "r": "Funding currency is a hidden factor."}], "desk": ["Stress FX-funded leverage.", "Monitor crowding by funding currency.", "Asia opens first: the shock lands overnight for London and New York."], "wrong": ["**Ignoring the funding leg of a carry trade.**", "**Stress-testing equities without FX.**"], "links": ["FX4", "AS2", "RK4"], "recall": [["Nikkei on 5 Aug 2024?", "−12.4%."], ["Yen carry estimate?", "About ¥40tn."], ["Legacy?", "FX-funded leverage in stress tests."]], "mem": {"cue": "Funding bites back", "idea": "Cheap yen funding unwinds all at once.", "pic": "seesaw"}}
+{
+ "why": "A BoJ hike and weak US data reversed the **yen carry trade** (about **¥40tn** by one estimate). On **5 August 2024** the **Nikkei fell 12.4%**, the KOSPI 8.77% and the Taiex 8.35%. Crowded long-Japan and momentum books de-grossed together. The legacy: **FX-funded leverage** in stress tests and crowding monitors by funding currency.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "BoJ hike",
+    "Yen rises."
+   ],
+   [
+    "US data",
+    "Weak."
+   ],
+   [
+    "Carry unwinds",
+    "~¥40tn."
+   ],
+   [
+    "Nikkei −12.4%",
+    "5 Aug 2024."
+   ],
+   [
+    "Legacy",
+    "Funding-currency stress."
+   ]
+  ]
+ },
+ "maths": [],
+ "ex": [
+  {
+   "t": "5 August 2024",
+   "tag": "Primer ch. 91",
+   "lines": [
+    "5 August 2024: the yen carry unwind What broke.",
+    "The Nikkei 225 fell 12.4%, its largest fall since 1987.",
+    "The Korea Composite Stock Price Index (KOSPI) fell 8.77%, triggering its first circuit breaker since March 2020.",
+    "Taiwan’s Taiex fell 8.35%, its largest fall on record, and Taiwan Semiconductor Manufacturing Company 9.75%.",
+    "The Bank for International Settlements (BIS) estimated that about ¥40tn ($250bn) of carry trades had been unwound, amplified by deleveraging and margin increases.",
+    "Goldman Sachs’s prime data showed Japan-focused funds down 3.7% on the day.",
+    "Correlation: FX, equity and rates positions, diversified on paper, moved together because the same funds held all three.",
+    "The −20% equity, ±10% FX and crowding legs cover the day, provided the scenario is run in the direction that hurts the client on every leg at once: on 5 August the yen rose while Japanese shares fell, so a book long Japan and short yen lost on both."
+   ],
+   "r": "Funding currency is a hidden factor."
+  }
+ ],
+ "desk": [
+  "Stress FX-funded leverage.",
+  "Monitor crowding by funding currency.",
+  "Asia opens first: the shock lands overnight for London and New York."
+ ],
+ "wrong": [
+  "**Ignoring the funding leg of a carry trade.**",
+  "**Stress-testing equities without FX.**"
+ ],
+ "links": [
+  "FX4",
+  "AS2",
+  "RK4"
+ ],
+ "recall": [
+  [
+   "Nikkei on 5 Aug 2024?",
+   "−12.4%."
+  ],
+  [
+   "Yen carry estimate?",
+   "About ¥40tn."
+  ],
+  [
+   "Legacy?",
+   "FX-funded leverage in stress tests."
+  ]
+ ],
+ "mem": {
+  "cue": "Funding bites back",
+  "idea": "Cheap yen funding unwinds all at once.",
+  "pic": "seesaw"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "The Nikkei 225 fell 12.4%, its largest fall since 1987. The Korea Composite Stock Price Index (KOSPI) fell 8.77%, triggering its first circuit breaker since March 2020."
+   ],
+   [
+    "What failed",
+    "Correlation: FX, equity and rates positions, diversified on paper, moved together because the same funds held all three."
+   ],
+   [
+    "Northbridge today",
+    "The −20% equity, ±10% FX and crowding legs cover the day, provided the scenario is run in the direction that hurts the client on every leg at once: on 5 August the yen rose while Japanese shares fell, so a book long Japan and short yen lost on both."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: 5 August 2024: the yen carry unwind."
+ }
+}

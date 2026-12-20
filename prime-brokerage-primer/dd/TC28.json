@@ -1,0 +1,164 @@
+{
+ "why": "Engines turn trades into margin, borrows and accruals. This chapter covers **margin methods**, **CCP benchmarks**, the **lending engine** and one short sale through all of them.\n\n**Why it matters.** Everything a prime broker sells is a calculation. The margin a fund posts, the shares it may sell short, the rate on its debit, the fee on its borrow and the collateral it receives are all numbers produced by engines that run every second of the trading day and all night after it. When they are right, nobody notices. When they are slow, a fund trades blind; when they are wrong, the prime lends against a book it has mispriced, approves locates against supply it does not have, or sends an invoice the fund’s administrator cannot reconcile. The owners of these engines sit between the desk, credit, operations and technology, and a reader who can follow one short sale through them can talk to all four. (Primer ch. 134)",
+ "flow": {
+  "h": "Engines",
+  "s": [
+   [
+    "Locate",
+    "Availability."
+   ],
+   [
+    "Margin",
+    "Real time."
+   ],
+   [
+    "Batch",
+    "End of day."
+   ],
+   [
+    "Lending",
+    "Waterfall."
+   ],
+   [
+    "Accrual",
+    "Daily."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Accruals",
+   "tex": "I=\\frac{B(r+s)}{360},\\ R=\\frac{P(r-s)}{360},\\ F=\\frac{nSf}{360}",
+   "say": "Interest, rebate and fee.",
+   "vars": [
+    [
+     "r",
+     "benchmark"
+    ],
+    [
+     "s",
+     "spread"
+    ]
+   ],
+   "der": [
+    [
+     "Daily.",
+     "each"
+    ]
+   ]
+  },
+  {
+   "n": "Excess change",
+   "tex": "\\Delta X=-\\Delta V-h\\,\\Delta V",
+   "say": "Loss and higher add-on.",
+   "vars": [
+    [
+     "h",
+     "18%"
+    ]
+   ],
+   "der": [
+    [
+     "At $55.",
+     "-\\$745\\text{k}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s 50,000-share short of Company N, 9 and 10 November 2026",
+   "tag": "Primer ch. 134, 134.6 Financing and billing engines",
+   "lines": [
+    "Locate engine, 07:45 New York on Monday 9 November (20:45 in Hong Kong). Kestrel’s order management system (OMS) sends a locate request by API for 50,000 shares of Company N. N’s 20-day ADTV is 2 million shares, so the request is 50,000 ÷ 2,000,000 = 2.5% of ADTV. N is on the ETB list, so the engine approves at once and decrements N’s availability by 50,000. The record shows Kestrel, the time, 50,000 shares and the approval.",
+    "Order path, 10:30 New York (23:30 in Hong Kong). PM-A, Kestrel’s New York portfolio manager, sells short 50,000 shares at $50.00: 50,000 × $50.00 = $2.5m, marked short (FIX tag 54=5, where FIX is the Financial Information eXchange protocol of Chapter 122) and with the Rule 201 flag off. The risk gateway checks it against Kestrel’s direct market access (DMA) limits (Chapter 125): $2.5m is under the $5m maximum but above the $2m soft warning, and 2.5% of ADTV is under the 10% cap; the locate check finds the 07:45 approval.",
+    "Margin engine, real time. The fill arrives by drop copy. Base house margin rises by 18% × $2.5m = $450,000, so the requirement moves from $390m to $390.45m. Equity is unchanged at $600m, because the $2.5m of short proceeds credited and the $2.5m short liability offset. Excess falls from $210m to $600m − $390.45m = $209.55m. GMV rises from $1.8bn to $1.8025bn.",
+    "Lending engine, Monday night. Delivery is due on settlement, Tuesday 10 November (T+1, through the National Securities Clearing Corporation’s continuous net settlement and the Depository Trust Company). The waterfall covers it from the box if rehypothecable client longs in N are available. If not, the auto-borrow takes a street loan at GC, collateralised in cash at 102%: Northbridge posts 1.02 × $2.5m = $2.55m (Chapter 56).",
+    "Financing and billing engine. The GC fee of 30bp is charged through the rebate: the proceeds earn SOFR − 30bp = 3.92% − 0.30% = 3.62%, so $2.5m × 3.62% ÷ 360 = $251.39 a day, accruing from settlement on 10 November, on calendar days. Friday’s accrual covers three days: 3 × $251.39 = $754.17. The November accrual, 10 to 30 November, is 21 days: 21 × $2.5m × 3.62% ÷ 360 = $5,279.17, shown on the December invoice. Wednesday 11 November is Veterans Day: nothing settles that day (Chapter 112), but the rebate still accrues, because accrual runs on calendar days.",
+    "Calls and batch. Monday’s call was issued by 10:00 New York, before the trade, so the real-time figure is informational until the 19:00 New York batch (08:00 Tuesday in Hong Kong) sets the official requirement. Any call would be issued by 10:00 on Tuesday and be due by 15:00. Here excess stays at about $209.55m: no call."
+   ],
+   "src": "Primer ch. 134, 134.6 Financing and billing engines"
+  },
+  {
+   "t": "Company N rallies",
+   "tag": "Illustrative, Primer ch. 134, 134.6 Financing and billing engines",
+   "lines": [
+    "N closes at $52.00. The short is worth 50,000 × $52.00 = $2.6m, a loss of $100,000, so equity falls to $599.9m. The requirement becomes $390m + 18% × $2.6m = $390.468m and excess $599.9m − $390.468m = $209.432m.",
+    "N closes at $55.00. The short is worth $2.75m, a loss of $250,000; the add-on is 18% × $2.75m = $495,000; equity is $599.75m, the requirement $390.495m and excess $209.255m.",
+    "Attribution at the trade price. The N short adds $0.45m of $390.45m, which is 0.12% of the requirement. The full rate-card attribution is base 18% × $1,802.5m = $324.45m, concentration $36m, and liquidity and borrow $30m: $390.45m in total (Figure 134.3).",
+    "A loss on the short reduces excess twice: once through equity (the loss) and once through the requirement (18% of the higher value). At $55.00 the combined effect is $250,000 + $495,000 = $745,000. The engine shows both, because a treasurer needs to know which lever to pull."
+   ],
+   "src": "Primer ch. 134, 134.6 Financing and billing engines"
+  },
+  {
+   "t": "Engine load for a mid-sized prime",
+   "tag": "Illustrative, Primer ch. 134, 134.7 Performance and scale",
+   "lines": [
+    "Accounts: 2,000 margin accounts recalculated every five minutes over a 6.5-hour session is 12 runs an hour × 6.5 hours = 78 runs per account, so 2,000 × 78 = 156,000 account recalculations a day.",
+    "Positions and scenarios: with 1.5m positions across the client base, a risk-based model under 1,000 scenarios needs 1.5m × 1,000 = 1.5bn position revaluations for each full run.",
+    "No bank publishes its real-time margin figures; these numbers are illustrative only."
+   ],
+   "src": "Primer ch. 134, 134.7 Performance and scale"
+  }
+ ],
+ "table": {
+  "t": "CCP engines",
+  "h": [
+   "Engine",
+   "Method"
+  ],
+  "r": [
+   [
+    "STANS (OCC)",
+    "MC 99% ES, 2 days"
+   ],
+   [
+    "SPAN 2 (CME)",
+    "Successor framework to SPAN"
+   ],
+   [
+    "Prisma (Eurex)",
+    "Portfolio margin by liquidation group"
+   ]
+  ],
+  "cap": "Primer ch. 134, Table 134.1."
+ },
+ "desk": [
+  "STANS: Monte Carlo 99% expected shortfall, two days.",
+  "Call states: calculated, issued, agreed, settled, disputed.",
+  "Cash and Treasuries 102% for a borrow.",
+  "HKEX engine hands off overnight to London.",
+  "Desk shorthand: ‘Excess’ and ‘what-if’.",
+  "**On the desk.** Three groups touch a margin engine, and good primes keep them apart. Prime risk owns the parameters (base rates, add-on schedules, scenarios) and changes them only through model governance, with a dated record of every change (Chapter 135). Technology owns the code and releases it through testing, with a parallel run of old and new versions on the same night’s data before a change goes live. Margin operations runs the batch, checks prices and exceptions, and issues the calls (Chapter 114). ‘Is that a parameter change or a code change?’ is the first question when a client’s requirement moves overnight without a trade. (Primer ch. 134)",
+  "**On the desk.** ‘The ETB list is out’ at about 06:30 means the morning list is approved and auto-locates are live. ‘We’ve decremented you’ means the shares are reserved against a locate. ‘Rerate on N’ means a fee change on open borrows. ‘Return the dear ones first’ means the return logic is ordering by fee. Usage differs between banks. (Primer ch. 134)",
+  "**How experts say it.** ‘The batch is in’ means the official overnight run has finished and statements can go. ‘Intraday is ahead of the batch’ means the live requirement is higher than last night’s official figure. ‘Run a what-if on the unwind’ means compute the requirement if the client exits a position. ‘It’s an attribution question’ means the client wants to know which names drive its margin. ‘Push it to the grid’ means run a large calculation in parallel across many servers. ‘The hedge is linked’ means the swap position and the desk’s hedge share one identifier. (Primer ch. 134)"
+ ],
+ "wrong": [
+  "**Trap.** Counting only the loss on a rising short. The requirement also rises with the position’s value.",
+  "**Margining on the regulatory figure.** The engine runs the TIMS grid and the house model and reports the higher, keeping the regulatory figure alongside."
+ ],
+ "links": [
+  "TC9",
+  "TC29",
+  "MP15"
+ ],
+ "recall": [
+  [
+   "Rebate?",
+   "P(r − s)/360."
+  ],
+  [
+   "At $55?",
+   "$745k."
+  ],
+  [
+   "STANS?",
+   "OCC."
+  ]
+ ],
+ "mem": {
+  "cue": "Hit twice",
+  "idea": "A rising short is hit twice: by the loss and by the higher requirement on its larger value.",
+  "pic": "gear"
+ }
+}

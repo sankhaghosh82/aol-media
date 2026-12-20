@@ -1,0 +1,156 @@
+{
+ "why": "The prime’s **own** exposure to an issuer comes from many books. This chapter sets **issuer limits** and the **ADTV** framework, then aggregates Company K.\n\n**Why it matters.** A prime broker that writes a swap buys the shares to hedge it, and the shares are the bank’s own. When the client defaults, the swap disappears and the hedge does not: the bank is left long a stock that the client chose because it was concentrated, crowded or illiquid. Credit Suisse lost about $5.5bn on Archegos partly because its hedges gave it significant shares of a handful of companies. Each client’s limit can be met while the firm, adding up every book, owns ten days of a small company’s trading. This chapter explains how the firm’s own books are limited, name by name and in days of volume, so that one bad client cannot leave the bank with a position it cannot sell. (Primer ch. 86)",
+ "flow": {
+  "h": "Aggregation",
+  "s": [
+   [
+    "Clients",
+    "Swap positions."
+   ],
+   [
+    "Hedge",
+    "Net and buy shares."
+   ],
+   [
+    "Inventory",
+    "CRB."
+   ],
+   [
+    "Collateral",
+    "Pledged names."
+   ],
+   [
+    "Measure",
+    "Days, % shares, % float."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Days of ADTV",
+   "tex": "D=\\frac{P}{\\phi\\,ADTV}",
+   "say": "Firm-wide.",
+   "vars": [
+    [
+     "P",
+     "$29m"
+    ],
+    [
+     "\\phi",
+     "20%"
+    ],
+    [
+     "ADTV",
+     "$14m"
+    ]
+   ],
+   "der": [
+    [
+     "D.",
+     "10.4"
+    ],
+    [
+     "Stress.",
+     "20.7"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company K",
+   "tag": "Illustrative (primer ch. 86)",
+   "lines": [
+    "Aggregate exposure to one Korean mid-cap across three clients, two swap books and inventory, measured in days of ADTV Company K: market value $1.6bn; free float 55% = $880m;",
+    "ADTV $14m; participation 20%; daily capacity 0.20 × $14m = $2.8m.",
+    "Linnet +$8m and Plover −$5m (Asia synthetic book);",
+    "Harbour Point pod +$12m (portfolio swap).",
+    "Longs $20m, shorts $5m, net $15m.",
+    "Northbridge internalises $5m and buys $15m of shares: 15 ÷ 2.8 = 5.4 days.",
+    "The central risk book holds $3m."
+   ],
+   "r": "The flag is recorded in the excess register as a soft-limit excess of 3.6%."
+  },
+  {
+   "t": "Client check",
+   "tag": "Illustrative (primer ch. 86)",
+   "lines": [
+    "Northbridge caps Linnet in Company K at **3 days** of volume at 20% participation, which is **$8.4m**.",
+    "Linnet holds 95% of that, inside its limit; every other client in the name is inside its own limit too.",
+    "Market risk then adds the firm’s whole holding of Company K across all books.",
+    "The firm total is 6.4 days on its own books and 10.4 days with collateral, over the ten-day soft limit."
+   ],
+   "r": "Client and firm limits differ: no client breach does not mean no firm breach."
+  }
+ ],
+ "table": {
+  "t": "Company K",
+  "h": [
+   "Book",
+   "$m"
+  ],
+  "r": [
+   [
+    "Linnet",
+    "+8"
+   ],
+   [
+    "Plover",
+    "−5"
+   ],
+   [
+    "Harbour Point",
+    "+12"
+   ],
+   [
+    "Hedge held",
+    "+15"
+   ],
+   [
+    "CRB",
+    "+3"
+   ],
+   [
+    "Collateral",
+    "+11"
+   ]
+  ],
+  "cap": "Primer ch. 86, Table 86.1."
+ },
+ "desk": [
+  "Market risk limits are set by the independent risk function, not the business.",
+  "Internalised offsets are netted before hedging.",
+  "Issuer caps at 2.5% and 5% of shares or float.",
+  "Actions: stop adding, haircut the collateral, or hedge with an index.",
+  "Desk shorthand: Risk asks ‘what’s our all-in in K?’",
+  "**On the desk.** At 7 a.m. Hong Kong time the Asia market risk analyst runs the issuer report: every name where the firm’s count is over 5 days of ADTV, sorted by days. Company K sits fourth, at 10.4 days, flagged amber for the first time. The analyst checks the ADTV feed against the exchange’s figures, because a corporate action or a block trade can distort a 20-day average, and finds it clean. Split by book, the count shows that collateral, not hedges, pushed it over; her note goes to the desk heads and Sandpiper’s credit officer before the Korean open. (Primer ch. 86)"
+ ],
+ "wrong": [
+  "**Trap.** Checking each client limit alone. The firm’s aggregate in a name can breach even when every client is within limits.",
+  "**Leaving collateral out of the count.** Company K is 6.4 days on Northbridge’s own books but 10.4 days once collateral is added, over the ten-day soft limit."
+ ],
+ "links": [
+  "RK6",
+  "RK12",
+  "MG6"
+ ],
+ "recall": [
+  [
+   "Total?",
+   "$29m."
+  ],
+  [
+   "Days?",
+   "10.4."
+  ],
+  [
+   "Float share?",
+   "3.3%."
+  ]
+ ],
+ "mem": {
+  "cue": "Add every book",
+  "idea": "Add a name across every book (swaps, cash prime, hedges, inventory, collateral, the box) and measure it in days of volume.",
+  "pic": "funnel"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "why": "Who wants to short China shapes demand for inventory. This chapter covers **quants**, **snowballs** and **placings**.\n\n**Why it matters.** Chapter 186 asked where China inventory comes from; this chapter asks who wants it. China’s short demand is unlike New York’s or London’s: few clients short a mainland stock because they think it overvalued. Most want a hedge: a quant fund hedging a basket of small stocks, a broker hedging an option it has sold inside a structured note, an investor hedging shares it must hold to subscribe to an IPO, a holder hedging shares it may not yet sell. Since 2023 the regulators have closed one channel after another, so most of this demand now goes through a single open door, the index futures market, under a hedging-only rule for foreigners. A head of China prime who cannot say which door each client can use cannot price the business. (Primer ch. 187)",
+ "flow": {
+  "h": "Short demand",
+  "s": [
+   [
+    "Quants",
+    "Futures hedge."
+   ],
+   [
+    "Snowballs",
+    "Dealer hedge."
+   ],
+   [
+    "Placings",
+    "Sale limits."
+   ],
+   [
+    "Foreign funds",
+    "Swaps."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Snowball hedge",
+   "tex": "n=\\frac{|\\Delta|N}{S\\times200}",
+   "say": "Futures contracts.",
+   "vars": [
+    [
+     "N",
+     "RMB 100m"
+    ],
+    [
+     "S",
+     "6,505.35"
+    ]
+   ],
+   "der": [
+    [
+     "\\Delta=0.331.",
+     "\\approx25"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Snowball",
+   "tag": "Illustrative (primer ch. 187)",
+   "lines": [
+    "A RMB 100m CSI 1000 snowball, struck on Monday 9 November 2026 Illustrative.",
+    "A dealer sells a one-year RMB 100m snowball note on the CSI 1000, struck at 6,505.35 (assume the index opens on Monday 9 November 2026 at Friday’s close).",
+    "Knock-out at 100%, observed monthly; knock-in at 75%, observed daily; coupon 12% a year (illustrative, inside the range STCN reports).",
+    "Option values use a standard barrier-option formula with 25% volatility, zero interest rates and six months left; they are for illustration.",
+    "Knock-in level: 6,505.35 × 75% = 4,879.01.",
+    "Investor, knocked out at the three-month observation: RMB 100m × 12% × 3 ÷ 12 = RMB 3.0m.",
+    "Never knocked in, never knocked out: RMB 100m × 12% = RMB 12.0m."
+   ],
+   "r": "On the way down from 100% to just above 75%, the dealer’s hedge grew from about 25 to about 108 contracts, buying into the fall and steadying the market; at 75% it sells about 36, adding to the fall."
+  },
+  {
+   "t": "Placing",
+   "tag": "Illustrative (primer ch. 187)",
+   "lines": [
+    "Drongo Partners’ strategic placing in Company Y Illustrative.",
+    "Drongo Partners holds a 10m-share strategic placing in Company Y, a new Shanghai listing.",
+    "Under the October 2023 rule: at most 20% a day, 10m × 20% = 2m shares; at most 50% in the first five days, 10m × 50% = 5m shares.",
+    "Lending the daily maximum, Drongo would lend 2m, 2m and 1m on days one to three, reaching the 5m cap on day three, and nothing on days four and five.",
+    "Since January 2024: nothing during the committed holding period.",
+    "The 10m shares sit in Drongo’s account; short sellers in Company Y need another lender, and few exist (Chapter 186).",
+    "Drongo itself may not short Company Y while its shares are restricted (Section 187.4)."
+   ],
+   "r": "If it wants to cut its exposure, its hedge is the index future, which hedges the market but not Company Y."
+  },
+  {
+   "t": "Hornbill Asset Management and Company Z’s premium",
+   "tag": "Illustrative, Primer ch. 187, 187.5 A+H dual listings",
+   "lines": [
+    "**Set-up.** Company Z’s A-share trades 29.58% above its H-share (premium ratio 1.2958, at the index level). Hornbill Asset Management thinks the premium will narrow to 20%. It cannot borrow enough A-shares through Stock Connect, so it buys Hong Kong dollars (HK$) 100m of Company Z’s H-shares alone.",
+    "If H rises until the premium is 20% with A unchanged: H gains 1.2958 ÷ 1.20 − 1 = 7.98%, or HK$7.98m.",
+    "If instead A falls until the premium is 20% with H unchanged: A falls 1.20 ÷ 1.2958 − 1 = −7.39%. Hornbill was right about the premium and gains nothing on H; a pair with a short A would have made about 7.4% on the A leg.",
+    "If both fall 10%, the premium is unchanged and Hornbill loses HK$10m; a hedged pair would have lost nothing.",
+    "Costs: Hong Kong stamp duty of 0.1% on each side (Chapter 5): HK$100,000 on the purchase and about HK$108,000 on a sale at HK$107.98m."
+   ],
+   "src": "Primer ch. 187, 187.5 A+H dual listings"
+  },
+  {
+   "t": "Kingfisher Capital’s futures hedge on Monday 9 November 2026",
+   "tag": "Illustrative, Primer ch. 187, 187.6 The futures alternative",
+   "lines": [
+    "**Set-up.** Kingfisher Capital, a quant manager in Hong Kong with a QFI licence, holds RMB 200m of CSI 1000 constituent stocks.",
+    "Maximum short hedge: 1.1 × RMB 200m = RMB 220m.",
+    "One IM contract at Friday’s close: 6,505.35 × 200 = RMB 1,301,070. Contracts: 220m ÷ 1.30107m = 169.1, so at most (RMB 219.9m). A plain one-for-one hedge needs about 154 (200m ÷ 1.30107m = 153.7).",
+    "Basis: suppose the front contract trades 2% below the index with 60 days to expiry (illustrative). Rolling the short hedge costs about 2% × 365 ÷ 60 = 12.2% a year, if the gap closes at expiry as it must.",
+    "Against single-stock borrow at an illustrative 8% fee (Section 186.3), the futures hedge is dearer here, but it is available in size, and single-stock borrow in CSI 1000 names largely is not."
+   ],
+   "src": "Primer ch. 187, 187.6 The futures alternative"
+  }
+ ],
+ "table": {
+  "t": "Demand",
+  "h": [
+   "Group",
+   "Tool"
+  ],
+  "r": [
+   [
+    "Quants",
+    "Index futures"
+   ],
+   [
+    "Snowball dealers",
+    "Futures"
+   ],
+   [
+    "Foreign funds",
+    "Short swaps"
+   ]
+  ],
+  "cap": "Primer ch. 187, Table 187.1."
+ },
+ "desk": [
+  "Volatility 25%, zero rates, six months left in the example.",
+  "Strategic placings: 20% a day, 50% in five days limits (Oct 2023).",
+  "Quant hedges use index futures.",
+  "Channels by group in Table 187.1.",
+  "Desk shorthand: ‘雪球’.",
+  "**How experts say it.** ‘We run 1000 enhancement, hedged with IM’ means a long CSI 1000 enhancement basket with CSI 1000 futures sold against it. ‘The basis ate the alpha’ means the futures were so far below the index that rolling the short hedge cost more than the basket earned over the index. (Primer ch. 187)",
+  "**On the desk.** A China prime conversation in November 2026 starts with the question ‘what are you hedging?’. A stock basket under a QFI licence goes to CFFEX futures, sized at up to 1.1 times holdings. An A+H view goes to Hong Kong, with the A leg only if borrow and the Stock Connect caps allow. A single-name short in a new listing or a small cap is quoted as unavailable unless the lending desk has inventory, and the client is offered an index hedge. A request to hedge restricted or 5%-holder shares is refused and referred to compliance. (Primer ch. 187)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking snowball hedges are static. Delta jumps near the barrier.",
+  "**Assuming China’s short demand is mostly bearish.** Most of it is hedging: quant baskets against CSI 500 and CSI 1000 futures, snowball dealers’ hedges, IPO baskets and A+H pairs."
+ ],
+ "links": [
+  "AS16",
+  "AS4",
+  "SY9"
+ ],
+ "recall": [
+  [
+   "KI?",
+   "75%."
+  ],
+  [
+   "Per delta?",
+   "76.86."
+  ],
+  [
+   "Near KI?",
+   "≈108."
+  ]
+ ],
+ "mem": {
+  "cue": "Hedges grow at barrier",
+  "idea": "Snowball hedges grow suddenly near the barrier, so dealer demand for shorts jumps exactly when markets fall.",
+  "pic": "umbrella"
+ }
+}

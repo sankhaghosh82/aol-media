@@ -1,0 +1,221 @@
+{
+ "why": "Fixed income arbitrage is the most balance-sheet-intensive hedge fund strategy. This chapter covers bond **relative value**, the **cash–futures basis** with conversion factors, carry, net basis and implied repo, **swap-spread** trades and their April 2025 crack, **cross-market** trades, and the **funding** of a basis book under stress.\n\n**Why it matters.** Fixed income arbitrage is the most levered strategy a prime broker finances. A basis fund may hold ten to fifty dollars of Treasury bonds for every dollar of its own capital, borrowing almost all of the cash in repo and posting only a few per cent of margin on its futures. For the bank this is a large, low-margin, balance-sheet-heavy business that uses leverage exposure rather than risk-weighted assets, runs through three desks at once (repo, futures clearing and the cash Treasury desk) and becomes a systemic question whenever haircuts or futures margins rise together. Hedge funds’ repo borrowing reached $3.38tn in the second quarter of 2026, more than their prime brokerage borrowing against equities and credit combined, so anyone who wants to talk at depth with a head of prime brokerage, a repo trader or a regulator must understand this trade line by line. (Primer ch. 38)",
+ "flow": {
+  "h": "Basis trade lifecycle",
+  "s": [
+   [
+    "Entry",
+    "Buy CTD bond; sell futures."
+   ],
+   [
+    "Finance",
+    "Term repo to delivery (3.95%)."
+   ],
+   [
+    "Carry",
+    "Coupon accrual less repo."
+   ],
+   [
+    "Deliver",
+    "Invoice = F × CF + accrued."
+   ],
+   [
+    "Stress",
+    "Haircuts and margin up together."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Gross and net basis",
+   "tex": "GB=P-F\\cdot CF,\\quad NB=GB-\\text{carry}",
+   "say": "Cash price against the futures-implied price.",
+   "vars": [
+    [
+     "P",
+     "95.485"
+    ],
+    [
+     "F",
+     "107.6875"
+    ],
+    [
+     "CF",
+     "0.8870"
+    ]
+   ],
+   "der": [
+    [
+     "Gross.",
+     "-0.034\\ (-1.1/32)"
+    ],
+    [
+     "Carry.",
+     "0.537-0.539\\approx-0.002"
+    ],
+    [
+     "Net.",
+     "-1.0/32"
+    ]
+   ]
+  },
+  {
+   "n": "Implied repo",
+   "tex": "IRR=\\Big(\\frac{F\\cdot CF+AI_T}{P_{dirty}}-1\\Big)\\frac{360}{d}",
+   "say": "Financing rate implied by buying cash and delivering.",
+   "vars": [
+    [
+     "d",
+     "51"
+    ]
+   ],
+   "der": [
+    [
+     "Compare.",
+     "market\\ repo\\ 3.95\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Swap-spread carry",
+   "tex": "c\\approx(y_T-s)+(SOFR-repo)",
+   "say": "Treasury yield over swap plus SOFR over repo.",
+   "vars": [
+    [
+     "y_T-s",
+     "-swap spread"
+    ]
+   ],
+   "der": [
+    [
+     "Sign.",
+     "depends on spread and repo"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "April 2025",
+   "tag": "Observed (primer ch. 38 case study)",
+   "lines": [
+    "Crowded swap-spread trades in Q1 2025.",
+    "Weak 3-year auction added pressure; 10-year yields **+47bp** in a week.",
+    "Treasuries cheapened relative to swaps; trades unwound."
+   ],
+   "r": "Crowded RV trades unwind together."
+  },
+  {
+   "t": "A December 2026 10-year note basis trade, from entry to delivery (illustrative prices)",
+   "tag": "Illustrative, Primer ch. 38, 38.2 The cash–futures basis trade",
+   "lines": [
+    "**Set-up.** Contract terms are CBOT’s for ZNZ6; the three notes, their prices and the repo rate are illustrative. Trade date Monday 9 November 2026, settlement Tuesday 10 November; delivery on the last delivery day, December 2026 (51 days). Term repo to delivery 3.95% (SOFR was 3.92% on 5 November 2026 ); futures price 107-22 (107.6875).",
+    "Conversion factors (CME formula, maturities from 1 December 2026 rounded down to quarters): note A, 3.875% August 2033 (6 years 6 months), 0.8870; note B, 4.125% February 2034 (7 years), 0.8941; note C, 3.875% August 2034 (7 years 6 months), 0.8732.",
+    "Clean prices at yields of 4.66%, 4.70% and 4.74%: 95.485, 96.490 and 94.430. Gross basis of A = 95.485 − 107.6875 × 0.8870 = −0.034, about −1.1/32. For B it is +6.6/32 and for C +12.7/32.",
+    "Carry of A to 31 December: accrued interest rises from 0.9161 to 1.4531 points (coupon income 0.537), less repo on the dirty price 96.401 × 3.95% × 51 ÷ 360 = 0.539, so carry ≈ −0.002. Net basis ≈ −0.032 (−1.0/32). For B and C it is +5.8/32 and +12.6/32.",
+    "Implied repo rate of A = ((107.6875 × 0.8870 + 1.4531) ÷ 96.401 − 1) × 360 ÷ 51 = 4.18%; B 2.64%; C 1.03%. A is the CTD, and its implied repo is 23bp above the 3.95% repo rate, wider than the 0–15bp typical of recent years so that the arithmetic is visible.",
+    "Position: buy $500m face of A for $482.0m including accrued interest; sell $500m ÷ $100,000 × 0.8870 = 4,435 contracts. Repo $472.4m at a 2% haircut, so the fund puts up $9.6m; futures initial margin 4,435 × $1,875 = $8.3m. Capital committed $18.0m; leverage on it 482.0 ÷ 18.0 ≈ 27 times.",
+    "Suppose yields rise 20bp by delivery. A’s clean price falls to 94.473 and the futures converge to 94.473 ÷ 0.8870 = 106.508. The short futures earn (107.6875 − 106.508) × $1,000 × 4,435 = $5.23m of variation margin, while the bonds lose $5.06m of value.",
+    "At delivery the fund delivers 4,435 × $100,000 = $443.5m face and receives an invoice of $425.43m; it sells the remaining $56.5m ‘tail’ in the market for $54.20m and repays repo interest of $472.4m × 3.95% × 51 ÷ 360 = $2.64m. Result: 425.43 + 54.20 + 5.23 − 482.00 − 2.64 = +$0.21m. With yields unchanged the result is the same: the hedge removes the rate risk.",
+    "Charge the fund’s own $9.6m at the same 3.95% (−$0.05m) and illustrative clearing fees of $1 per contract per side (−$0.01m): net $0.149m. Check: $482.0m × (4.18% − 3.95%) × 51 ÷ 360 = $0.158m before fees. On $18.0m committed that is about 5.9% a year above cash."
+   ],
+   "src": "Primer ch. 38, 38.2 The cash–futures basis trade"
+  },
+  {
+   "t": "Margin and repo-haircut arithmetic on Shearwater’s book",
+   "tag": "Primer ch. 38, 38.5 Funding",
+   "lines": [
+    "Cash borrowed in repo = $30.0bn − $0.3bn haircut = $29.7bn, or 9.9 times NAV.",
+    "Leverage measures: long assets ÷ NAV = $30bn ÷ $3bn = 10 times; gross notional (cash plus futures) ÷ NAV = $60bn ÷ $3bn = 20 times; long assets ÷ margin posted = $30bn ÷ $0.9bn ≈ 33 times.",
+    "Normal-day earnings (illustrative): a 15bp spread of implied repo over repo on $30bn is $45m a year, 1.5% of NAV. The fund’s own $3bn also earns roughly a money-market rate, about $118m a year at 3.92%: the $2.1bn buffer is held in Treasury bills; the $600m of futures margin is posted as Treasury bills, which CME accepts, so the fund keeps their yield (cash left at an FCM earns only what the FCM chooses to pay, usually below market); and the $300m of haircuts pays for part of the bonds and so saves repo interest. All before fees and costs.",
+    "Stress: the bilateral dealers impose a 2% haircut (+$300m), sponsored and tri-party haircuts rise to 3% (+ $150m), and futures margin rises 30%, as in March 2020 (+$180m). Extra collateral: $630m.",
+    "At the same time the futures rally half a point more than the cash bonds, a widening of the basis like March 2020’s. The short futures pay variation margin of 0.5% × $30bn = $150m in cash that day. The long bonds have not risen in price, so nothing comes back from the repo lenders: the repo is unaffected and the fund simply loses the $150m of liquidity. (In a general rally the futures would pay out the full move each day, while the bonds’ matching gain would come back only through a repo margin call, often a day later and subject to thresholds, so the cash gap on the day would be larger.)",
+    "Total cash demand $780m. Liquidity left: $2.1bn − $0.78bn = $1.32bn, still 44% of NAV. A fund running the same book on $1bn of capital (30 times leverage) would have started with $100m of liquidity against a $780m call and would have to sell bonds."
+   ],
+   "src": "Primer ch. 38, 38.5 Funding"
+  }
+ ],
+ "table": {
+  "t": "CBOT Treasury futures",
+  "h": [
+   "Contract",
+   "Face",
+   "Deliverable"
+  ],
+  "r": [
+   [
+    "2-year (TU)",
+    "$200,000",
+    "1¾–2 years"
+   ],
+   [
+    "5-year (FV)",
+    "$100,000",
+    "4y2m–5¼y"
+   ],
+   [
+    "10-year (TY)",
+    "$100,000",
+    "6½ to <8 years"
+   ],
+   [
+    "Ultra 10 (TN)",
+    "$100,000",
+    "9y5m–10y"
+   ],
+   [
+    "Bond (US)",
+    "$100,000",
+    "15 to <25 years"
+   ],
+   [
+    "Ultra (UB)",
+    "$100,000",
+    "25–30 years"
+   ]
+  ],
+  "cap": "Primer ch. 38, Table 38.2."
+ },
+ "desk": [
+  "DV01-neutral ratio = DV01 bought ÷ DV01 sold; butterfly = 2 × body − (wings).",
+  "Swap-spread carry ≈ −swap spread + (SOFR − repo).",
+  "April 2025: crowded swap-spread trades unwound as Treasuries cheapened after a weak 3-year auction.",
+  "Cross-market: Bund (6% notional coupon), Long Gilt (4%), 10-year JGB (6%).",
+  "Basis desks talk in 32nds and ‘IRR over repo’; primes and repo desks set haircuts that decide leverage.",
+  "**On the desk.** Before quarter-end the repo desk sends the basis clients their ‘balance-sheet price’: the spread at which it will roll repo over the reporting date. Funds with term repo arranged months earlier pay nothing extra; funds rolling overnight pay the turn, and some move positions to sponsored repo or reduce size. The prime’s credit team runs the same book through a March 2020 scenario every week. (Primer ch. 38)",
+  "**How experts say it.** ‘Long the basis’ means long cash bonds and short futures; ‘short the basis’ is the opposite. ‘The CTD switched’ means a different bond in the basket has become cheapest to deliver, changing the hedge ratio. ‘Implied repo is 12 over’ means the CTD’s implied repo is 12bp above term SOFR: the trade’s gross edge. ‘They’re paying for the turn’ means a fund is rolling repo over a quarter-end or year-end at a higher rate. ‘The 10s are trading special’ means the on-the-run 10-year note is expensive to borrow in repo. ‘Swap spreads are minus 40’ means the 10-year swap rate is 40bp below the Treasury yield. ‘We’ll clear it done-away’ means the fund executes with one dealer and clears through its sponsor. (Primer ch. 38)"
+ ],
+ "wrong": [
+  "**Trap.** Calling the basis trade riskless because it converges at delivery. Before delivery the fund must survive margin and haircut increases on both legs.",
+  "Treating convergence at delivery as safety; margin and haircuts can force exit before."
+ ],
+ "links": [
+  "ST6",
+  "MK35",
+  "MP2",
+  "FX5"
+ ],
+ "recall": [
+  [
+   "Gross basis formula?",
+   "P − F × CF."
+  ],
+  [
+   "CTD?",
+   "Note A."
+  ],
+  [
+   "Stress collateral?",
+   "$630m."
+  ],
+  [
+   "10y move April 2025?",
+   "+47bp."
+  ]
+ ],
+ "mem": {
+  "cue": "Basis = cash − F × CF",
+  "idea": "Basis = cash − F × CF; it converges at delivery, but funding and haircuts decide whether the fund survives to get there.",
+  "pic": "bridge"
+ }
+}

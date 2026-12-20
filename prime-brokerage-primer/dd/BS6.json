@@ -1,1 +1,124 @@
-{"why": "A prime broker is a **family of legal entities**. **US cash prime** sits in the broker-dealer because margin and customer-protection rules assume one; **swaps** in the bank or BD; **London** is the non-US hub. After Brexit, euro-area entity assets of nine large banks rose from **€275bn to over €1.3tn**. **CRD Art. 21b** requires an **IPU** above **€40bn**; **CRD VI** third-country branch rules apply from **11 January 2027**. **QFC rules and ISDA protocols** stop close-out on a parent's failure but not on the entity's own default. Remote booking (sales in Hong Kong, contract in London, hedge in Hong Kong) is common and closely watched.", "flow": {"h": "Where a trade lives", "s": [["Sales", "Local licensed entity."], ["Contract", "Booking entity (e.g. plc)."], ["Hedge", "Executed locally."], ["Custody", "Local CSD."], ["Capital", "Booking entity."], ["Resolution", "Entity regime."]]}, "maths": [{"n": "IPU test", "tex": "\\text{IPU required if}\\ \\sum A_{EU}\\ge\\text{EUR }40\\text{bn}", "say": "Third-country groups above the threshold need an EU intermediate parent.", "vars": [], "der": []}], "ex": [{"t": "A Hong Kong client's swap booked in London", "tag": "Illustrative (primer ch. 98)", "lines": ["Fund asks Northbridge's Hong Kong sales trader for a $50m long TRS on a HK stock.", "ISDA is with Northbridge International plc: booked directly in London (remote booking).", "The plc buys $50m of the stock using the Hong Kong entity as executing broker.", "Shares settle in CCASS, held for the plc.", "Capital and close-out follow the plc's regime."], "r": "Clients face one specific entity; recovery depends on its regime."}], "table": {"t": "Entity markers", "h": ["Marker", "Value"], "r": [["Euro-area entity assets after Brexit", "€275bn → €1.3tn+"], ["IPU threshold", "€40bn"], ["CRD VI branch rules", "11 Jan 2027"]], "cap": "Primer ch. 98."}, "desk": ["Know which entity each client faces.", "QFC stays apply to parent failure only.", "Remote booking draws supervisory scrutiny."], "wrong": ["**Assuming the group stands behind every entity.**", "**Ignoring local hedge custody.**"], "links": ["BS1", "LG5", "RG2", "CS2"], "recall": [["IPU threshold?", "€40bn."], ["CRD VI branch rules?", "11 Jan 2027."], ["Euro-area assets after Brexit?", "€1.3tn+."]], "mem": {"cue": "Face the entity, not the brand", "idea": "Booking entity decides capital, rules and recovery.", "pic": "tree"}}
+{
+ "why": "A prime broker is a **family of legal entities**. **US cash prime** sits in the broker-dealer because margin and customer-protection rules assume one; **swaps** in the bank or BD; **London** is the non-US hub. After Brexit, euro-area entity assets of nine large banks rose from **€275bn to over €1.3tn**. **CRD Art. 21b** requires an **IPU** above **€40bn**; **CRD VI** third-country branch rules apply from **11 January 2027**. **QFC rules and ISDA protocols** stop close-out on a parent's failure but not on the entity's own default. Remote booking (sales in Hong Kong, contract in London, hedge in Hong Kong) is common and closely watched.",
+ "flow": {
+  "h": "Where a trade lives",
+  "s": [
+   [
+    "Sales",
+    "Local licensed entity."
+   ],
+   [
+    "Contract",
+    "Booking entity (e.g. plc)."
+   ],
+   [
+    "Hedge",
+    "Executed locally."
+   ],
+   [
+    "Custody",
+    "Local CSD."
+   ],
+   [
+    "Capital",
+    "Booking entity."
+   ],
+   [
+    "Resolution",
+    "Entity regime."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "IPU test",
+   "tex": "\\text{IPU required if}\\ \\sum A_{EU}\\ge\\text{EUR }40\\text{bn}",
+   "say": "Third-country groups above the threshold need an EU intermediate parent.",
+   "vars": [],
+   "der": [
+    [
+     "Add the total assets of every EU institution and branch of the third-country group.",
+     "\\textstyle\\sum A_{EU}"
+    ],
+    [
+     "Compare with the threshold.",
+     "\\sum A_{EU}\\ge\\text{EUR }40\\text{bn}"
+    ],
+    [
+     "If met, the EU entities must sit under one EU intermediate parent (two where rules require separate banking and investment firm parents).",
+     "\\Rightarrow\\text{IPU}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A Hong Kong client's swap booked in London",
+   "tag": "Illustrative (primer ch. 98)",
+   "lines": [
+    "Fund asks Northbridge's Hong Kong sales trader for a $50m long TRS on a HK stock.",
+    "ISDA is with Northbridge International plc: booked directly in London (remote booking).",
+    "The plc buys $50m of the stock using the Hong Kong entity as executing broker.",
+    "Shares settle in CCASS, held for the plc.",
+    "Capital and close-out follow the plc's regime."
+   ],
+   "r": "Clients face one specific entity; recovery depends on its regime."
+  }
+ ],
+ "table": {
+  "t": "Entity markers",
+  "h": [
+   "Marker",
+   "Value"
+  ],
+  "r": [
+   [
+    "Euro-area entity assets after Brexit",
+    "€275bn → €1.3tn+"
+   ],
+   [
+    "IPU threshold",
+    "€40bn"
+   ],
+   [
+    "CRD VI branch rules",
+    "11 Jan 2027"
+   ]
+  ],
+  "cap": "Primer ch. 98."
+ },
+ "desk": [
+  "Know which entity each client faces.",
+  "QFC stays apply to parent failure only.",
+  "Remote booking draws supervisory scrutiny."
+ ],
+ "wrong": [
+  "**Assuming the group stands behind every entity.**",
+  "**Ignoring local hedge custody.**"
+ ],
+ "links": [
+  "BS1",
+  "LG5",
+  "RG2",
+  "CS2"
+ ],
+ "recall": [
+  [
+   "IPU threshold?",
+   "€40bn."
+  ],
+  [
+   "CRD VI branch rules?",
+   "11 Jan 2027."
+  ],
+  [
+   "Euro-area assets after Brexit?",
+   "€1.3tn+."
+  ]
+ ],
+ "mem": {
+  "cue": "Face the entity, not the brand",
+  "idea": "Booking entity decides capital, rules and recovery.",
+  "pic": "tree"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "why": "A lent share is a **bundle**. This chapter tracks **manufactured dividends**, **tax**, elections and **voting** on loan.\n\n**Why it matters.** A share is a bundle: a price, a stream of dividends, a set of elections and a vote. Securities lending moves the whole bundle to the borrower, but the lender wants to keep everything except the vote, and sometimes the vote too. Every dividend, rights issue and shareholder meeting therefore creates work and risk along the chain from pension fund to hedge fund. A prime broker that mishandles a manufactured dividend or misses an election pays out of its own pocket, and a lender that recalls to vote can squeeze a short seller. (Primer ch. 61)",
+ "flow": {
+  "h": "Dividend chain",
+  "s": [
+   [
+    "Record date",
+    "Buyer is holder."
+   ],
+   [
+    "Short pays",
+    "Kestrel debited."
+   ],
+   [
+    "Prime passes",
+    "To agent."
+   ],
+   [
+    "Agent pays",
+    "To lender."
+   ],
+   [
+    "Tax",
+    "871(m) for foreign lenders."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Foreign lender",
+   "tex": "P=D(1-t)",
+   "say": "Net payment after treaty withholding.",
+   "vars": [
+    [
+     "D",
+     "$300,000"
+    ],
+    [
+     "t",
+     "15%"
+    ]
+   ],
+   "der": [
+    [
+     "P.",
+     "\\$255{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Brindle",
+   "tag": "Illustrative (primer ch. 61)",
+   "lines": [
+    "500,000 × $0.60 = **$300,000**.",
+    "Kestrel → Northbridge → Thornfield → Saltmarsh.",
+    "No one in the chain is on the register except the buyer."
+   ],
+   "r": "Manufactured payments mirror real ones."
+  },
+  {
+   "t": "Votes",
+   "tag": "Primer ch. 61",
+   "lines": [
+    "Lending transfers legal title, so the vote at the record date goes to whoever holds the shares.",
+    "To vote, the lender must recall before the record date and allow for the settlement cycle.",
+    "Many owners’ stewardship and ESG policies require recall for contested or significant meetings.",
+    "Recalls tighten borrow just before record dates: ‘they’re recalling for the vote’."
+   ],
+   "r": "Votes cost lending revenue: owners trade fee income against governance, and borrowers should expect recalls around meetings."
+  },
+  {
+   "t": "A lender elects scrip on lent Hong Kong shares",
+   "tag": "Illustrative, Primer ch. 61, 61.2 Elective events",
+   "lines": [
+    "**Set-up.** A lender has 1,000,000 shares of a Hong Kong-listed company on loan. The company declares 2.00 Hong Kong dollars (HK$2.00) a share, payable in cash or in scrip at a reference price of HK$50.00.",
+    "Cash option: 1,000,000 × HK$2.00 = HK$2.0m. Scrip option: HK$2.0m ÷ HK$50.00 = 40,000 new shares.",
+    "The lender’s agent gives notice before the agent’s deadline that the lender elects scrip. The loan becomes 1,040,000 shares.",
+    "By the time the borrower buys the 40,000 shares, the price is HK$52.00, so they cost 40,000 × HK$52.00 = HK$2.08m.",
+    "The borrower is HK$80,000 worse off than if it had paid cash, which is why valuable scrip options are priced into borrow fees."
+   ],
+   "src": "Primer ch. 61, 61.2 Elective events"
+  },
+  {
+   "t": "Saltmarsh recalls Pellham Devices to vote",
+   "tag": "Illustrative, Primer ch. 61, 61.3 Voting",
+   "lines": [
+    "**Set-up.** Saltmarsh has lent 500,000 Pellham Devices at $40.00 ($20.0m) to Northbridge at 2.00% a year, and Northbridge has on-lent to Kestrel at 2.50% (the canonical loan of Chapters 56 and 57). Pellham calls a meeting to approve a contested merger, and Saltmarsh’s policy triggers a recall ten days before the record date.",
+    "Lost lending fee for ten days: $20.0m × 2.00% × 10 ÷ 360 = $11,111, of which Saltmarsh loses 85% ($9,444) and Thornfield 15% ($1,667).",
+    "Northbridge must return 500,000 shares within the settlement cycle. Kestrel is still short, so Northbridge must find another lender or buy the shares in on Kestrel’s behalf (Chapter 59).",
+    "Other lenders are recalling too, and Northbridge re-borrows at 3.00%. For ten days Northbridge pays $20.0m × 3.00% × 10 ÷ 360 = $16,667 while charging Kestrel $13,889 at 2.50%: a $2,778 loss on the loan, unless it reprices Kestrel’s borrow."
+   ],
+   "src": "Primer ch. 61, 61.3 Voting"
+  },
+  {
+   "t": "What a record-date spike costs Kestrel",
+   "tag": "Illustrative, Primer ch. 61, 61.4 Record-date effects",
+   "lines": [
+    "**Set-up.** Kestrel is short 500,000 Pellham Devices ($20.0m), paying Northbridge 2.50% a year. Ahead of a contested vote, recalls push the rate Northbridge must pay, and passes on, to 8.00% for five days.",
+    "Extra fee: $20.0m × (8.00% − 2.50%) × 5 ÷ 360 = $15,278.",
+    "Small for one name, but material across dozens of names in the same season. Kestrel’s alternatives: cover before the recall wave, pre-borrow on term (Chapter 59) or move the short to a swap (Chapter 68)."
+   ],
+   "src": "Primer ch. 61, 61.4 Record-date effects"
+  }
+ ],
+ "table": {
+  "t": "Withholding",
+  "h": [
+   "Market",
+   "Rate"
+  ],
+  "r": [
+   [
+    "US",
+    "30%"
+   ],
+   [
+    "Japan",
+    "15.315%"
+   ],
+   [
+    "Hong Kong",
+    "0%"
+   ],
+   [
+    "China",
+    "10%"
+   ],
+   [
+    "Korea",
+    "22%"
+   ],
+   [
+    "Taiwan",
+    "21%"
+   ]
+  ],
+  "cap": "Primer ch. 61, Table 61.1."
+ },
+ "desk": [
+  "Manufactured dividends are also called substitute payments or payments in lieu.",
+  "Hong Kong has no withholding, so no tax wedge on lending.",
+  "Voting: lenders recall before the record date; borrowers can vote borrowed shares.",
+  "Rights issues and elections must be offered back to the lender.",
+  "Desk shorthand: Ops teams call it ‘MD’ and ‘claims’.",
+  "**On the desk.** Asset-servicing teams at large prime brokers keep an event calendar for every security on loan in or out and flag open elections on borrowed positions to the stock-loan desk daily. For a valuable election the desk often returns the shares before the deadline and re-borrows afterwards, rather than carry the risk of manufacturing the outturn. (Primer ch. 61)",
+  "**How experts say it.** ‘They’ve gone on restriction over record’: the lender will not lend over the dividend record date, usually for tax reasons. ‘Manufactured at 100%’ or ‘at the lender’s rate’: the manufactured dividend is the gross dividend, or the net the lender would have received after its own withholding. ‘Gyaku-hibu is maxed’: the JSF premium charge in Japan has hit its maximum rate. (Primer ch. 61)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming a lender keeps its vote. Lending transfers legal title; only a recall restores it.",
+  "**Treating a manufactured dividend as a dividend for tax.** In the US it is not a qualified dividend, and for foreign lenders it is a dividend equivalent under Section 871(m)."
+ ],
+ "links": [
+  "SL11",
+  "SL9",
+  "SY7"
+ ],
+ "recall": [
+  [
+   "Payment?",
+   "$300,000."
+  ],
+  [
+   "US rate?",
+   "30%."
+  ],
+  [
+   "Vote?",
+   "Recall."
+  ]
+ ],
+ "mem": {
+  "cue": "Borrower pays dividend",
+  "idea": "The borrower pays the lender a manufactured dividend; the lender recalls the shares if it wants to vote.",
+  "pic": "key"
+ }
+}

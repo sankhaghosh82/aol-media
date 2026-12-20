@@ -1,0 +1,184 @@
+{
+ "why": "Cases join the tools. This chapter runs **onboarding**, **default**, **squeeze** and **repricing** end to end.",
+ "flow": {
+  "h": "Four cases",
+  "s": [
+   [
+    "Onboard",
+    "Eider."
+   ],
+   [
+    "Default",
+    "Shoveler."
+   ],
+   [
+    "Squeeze",
+    "Grebe."
+   ],
+   [
+    "Reprice",
+    "Five clients."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stress build",
+   "tex": "S=M+C+T_5+K",
+   "say": "Four components.",
+   "vars": [
+    [
+     "M",
+     "71.85"
+    ],
+    [
+     "C",
+     "240"
+    ],
+    [
+     "T_5",
+     "120"
+    ],
+    [
+     "K",
+     "27"
+    ]
+   ],
+   "der": [
+    [
+     "S.",
+     "\\$458.85\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Shoveler",
+   "tag": "Illustrative (primer ch. 198)",
+   "lines": [
+    "Shoveler Capital, an $800m concentrated long-biased fund, faces **12%** redemptions; its early warning was a $60m withdrawal of excess.",
+    "A market shock costs it **−$162.0m**.",
+    "Northbridge’s calls of $141.96m at the LLC and $5.2m at the plc go unpaid and become defaults under the PBA and the ISDA on **Day 0**.",
+    "The liquid LLC book ($470m long, $306m short) is hedged, then sold half on Day 1 and half on Day 2: market loss −$12.59m and trading costs of $4.66m."
+   ],
+   "r": "Close out fast and in order: hedge first, sell second, and pursue each entity’s claim under its own agreement."
+  },
+  {
+   "t": "Tidewell",
+   "tag": "Illustrative (primer ch. 198)",
+   "lines": [
+    "Tidewell Batteries, a US small cap at $20, and Grebe Capital, a $600m fund short 1.5m shares ($30m, 5.0% of NAV, exactly its single-short cap).",
+    "The stock rises **60%**, so the short grows to $48m and breaches the cap without Grebe selling anything.",
+    "Utilisation of the lendable supply rises from **80% to 95%**: the name goes special and the fee jumps.",
+    "Lenders recall; with no other borrow on the street, the prime issues a buy-in for **Friday**."
+   ],
+   "r": "A squeeze hits price, borrow cost and supply at once, so a short’s limits must be set on all three."
+  },
+  {
+   "t": "Eider’s stress build at Northbridge ($m; illustrative)",
+   "tag": "Illustrative, Primer ch. 198, 198.1 Onboarding a new platform",
+   "lines": [
+    "**Set-up.** The book at Northbridge: US cash longs 1,050 (beta 1.05) and shorts 950 (beta 1.00); Europe swap longs 600 (beta 1.0) and shorts 560 (beta 0.95); Japan swap longs 400 and shorts 380 (beta 1.0 both); Asia ex-Japan swap longs 550 (beta 1.1) and shorts 510 (beta 1.0). GMV 5,000: cash 2,000, swaps 3,000 (short and beta values implied by the chapter’s own arithmetic).",
+    "Market. US (1,102.5 − 950) × 20% = 30.50; Europe (600 − 532) × 20% = 13.60; Japan 20 × 20% = 4.00; Asia ex- Japan (605 − 510) × 25% = 23.75. Total 71.85.",
+    "Crowding. Crowded longs 900 and crowded shorts 700 move 15% against the fund: 1,600 × 15% = 240.0.",
+    "Top five longs. 5 × $60m × 40% = 120.0.",
+    "Close-out. 4,000 × 0.3% + 800 × 1.0% + 200 × 3.5% = 12.0 + 8.0 + 7.0 = 27.0.",
+    "Stress loss = 71.85 + 240.0 + 120.0 + 27.0 = 458.85."
+   ],
+   "src": "Primer ch. 198, 198.1 Onboarding a new platform"
+  },
+  {
+   "t": "Eider at Harbour Point’s prices: revenue, cost and balance sheet",
+   "tag": "Illustrative, Primer ch. 198, 198.1 Onboarding a new platform",
+   "lines": [
+    "Revenue. At those prices Eider’s book earns an estimated $26.0m a year, 52bp of the $5bn of GMV, net of funding at FTP and sourcing (Section 158.3’s definition of net revenue). Operating cost is $7.0m.",
+    "Funding. A debit of $0.8bn funded at the book’s blended FTP of 10.1bp (Section 53.4) costs $0.81m, already inside the $26.0m.",
+    "Leverage exposure, netted and internalised, using Table 93.8’s intensities: 0.39 × $2.0bn of cash GMV + 0.37 × $3.0bn of swap GMV = $1.89bn. Standalone: 0.67 × 2.0 + 1.22 × 3.0 = $5.0bn.",
+    "G-SIB cost (Sections 103.7 and 104.3): LE × $0.117m plus the box-funded debit (68% × $0.8bn = $0.544bn) × 75% STWF weight × $2.1m = 0.221 + 0.857 = $1.08m, 5.7bp of $1.89bn.",
+    "Return, netted: ($26.0m − $7.0m) ÷ $1.89bn = 100.5bp against 64 + 5.7 = 69.7bp. It passes by 30.8bp.",
+    "Return, standalone: $19.0m ÷ $5.0bn = 38.0bp against 64bp plus a G-SIB cost of $1.44m (2.9bp) = 66.9bp. It fails by 28.9bp.",
+    "Capital at 4% × $1.89bn = $75.6m; return on equity (RoE) after 25% tax = $19.0m × 0.75 ÷ $75.6m = 18.8%, against the 12% hurdle."
+   ],
+   "src": "Primer ch. 198, 198.1 Onboarding a new platform"
+  },
+  {
+   "t": "The close-out (illustrative; Sections 90.3–90.4)",
+   "tag": "Illustrative, Primer ch. 198, 198.2 A default",
+   "lines": [
+    "**Set-up.** LLC, cash account, sold under the PBA from Day 1:",
+    "The liquid book ($470m long, $306m short) is sold half on Day 1, with the market down 3%, and half on Day 2, cumulatively down 4.5%. On the beta-adjusted net of $335.6m, the market loss is half at 3% = −$5.03m and half at 4.5% = −$7.55m, total −$12.59m. Trading costs 0.6% × $776m = $4.66m.",
+    "On Day 1 a short-seller report gaps the top name down a further 50%: −$60.0m.",
+    "The remaining $60m is sold as a risk-transfer block at a 12% discount: −$7.2m.",
+    "LLC loss $84.44m against equity of $74.0m: deficiency $10.44m. Plc, swaps, terminated at the ETD on Day 2:",
+    "Asia longs fall 4% and shorts 2% from Day 0: −$18.0m + $1.92m = −$16.08m.",
+    "Risk-transfer bids for the hedge unwind cost 1.5% of $546m: $8.19m.",
+    "Close-out loss $24.27m against $104.0m of IA and equity: surplus $79.73m."
+   ],
+   "src": "Primer ch. 198, 198.2 A default"
+  }
+ ],
+ "table": {
+  "t": "Cases",
+  "h": [
+   "Case",
+   "Client"
+  ],
+  "r": [
+   [
+    "Onboarding",
+    "Eider"
+   ],
+   [
+    "Default",
+    "Shoveler"
+   ],
+   [
+    "Squeeze",
+    "Grebe"
+   ],
+   [
+    "Repricing",
+    "Five"
+   ]
+  ],
+  "cap": "Primer ch. 198, Table 198.1."
+ },
+ "desk": [
+  "Shoveler: PBA default at 15:00 Day 0, no cure.",
+  "ISDA failure to pay: grace to the end of the next Local Business Day.",
+  "Tidewell recall: lender sells and recalls 0.6m shares.",
+  "Northbridge buys in Grebe’s 0.3m shares on Friday.",
+  "Desk shorthand: ‘Day 0’.",
+  "**How experts say it.** ‘It’s gone special’: Tidewell has moved into the special bucket (Section 58.6). ‘Allocations are going out’: the prime is rationing the scarce shares pro rata (Section 59.5). ‘We’re the last borrow on the street’: no other lender has supply, so the recall cannot be replaced (Section 59.5). (Primer ch. 198)",
+  "**How experts say it.** A head of prime coverage: ‘Price follows balance sheet.’ Pintail’s +25bp is the price of the LE it keeps (Section 53.6). A treasurer: ‘We’re your box.’ Larch’s best argument at its next review is internal cover, not size (Section 53.6). A treasurer, before a lock-up: ‘What are the outs?’ The answer decides how fast any of these prices can move (Section 53.6; Section 105.2). (Primer ch. 198)"
+ ],
+ "wrong": [
+  "**Trap.** Treating cases as separate topics. Each one uses tools from risk, lending, documents and economics together.",
+  "**Selling a defaulted book before hedging it.** Hedge the market exposure first, then sell; in the Shoveler close-out the market loss alone was −$12.59m over two days."
+ ],
+ "links": [
+  "PR6",
+  "RK11",
+  "BZ17"
+ ],
+ "recall": [
+  [
+   "Eider?",
+   "$458.85m."
+  ],
+  [
+   "Shock?",
+   "−$162.0m."
+  ],
+  [
+   "Utilisation?",
+   "95%."
+  ]
+ ],
+ "mem": {
+  "cue": "Four stories",
+  "idea": "Four end-to-end stories, onboarding, default, squeeze and repricing, use every tool in the primer at once.",
+  "pic": "compass"
+ }
+}

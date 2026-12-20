@@ -1,1 +1,118 @@
-{"why": "On **19 October 1987** the Dow fell **22.6%**, its largest one-day fall. **Portfolio insurance** sold about **$4bn** of index futures mechanically as prices fell. The futures discount broke index arbitrage, and specialists and margin calls jammed. The legacy is **circuit breakers**, cross-margining and stress tests that include **feedback hedging**: selling that is caused by the fall itself.", "flow": {"h": "How it unfolded", "s": [["Fall", "Prices drop."], ["Insurers sell", "~$4bn futures."], ["Basis breaks", "Arbitrage fails."], ["Jam", "Specialists, margin."], ["Legacy", "Circuit breakers."]]}, "maths": [{"n": "Feedback hedging", "tex": "\\Delta Q=-k\\,\\Delta P", "say": "Insurers sell more as prices fall: selling depends on the move.", "vars": [], "der": [["Result.", "\\text{sales amplify the fall}"]]}], "ex": [{"t": "Black Monday in numbers", "tag": "Primer ch. 91", "lines": ["Dow **−22.6%** on 19 Oct 1987.", "Portfolio insurers sold about **$4bn** of index futures.", "Futures traded at a discount that index arbitrage could not close.", "Margin calls and specialist books jammed."], "r": "Mechanical selling turned a fall into a crash."}], "desk": ["Stress feedback flows, not just price moves.", "Ask who must sell if prices fall.", "Cross-margin cash and futures."], "wrong": ["**Treating hedges as stabilising.** Dynamic hedges sell into falls.", "**Modelling a crash as one price move.**"], "links": ["CS8", "RK4", "MK10"], "recall": [["Dow fall on 19 Oct 1987?", "22.6%."], ["Futures sold by insurers?", "About $4bn."], ["Legacy?", "Circuit breakers, cross-margining, feedback stress."]], "mem": {"cue": "Selling that causes selling", "idea": "Mechanical hedges amplify crashes.", "pic": "waterfall"}}
+{
+ "why": "On **19 October 1987** the Dow fell **22.6%**, its largest one-day fall. **Portfolio insurance** sold about **$4bn** of index futures mechanically as prices fell. The futures discount broke index arbitrage, and specialists and margin calls jammed. The legacy is **circuit breakers**, cross-margining and stress tests that include **feedback hedging**: selling that is caused by the fall itself.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Fall",
+    "Prices drop."
+   ],
+   [
+    "Insurers sell",
+    "~$4bn futures."
+   ],
+   [
+    "Basis breaks",
+    "Arbitrage fails."
+   ],
+   [
+    "Jam",
+    "Specialists, margin."
+   ],
+   [
+    "Legacy",
+    "Circuit breakers."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Feedback hedging",
+   "tex": "\\Delta Q=-k\\,\\Delta P",
+   "say": "Insurers sell more as prices fall: selling depends on the move.",
+   "vars": [],
+   "der": [
+    [
+     "Result.",
+     "\\text{sales amplify the fall}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Black Monday in numbers",
+   "tag": "Primer ch. 91",
+   "lines": [
+    "Dow **−22.6%** on 19 Oct 1987.",
+    "Portfolio insurers sold about **$4bn** of index futures.",
+    "Futures traded at a discount that index arbitrage could not close.",
+    "Margin calls and specialist books jammed."
+   ],
+   "r": "Mechanical selling turned a fall into a crash."
+  }
+ ],
+ "desk": [
+  "Stress feedback flows, not just price moves.",
+  "Ask who must sell if prices fall.",
+  "Cross-margin cash and futures."
+ ],
+ "wrong": [
+  "**Treating hedges as stabilising.** Dynamic hedges sell into falls.",
+  "**Modelling a crash as one price move.**"
+ ],
+ "links": [
+  "CS8",
+  "RK4",
+  "MK10"
+ ],
+ "recall": [
+  [
+   "Dow fall on 19 Oct 1987?",
+   "22.6%."
+  ],
+  [
+   "Futures sold by insurers?",
+   "About $4bn."
+  ],
+  [
+   "Legacy?",
+   "Circuit breakers, cross-margining, feedback stress."
+  ]
+ ],
+ "mem": {
+  "cue": "Selling that causes selling",
+  "idea": "Mechanical hedges sell into falls, and that selling causes more selling: model a crash as a sequence, not one move.",
+  "pic": "waterfall"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "What broke",
+    "The Dow Jones Industrial Average fell 508 points, or 22.6%, and the S&P 500 20.5%; the Dow’s fall is still its largest one-day percentage decline."
+   ],
+   [
+    "Where brokers nearly lost",
+    "Stocks settled in three days and futures in one, so traders paid on futures before receiving stock proceeds, creating the potential for negative account balances and forced liquidations."
+   ],
+   [
+    "What failed",
+    "A model that assumed continuous prices, run in size by many users at once; and a settlement mismatch between markets that were economically one."
+   ],
+   [
+    "What changed",
+    "The Brady Commission recommended coordinated circuit breakers, cross-margining and unified clearing across stocks, index futures and options; circuit breakers and cross-margining between options and futures clearing houses (Chapter 72) followed."
+   ],
+   [
+    "Northbridge today",
+    "The house scenario applies its −20% equity move instantly, with no credit for hedges that need the market to trade, and charges the days of ADTV needed to exit."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: 19 October 1987: portfolio insurance."
+ }
+}

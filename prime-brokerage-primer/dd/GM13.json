@@ -1,0 +1,147 @@
+{
+ "why": "Brazil centralises lending. This chapter covers **BTB**, **recalls**, **fees** and **economics**.\n\n**Why it matters.** Brazil is Latin America’s largest equity market and the one where a prime broker’s work is most centralised. Every share trade, share loan and fail runs through one company, B3, so the desk’s questions (who is my counterparty, when must I return the shares, what happens if delivery fails) each have a single, published answer. Brazil also has one of the highest policy rates of any major market, which makes the cash side of a short worth far more than the borrow fee. A prime broker that understands B3’s lending book, the registration every foreign client needs and the new dividend tax can price a Brazilian short properly; one that does not will overcharge the client or misjudge the risk. (Primer ch. 171)",
+ "flow": {
+  "h": "BTB loan",
+  "s": [
+   [
+    "Register",
+    "At B3."
+   ],
+   [
+    "Novate",
+    "B3 CCP."
+   ],
+   [
+    "Fee",
+    "α of rate."
+   ],
+   [
+    "Recall",
+    "2–3 sessions."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Break-even",
+   "tex": "u^*=\\frac{c}{f}",
+   "say": "Brazil.",
+   "vars": [
+    [
+     "c",
+     "0.40%"
+    ],
+    [
+     "f",
+     "1.004%"
+    ]
+   ],
+   "der": [
+    [
+     "u^*.",
+     "39.8\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "When recalled shares come back",
+   "tag": "Primer ch. 171, 171.2 Securities lending through B3",
+   "lines": [
+    "**Set-up.** The borrower has at least two sessions to return recalled shares if the lender’s broker registers the request before 09:30, and three if after.",
+    "A recall registered at 09:15 BRT on Monday 9 November 2026 (07:15 New York, 20:15 Hong Kong) is due back on Wednesday 11 November.",
+    "The same request at 10:15 BRT is due on Thursday 12 November.",
+    "A recall after 09:30 on Tuesday 17 November counts Wednesday 18, Thursday 19 and, because of the 20 November holiday, Monday 23 November.",
+    "The borrower’s broker re-borrows on BTB or buys the shares in time for that date."
+   ],
+   "src": "Primer ch. 171, 171.2 Securities lending through B3"
+  },
+  {
+   "t": "Inventory economics on BTB",
+   "tag": "Illustrative, Primer ch. 171, 171.2 Securities lending through B3",
+   "lines": [
+    "**Set-up.** A prime broker has I = R$100m of a liquid Ibovespa name, lends u = 60% at B3’s second-quarter average lender rate f = 1.004% a year, and bears a cost c = 0.40% a year on the whole amount (an illustrative allowance for custody, dividend tax handling and hedge funding).",
+    "Fee: 0.60 × R$100m × 1.004% = R$602,400 a year.",
+    "Cost: 0.40% × R$100m = R$400,000 a year.",
+    "Net revenue = u × I × f − c × I = R$202,400 a year.",
+    "Break-even utilisation u* = c ÷ f = 0.40% ÷ 1.004% = 39.8%.",
+    "The twist: B3’s fee falls on the borrower, so the lender keeps the full 1.004%, and its counterparty is B3. The break-even is close to China’s 37.5% (Chapter 186), but the fee per real lent is about an eighth of China’s 8%."
+   ],
+   "src": "Primer ch. 171, 171.2 Securities lending through B3"
+  },
+  {
+   "t": "The carry on Snipe Partners’ short of Company O",
+   "tag": "Illustrative, Primer ch. 171, 171.4 Short selling, financing and high interest rates",
+   "lines": [
+    "**Set-up.** Snipe Partners, an illustrative US hedge fund and Northbridge client, sells short R$10m of Company O, an illustrative Ibovespa utility, on Monday 9 November 2026 for 21 sessions, to Tuesday 8 December (allowing for the 20 November holiday). Northbridge borrows on BTB’s normal electronic channel at 1.004%. Assumptions: all amounts accrue as (1 + r)21/252 − 1; the B3 fee is α × the lender rate; the proceeds earn the full Selic, which is generous for a foreign client.",
+    "Lender rate: R$10m × (1.0100421/252 − 1) = R$8,328.",
+    "B3 fee at 20.08bp a year: R$10m × (1.00200821/252 − 1) = R$1,672.",
+    "Interest on proceeds at 13.75%: R$10m × (1.137521/252 − 1) = R$107,939.",
+    "Net carry: R$107,939 − R$8,328 − R$1,672 = R$97,939, about 0.98% of the position, before commissions and Northbridge’s spread.",
+    "With a rebate of the Selic less an illustrative 2 percentage points, interest is R$93,008 and net carry R$83,008.",
+    "At the closing rate of R$5.5115 per dollar on 6 November 2026, R$10m is about $1.8m, well inside Table 86.4’s $25m single-name limit."
+   ],
+   "src": "Primer ch. 171, 171.4 Short selling, financing and high interest rates"
+  }
+ ],
+ "table": {
+  "t": "Brazil",
+  "h": [
+   "Point",
+   "Value"
+  ],
+  "r": [
+   [
+    "Value",
+    "R$4.831tn"
+   ],
+   [
+    "Companies",
+    "342"
+   ],
+   [
+    "MSCI EM",
+    "3.90%"
+   ]
+  ],
+  "cap": "Primer ch. 171, Table 171.1."
+ },
+ "desk": [
+  "BTB covers shares, units, ETFs and some other instruments.",
+  "09:15 BRT = 07:15 New York.",
+  "B3’s fee has floors and caps in bp a year.",
+  "Dividend tax handling adds cost.",
+  "Desk shorthand: ‘BTB’.",
+  "**On the desk.** Brazilian onboarding is a project, not a form: CVM registration through the representative, the representative and custody contracts, a tax representative, the local broker account, a bank to convert dollars into reais, and the custodian’s authority to lend or borrow on BTB. Clients that want Brazil next week are steered to a total return swap booked at Northbridge International plc, which holds its own non-resident registration and hedges onshore. (Primer ch. 171)",
+  "**How experts say it.** ‘Is it reversível?’ asks whether the lender can recall before term. ‘Get it in before nine-thirty’ means register a recall before the cut-off, so the return counts two sessions, not three. ‘B3 will go compulsory’ means the clearing house will borrow to cover a fail, at the 40% compulsory fee. ‘The carry pays for the borrow’ means Selic interest on the proceeds exceeds the lender rate and B3 fee many times over. (Primer ch. 171)"
+ ],
+ "wrong": [
+  "**Trap.** Treating BTB like bilateral lending. B3 is the counterparty, not the lender.",
+  "**Registering a recall after 09:30.** The return then takes three sessions instead of two, which can leave a lender’s sale or a client’s delivery uncovered for an extra day."
+ ],
+ "links": [
+  "GM12",
+  "GM14",
+  "SL10"
+ ],
+ "recall": [
+  [
+   "CCP?",
+   "B3."
+  ],
+  [
+   "Recall?",
+   "2 sessions."
+  ],
+  [
+   "u*?",
+   "39.8%."
+  ]
+ ],
+ "mem": {
+  "cue": "B3 in the middle",
+  "idea": "B3 sits in the middle of every Brazilian loan; recall before 09:30 and the return takes two sessions.",
+  "pic": "bridge"
+ }
+}

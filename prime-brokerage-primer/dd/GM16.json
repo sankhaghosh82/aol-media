@@ -1,0 +1,147 @@
+{
+ "why": "Euro-area markets differ in tax and timing. This chapter covers **auctions**, **WHT reclaims**, **FTTs** and **T+1**.\n\n**Why it matters.** The euro area is one currency and, since 2018, one short-selling and settlement rulebook, but it is not one market. A hedge fund that shorts a Paris stock, borrows an Amsterdam one and hedges with a Milan swap meets three regulators, two depositories, two transaction taxes and three ways of taxing dividends. The prime broker carries all of that: it pays the tax on the client’s purchase, files or relays the short-position notifications, reclaims withholding tax, and decides whether its inventory can stay on loan over a French or German record date. The money is real. France’s transaction tax raised €2.53bn in 2025, and a German dividend paid gross of tax but received net of 26.375% is a financing cost until the refund comes. This chapter gives the national layer that a stock-loan trader in Frankfurt or a chief operating officer in Paris takes for granted. (Primer ch. 175)",
+ "flow": {
+  "h": "Trading Europe",
+  "s": [
+   [
+    "Continuous",
+    "Morning to 17:30."
+   ],
+   [
+    "Close",
+    "Auction."
+   ],
+   [
+    "Dividends",
+    "WHT."
+   ],
+   [
+    "Taxes",
+    "FTT."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "WHT reclaim",
+   "tex": "R=D(w-t)",
+   "say": "Excess over treaty.",
+   "vars": [
+    [
+     "D",
+     "€1m"
+    ],
+    [
+     "w",
+     "26.375%"
+    ],
+    [
+     "t",
+     "15%"
+    ]
+   ],
+   "der": [
+    [
+     "R.",
+     "€113{,}750"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Ibis",
+   "tag": "Illustrative (primer ch. 175)",
+   "lines": [
+    "Ibis Partners, a Paris-based long/short fund, buys €10m of a large company’s shares in each of six markets, on venue unless stated, on Monday 9 November 2026.",
+    "Its prime broker, Northbridge Europe SE, accounts for the taxes through the local collection agents.",
+    "Paris (TTF 0.4%): €10,000,000 × 0.4% = €40,000.",
+    "Milan on venue (0.2%): €20,000.",
+    "3174 it would be 0.4%, €40,000.",
+    "Milan off venue, for example a block crossed bilaterally (0.4%): €40,000.",
+    "3174 it would be 0.8%, €80,000; on Il Sole Ore’s disputed 0.6% it would be €60,000."
+   ],
+   "r": "In a Dutch name Ibis would also file in the substantial-holdings register once its gross short reached 3%."
+  },
+  {
+   "t": "Reclaiming German withholding tax",
+   "tag": "Illustrative, Primer ch. 175, 175.2 Dividends and withholding tax",
+   "lines": [
+    "**Set-up.** A German company pays a gross dividend of €1,000,000 to three holders in turn, each holding the same shares.",
+    "Withheld at source: €1,000,000 × 26.375% = €263,750. The holder receives €736,250.",
+    "A fund resident in a country with a 15% treaty rate is due to bear €1,000,000 × 15% = €150,000. It reclaims €263,750 − €150,000 = €113,750 from the BZSt under section 50c(3), electronically, within four years of the end of the year of payment.",
+    "A foreign company with no treaty claims under section 44a(9): it recovers two-fifths, €263,750 × 2 ÷ 5 = €105,500, and bears €158,250, which is 15.825%.",
+    "Until the refund arrives, the fund has in effect lent the German state €113,750. At an illustrative funding rate of 2% a year for six months, that is €113,750 × 2% × 0.5 = €1,137.50 of interest forgone: small on one dividend, large across a book of German holdings."
+   ],
+   "src": "Primer ch. 175, 175.2 Dividends and withholding tax"
+  },
+  {
+   "t": "Lending €200m of swap hedges in a French name",
+   "tag": "Illustrative, Primer ch. 175, 175.4 Lending, inventory and economics",
+   "lines": [
+    "**Set-up.** Northbridge Europe SE holds €200m of Company C, a CAC 40 company, as hedges of clients’ long swaps. It lends part of the position to short sellers through the prime book. The stock trades in the warm bucket of the securities-lending desk (Chapter 64): fee 1.0%, sourcing cost 0.25%.",
+    "Inventory I = €200m; utilisation u = 40%; fee f = 1.0%; cost c = 0.25% on the whole position (the funding and capital cost of holding the hedge attributed to lending, and operations).",
+    "Net revenue = u × I × f − c × I = 0.40 × €200m × 1.0% − 0.25% × €200m = €0.80m − €0.50m = €0.30m a year.",
+    "Break-even utilisation u* = c ÷ f = 0.25% ÷ 1.0% = 25%. Below a quarter of the position on loan, the pool loses money.",
+    "The French twist: to avoid article 119 bis A risk on loans to foreign borrowers, the desk takes the stock off loan for 15 days around the record date. Fee lost = €0.80m × 15 ÷ 365 = €32,877. Net revenue falls to €300,000 − €32,877 = €267,123.",
+    "The TTF does not touch the loan or its return, but if a borrower covers its short by buying Company C on a later day it pays 0.4% on that purchase, which raises its all-in cost and can shorten the loan."
+   ],
+   "src": "Primer ch. 175, 175.4 Lending, inventory and economics"
+  }
+ ],
+ "table": {
+  "t": "WHT",
+  "h": [
+   "Holder",
+   "Bears"
+  ],
+  "r": [
+   [
+    "Treaty fund",
+    "15%"
+   ],
+   [
+    "No-treaty company",
+    "15.825%"
+   ]
+  ],
+  "cap": "Primer ch. 175."
+ },
+ "desk": [
+  "No-treaty company recovers two-fifths under s.44a(9).",
+  "Reclaims are electronic, within four years.",
+  "Funding cost while waiting for the refund.",
+  "BME closes 17:30–17:35.",
+  "Desk shorthand: ‘Reclaim’.",
+  "**On the desk.** A European stock-loan trader keeps five registers open: BaFin’s Bundesanzeiger entries (now also ESAP), the AMF, AFM, Consob and CNMV lists. They show which public shorts are crowded and which holders will need to buy back. The AFM’s CSV is pulled every morning; the Dutch 3% gross register is checked before any client takes a large short in an Amsterdam name, because a gross short of 3% is published by name even when the client’s net short is small. (Primer ch. 175)",
+  "**On the desk.** A Greek name now sits in two worlds. In the FTSE and STOXX developed indices it is a small weight, held by passive funds that lend. In MSCI’s emerging indices it is still a large weight until May 2027, held by EM funds whose lending programmes are thinner. A stock-loan trader asks each lender which index it tracks before quoting term across May 2027. (Primer ch. 175)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the treaty rate applies at source. Germany withholds the full rate and refunds later.",
+  "**Ignoring French record-date recalls.** Article 119 bis A pushes lenders to recall French shares before the May and June dividend season, so borrow tightens exactly when shorts are often needed."
+ ],
+ "links": [
+  "GM15",
+  "SY7",
+  "GM5"
+ ],
+ "recall": [
+  [
+   "Rate?",
+   "26.375%."
+  ],
+  [
+   "FTT France?",
+   "0.4%."
+  ],
+  [
+   "T+1?",
+   "2027."
+  ]
+ ],
+ "mem": {
+  "cue": "Withhold, reclaim",
+  "idea": "Euro-area tax is withheld at source and reclaimed later, and the cash waiting for refunds is a funding cost.",
+  "pic": "vault"
+ }
+}

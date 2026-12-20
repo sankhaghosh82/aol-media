@@ -1,1 +1,147 @@
-{"why": "**Canada**: TSX and TSXV listed value **C$6,427bn**, 3.06% of ACWI. TMX owns TSX, MX and CDS; settlement has been **T+1** since 27 May 2024; there is no ban and no price test. **Brazil**: **B3** is exchange, CCP and depository; capitalisation R$4.831tn, **58.56%** of MSCI EM Latin America; settlement D+2 (D+1 planned for February 2028). Lending runs through **BTB** with B3 as CCP, priced on 252-day rates. **Mexico**: BMV and BIVA, with CCV and Indeval; T+1. A short needs a loan **registered in Valpre** first. Foreign funds pay a **10% final WHT** on dividends and gains; Circular 12/2026 adds tri-party and evergreen loans.", "flow": {"h": "Three Americas markets", "s": [["Canada", "T+1, no ban."], ["Brazil", "B3 does it all."], ["Mexico", "Loan before sale."]]}, "maths": [{"n": "Mexican final tax", "tex": "T=10\\%\\times(G+D)", "say": "Final withholding on gains and dividends for a non-treaty fund.", "vars": [["G", "\\text{MXN }10m"], ["D", "\\text{MXN }1m"]], "der": [["Gain.", "\\text{MXN }1.0\\text{m}"], ["Dividend.", "\\text{MXN }100{,}000"]]}], "ex": [{"t": "Phalarope shorts Company L in Toronto", "tag": "Illustrative (primer ch. 170)", "lines": ["Northbridge has no Canadian entity: trades go through a CIRO dealer that is a CDS participant.", "Order marked 'short' (UMIR 6.2); Northbridge posts 102% × C$5m = **C$5.1m** cash.", "Settles T+1 at CDS; a fail is reported after ten trading days (UMIR 7.10)."], "r": "Canada is US-like but with its own dealer and CSD."}, {"t": "Brazil: when recalled shares come back", "tag": "B3 rules (primer ch. 171)", "lines": ["Recall registered before 09:30 BRT: at least **two sessions**; after: three.", "09:30 BRT = 20:30 HKT: an Asian treasury cannot react in real time."], "r": "Brazil's cut-offs suit New York and London."}, {"t": "Mexican tax on a Cayman fund", "tag": "Illustrative (primer ch. 172)", "lines": ["Gain MXN 10m: casa de bolsa withholds **MXN 1.0m**, final.", "Dividend MXN 1m: issuer withholds **MXN 100,000**, final.", "A treaty resident filing the statement pays no Mexican tax on the gain."], "r": "Swap pricing passes the hedge's tax through."}], "desk": ["Mexico: register the loan in Valpre before the sale.", "Brazil: B3 is the CCP for lending too.", "Canada: route through a local CDS participant."], "wrong": ["**Shorting in Mexico on a locate.** The loan must be agreed and registered first.", "**Assuming Brazil settles T+1.** D+2 until 2028."], "links": ["GM2", "GM8", "SY4"], "recall": [["Canada settlement?", "T+1 since 27 May 2024."], ["Brazil share of MSCI EM LatAm?", "58.56%."], ["Mexico final WHT?", "10%."]], "mem": {"cue": "Borrow first south of the border", "idea": "Mexico and Brazil need the loan in place before the sale.", "pic": "flag"}}
+{
+ "why": "**Canada**: TSX and TSXV listed value **C$6,427bn**, 3.06% of ACWI. TMX owns TSX, MX and CDS; settlement has been **T+1** since 27 May 2024; there is no ban and no price test. **Brazil**: **B3** is exchange, CCP and depository; capitalisation R$4.831tn, **58.56%** of MSCI EM Latin America; settlement D+2 (D+1 planned for February 2028). Lending runs through **BTB** with B3 as CCP, priced on 252-day rates. **Mexico**: BMV and BIVA, with CCV and Indeval; T+1. A short needs a loan **registered in Valpre** first. Foreign funds pay a **10% final WHT** on dividends and gains; Circular 12/2026 adds tri-party and evergreen loans.",
+ "flow": {
+  "h": "Three Americas markets",
+  "s": [
+   [
+    "Canada",
+    "T+1, no ban."
+   ],
+   [
+    "Brazil",
+    "B3 does it all."
+   ],
+   [
+    "Mexico",
+    "Loan before sale."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Mexican final tax",
+   "tex": "T=10\\%\\times(G+D)",
+   "say": "Final withholding on gains and dividends for a non-treaty fund.",
+   "vars": [
+    [
+     "G",
+     "MXN 10m"
+    ],
+    [
+     "D",
+     "MXN 1m"
+    ]
+   ],
+   "der": [
+    [
+     "Gain.",
+     "\\text{MXN }1.0\\text{m}"
+    ],
+    [
+     "Dividend.",
+     "\\text{MXN }100{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Phalarope shorts Company L in Toronto",
+   "tag": "Illustrative (primer ch. 170)",
+   "lines": [
+    "Northbridge has no Canadian entity: trades go through a CIRO dealer that is a CDS participant.",
+    "Order marked 'short' (UMIR 6.2); Northbridge posts 102% × C$5m = **C$5.1m** cash.",
+    "Settles T+1 at CDS; a fail is reported after ten trading days (UMIR 7.10)."
+   ],
+   "r": "Canada is US-like but with its own dealer and CSD."
+  },
+  {
+   "t": "Brazil: when recalled shares come back",
+   "tag": "B3 rules (primer ch. 171)",
+   "lines": [
+    "Recall registered before 09:30 BRT: at least **two sessions**; after: three.",
+    "09:30 BRT = 20:30 HKT: an Asian treasury cannot react in real time."
+   ],
+   "r": "Brazil's cut-offs suit New York and London."
+  },
+  {
+   "t": "Mexican tax on a Cayman fund",
+   "tag": "Illustrative (primer ch. 172)",
+   "lines": [
+    "Gain MXN 10m: casa de bolsa withholds **MXN 1.0m**, final.",
+    "Dividend MXN 1m: issuer withholds **MXN 100,000**, final.",
+    "A treaty resident filing the statement pays no Mexican tax on the gain."
+   ],
+   "r": "Swap pricing passes the hedge's tax through."
+  }
+ ],
+ "desk": [
+  "Mexico: register the loan in Valpre before the sale.",
+  "Brazil: B3 is the CCP for lending too.",
+  "Canada: route through a local CDS participant."
+ ],
+ "wrong": [
+  "**Shorting in Mexico on a locate.** The loan must be agreed and registered first.",
+  "**Assuming Brazil settles T+1.** D+2 until 2028."
+ ],
+ "links": [
+  "GM2",
+  "GM8",
+  "SY4"
+ ],
+ "recall": [
+  [
+   "Canada settlement?",
+   "T+1 since 27 May 2024."
+  ],
+  [
+   "Brazil share of MSCI EM LatAm?",
+   "58.56%."
+  ],
+  [
+   "Mexico final WHT?",
+   "10%."
+  ]
+ ],
+ "mem": {
+  "cue": "Borrow first south of the border",
+  "idea": "Mexico and Brazil need the loan in place before the sale.",
+  "pic": "flag"
+ },
+ "table": {
+  "t": "B3’s securities lending fees for equities, paid by the borrower",
+  "h": [
+   "Channel",
+   "α (share of loan rate)",
+   "Floor (bp a year)",
+   "Cap (bp a year)"
+  ],
+  "r": [
+   [
+    "Electronic, normal",
+    "20.0%",
+    "2.5",
+    "70"
+   ],
+   [
+    "Electronic, direct",
+    "20.5%",
+    "5",
+    "95"
+   ],
+   [
+    "OTC registration",
+    "30.0%",
+    "5",
+    "120"
+   ],
+   [
+    "Compulsory (fails)",
+    "40.0%",
+    "20",
+    "250"
+   ]
+  ],
+  "cap": "Primer ch. 171, Table 171.2."
+ }
+}

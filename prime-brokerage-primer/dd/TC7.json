@@ -1,1 +1,165 @@
-{"why": "**A stale quote goes to the first order that reaches it.** In the primer's race from Carteret to Secaucus, **co-location** saves about 98 µs, **microwave** beats the 41 km fibre route by **108.4 µs**, and an **FPGA** beats software by about **1,226 ns**. The loser is the market maker with the stale quote. FPGAs reach **13.9 ns** STAC-T0 tick-to-trade (UL3524 plus Exegy, 2024). Co-location costs money: NYSE Arca partial cabinets run **$208,000–240,000** a year. Microwave runs near c along the straight line but gives up bandwidth and fails in rain. Chicago–New Jersey: the light bound is **3.955 ms** one way; perfect fibre would be 5.806 ms; New Line (2020) did **3.96171 ms**.", "flow": {"h": "The race", "s": [["News", "Nasdaq trade."], ["Hear", "Co-lo 0.3 µs vs 97.9 µs."], ["Decide", "1,240 ns vs 13.9 ns."], ["Send", "Fibre 200.8 µs vs microwave 92.4 µs."], ["Arrive", "H at 93.0 µs."], ["Loser", "Stale quote."]]}, "maths": [{"n": "Microwave advantage", "tex": "\\Delta t=d_f\\cdot4.897-d_a\\cdot3.336", "say": "Longer, slower fibre versus a straight line in air.", "vars": [["d_f", "41 km"], ["d_a", "27.7 km"]], "der": [["Fibre.", "200.8\\,\\mu s"], ["Air.", "92.4\\,\\mu s"], ["Gap.", "108.4\\,\\mu s"]]}, {"n": "FPGA logic latency", "tex": "t=n\\times\\frac{1}{f}", "say": "Ticks times clock period.", "vars": [["n", "9"], ["f", "644.53\\text{ MHz}"]], "der": [["Tick.", "1.5515\\text{ ns}"], ["Logic.", "13.96\\text{ ns}"]]}], "ex": [{"t": "A race to a stale quote", "tag": "Illustrative (primer ch. 127)", "lines": ["Firm O, 20 km away, hears after **97.9 µs**; co-located firms after 0.3 µs.", "Firm F: software + fibre, arrives at **202.6 µs**.", "Firm M: software + microwave, **94.2 µs**. Firm H: FPGA + microwave, **93.0 µs**.", "Avocet's cancel (software + microwave) arrives at 94.2 µs: H buys its 500 shares at $50.01 about 1.2 µs earlier.", "H makes ~$10; Avocet loses ~$10 and must trade 25,000 shares at 0.04¢ to earn it back."], "r": "Speed decides who gets picked off."}], "table": {"t": "Chicago–New Jersey one way", "h": ["Route", "Time"], "r": [["Light bound", "3.955 ms"], ["Perfect fibre", "5.806 ms"], ["Spread fibre", "6.502 ms"], ["McKay microwave 2014", "4.06 ms"], ["New Line 2020", "3.96171 ms"]], "cap": "Primer ch. 130."}, "desk": ["Primes sell co-location, fast risk checks and clearing, not speed itself.", "Microwave fails in rain: keep fibre as backup.", "Frankfurt footprint for Northbridge Europe: one cabinet and four cross-connects ≈ €41,640 a year."], "wrong": ["**Thinking primes must be fastest.** They serve PTFs with fast checks and clearing.", "**Believing fibre can be improved past the bound.** Glass is 68% of c."], "links": ["TC1", "TC8", "TC4"], "recall": [["Microwave advantage over 41 km fibre?", "108.4 µs."], ["STAC-T0 record?", "13.9 ns."], ["Chicago–NJ light bound?", "3.955 ms one way."]], "mem": {"cue": "First to the stale quote", "idea": "Every microsecond saved transfers money from the slowest.", "pic": "bolt"}}
+{
+ "why": "**A stale quote goes to the first order that reaches it.** In the primer's race from Carteret to Secaucus, **co-location** saves about 98 µs, **microwave** beats the 41 km fibre route by **108.4 µs**, and an **FPGA** beats software by about **1,226 ns**. The loser is the market maker with the stale quote. FPGAs reach **13.9 ns** STAC-T0 tick-to-trade (UL3524 plus Exegy, 2024). Co-location costs money: NYSE Arca partial cabinets run **$208,000–240,000** a year. Microwave runs near c along the straight line but gives up bandwidth and fails in rain. Chicago–New Jersey: the light bound is **3.955 ms** one way; perfect fibre would be 5.806 ms; New Line (2020) did **3.96171 ms**.",
+ "flow": {
+  "h": "The race",
+  "s": [
+   [
+    "News",
+    "Nasdaq trade."
+   ],
+   [
+    "Hear",
+    "Co-lo 0.3 µs vs 97.9 µs."
+   ],
+   [
+    "Decide",
+    "1,240 ns vs 13.9 ns."
+   ],
+   [
+    "Send",
+    "Fibre 200.8 µs vs microwave 92.4 µs."
+   ],
+   [
+    "Arrive",
+    "H at 93.0 µs."
+   ],
+   [
+    "Loser",
+    "Stale quote."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Microwave advantage",
+   "tex": "\\Delta t=d_f\\cdot4.897-d_a\\cdot3.336",
+   "say": "Longer, slower fibre versus a straight line in air.",
+   "vars": [
+    [
+     "d_f",
+     "41 km"
+    ],
+    [
+     "d_a",
+     "27.7 km"
+    ]
+   ],
+   "der": [
+    [
+     "Fibre.",
+     "200.8\\,\\mu s"
+    ],
+    [
+     "Air.",
+     "92.4\\,\\mu s"
+    ],
+    [
+     "Gap.",
+     "108.4\\,\\mu s"
+    ]
+   ]
+  },
+  {
+   "n": "FPGA logic latency",
+   "tex": "t=n\\times\\frac{1}{f}",
+   "say": "Ticks times clock period.",
+   "vars": [
+    [
+     "n",
+     "9"
+    ],
+    [
+     "f",
+     "644.53 MHz"
+    ]
+   ],
+   "der": [
+    [
+     "Tick.",
+     "1.5515\\text{ ns}"
+    ],
+    [
+     "Logic.",
+     "13.96\\text{ ns}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A race to a stale quote",
+   "tag": "Illustrative (primer ch. 127)",
+   "lines": [
+    "Firm O, 20 km away, hears after **97.9 µs**; co-located firms after 0.3 µs.",
+    "Firm F: software + fibre, arrives at **202.6 µs**.",
+    "Firm M: software + microwave, **94.2 µs**. Firm H: FPGA + microwave, **93.0 µs**.",
+    "Avocet's cancel (software + microwave) arrives at 94.2 µs: H buys its 500 shares at $50.01 about 1.2 µs earlier.",
+    "H makes ~$10; Avocet loses ~$10 and must trade 25,000 shares at 0.04¢ to earn it back."
+   ],
+   "r": "Speed decides who gets picked off."
+  }
+ ],
+ "table": {
+  "t": "Chicago–New Jersey one way",
+  "h": [
+   "Route",
+   "Time"
+  ],
+  "r": [
+   [
+    "Light bound",
+    "3.955 ms"
+   ],
+   [
+    "Perfect fibre",
+    "5.806 ms"
+   ],
+   [
+    "Spread fibre",
+    "6.502 ms"
+   ],
+   [
+    "McKay microwave 2014",
+    "4.06 ms"
+   ],
+   [
+    "New Line 2020",
+    "3.96171 ms"
+   ]
+  ],
+  "cap": "Primer ch. 130."
+ },
+ "desk": [
+  "Primes sell co-location, fast risk checks and clearing, not speed itself.",
+  "Microwave fails in rain: keep fibre as backup.",
+  "Frankfurt footprint for Northbridge Europe: one cabinet and four cross-connects ≈ €41,640 a year."
+ ],
+ "wrong": [
+  "**Thinking primes must be fastest.** They serve PTFs with fast checks and clearing.",
+  "**Believing fibre can be improved past the bound.** Glass is 68% of c."
+ ],
+ "links": [
+  "TC1",
+  "TC8",
+  "TC4"
+ ],
+ "recall": [
+  [
+   "Microwave advantage over 41 km fibre?",
+   "108.4 µs."
+  ],
+  [
+   "STAC-T0 record?",
+   "13.9 ns."
+  ],
+  [
+   "Chicago–NJ light bound?",
+   "3.955 ms one way."
+  ]
+ ],
+ "mem": {
+  "cue": "First to the stale quote",
+  "idea": "Every microsecond saved transfers money from the slowest.",
+  "pic": "bolt"
+ }
+}

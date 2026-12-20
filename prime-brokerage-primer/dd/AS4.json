@@ -1,1 +1,173 @@
-{"why": "China has **5,477** listed companies worth about **RMB 109tn**; it is **20.00%** of MSCI EM, and foreigners hold **3.9%** of A-shares. Daily price limits are **10/20/30%**. **Access** runs through **Stock Connect** (daily quotas **RMB 52bn** northbound and **RMB 42bn** southbound per link; northbound ADT **RMB 345.3bn**), **QFI** and swaps, and **SGX A50 futures**. **Northbound shorts** must be covered and are capped at **1% a day and 5% over ten days** of HKSCC's holding; loans run up to one month. Onshore short margin has been **100%** (120% for private funds) since July 2024; the onshore lending balance is **RMB 28.63bn**. A Connect round trip costs **6.68bp**, of which 5.00bp is tax.", "flow": {"h": "Foreign-ownership ladder", "s": [["10%", "Single investor cap."], ["24%", "Notice."], ["28%", "Northbound buy stop."], ["26%", "Buying resumes."], ["30%", "All-foreign cap."]]}, "maths": [{"n": "Connect round trip", "tex": "C=2\\times0.00841\\%\\,N+0.05\\%\\,N", "say": "Fees on both sides plus seller's stamp duty.", "vars": [["N", "\\text{RMB }10m"]], "der": [["Fees.", "\\text{RMB }1{,}682"], ["Stamp.", "\\text{RMB }5{,}000"], ["Total.", "6.68\\text{bp}"]]}, {"n": "Northbound short caps", "tex": "Q_d=1\\%\\,H,\\quad Q_{10}=5\\%\\,H", "say": "Shared by every northbound short seller.", "vars": [["H", "300m\\text{ shares}"]], "der": [["Daily.", "3\\text{m shares}=\\text{RMB }30\\text{m}"], ["Ten-day.", "15\\text{m}=\\text{RMB }150\\text{m}"]]}], "ex": [{"t": "Shared caps on Company X", "tag": "Illustrative (primer ch. 186)", "lines": ["HKSCC holds 300m shares (15%) for all northbound investors.", "Daily cap **3m shares (RMB 30m)** for every northbound short seller together; ten-day cap 15m.", "A fund needing RMB 60m short needs the whole market's cap for two days.", "A short swap netted against a client long uses none of the cap."], "r": "Internalisation is the only way past the caps."}, {"t": "The foreign-ownership ladder for Company W", "tag": "Illustrative (primer ch. 185)", "lines": ["Kingfisher: 60m via Connect + 40m via QFI = **10%**: the single-investor cap; channels add.", "24% all-foreign: notice. 28%: SEHK stops northbound buys; resumes at 26%."], "r": "Swaps hedged through QFI count towards the cap."}], "desk": ["QFI shares cannot be lent into Connect.", "Pre-position shares in CCASS before 09:15.", "Snowball hedging moves small-cap borrow (CSI 1000)."], "wrong": ["**Assuming a swap avoids the foreign cap.** QFI-channel hedges count towards it.", "**Assuming northbound short capacity is per fund.** It is shared."], "links": ["AS3", "AS1", "SY4", "SL1"], "recall": [["Northbound daily quota?", "RMB 52bn per link."], ["Northbound short caps?", "1% a day, 5% over ten days."], ["Connect round-trip cost?", "6.68bp (5.00bp tax)."]], "mem": {"cue": "Quotas, caps, ladders", "idea": "China access is a set of shared limits.", "pic": "ladder"}}
+{
+ "why": "China has **5,477** listed companies worth about **RMB 109tn**; it is **20.00%** of MSCI EM, and foreigners hold **3.9%** of A-shares. Daily price limits are **10/20/30%**. **Access** runs through **Stock Connect** (daily quotas **RMB 52bn** northbound and **RMB 42bn** southbound per link; northbound ADT **RMB 345.3bn**), **QFI** and swaps, and **SGX A50 futures**. **Northbound shorts** must be covered and are capped at **1% a day and 5% over ten days** of HKSCC's holding; loans run up to one month. Onshore short margin has been **100%** (120% for private funds) since July 2024; the onshore lending balance is **RMB 28.63bn**. A Connect round trip costs **6.68bp**, of which 5.00bp is tax.",
+ "flow": {
+  "h": "Foreign-ownership ladder",
+  "s": [
+   [
+    "10%",
+    "Single investor cap."
+   ],
+   [
+    "24%",
+    "Notice."
+   ],
+   [
+    "28%",
+    "Northbound buy stop."
+   ],
+   [
+    "26%",
+    "Buying resumes."
+   ],
+   [
+    "30%",
+    "All-foreign cap."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Connect round trip",
+   "tex": "C=2\\times0.00841\\%\\,N+0.05\\%\\,N",
+   "say": "Fees on both sides plus seller's stamp duty.",
+   "vars": [
+    [
+     "N",
+     "RMB 10m"
+    ]
+   ],
+   "der": [
+    [
+     "Fees.",
+     "\\text{RMB }1{,}682"
+    ],
+    [
+     "Stamp.",
+     "\\text{RMB }5{,}000"
+    ],
+    [
+     "Total.",
+     "6.68\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Northbound short caps",
+   "tex": "Q_d=1\\%\\,H,\\quad Q_{10}=5\\%\\,H",
+   "say": "Shared by every northbound short seller.",
+   "vars": [
+    [
+     "H",
+     "300m shares"
+    ]
+   ],
+   "der": [
+    [
+     "Daily.",
+     "3\\text{m shares}=\\text{RMB }30\\text{m}"
+    ],
+    [
+     "Ten-day.",
+     "15\\text{m}=\\text{RMB }150\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Shared caps on Company X",
+   "tag": "Illustrative (primer ch. 186)",
+   "lines": [
+    "HKSCC holds 300m shares (15%) for all northbound investors.",
+    "Daily cap **3m shares (RMB 30m)** for every northbound short seller together; ten-day cap 15m.",
+    "A fund needing RMB 60m short needs the whole market's cap for two days.",
+    "A short swap netted against a client long uses none of the cap."
+   ],
+   "r": "Internalisation is the only way past the caps."
+  },
+  {
+   "t": "The foreign-ownership ladder for Company W",
+   "tag": "Illustrative (primer ch. 185)",
+   "lines": [
+    "Kingfisher: 60m via Connect + 40m via QFI = **10%**: the single-investor cap; channels add.",
+    "24% all-foreign: notice. 28%: SEHK stops northbound buys; resumes at 26%."
+   ],
+   "r": "Swaps hedged through QFI count towards the cap."
+  }
+ ],
+ "desk": [
+  "QFI shares cannot be lent into Connect.",
+  "Pre-position shares in CCASS before 09:15.",
+  "Snowball hedging moves small-cap borrow (CSI 1000)."
+ ],
+ "wrong": [
+  "**Assuming a swap avoids the foreign cap.** QFI-channel hedges count towards it.",
+  "**Assuming northbound short capacity is per fund.** It is shared."
+ ],
+ "links": [
+  "AS3",
+  "AS1",
+  "SY4",
+  "SL1"
+ ],
+ "recall": [
+  [
+   "Northbound daily quota?",
+   "RMB 52bn per link."
+  ],
+  [
+   "Northbound short caps?",
+   "1% a day, 5% over ten days."
+  ],
+  [
+   "Connect round-trip cost?",
+   "6.68bp (5.00bp tax)."
+  ]
+ ],
+ "mem": {
+  "cue": "Quotas, caps, ladders",
+  "idea": "China access is a set of shared limits.",
+  "pic": "ladder"
+ },
+ "table": {
+  "t": "Talking about China inventory with each counterpart",
+  "h": [
+   "Counterpart",
+   "What they will ask",
+   "The answer in one line"
+  ],
+  "r": [
+   [
+    "Local head of prime",
+    "How much short capacity can we sell in X?",
+    "The netted pool less a recall buffer, inside the 4% and FOL buffers"
+   ],
+   [
+    "Asia head of prime, Hong Kong",
+    "Is the China pool paying for itself?",
+    "Only above break-even utilisation, c ÷ f, 37.5% in the model"
+   ],
+   [
+    "Stock-loan trader",
+    "Can I lend the hedge on Connect?",
+    "One month, listed lenders, 1% and 5% caps, tick rule"
+   ],
+   [
+    "Hedge fund chief operating officer",
+    "Will my short be there next month?",
+    "Only as long as the long behind it; check notice terms and termination clauses"
+   ],
+   [
+    "Compliance officer",
+    "Are we near 5% anywhere?",
+    "Group-wide, QFI plus Connect, Article 10; no hedging exemption"
+   ],
+   [
+    "Regulator",
+    "Is the swap a way around the rules?",
+    "Order No. bars manipulation, insider dealing and improper share reduction through derivatives; netting replaces no prohibited trade"
+   ]
+  ],
+  "cap": "Primer ch. 186, Table 186.6."
+ }
+}

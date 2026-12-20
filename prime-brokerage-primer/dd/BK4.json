@@ -1,1 +1,174 @@
-{"why": "**Osprey Technology Partners** is a **$1.5bn technology fund graded HF-5**, with a **$75m limit**. Its concentrated tech book gives stress exposure of **$92m**, **123%** of the limit: the only breach on the book. The response is concentration add-ons, a margin call or facility cut, documented in the limit-excess process. Osprey and Heron Bay are both long technology and both under pressure after October, so Northbridge runs a **joint-default stress**.", "flow": {"h": "From breach to action", "s": [["Stress", "$92m."], ["Limit", "$75m."], ["Usage", "123%."], ["Action", "Add-ons, call."], ["Joint", "With Heron Bay."]]}, "maths": [{"n": "Limit usage", "tex": "u=\\frac{X}{Lim}", "say": "Exposure over limit.", "vars": [["X", "\\$92m"], ["Lim", "\\$75m"]], "der": [["Usage.", "123\\%"], ["Excess.", "\\$17\\text{m}"]]}], "ex": [{"t": "The book's stress table", "tag": "Illustrative (primer ch. 88)", "lines": ["Harbour Point HF-2: $140m of $300m (47%).", "Heron Bay HF-4: $104m of $120m (87%).", "Osprey HF-5: $92m of $75m (**123%**).", "Shearwater HF-4: $70m of $120m. Larch HF-3: $55m of $200m. Linnet HF-5: $45m of $75m.", "Kestrel HF-5: $12m of $75m (16%). Top ten **$593m**, 74% of $800m."], "r": "Osprey is the only breach."}, {"t": "Joint default", "tag": "Primer ch. 88", "lines": ["Osprey and Heron Bay are both long technology.", "Northbridge stresses two or three alike clients defaulting together, close-outs through the same order books."], "r": "Shared positions make defaults correlate."}], "desk": ["Document every excess with an owner and date.", "Size add-ons to bring usage under 100%.", "Run joint defaults for alike clients."], "wrong": ["**Letting a breach sit while waiting for markets.**", "**Summing exposures as independent.** Alike clients fail together."], "links": ["RK6", "RK4", "BK3", "RK5"], "recall": [["Osprey usage?", "123% ($92m of $75m)."], ["Osprey grade?", "HF-5."], ["Why joint stress with Heron Bay?", "Both long technology."]], "mem": {"cue": "The only red line", "idea": "A breach triggers documented action, not hope.", "pic": "shield"}}
+{
+ "why": "**Osprey Technology Partners** is a **$1.5bn technology fund graded HF-5**, with a **$75m limit**. Its concentrated tech book gives stress exposure of **$92m**, **123%** of the limit: the only breach on the book. The response is concentration add-ons, a margin call or facility cut, documented in the limit-excess process. Osprey and Heron Bay are both long technology and both under pressure after October, so Northbridge runs a **joint-default stress**.",
+ "flow": {
+  "h": "From breach to action",
+  "s": [
+   [
+    "Stress",
+    "$92m."
+   ],
+   [
+    "Limit",
+    "$75m."
+   ],
+   [
+    "Usage",
+    "123%."
+   ],
+   [
+    "Action",
+    "Add-ons, call."
+   ],
+   [
+    "Joint",
+    "With Heron Bay."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Limit usage",
+   "tex": "u=\\frac{X}{Lim}",
+   "say": "Exposure over limit.",
+   "vars": [
+    [
+     "X",
+     "$92m"
+    ],
+    [
+     "Lim",
+     "$75m"
+    ]
+   ],
+   "der": [
+    [
+     "Usage.",
+     "123\\%"
+    ],
+    [
+     "Excess.",
+     "\\$17\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The book's stress table",
+   "tag": "Illustrative (primer ch. 88)",
+   "lines": [
+    "Harbour Point HF-2: $140m of $300m (47%).",
+    "Heron Bay HF-4: $104m of $120m (87%).",
+    "Osprey HF-5: $92m of $75m (**123%**).",
+    "Shearwater HF-4: $70m of $120m. Larch HF-3: $55m of $200m. Linnet HF-5: $45m of $75m.",
+    "Kestrel HF-5: $12m of $75m (16%). Top ten **$593m**, 74% of $800m."
+   ],
+   "r": "Osprey is the only breach."
+  },
+  {
+   "t": "Joint default",
+   "tag": "Primer ch. 88",
+   "lines": [
+    "Osprey and Heron Bay are both long technology.",
+    "Northbridge stresses two or three alike clients defaulting together, close-outs through the same order books."
+   ],
+   "r": "Shared positions make defaults correlate."
+  }
+ ],
+ "desk": [
+  "Document every excess with an owner and date.",
+  "Size add-ons to bring usage under 100%.",
+  "Run joint defaults for alike clients."
+ ],
+ "wrong": [
+  "**Letting a breach sit while waiting for markets.**",
+  "**Summing exposures as independent.** Alike clients fail together."
+ ],
+ "links": [
+  "RK6",
+  "RK4",
+  "BK3",
+  "RK5"
+ ],
+ "recall": [
+  [
+   "Osprey usage?",
+   "123% ($92m of $75m)."
+  ],
+  [
+   "Osprey grade?",
+   "HF-5."
+  ],
+  [
+   "Why joint stress with Heron Bay?",
+   "Both long technology."
+  ]
+ ],
+ "mem": {
+  "cue": "The only red line",
+  "idea": "A breach triggers documented action, not hope.",
+  "pic": "shield"
+ },
+ "table": {
+  "t": "Northbridge’s largest stress exposures",
+  "h": [
+   "Client",
+   "Grade",
+   "Stress exposure",
+   "Limit",
+   "Use"
+  ],
+  "r": [
+   [
+    "Harbour Point",
+    "HF-2",
+    "$140m",
+    "$300m",
+    "47%"
+   ],
+   [
+    "Heron Bay",
+    "HF-4",
+    "$104m",
+    "$120m",
+    "87%"
+   ],
+   [
+    "Osprey",
+    "HF-5",
+    "$92m",
+    "$75m",
+    "123%"
+   ],
+   [
+    "Shearwater",
+    "HF-4",
+    "$70m",
+    "$120m",
+    "58%"
+   ],
+   [
+    "Larch",
+    "HF-3",
+    "$55m",
+    "$200m",
+    "28%"
+   ],
+   [
+    "Linnet",
+    "HF-5",
+    "$45m",
+    "$75m",
+    "60%"
+   ],
+   [
+    "Kestrel",
+    "HF-5",
+    "$12m",
+    "$75m",
+    "16%"
+   ]
+  ],
+  "cap": "Primer ch. 88 and Table 91.1; illustrative. Top ten $593m, 74% of the $800m book limit."
+ }
+}

@@ -1,1 +1,156 @@
-{"why": "**Switzerland** is outside the EU: **FMIA and FINMA** replace the SSR, CSDR and MiFIR. It settles T+2, moving to **T+1 on 11 October 2027**. Dividends bear a **35% anticipatory tax**, reclaimable down to the treaty rate within three years. **Transfer tax of 0.15% (Swiss shares) or 0.30% (foreign)** applies only where a Swiss dealer is party, half for each non-exempt party; **lending and repo are untaxed** because there is no consideration. Disclosure starts at **3%** and counts derivatives. The **Nordics** follow EU rules through Nasdaq Nordic.", "flow": {"h": "Swiss costs on a CHF 10m buy", "s": [["Rate", "0.15% Swiss."], ["Total", "CHF 15,000."], ["Spoonbill half", "CHF 7,500."], ["Dividend", "35% withheld."], ["Reclaim", "To 15% treaty."]]}, "maths": [{"n": "Transfer tax", "tex": "T=\\tfrac12\\times\\tau\\times P", "say": "Half the rate for each non-exempt party.", "vars": [["\\tau", "0.15\\% / 0.30\\%"], ["P", "\\text{CHF }10m"]], "der": [["Swiss share.", "\\text{CHF }7{,}500=7.5\\text{bp}"], ["Foreign share.", "\\text{CHF }15{,}000"]]}, {"n": "Anticipatory tax", "tex": "R=D\\,(35\\%-15\\%)", "say": "Withheld at 35%, reclaimed to the treaty rate.", "vars": [["D", "\\text{CHF }1m"]], "der": [["Withheld.", "\\text{CHF }350{,}000"], ["Reclaim.", "\\text{CHF }200{,}000"]]}], "ex": [{"t": "Spoonbill's Swiss purchase and dividend", "tag": "Illustrative (primer ch. 176)", "lines": ["Buys CHF 10m of a Swiss blue chip via a Swiss dealer: tax CHF 15,000; Spoonbill's half **CHF 7,500** (7.5bp).", "A foreign share the same way: CHF 15,000 for its half.", "Dividend CHF 1m: **CHF 350,000** withheld; at a 15% treaty rate, CHF 200,000 reclaimed within three years.", "Whether a fund is exempt is a question for Swiss tax counsel."], "r": "Tax depends on the dealer and exemption status, not the trade alone."}], "desk": ["Stock loans and repo carry no transfer tax.", "Count derivatives towards the 3% disclosure.", "Switzerland moves to T+1 with the EU."], "wrong": ["**Charging transfer tax on a stock loan.** Without consideration it is untaxed.", "**Applying EU SSR in Switzerland.** FMIA and FINMA apply."], "links": ["GM5", "SY5", "RG1"], "recall": [["Swiss anticipatory tax?", "35%."], ["Transfer tax rates?", "0.15% / 0.30%."], ["Disclosure threshold?", "3%, counting derivatives."]], "mem": {"cue": "Dealer pays, lender doesn't", "idea": "Swiss tax follows the dealer and the consideration.", "pic": "vault"}}
+{
+ "why": "**Switzerland** is outside the EU: **FMIA and FINMA** replace the SSR, CSDR and MiFIR. It settles T+2, moving to **T+1 on 11 October 2027**. Dividends bear a **35% anticipatory tax**, reclaimable down to the treaty rate within three years. **Transfer tax of 0.15% (Swiss shares) or 0.30% (foreign)** applies only where a Swiss dealer is party, half for each non-exempt party; **lending and repo are untaxed** because there is no consideration. Disclosure starts at **3%** and counts derivatives. The **Nordics** follow EU rules through Nasdaq Nordic.",
+ "flow": {
+  "h": "Swiss costs on a CHF 10m buy",
+  "s": [
+   [
+    "Rate",
+    "0.15% Swiss."
+   ],
+   [
+    "Total",
+    "CHF 15,000."
+   ],
+   [
+    "Spoonbill half",
+    "CHF 7,500."
+   ],
+   [
+    "Dividend",
+    "35% withheld."
+   ],
+   [
+    "Reclaim",
+    "To 15% treaty."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Transfer tax",
+   "tex": "T=\\tfrac12\\times\\tau\\times P",
+   "say": "Half the rate for each non-exempt party.",
+   "vars": [
+    [
+     "\\tau",
+     "0.15% / 0.30%"
+    ],
+    [
+     "P",
+     "CHF 10m"
+    ]
+   ],
+   "der": [
+    [
+     "Swiss share.",
+     "\\text{CHF }7{,}500=7.5\\text{bp}"
+    ],
+    [
+     "Foreign share.",
+     "\\text{CHF }15{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Anticipatory tax",
+   "tex": "R=D\\,(35\\%-15\\%)",
+   "say": "Withheld at 35%, reclaimed to the treaty rate.",
+   "vars": [
+    [
+     "D",
+     "CHF 1m"
+    ]
+   ],
+   "der": [
+    [
+     "Withheld.",
+     "\\text{CHF }350{,}000"
+    ],
+    [
+     "Reclaim.",
+     "\\text{CHF }200{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Spoonbill's Swiss purchase and dividend",
+   "tag": "Illustrative (primer ch. 176)",
+   "lines": [
+    "Buys CHF 10m of a Swiss blue chip via a Swiss dealer: tax CHF 15,000; Spoonbill's half **CHF 7,500** (7.5bp).",
+    "A foreign share the same way: CHF 15,000 for its half.",
+    "Dividend CHF 1m: **CHF 350,000** withheld; at a 15% treaty rate, CHF 200,000 reclaimed within three years.",
+    "Whether a fund is exempt is a question for Swiss tax counsel."
+   ],
+   "r": "Tax depends on the dealer and exemption status, not the trade alone."
+  }
+ ],
+ "desk": [
+  "Stock loans and repo carry no transfer tax.",
+  "Count derivatives towards the 3% disclosure.",
+  "Switzerland moves to T+1 with the EU."
+ ],
+ "wrong": [
+  "**Charging transfer tax on a stock loan.** Without consideration it is untaxed.",
+  "**Applying EU SSR in Switzerland.** FMIA and FINMA apply."
+ ],
+ "links": [
+  "GM5",
+  "SY5",
+  "RG1"
+ ],
+ "recall": [
+  [
+   "Swiss anticipatory tax?",
+   "35%."
+  ],
+  [
+   "Transfer tax rates?",
+   "0.15% / 0.30%."
+  ],
+  [
+   "Disclosure threshold?",
+   "3%, counting derivatives."
+  ]
+ ],
+ "mem": {
+  "cue": "Dealer pays, lender doesn't",
+  "idea": "Swiss tax follows the dealer and the consideration.",
+  "pic": "vault"
+ },
+ "table": {
+  "t": "Key terms",
+  "h": [
+   "Term",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "Kupongskatt",
+    "Swedish dividend withholding tax (30%)"
+   ],
+   [
+    "Kildeskatt",
+    "Norwegian withholding tax on dividends (25%)"
+   ],
+   [
+    "Udbytteskat",
+    "Danish dividend tax (27%)"
+   ],
+   [
+    "Blankningsregistret",
+    "Sweden’s short register, run by FI"
+   ],
+   [
+    "FI",
+    "Finansinspektionen, Sweden’s financial supervisor"
+   ],
+   [
+    "Finanstilsynet",
+    "Norway’s financial supervisor (Denmark’s has the same"
+   ]
+  ],
+  "cap": "Primer ch. 176, glossary."
+ }
+}

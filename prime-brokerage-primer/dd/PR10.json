@@ -1,0 +1,119 @@
+{
+ "why": "A formula lookup saves time. This chapter lists every formula with a **worked number**.\n\n**Why it matters.** A practitioner rarely needs a formula they have never seen; they need the one they half remember, in the form the other side of the table uses, and a number to check it against. This chapter is that lookup. It teaches nothing new: every entry repeats a formula already taught, points to the section that teaches it and reproduces that section’s worked number, so that a reader can rebuild a client’s financing bill, a margin call or a return on balance sheet in a meeting and then go back to the chapter for the reasoning. (Primer ch. 201)",
+ "flow": {
+  "h": "Lookup",
+  "s": [
+   [
+    "Group",
+    "Four."
+   ],
+   [
+    "Formula",
+    "Notation."
+   ],
+   [
+    "Units",
+    "Stated."
+   ],
+   [
+    "Number",
+    "Check."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Basis",
+   "tex": "r_{360}=r_{365}\\times\\frac{360}{365}",
+   "say": "Convert bases.",
+   "vars": [
+    [
+     "r_{365}",
+     "3.7335%"
+    ]
+   ],
+   "der": [
+    [
+     "r_{360}.",
+     "3.6824\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel debit",
+   "tag": "Primer ch. 201",
+   "lines": [
+    "Worked number: Kestrel Capital’s $510m debit at SOFR + 40bp = 4.32% costs $510m × 4.32% × 365 ÷ 360 = $22.34m a year (Section 53.1).",
+    "The benchmarks follow their home money markets: SOFR and the euro short-term rate (€STR) on ACT/360; the Sterling Overnight Index Average (SONIA) and the Tokyo Overnight Average Rate (TONA) on ACT/365.",
+    "Where taught: Sections 6.2 and 53.2."
+   ],
+   "r": "× 365 ÷ 360."
+  },
+  {
+   "t": "Compounding",
+   "tag": "Primer ch. 201",
+   "lines": [
+    "Overnight rates such as SOFR and SONIA are compounded in arrears: each day’s factor is 1 + r × d ÷ 360 (SOFR) or ÷ 365 (SONIA), where d is the days the rate applies (3 over a weekend).",
+    "Multiply the daily factors over the period.",
+    "Subtract 1 and scale by 360 ÷ D (or 365 ÷ D) to get the annualised compounded rate for a period of D days.",
+    "Compounded SOFR is slightly above the simple average because interest earns interest."
+   ],
+   "r": "Use the day-count basis of the rate: mixing 360 and 365 shifts the answer by about 1.4%."
+  }
+ ],
+ "table": {
+  "t": "Bases",
+  "h": [
+   "Currency",
+   "Basis"
+  ],
+  "r": [
+   [
+    "USD, EUR",
+    "ACT/360"
+   ],
+   [
+    "GBP, JPY, HKD",
+    "ACT/365"
+   ]
+  ],
+  "cap": "Primer ch. 201."
+ },
+ "desk": [
+  "Groups follow the primer’s volumes.",
+  "Each entry points to the teaching section.",
+  "Nothing new is taught.",
+  "Gentle maths in ch. 201A; control in 201B.",
+  "Desk shorthand: ‘360 vs 365’."
+ ],
+ "wrong": [
+  "**Trap.** Mixing day-count bases. A 365-day rate quoted against a 360-day accrual is off by about 1.4%.",
+  "**Quoting a liquidity figure without its units.** Days to liquidate and square-root impact depend on whether ADTV is in shares or money and which constant Y is used; name both."
+ ],
+ "links": [
+  "PR3",
+  "PR11",
+  "MP9"
+ ],
+ "recall": [
+  [
+   "USD?",
+   "360."
+  ],
+  [
+   "Kestrel?",
+   "$22.34m."
+  ],
+  [
+   "SONIA?",
+   "3.6824%."
+  ]
+ ],
+ "mem": {
+  "cue": "Half-remembered formula",
+  "idea": "Look up the formula you half remember, in the other side’s form, with a number to check it against.",
+  "pic": "key"
+ }
+}

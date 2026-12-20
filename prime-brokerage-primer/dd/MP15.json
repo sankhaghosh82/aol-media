@@ -1,0 +1,149 @@
+{
+ "why": "PTFs are clearing clients whose risk is **intraday**. This chapter covers who they are, their **business model**, how primes measure **intraday credit**, what PTFs need and the prime’s **economics and risks**.\n\n**Why it matters.** A PTF trades only its own money, holds positions for seconds or hours and ends most days nearly flat, yet it is one of the prime broker’s largest users of intraday balance sheet, clearing capacity and exchange margin. Fees per share are tiny, volumes vast, and risk concentrated in a few hours. A desk that misreads a PTF as low risk because its overnight book is small has missed where the exposure actually lies. (Primer ch. 49)",
+ "flow": {
+  "h": "Intraday credit control",
+  "s": [
+   [
+    "Pre-trade",
+    "15c3-5 gross and net limits."
+   ],
+   [
+    "Monitor",
+    "Stress = 6% net + 0.4% gross."
+   ],
+   [
+    "Calls",
+    "OCC and exchange margin intraday."
+   ],
+   [
+    "Fund",
+    "Prime funds calls within 60 min."
+   ],
+   [
+    "Close",
+    "Flat at day end."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stress exposure",
+   "tex": "L=a\\,|N|+b\\,G",
+   "say": "Gap on net plus close-out on gross.",
+   "vars": [
+    [
+     "a",
+     "6%"
+    ],
+    [
+     "b",
+     "0.4%"
+    ],
+    [
+     "N",
+     "$0.8bn"
+    ],
+    [
+     "G",
+     "$7.8bn"
+    ]
+   ],
+   "der": [
+    [
+     "Loss.",
+     "\\$79.2\\text{m}"
+    ],
+    [
+     "Share of equity.",
+     "15.8\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Knight-style error",
+   "tag": "Illustrative (primer ch. 49)",
+   "lines": [
+    "The defining risk is the runaway algorithm.",
+    "Knight Capital installed new code on only seven of the eight servers running its order router; the eighth still held dormant test code.",
+    "In the first 45 minutes of 1 August 2012 the router sent more than 4 million executions in 154 stocks, more than 397 million shares, in an attempt to fill 212 customer orders.",
+    "It left Knight about $3.5bn net long in 80 stocks and $3.15bn net short in 74, and Knight lost more than $460m.",
+    "The SEC found it had broken the market access rule.",
+    "Investors injected $400m within a week.",
+    "At a sponsored-access client, the same positions would have fallen on the clearing broker."
+   ],
+   "r": "Controls failing is the tail."
+  },
+  {
+   "t": "Intraday credit on a market-making client",
+   "tag": "Illustrative, Primer ch. 49, 49.3 Clearing and intraday credit",
+   "lines": [
+    "**Set-up.** Avocet Trading is an illustrative US market maker; it reappears in Chapters 81, 85, 88, 124 and 128. Northbridge clears it, holds $500m of its equity and measures stress exposure as a 6% gap on the net position plus a 0.4% close-out cost on gross positions.",
+    "At the 15:30 peak in Figure 49.1, gross is $7.8bn and net long $0.8bn. Stress loss = 0.06 × $0.8bn + 0.004 × $7.8bn = $48.0m + $31.2m = $79.2m, which is 15.8% of equity.",
+    "At the pre-trade limits of $10bn gross and $1bn net, the most Avocet can reach, stress loss = $60m + $40m = $100m, or 20% of equity.",
+    "Without limits, a Knight-style error could leave $3.5bn long in some stocks and $3.15bn short in others, with no hedge between them. At 6% on the full $6.65bn the stress loss is $399m, or 80% of equity.",
+    "If Avocet’s OCC account has $120m of risk charges, losses above $60m by noon trigger a call Northbridge must fund within 60 minutes."
+   ],
+   "src": "Primer ch. 49, 49.3 Clearing and intraday credit"
+  }
+ ],
+ "table": {
+  "t": "PTFs at a glance",
+  "h": [
+   "Feature",
+   "PTFs"
+  ],
+  "r": [
+   [
+    "Activity",
+    "Quote, internalise, arbitrage"
+   ],
+   [
+    "Return",
+    "Spread, rebates, signals"
+   ],
+   [
+    "Exposure",
+    "Intraday gross ≫ capital; net ≈ flat"
+   ]
+  ],
+  "cap": "Primer ch. 49, Table 49.1."
+ },
+ "desk": [
+  "Avocet reappears in chapters 81, 85, 88, 124 and 128.",
+  "PTF revenue is small per share but huge in volume.",
+  "The prime earns clearing fees and some financing; capital use is intraday.",
+  "Clearing desks watch PTFs’ gross live; ‘kill switch’ is a real button.",
+  "**On the desk.** The PTF clearing desk watches intraday gross and net against limits, CCP intraday calls, message rates and kill-switch test failures. (Primer ch. 49)",
+  "**How experts say it.** ‘They’re flat by the close’ means the overnight book is small; the risk is the intraday peak. ‘Pull the kill switch’ means cancel every resting order and block new ones at once. ‘We’re their GCM’ means the bank guarantees the client’s trades to the CCP. (Primer ch. 49)"
+ ],
+ "wrong": [
+  "**Trap.** Judging a PTF by its end-of-day position. Intraday gross is many times capital and is where the risk lies.",
+  "**Leaving pre-trade controls to the client.** Under Rule 15c3-5 every sponsored or DMA order must pass the broker’s own controls; naked access is effectively banned and the broker carries the liability."
+ ],
+ "links": [
+  "MP7",
+  "MP16",
+  "RK6"
+ ],
+ "recall": [
+  [
+   "Peak stress?",
+   "$79.2m."
+  ],
+  [
+   "At limits?",
+   "$100m."
+  ],
+  [
+   "Error case?",
+   "$399m."
+  ]
+ ],
+ "mem": {
+  "cue": "Gross by day, flat by night",
+  "idea": "A PTF is gross all day and flat at night, so the clearing broker’s risk is the intraday peak.",
+  "pic": "clock"
+ }
+}

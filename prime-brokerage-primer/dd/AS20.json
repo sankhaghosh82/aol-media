@@ -1,0 +1,129 @@
+{
+ "why": "Frontier markets test the inventory model. This chapter costs an **unlendable hedge**.\n\n**Why it matters.** A frontier or emerging-markets fund that wants Pakistani banks, Kazakh miners or Sri Lankan conglomerates will ask its prime broker for exposure, not for a borrow. The prime broker’s answer shapes the whole relationship: no short book, no rehypothecation, cash in the market before the trade and a hedge that earns nothing while it sits there. Knowing why lets a salesperson price the access product honestly and lets a risk manager size it. (Primer ch. 194)",
+ "flow": {
+  "h": "Frontier",
+  "s": [
+   [
+    "Access",
+    "Special accounts."
+   ],
+   [
+    "Settle",
+    "T+1/T+2."
+   ],
+   [
+    "Exposure",
+    "P-notes."
+   ],
+   [
+    "Hedge",
+    "Unlendable."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Net revenue",
+   "tex": "N=uIf-cI",
+   "say": "With u = 0.",
+   "vars": [
+    [
+     "c",
+     "1.0%"
+    ],
+    [
+     "I",
+     "PKR 2,000m"
+    ]
+   ],
+   "der": [
+    [
+     "N.",
+     "-PKR 20\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "P-note hedge",
+   "tag": "Illustrative (primer ch. 194)",
+   "lines": [
+    "Tailorbird Capital, an illustrative frontier-markets equity fund, buys a P-note on Company M, a PSX-listed bank.",
+    "Northbridge International plc holds PKR2,000m of Company M as the hedge.",
+    "Rate: PKR20.20tn ÷ US$72.61bn ≈ PKR278.2 per dollar (implied by the PSX FY26 figures at the exchange rate of 30 June 2026).",
+    "Inventory I = PKR2,000m, about US$7.19m.",
+    "Utilisation u = 0, because nothing can be lent; fee f = nil.",
+    "Cost of holding c = 1.0% a year (custody, capital and the cost of the pre-funded currency position; illustrative).",
+    "Net revenue = u × I × f − c × I = 0 − 1.0% × PKR2,000m = −PKR20m a year."
+   ],
+   "r": "If volume halves in a stress the same hedge takes 8.0 days, over the cap."
+  },
+  {
+   "t": "Pakistan",
+   "tag": "Primer ch. 194",
+   "lines": [
+    "The PSX was worth **PKR20.20tn (US$72.61bn)** in FY26, up 32.5% in rupees, with 546 companies and a record average daily traded value of PKR56.7bn.",
+    "It moved to **T+1 in February 2026**.",
+    "There are no omnibus accounts and no overdrafts, and currency must be tied to securities trades, so every purchase is pre-funded.",
+    "Dividends carry 15% withholding tax.",
+    "A prime broker therefore offers Pakistan only as a long swap or P-note against cash: holding a PKR2,000m hedge at a 1.0% cost is **PKR20m a year**, which the spread must recover."
+   ],
+   "r": "Tight access turns the prime’s role from lender into a provider of pre-funded synthetic exposure."
+  }
+ ],
+ "table": {
+  "t": "Frontier",
+  "h": [
+   "Market",
+   "Size"
+  ],
+  "r": [
+   [
+    "Pakistan",
+    "PKR20.20tn"
+   ],
+   [
+    "Kazakhstan",
+    "KZT39.0tn"
+   ]
+  ],
+  "cap": "Primer ch. 194, Table 194.1."
+ },
+ "desk": [
+  "PKR278.2 per dollar implied by PSX FY26 figures.",
+  "Cost includes the pre-funded currency position.",
+  "P-notes give exposure without local accounts.",
+  "Regional view in ch. 181.",
+  "Desk shorthand: ‘P-note’.",
+  "**On the desk.** Market practicalities. Cash first: the hedge is bought only once the client’s dollars have been converted, so the note’s trade date may be later than the client asked. Settlement next: under Karachi’s T+1, dollars converted on T must reach the custodian in time. Exit last: a hedge in a thinly traded name takes days to sell, and foreign money left Pakistan (US$848m in FY26) and Sri Lanka (US$127.7m) even in years of strong local gains. (Primer ch. 194)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming every hedge can earn lending income. In some frontier markets nothing can be lent.",
+  "**Pricing a frontier note as if the hedge were free.** Nothing can be lent, so the hedge is pure cost (PKR20m a year on PKR2,000m at 1.0%) and the note’s spread must recover it."
+ ],
+ "links": [
+  "AS10",
+  "AS19",
+  "AS12"
+ ],
+ "recall": [
+  [
+   "Settle?",
+   "T+1."
+  ],
+  [
+   "Cost?",
+   "PKR20m."
+  ],
+  [
+   "u*?",
+   "Undefined."
+  ]
+ ],
+ "mem": {
+  "cue": "No lending",
+  "idea": "In frontier markets nothing can be lent, so the swap or note spread is the whole revenue.",
+  "pic": "anchor"
+ }
+}

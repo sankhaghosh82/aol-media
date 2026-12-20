@@ -1,0 +1,194 @@
+{
+ "why": "From the fund’s side of the table, primes are suppliers to be allocated, priced and risk-managed. This chapter explains what fund treasury does, solves **allocation** across four primes as a constrained optimisation, covers **margin optimisation**, decomposes **all-in financing cost**, manages **counterparty risk** after Credit Suisse, and runs cash, term financing and negotiation.\n\n**Why it matters.** Every prime broker (PB) has a counterpart on the other side of the table: the hedge fund treasurer. The treasurer decides which prime carries which positions, how much margin the fund will accept, where spare cash sits and when a prime is too risky to hold the fund’s assets. A head of prime who understands how treasurers score, model and negotiate can predict where balances will move and why. A treasurer who understands the prime’s economics negotiates better terms. This chapter is the treasurer’s side of the relationship that Chapter 10 introduced through Kestrel’s morning statement at Northbridge. (Primer ch. 22)",
+ "flow": {
+  "h": "Treasury’s week",
+  "s": [
+   [
+    "Daily",
+    "Margin, excess, cash sweep, breaks."
+   ],
+   [
+    "Weekly",
+    "Cost per prime in bp of GMV."
+   ],
+   [
+    "Monthly",
+    "Scorecard: price, service, capacity, credit."
+   ],
+   [
+    "Quarterly",
+    "Reallocate; renegotiate lock-ups."
+   ],
+   [
+    "Stress",
+    "Move to spare capacity; pull excess."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Allocation problem",
+   "tex": "\\min\\sum_i c_iG_i\\ \\ \\text{s.t.}\\ \\sum G_i=G,\\ \\sum m_iG_i\\le M,\\ L_i\\le G_i\\le U_i",
+   "say": "Cheapest placement within budget, credit and capacity limits.",
+   "vars": [
+    [
+     "G",
+     "$20bn"
+    ],
+    [
+     "M",
+     "$2.4bn"
+    ],
+    [
+     "U_i",
+     "≤$8bn"
+    ],
+    [
+     "L_i",
+     "$1bn"
+    ]
+   ],
+   "der": [
+    [
+     "Solve.",
+     "linear programme"
+    ]
+   ]
+  },
+  {
+   "n": "All-in cost components",
+   "tex": "C=s_dD+s_rSMV+\\sum f_b+\\dots",
+   "say": "Debit spread, rebate given up, borrow fees, other.",
+   "vars": [
+    [
+     "s_dD",
+     "40bp×$510m"
+    ],
+    [
+     "s_rSMV",
+     "30bp×$690m"
+    ]
+   ],
+   "der": [
+    [
+     "Debit.",
+     "\\$2.04\\text{m}"
+    ],
+    [
+     "Rebate.",
+     "\\$2.07\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Credit Suisse, 2021–2023",
+   "tag": "Observed (primer ch. 22 case study)",
+   "lines": [
+    "Lost **$5.5bn** on Archegos; decided in November 2021 to exit prime.",
+    "Rivals competed for **1,800** clients; funds moved first to primes they already used.",
+    "The bank itself failed in 2023."
+   ],
+   "r": "Multi-prime with spare capacity is insurance."
+  },
+  {
+   "t": "Margin optimisation",
+   "tag": "Primer ch. 22",
+   "lines": [
+    "Keep offsetting longs and shorts at the same prime to earn netting.",
+    "Place concentrated names where the house model is kindest.",
+    "Use term lock-ups so the margin cannot change overnight."
+   ],
+   "r": "Where a position sits changes its margin."
+  },
+  {
+   "t": "Allocating Harbour Point’s $20bn cash equity book across four primes",
+   "tag": "Illustrative, Primer ch. 22, 22.2 Allocating across primes",
+   "lines": [
+    "**Set-up.** Harbour Point Partners holds $20bn of gross equity positions in cash prime brokerage accounts and uses four primes for them; its larger swap book is placed separately (Chapter 47). All inputs are illustrative. Treasury’s scorecard and the latest pricing give each prime’s all-in cost in basis points (bp) a year of GMV (Section 22.4) and its house margin rate (Table 22.1). Treasury sets four kinds of constraint:",
+    "The whole book must be placed: GMV at the four primes sums to $20bn.",
+    "Margin budget: $3.0bn of equity backs the book and treasury keeps 20% of it free, so total margin may not exceed $2.4bn.",
+    "Counterparty limits: the margin (the fund’s equity) posted at each prime may not exceed a limit set from the prime’s credit quality, and each prime may carry at most $8bn, or 40% of the book. Prime D has the weakest credit and the smallest limit.",
+    "Capacity: each prime carries at most the GMV it has offered at that price, and at least $1bn to keep the relationship live. The cost to minimise is Σ costi × GMVi. Solved as a small linear programme (a method that minimises a linear cost subject to linear constraints, solved here with the linprog routine of Python’s SciPy library), the optimal allocation is Northbridge $7.0bn, Prime B $5.5bn, Prime C $6.0bn and Prime D $1.5bn. The annual cost is 7.0 × 30 + 5.5 × 26 + 6.0 × 34 + 1.5 × 38 = 614 bp × $bn, or $61.4m, a blended 30.7bp. Margin used is $0.84bn + $0.825bn + $0.60bn + $0.135bn = $2.4bn, exactly the budget."
+   ],
+   "src": "Primer ch. 22, 22.2 Allocating across primes"
+  }
+ ],
+ "table": {
+  "t": "Treasury functions",
+  "h": [
+   "Function",
+   "Question"
+  ],
+  "r": [
+   [
+    "Allocation",
+    "Which prime gets what?"
+   ],
+   [
+    "Margin",
+    "Where is it cheapest to hold?"
+   ],
+   [
+    "Cost analytics",
+    "What does each prime really cost in bp of GMV?"
+   ],
+   [
+    "Counterparty",
+    "How much equity is at each prime?"
+   ],
+   [
+    "Liquidity",
+    "How much free cash and unencumbered assets?"
+   ],
+   [
+    "Term",
+    "Are margin terms locked?"
+   ]
+  ],
+  "cap": "Primer ch. 22."
+ },
+ "desk": [
+  "Margin optimisation: place offsetting positions together to earn netting; move concentrated names to the prime with the best model.",
+  "Counterparty risk: track equity at each prime, rehypothecation caps and the prime’s credit spreads.",
+  "Term financing and margin lock-ups (30–90 days) protect the fund from sudden margin changes in stress.",
+  "Treasury technology aggregates daily files from every prime into one view of cost, margin and exposure.",
+  "Treasury scorecards rank primes quarterly; primes see share shifts in their wallet tables before the fund says a word.",
+  "**How experts say it.** ‘What’s our all-in at Northbridge?’ asks for the full spread cost, including borrow, as a share of GMV. ‘We’re margin-constrained, not cost-constrained’ means freeing margin is worth more than cutting spreads. ‘Show me the incremental’ asks the prime to quote the margin change from a proposed move before it is made. ‘You’ve dropped down the scorecard’ warns a prime that balances may move. (Primer ch. 22)",
+  "**On the desk.** Good treasurers move balances in steps. A prime that loses 30% of a fund’s balances in a week assumes the fund knows something about its credit; telling coverage in advance, and explaining the move by the scorecard, keeps the relationship intact. (Primer ch. 22)"
+ ],
+ "wrong": [
+  "**Trap.** Choosing primes on the debit rate alone. The rebate kept on short proceeds, borrow fees and margin efficiency often matter more.",
+  "**Picking the cheapest prime without checking the binding constraint.** When the margin budget binds, a cut in a prime’s margin rate is worth more than a cut in its price; in the Harbour Point example the shadow price of margin is 2.0% a year."
+ ],
+ "links": [
+  "HF4",
+  "MK36",
+  "MG4",
+  "BZ7"
+ ],
+ "recall": [
+  [
+   "Margin budget?",
+   "$2.4bn."
+  ],
+  [
+   "Max GMV per prime?",
+   "$8bn, 40%."
+  ],
+  [
+   "CS clients up for grabs?",
+   "1,800."
+  ],
+  [
+   "Rebate given up at Northbridge?",
+   "$2.07m."
+  ]
+ ],
+ "mem": {
+  "cue": "Spread the book, keep a spare prime warm",
+  "idea": "Treasury allocates across primes as an optimisation: cheapest price subject to margin, capacity and counterparty limits, with a spare prime kept warm.",
+  "pic": "scale"
+ }
+}

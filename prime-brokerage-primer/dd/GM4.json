@@ -1,1 +1,118 @@
-{"why": "UK-listed UK companies are worth **£2.54tn** and are **58.8% owned overseas**; the UK is 3.12% of ACWI. On the LSE the opening auction runs 07:50–08:00, continuous trading **08:00–16:30**, and the closing auction **16:30–16:35**; the **close was 41%** of book value. The UK revoked the **share trading obligation** on 29 August 2023. **CREST settles T+2**, with no CSDR penalties. Since **13 July 2026** net shorts are reported to the FCA under the new regime. **Stamp duty of 0.5%** applies to purchases of UK shares; intermediary relief covers lenders and market makers.", "flow": {"h": "Building a UK short under the new regime", "s": [["0.25%", "Notify FCA next day."], ["0.35%", "Next increment."], ["0.45%", "Notify."], ["0.55%", "Notify."], ["Public", "Aggregate, no name."]]}, "maths": [{"n": "Stamp duty", "tex": "SD=0.5\\%\\times P", "say": "On purchases of UK shares; intermediaries relieved.", "vars": [], "der": [["On \\pounds10m.", "\\pounds50{,}000"]]}], "ex": [{"t": "Crane Capital builds a short in Company W", "tag": "Illustrative (primer ch. 173)", "lines": ["Mon 0.25%: the 0.2% threshold is crossed: notify the FCA by 23:59 Tuesday.", "Tue 0.35%, Wed 0.45%, Thu 0.55%: each 0.1% step notified by 23:59 the next day.", "The public sees an **aggregate net short position** from 12:00 two working days later.", "Crane's name never appears."], "r": "The UK now publishes aggregates, not names."}], "desk": ["Closing auction liquidity is where swaps hedge.", "Use intermediary relief for stock lending.", "Don't apply EU rules post-Brexit."], "wrong": ["**Applying EU CSDR penalties to UK settlement.**", "**Expecting named UK short disclosures.** The new regime publishes aggregates."], "links": ["GM5", "RG1", "SY3"], "recall": [["UK closing auction share?", "41% of book value."], ["New short regime start?", "13 July 2026."], ["Stamp duty?", "0.5% on purchases."]], "mem": {"cue": "Close is king", "idea": "In London, the auction and stamp duty shape prime economics.", "pic": "clock"}}
+{
+ "why": "UK-listed UK companies are worth **£2.54tn** and are **58.8% owned overseas**; the UK is 3.12% of ACWI. On the LSE the opening auction runs 07:50–08:00, continuous trading **08:00–16:30**, and the closing auction **16:30–16:35**; the **close was 41%** of book value. The UK revoked the **share trading obligation** on 29 August 2023. **CREST settles T+2**, with no CSDR penalties. Since **13 July 2026** net shorts are reported to the FCA under the new regime. **Stamp duty of 0.5%** applies to purchases of UK shares; intermediary relief covers lenders and market makers.",
+ "flow": {
+  "h": "Building a UK short under the new regime",
+  "s": [
+   [
+    "0.25%",
+    "Notify FCA next day."
+   ],
+   [
+    "0.35%",
+    "Next increment."
+   ],
+   [
+    "0.45%",
+    "Notify."
+   ],
+   [
+    "0.55%",
+    "Notify."
+   ],
+   [
+    "Public",
+    "Aggregate, no name."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stamp duty",
+   "tex": "SD=0.5\\%\\times P",
+   "say": "On purchases of UK shares; intermediaries relieved.",
+   "vars": [],
+   "der": [
+    [
+     "On \\pounds10m.",
+     "\\pounds50{,}000"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Crane Capital builds a short in Company W",
+   "tag": "Illustrative (primer ch. 173)",
+   "lines": [
+    "Mon 0.25%: the 0.2% threshold is crossed: notify the FCA by 23:59 Tuesday.",
+    "Tue 0.35%, Wed 0.45%, Thu 0.55%: each 0.1% step notified by 23:59 the next day.",
+    "The public sees an **aggregate net short position** from 12:00 two working days later.",
+    "Crane's name never appears."
+   ],
+   "r": "The UK now publishes aggregates, not names."
+  }
+ ],
+ "desk": [
+  "Closing auction liquidity is where swaps hedge.",
+  "Use intermediary relief for stock lending.",
+  "Don't apply EU rules post-Brexit."
+ ],
+ "wrong": [
+  "**Applying EU CSDR penalties to UK settlement.**",
+  "**Expecting named UK short disclosures.** The new regime publishes aggregates."
+ ],
+ "links": [
+  "GM5",
+  "RG1",
+  "SY3"
+ ],
+ "recall": [
+  [
+   "UK closing auction share?",
+   "41% of book value."
+  ],
+  [
+   "New short regime start?",
+   "13 July 2026."
+  ],
+  [
+   "Stamp duty?",
+   "0.5% on purchases."
+  ]
+ ],
+ "mem": {
+  "cue": "Close is king",
+  "idea": "In London, the auction and stamp duty shape prime economics.",
+  "pic": "clock"
+ },
+ "table": {
+  "t": "LSE SETS trading day in November 2026, after the UK (25 October) and US (1 November) clock changes",
+  "h": [
+   "Session",
+   "London (UTC+0)",
+   "Hong Kong (UTC+8)",
+   "New York (UTC−5)"
+  ],
+  "r": [
+   [
+    "Opening auction",
+    "07:50–08:00",
+    "15:50–16:00",
+    "02:50–03:00"
+   ],
+   [
+    "Continuous trading",
+    "08:00–16:30",
+    "16:00–00:30",
+    "03:00–11:30"
+   ],
+   [
+    "Closing auction",
+    "16:30–16:35",
+    "00:30–00:35 (next day)",
+    "11:30–11:35"
+   ]
+  ],
+  "cap": "Primer ch. 173, Table 173.2."
+ }
+}

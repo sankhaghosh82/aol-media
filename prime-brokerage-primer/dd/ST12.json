@@ -1,0 +1,217 @@
+{
+ "why": "Distressed investing is about **who gets what** when value is short. This chapter sets out the capital structure and **absolute priority**, runs the **Halyard waterfall** and its sensitivity, compares **Chapter 11**, UK **schemes** and **restructuring plans** and Asian regimes, reviews Chinese developers, and the prime’s role in financing illiquid claims.\n\n**Why it matters.** A distressed fund owns the debts of companies that are in default or close to it, and its profit depends on courts, votes and negotiations as much as on markets. For a prime broker this is the hardest kind of collateral it is asked to lend against: bonds that may not pay interest, loans that take weeks to settle, claims that have no price screen, and positions whose value falls exactly when the fund most needs cash. Large prime brokers still want the business, because distressed funds pay wide spreads and trade heavily with the bank’s credit desks. Understanding the legal process, the recovery arithmetic and the settlement plumbing is what lets a credit officer say yes to the client on terms that survive a bad month. (Primer ch. 36)",
+ "flow": {
+  "h": "Waterfall at $1.2bn",
+  "s": [
+   [
+    "Admin, DIP",
+    "$200m: 100%."
+   ],
+   [
+    "First lien",
+    "$600m: 100%."
+   ],
+   [
+    "Second lien",
+    "$250m: 100%."
+   ],
+   [
+    "Unsecured",
+    "$150m of $500m: 30%."
+   ],
+   [
+    "Junior",
+    "0%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Recovery",
+   "tex": "\\text{Rec}_k=\\frac{\\min\\!\\big(C_k,\\ V-\\sum_{j<k}C_j\\big)}{C_k}",
+   "say": "Each class takes what is left after those above.",
+   "vars": [
+    [
+     "V",
+     "$1,200m"
+    ],
+    [
+     "\\sum_{j<k}",
+     "$1,050m"
+    ],
+    [
+     "C_k",
+     "$500m"
+    ]
+   ],
+   "der": [
+    [
+     "Unsecured.",
+     "30\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Reorganised equity",
+   "tex": "E'=V-D'",
+   "say": "Value minus the new debt.",
+   "vars": [
+    [
+     "D'",
+     "200+600+250"
+    ]
+   ],
+   "der": [
+    [
+     "Equity.",
+     "\\$150\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Chapter 11 class approval",
+   "tex": "\\frac{\\$\\ \\text{yes}}{\\$\\ \\text{voting}}\\ge\\tfrac23,\\quad\\frac{\\#\\ \\text{yes}}{\\#\\ \\text{voting}}>\\tfrac12",
+   "say": "Amount and number tests.",
+   "vars": [],
+   "der": [
+    [
+     "Cramdown.",
+     "fair and equitable; absolute priority"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Sensitivity",
+   "tag": "Illustrative (primer ch. 36)",
+   "lines": [
+    "At **$1.0bn** EV, second lien recovers $200m of $250m: **80%**.",
+    "Second lien becomes the fulcrum and takes the equity.",
+    "Unsecured get nothing."
+   ],
+   "r": "The fulcrum moves with valuation."
+  },
+  {
+   "t": "Chinese developers",
+   "tag": "Observed (primer ch. 36, Table 36.4)",
+   "lines": [
+    "**Evergrande:** recoveries $435.9m vs ≈$46bn claims.",
+    "**Country Garden:** HK scheme ≈$14.5bn sanctioned 4 Dec 2025.",
+    "**Sunac:** ≈$9.6bn done 23 Dec 2025."
+   ],
+   "r": "Offshore creditors face structural subordination."
+  },
+  {
+   "t": "Running the Halyard waterfall",
+   "tag": "Primer ch. 36, 36.1 The capital structure",
+   "lines": [
+    "Start with the distributable value of $1,200m. Pay administrative claims and the DIP loan in full: $1,200m − $50m − $150m = $1,000m left.",
+    "Pay the first-lien term loan in full: $1,000m − $600m = $400m left. Then the second-lien notes: $400m − $250m = $150m left.",
+    "The senior unsecured class is owed $500m and only $150m remains, so it recovers $150m ÷ $500m = 30%. Nothing is left for the subordinated notes or the shareholders.",
+    "The plan delivers the 30% in new shares. The reorganised company owes $200m (exit loan) + $600m + $250m = $1,050m, so its equity is worth $1,200m − $1,050m = $150m, all of it issued to the unsecured class.",
+    "Sensitivity: at an EV of $1.0bn, the second-lien notes recover $200m ÷ $250m = 80% and the unsecured class nothing; at $1.4bn the unsecured class recovers $350m ÷ $500m = 70%. Value has to reach $1.7bn before the subordinated notes are paid in full and anything is left for the shareholders, and $1.8bn before the preferred shares’ $100m is covered."
+   ],
+   "src": "Primer ch. 36, 36.1 The capital structure"
+  },
+  {
+   "t": "Buying Halyard’s unsecured notes",
+   "tag": "Illustrative, Primer ch. 36, 36.4 Strategies",
+   "lines": [
+    "**Set-up.** Cormorant Credit Partners is an illustrative $1.5bn distressed fund, not Kestrel. It buys $100m face of Halyard’s senior unsecured notes at 22, financed at Northbridge Prime. All numbers are illustrative.",
+    "Cost: $100m × 22% = $22.0m, executed at the dealer’s offer, so the bid–offer spread is in the price.",
+    "Northbridge lends against the bonds with a 50% haircut: loan $22.0m × 50% = $11.0m; Cormorant’s equity is $11.0m.",
+    "Financing: the Secured Overnight Financing Rate (SOFR) of 3.92% (5 November 2026) plus an illustrative 250bp gives 6.42%. Interest for 365 days on an actual/360 basis is $11.0m × 6.42% × 365 ÷ 360 = $0.716m. The bonds pay no coupon in the case.",
+    "Exit: a year later the plan becomes effective at an EV of $1.2bn and the notes receive new shares worth 30% of face, $30.0m. Selling the shares costs an assumed 0.5%, or $0.15m.",
+    "Net profit: $30.0m − $22.0m − $0.15m − $0.716m = $7.13m. On the $22.0m position that is 32.4% after financing costs; on Cormorant’s $11.0m of equity it is 64.9%.",
+    "Sensitivity: if EV were $1.0bn, the notes would receive nothing and Cormorant would lose its $11.0m of equity and owe the $11.0m loan plus interest. The leverage that doubles the return also doubles the loss."
+   ],
+   "src": "Primer ch. 36, 36.4 Strategies"
+  },
+  {
+   "t": "A margin call on Cormorant’s defaulted bonds",
+   "tag": "Illustrative, Primer ch. 36, 36.7 What the fund needs from its prime broker",
+   "lines": [
+    "**Set-up.** Continuing the earlier example: Northbridge has lent $11.0m against $100m face of Halyard notes worth $22.0m (50% haircut). All numbers are illustrative.",
+    "The debtor’s adviser files a valuation below the market’s expectations and the notes fall from 22 to",
+    "Collateral value: $100m × 16% = $16.0m.",
+    "At a 50% haircut Northbridge will lend $16.0m × 50% = $8.0m. Cormorant owes $11.0m, so the margin call is $11.0m − $8.0m = $3.0m.",
+    "Northbridge’s credit team also raises the haircut to 60% because the bonds have become less liquid. It will now lend $16.0m × 40% = $6.4m, and the call is $11.0m − $6.4m = $4.6m.",
+    "Cormorant’s equity in the position has fallen from $11.0m to $16.0m − $11.0m = $5.0m, a loss of 54.5% on a 27% fall in price. If it cannot meet the call in cash from elsewhere in the portfolio, it must sell bonds into a thin market at or below 16."
+   ],
+   "src": "Primer ch. 36, 36.7 What the fund needs from its prime broker"
+  }
+ ],
+ "table": {
+  "t": "Regimes compared",
+  "h": [
+   "Regime",
+   "Control",
+   "Approval",
+   "Cramdown"
+  ],
+  "r": [
+   [
+    "US Chapter 11",
+    "Debtor in possession",
+    "⅔ amount, ½ number",
+    "Yes, absolute priority"
+   ],
+   [
+    "UK scheme (Part 26)",
+    "Directors",
+    "Majority number, 75% value",
+    "No"
+   ],
+   [
+    "UK plan (Part 26A)",
+    "Directors",
+    "75% value",
+    "Cross-class, no worse off"
+   ]
+  ],
+  "cap": "Primer ch. 36, Table 36.3."
+ },
+ "desk": [
+  "At EV $1.0bn, value runs out in the second lien (80%), which becomes the fulcrum.",
+  "UK restructuring plan (Part 26A): 75% in value of those voting per class, cross-class cramdown if no worse off than the relevant alternative.",
+  "China Evergrande: winding-up order 29 January 2024; delisted 25 August 2025; mainland liquidation accepted 21 August 2026.",
+  "Sunac: offshore restructuring of about $9.6bn completed 23 December 2025.",
+  "Primes lend against distressed bonds and loans with large haircuts and often only on swap; trade-claim settlement can take weeks.",
+  "**On the desk.** A distressed analyst’s recovery model is usually a spreadsheet with the legal entity chart on one tab and the waterfall on the next, run at three or four EVs. When a prime broker’s credit team reviews the fund, it asks for the low-case EV and recalculates the fund’s largest positions at that value; the difference from the fund’s marks is a first estimate of the stress loss. (Primer ch. 36)",
+  "**How experts say it.** ‘Who’s the fulcrum?’ asks which class will receive the equity at the likely plan value. ‘We’re in the PSA’ means the fund has signed the plan support agreement and is restricted from voting against the deal. ‘They got primed’ means a new loan was given a lien ranking ahead of an existing lender’s. ‘It’s trading on distressed docs’ means loan trades are documented on distressed terms, with T+20 settlement expected. ‘We’re restricted’ means the fund has received private information and cannot trade the name. (Primer ch. 36)"
+ ],
+ "wrong": [
+  "**Trap.** Valuing a distressed bond on its coupon or yield. Its value is its share of the recovery waterfall at a plausible enterprise value.",
+  "**Ignoring structural seniority.** A claim on a holding company ranks behind the creditors of the operating subsidiaries that own the assets, whatever its contractual ranking."
+ ],
+ "links": [
+  "ST5",
+  "ST11",
+  "ST13",
+  "MP3"
+ ],
+ "recall": [
+  [
+   "Unsecured recovery?",
+   "30%."
+  ],
+  [
+   "Second-lien at $1.0bn EV?",
+   "80%."
+  ],
+  [
+   "Chapter 11 vote?",
+   "⅔ amount, > ½ number."
+  ],
+  [
+   "Fulcrum gets?",
+   "The new equity."
+  ]
+ ],
+ "mem": {
+  "cue": "Follow value down",
+  "idea": "The fulcrum class takes the equity.",
+  "pic": "waterfall"
+ }
+}

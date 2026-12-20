@@ -1,0 +1,160 @@
+{
+ "why": "The matching engine is where orders become trades. This chapter covers the **book**, **sequencer**, **priority rules**, **auctions**, **self-trade prevention** and **speed bumps**.\n\n**Why it matters.** Every order a prime broker’s client sends ends in a matching engine. The engine’s rules decide whether Kestrel’s buy order fills at once or waits in a queue, whether a market maker cleared by Northbridge is paid for quoting size or for being fast, and whether the closing price that sets every client’s margin is sound. A prime broker that understands the engine can explain a fill to a portfolio manager, set its routers and risk checks to the venue’s real behaviour, size intraday credit for clients whose strategies depend on queue position, and judge whether a venue’s new speed bump changes the risk it is taking. This chapter opens the box. (Primer ch. 131)",
+ "flow": {
+  "h": "Inside the engine",
+  "s": [
+   [
+    "Gateway",
+    "Accept."
+   ],
+   [
+    "Sequencer",
+    "Order events."
+   ],
+   [
+    "Book",
+    "Price levels, queues."
+   ],
+   [
+    "Match",
+    "Priority rule."
+   ],
+   [
+    "Publish",
+    "Data and reports."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Uncross",
+   "tex": "p^*=\\arg\\max_p\\min(B(p),S(p))",
+   "say": "Maximum executable volume.",
+   "vars": [
+    [
+     "B(50.00)",
+     "14,000"
+    ],
+    [
+     "S(50.00)",
+     "15,000"
+    ]
+   ],
+   "der": [
+    [
+     "p^*.",
+     "\\$50.00"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel in Nasdaq",
+   "tag": "Illustrative (primer ch. 131)",
+   "lines": [
+    "Kestrel’s order inside Nasdaq’s engine Monday 9 November 2026, 10:15:00.000 New York (15:15 London, 23:15 Hong Kong).",
+    "Kestrel buys 10,000 shares of Company N, an invented Nasdaq-listed stock, with a day limit of $50.02, through Northbridge’s direct market access (DMA) platform (Chapter 124).",
+    "All Northbridge timings are illustrative and one way.",
+    "The order leaves Kestrel’s execution management system (EMS) and reaches the exchange after 600 µs to Northbridge’s gateway in Secaucus, 15 µs in the risk gateway, 20 µs in the smart order router and about 200 µs over 41 km of metro fibre to Carteret (41 × 4.897 = 200.8 µs).",
+    "The exchange’s gateway, sequencer and core take about 40 µs.",
+    "The order takes 8,000 shares from the $50.01 offers (removing liquidity), time-stamped 10:15:00.000875: 600 + 15 + 20 + 200 + 40 = 875 µs after it left Kestrel.",
+    "Nothing else is offered at or below $50.02, so the remaining 2,000 rest as a bid at $50.02, at the back of that level’s queue."
+   ],
+   "r": "Each fill goes out as a public trade, an execution report and drop copies to Kestrel’s order management system (OMS) and Northbridge’s prime middle office."
+  },
+  {
+   "t": "Example 1: one fill, three priority rules",
+   "tag": "Illustrative, Primer ch. 131, 131.2 Priority rules",
+   "lines": [
+    "**Set-up.** The offer at one price holds 1,000 shares: order A for 200 (first in time, and the order that set the price), B for 500 and C for 300. An incoming buy order is for 400.",
+    "Price-time (FIFO): A is first and fills completely, 200. B fills the remaining 400 − 200 = 200. C gets nothing.",
+    "Pure pro rata: each order receives its share of the 1,000 shares resting. A: 400 × 200 ÷ 1,000 = 80; B: 400 × 500 ÷ 1,000 = 200; C: 400 × 300 ÷ 1,000 = 120. Total 400.",
+    "Top order, then pro rata: A, as the top order, fills first, 200. The remaining 200 is shared between B and C in proportion to their 800 shares: B 200 × 500 ÷ 800 = 125; C 200 × 300 ÷ 800 = 75."
+   ],
+   "src": "Primer ch. 131, 131.2 Priority rules"
+  },
+  {
+   "t": "Uncrossing a closing auction",
+   "tag": "Illustrative, Primer ch. 131, 131.3 Auctions",
+   "lines": [
+    "**Set-up.** Illustrative book at the end of the closing call in Company N (shares); every order is treated as an auction order. Buy orders: 3,000 at market, 2,000 limited at $50.02, 4,000 at $50.01, 5,000 at $50.00, 6,000 at $49.99 and 3,000 at $49.98. Sell orders: 2,000 at market, 3,000 at $49.98, 4,000 at $49.99, 6,000 at $50.00, 5,000 at $50.01 and 4,000 at $50.02.",
+    "At each price, buy interest is every buy order willing to pay that price or more; sell interest is every sell order willing to accept that price or less. At $50.00: buys 3,000 + 2,000 + 4,000 + 5,000 = 14,000; sells 2,000 + 3,000 + 4,000 + 6,000 = 15,000.",
+    "The tradeable volume is the smaller of the two. Across the five prices it is 5,000 ($49.98), 9,000 ($49.99), 14,000 ($50.00), 9,000 ($50.01) and 5,000 ($50.02).",
+    "$50.00 gives the most volume, 14,000 shares, so it is the uncross price. Every buy order at $50.00 or higher fills in full.",
+    "Sell interest is 15,000, so 1,000 shares are left over. All market sells and sells at $49.98 and $49.99 fill (9,000 shares); the 6,000 offered at exactly $50.00 share the last 5,000 by the venue’s priority rule (at Nasdaq’s close, market-on-close orders come first and displayed orders then fill by price and time). The published imbalance before the uncross would have been a 1,000-share sell surplus."
+   ],
+   "src": "Primer ch. 131, 131.3 Auctions"
+  },
+  {
+   "t": "Two pods, one stock",
+   "tag": "Illustrative, Primer ch. 131, 131.4 Self-trade prevention, throttles and order-type rules",
+   "lines": [
+    "**Set-up.** Harbour Point Partners’ technology pod rests an offer for 5,000 shares of Company N at $50.02 on Nasdaq through Northbridge’s DMA platform. At 10:16 its consumer pod, also trading through Northbridge, sends a buy limit order at $50.02 for 3,000.",
+    "Without prevention, the orders trade 3,000 shares with each other: Harbour Point’s master fund, which holds all its accounts (Chapter 43), owns the same shares afterwards and has paid two sets of fees.",
+    "Both pods trade under Northbridge’s MPID, so Northbridge must give Harbour Point’s ports their own group identifier; with that identifier and Nasdaq’s ‘Cancel Oldest’, the engine cancels the technology pod’s resting offer; better still, the centre book crosses the pods first (Chapter 45), leaving the exchange guard as a backstop."
+   ],
+   "src": "Primer ch. 131, 131.4 Self-trade prevention, throttles and order-type rules"
+  }
+ ],
+ "table": {
+  "t": "Speed bumps",
+  "h": [
+   "Venue",
+   "Delay"
+  ],
+  "r": [
+   [
+    "IEX",
+    "350 µs"
+   ],
+   [
+    "Eurex options",
+    "1–3 ms"
+   ],
+   [
+    "Cboe EDGA",
+    "4 ms (disapproved)"
+   ]
+  ],
+  "cap": "Primer ch. 131, Table 131.1."
+ },
+ "desk": [
+  "Eurex: 1 ms German, 3 ms French option speed bumps on aggressive orders.",
+  "Cboe EDGA’s 4 ms bump was disapproved in 2020.",
+  "Self-trade: Nasdaq ‘Cancel Oldest’ with group IDs.",
+  "HKEX and JPX run their own auction rules.",
+  "Desk shorthand: ‘Top of queue’.",
+  "**On the desk.** Desks measure an exchange ‘round trip’ from an order leaving their own network card to the acknowledgement arriving back; exchanges quote shorter internal figures, often gateway port to gateway port. The two are not comparable, and the tail matters more than the average: on a busy day such as Thursday 5 November 2026, when the S&P 500 fell 4.36%, queues build in gateways and sequencers, and the 99th-percentile (p99) response stretches far more than the median. (Primer ch. 131)",
+  "**How experts say it.** ‘We’re at the front of the queue at 50.01’ means the firm’s order will fill first if anyone sells at that price. ‘That book is pro rata, so size up’ means participants show larger orders to win a bigger share of each fill. ‘Don’t touch it, you’ll lose priority’ is the advice not to amend a resting order in a FIFO market. (Primer ch. 131)",
+  "**On the desk.** The HKEX close, from 16:00 to about 16:10 Hong Kong time, is 03:00–03:10 in New York in winter (UTC−5 from 1 November 2026); the New York close at 16:00 is 05:00 the next morning in Hong Kong. Close-heavy funds in Asia depend on the prime broker’s local electronic-trading support, not on New York. (Primer ch. 131)"
+ ],
+ "wrong": [
+  "**Trap.** Thinking the auction price is the midpoint. It is the price that trades the most shares.",
+  "**Assuming every market is price-time.** Pro rata rewards displayed size and top-order allocation rewards the first price improvement; CME’s SOFR futures use a mix."
+ ],
+ "links": [
+  "TC8",
+  "TC16",
+  "MP17"
+ ],
+ "recall": [
+  [
+   "Uncross?",
+   "Max volume."
+  ],
+  [
+   "FIFO B?",
+   "200."
+  ],
+  [
+   "IEX?",
+   "350 µs."
+  ]
+ ],
+ "mem": {
+  "cue": "One sequencer",
+  "idea": "One sequencer orders every message; continuous trading matches by priority and auctions maximise volume.",
+  "pic": "queue"
+ }
+}

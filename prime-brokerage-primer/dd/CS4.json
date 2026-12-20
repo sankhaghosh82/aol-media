@@ -1,1 +1,119 @@
-{"why": "At **Bear Stearns**, prime balances fell from **$160bn to $90bn** and the liquidity pool from **$18bn to $2bn in four days**: client cash and the box funded the firm, and they ran. At **Lehman**, **LBIE** entered administration on **15 September 2008** with **about 900** prime clients; rehypothecated assets were trapped (eventually **£23bn** was returned). **Morgan Stanley** saw **$86bn** withdrawn. The legacy: **multi-prime**, rehypothecation caps, segregated custody and the focus on **15c3-3**.", "flow": {"h": "How it unfolded", "s": [["Bear", "$18bn → $2bn pool."], ["Run", "Balances $160bn → $90bn."], ["Lehman", "LBIE, 15 Sep 2008."], ["Trapped", "Rehypothecated assets."], ["Legacy", "Multi-prime."]]}, "maths": [{"n": "Liquidity run", "tex": "r=1-\\frac{L_1}{L_0}", "say": "Share of the pool lost.", "vars": [], "der": [["Bear.", "1-2/18=89\\%"], ["Balances.", "1-90/160=44\\%"]]}], "ex": [{"t": "The prime run of 2008", "tag": "Primer ch. 91; percentages our calculation", "lines": ["Bear's liquidity pool **$18bn → $2bn** in four days (−89%).", "Prime balances **$160bn → $90bn**.", "LBIE: ~**900** prime clients; **£23bn** eventually returned.", "Morgan Stanley: **$86bn** withdrawn."], "r": "When the box funds the firm, the box can run."}], "desk": ["Know where client assets sit and under which entity.", "Cap rehypothecation.", "Keep a second prime ready."], "wrong": ["**Assuming client assets are always safe at a prime.** Rehypothecated assets become claims.", "**Funding the firm with client balances without a run plan.**"], "links": ["MP2", "MP6", "BZ10", "LG3"], "recall": [["Bear liquidity pool fall?", "$18bn → $2bn in four days."], ["LBIE administration date?", "15 Sep 2008."], ["Morgan Stanley withdrawals?", "$86bn."]], "mem": {"cue": "The box ran", "idea": "Client balances fund primes and can leave overnight.", "pic": "vault"}}
+{
+ "why": "At **Bear Stearns**, prime balances fell from **$160bn to $90bn** and the liquidity pool from **$18bn to $2bn in four days**: client cash and the box funded the firm, and they ran. At **Lehman**, **LBIE** entered administration on **15 September 2008** with **about 900** prime clients; rehypothecated assets were trapped (eventually **£23bn** was returned). **Morgan Stanley** saw **$86bn** withdrawn. The legacy: **multi-prime**, rehypothecation caps, segregated custody and the focus on **15c3-3**.",
+ "flow": {
+  "h": "How it unfolded",
+  "s": [
+   [
+    "Bear",
+    "$18bn → $2bn pool."
+   ],
+   [
+    "Run",
+    "Balances $160bn → $90bn."
+   ],
+   [
+    "Lehman",
+    "LBIE, 15 Sep 2008."
+   ],
+   [
+    "Trapped",
+    "Rehypothecated assets."
+   ],
+   [
+    "Legacy",
+    "Multi-prime."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Liquidity run",
+   "tex": "r=1-\\frac{L_1}{L_0}",
+   "say": "Share of the pool lost.",
+   "vars": [],
+   "der": [
+    [
+     "Bear.",
+     "1-2/18=89\\%"
+    ],
+    [
+     "Balances.",
+     "1-90/160=44\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The prime run of 2008",
+   "tag": "Primer ch. 91; percentages our calculation",
+   "lines": [
+    "Bear's liquidity pool **$18bn → $2bn** in four days (−89%).",
+    "Prime balances **$160bn → $90bn**.",
+    "LBIE: ~**900** prime clients; **£23bn** eventually returned.",
+    "Morgan Stanley: **$86bn** withdrawn."
+   ],
+   "r": "When the box funds the firm, the box can run."
+  }
+ ],
+ "desk": [
+  "Know where client assets sit and under which entity.",
+  "Cap rehypothecation.",
+  "Keep a second prime ready."
+ ],
+ "wrong": [
+  "**Assuming client assets are always safe at a prime.** Rehypothecated assets become claims.",
+  "**Funding the firm with client balances without a run plan.**"
+ ],
+ "links": [
+  "MP2",
+  "MP6",
+  "BZ10",
+  "LG3"
+ ],
+ "recall": [
+  [
+   "Bear liquidity pool fall?",
+   "$18bn → $2bn in four days."
+  ],
+  [
+   "LBIE administration date?",
+   "15 Sep 2008."
+  ],
+  [
+   "Morgan Stanley withdrawals?",
+   "$86bn."
+  ]
+ ],
+ "mem": {
+  "cue": "The box ran",
+  "idea": "Client balances fund primes and can leave overnight.",
+  "pic": "vault"
+ },
+ "table": {
+  "t": "The crisis in five lines",
+  "h": [
+   "Line",
+   "What happened"
+  ],
+  "r": [
+   [
+    "Who lost",
+    "The primes were the casualties; LBIE’s clients became unsecured creditors for rehypothecated assets and lost their positions in the worst market in decades. Rivals with deposits took the business."
+   ],
+   [
+    "What failed",
+    "The funding model: client shorts and rehypothecated longs were treated as stable funding but left first. Clients did not measure their risk on the prime at all."
+   ],
+   [
+    "What changed",
+    "Multi-prime became the norm; the UK’s client-asset sourcebook rules (CASS 9, 2011) required a disclosure annex and daily reports of rehypothecated assets; the liquidity coverage ratio assumes prime balances run off in stress (Chapter 96)."
+   ],
+   [
+    "Northbridge today",
+    "This belongs to treasury: the prime run scenario of Chapter 96 and the funding waterfall of Chapter 99. The credit book still suffers: in a run the best-graded clients leave first."
+   ]
+  ],
+  "cap": "Primer ch. 91, case study: March and September 2008: Bear Stearns and Lehman."
+ }
+}

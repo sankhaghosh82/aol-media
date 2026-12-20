@@ -1,0 +1,230 @@
+{
+ "why": "Equity market neutral strips market risk out so only **stock selection** is paid. This chapter shows how its return is built, how Larch neutralises a raw signal book by **sector and beta**, follows one pair from signal to exit, and covers **risk models, optimisers, leverage, turnover, financing intensity**, risks and the prime’s economics.\n\n**Why it matters.** An equity market-neutral fund is, for its size, the heaviest user of a prime broker’s balance sheet in equities. A $2bn fund can carry $10bn of positions, trade more than $100bn a year, borrow a thousand stocks and hold a thousand more as collateral, all in a book whose net exposure to the market is close to zero. It pays thin spreads, but on very large balances, and it is safe in the way a diversified, hedged portfolio is safe: right up to the day when every quantitative fund holding similar positions tries to cut them at once. A prime broker that understands these books can margin them on their real risk, price their balance sheet, and see a crowded exit coming in its own data. (Primer ch. 33)",
+ "flow": {
+  "h": "From signals to a neutral book",
+  "s": [
+   [
+    "Signals",
+    "Rank 2,000 stocks."
+   ],
+   [
+    "Raw book",
+    "$5bn long, $5bn short."
+   ],
+   [
+    "Diagnose",
+    "Tech +35%, defensives −30%, β-net +50%."
+   ],
+   [
+    "Optimise",
+    "Neutralise sectors and beta; limit specific risk."
+   ],
+   [
+    "Trade",
+    "Swaps and cash at the primes."
+   ],
+   [
+    "Monitor",
+    "Factor exposures daily."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "EMN return",
+   "tex": "R\\approx r_c+\\frac{GMV}{NAV}\\cdot\\frac{R_L-R_S}{2}-c-f",
+   "say": "Leverage times half the long–short spread.",
+   "vars": [
+    [
+     "GMV/NAV",
+     "4.5"
+    ],
+    [
+     "R_L-R_S",
+     "2%"
+    ]
+   ],
+   "der": [
+    [
+     "Spread contribution.",
+     "4.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Factor risk decomposition",
+   "tex": "\\sigma_p^2=x^\\top F x+\\sum w_i^2\\,s_i^2",
+   "say": "Factor exposures x with covariance F, plus specific risk.",
+   "vars": [
+    [
+     "x",
+     "≈0 after neutralising"
+    ]
+   ],
+   "der": [
+    [
+     "Left.",
+     "specific risk"
+    ]
+   ]
+  },
+  {
+   "n": "Beta-neutral pair",
+   "tex": "L\\beta_L=S\\beta_S",
+   "say": "Size legs so market moves cancel.",
+   "vars": [
+    [
+     "L\\beta_L",
+     "8×1.25"
+    ],
+    [
+     "S\\beta_S",
+     "10×1.00"
+    ]
+   ],
+   "der": [
+    [
+     "Market P&L.",
+     "200{,}000-200{,}000=0"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Neutralising Larch",
+   "tag": "Illustrative (primer ch. 33, Table 33.2)",
+   "lines": [
+    "Technology long **1.60 → 1.25**, short **0.90 → 1.25**.",
+    "Defensives long **0.60 → 0.90**, short **1.20 → 0.90**.",
+    "Every sector net and beta net: **0%**."
+   ],
+   "r": "Optimisers trade selection purity for turnover."
+  },
+  {
+   "t": "One pair",
+   "tag": "Illustrative (primer ch. 33)",
+   "lines": [
+    "Alpha +2.9% vs beta-predicted 2.5%: **+$32,000** specific.",
+    "Beta +1.6% vs 2.0% predicted: short gains **$40,000** specific.",
+    "Total **$72,000**."
+   ],
+   "r": "Beta-neutral pairs isolate selection."
+  },
+  {
+   "t": "Building a beta- and sector-neutral book for Larch",
+   "tag": "Illustrative, Primer ch. 33, 33.1 What it is",
+   "lines": [
+    "**Set-up.** All numbers illustrative. Larch’s signals rank about 2,000 stocks; Table 33.2 groups the raw book by five sector buckets.",
+    "Raw signal book. Longs $5.0bn and shorts $5.0bn, so the book is dollar neutral. But the signals like technology and dislike defensives: technology net +$0.70bn (35% of NAV), defensives −$0.60bn (−30%), health care − $0.10bn.",
+    "Betas. Within each sector the longs happen to have higher betas than the shorts (technology longs 1.35 against shorts 1.20, financials 1.15 against 1.05, health care 0.95 against 0.85, industrials 1.10 against 1.00, defensives 0.65 against 0.55). Beta-adjusted LMV = 1.6 × 1.35 + 1.0 × 1.15 + 0.9 × 0.95 + 0.9 × 1.10 + 0.6 × 0.65 = $5.545bn. Beta-adjusted SMV = 0.9 × 1.20 + 1.0 × 1.05 + 1.0 × 0.85 + 0.9 × 1.00 + 1.2 × 0.55 = $4.540bn. Beta-adjusted net = + $1.005bn, or 50% of NAV.",
+    "Sector-neutralise. Set long and short dollars equal within each sector at the average of the two sides: technology $1.25bn each side, financials $1.0bn, health care $0.95bn, industrials $0.90bn, defensives $0.90bn. Totals stay at $5.0bn a side. Beta-adjusted net falls to Σ size × (long beta − short beta) = 1.25 × 0.15 + 1.0 × 0.10 + 0.95 × 0.10 + 0.90 × 0.10 + 0.90 × 0.10 = +$0.5625bn, 28% of NAV. Sector bets are gone; a beta tilt remains.",
+    "Fix A, resize the shorts. Making each sector beta neutral by scaling shorts (technology short = 1.25 × 1.35 ÷ 1.20 = $1.406bn, and so on) needs $5.617bn of shorts. The book is now beta neutral but net short $0.617bn (31% of NAV) in dollars, and it loses money if the market rises less than its betas predict.",
+    "Fix B, overlay futures. Sell $0.5625bn of index futures (beta 1). Beta-adjusted net is zero, the stock book stays sector neutral, but the dollar net is −$0.5625bn including futures, and the futures must be margined separately unless the prime cross-margins them (Section 33.7).",
+    "Fix C, let the optimiser choose different stocks: swap some higher-beta longs and lower-beta shorts for names with similar signals until long and short betas meet at each sector’s midpoint (technology 1.275, financials 1.10, health care 0.90, industrials 1.05, defensives 0.60). The book is dollar, sector and beta neutral at once, at the cost of a slightly weaker expected spread return. Larch does this, and keeps Fix B for intraday adjustments."
+   ],
+   "src": "Primer ch. 33, 33.1 What it is"
+  },
+  {
+   "t": "A single trade in Larch’s book, from signal to exit",
+   "tag": "Illustrative, Primer ch. 33, 33.2 Fundamental and quantitative market neutral",
+   "lines": [
+    "**Set-up.** Larch’s model scores semiconductor maker Alpha (beta 1.25) near the top of its universe and rival Beta (beta 1.00) near the bottom. The optimiser buys $8m of Alpha and sells short $10m of Beta on the swap at Northbridge: beta-adjusted, $10m against $10m. The $2m dollar imbalance is absorbed elsewhere in the book.",
+    "Over 21 calendar days (15 trading days) the market rises 2%. Alpha rises 2.9% and Beta 1.6%. Long P&L = $8m × 2.9% = $232,000; short P&L = −$10m × 1.6% = −$160,000. Total $72,000.",
+    "The market’s contribution: $8m × 1.25 × 2% − $10m × 1.00 × 2% = $200,000 − $200,000 =",
+    "All $72,000 is specific return: Alpha beat its beta-predicted move by 0.4% ($32,000), and Beta lagged by 0.4% ($40,000 on the short).",
+    "Swap financing, with SOFR at 3.92% on 5 November 2026. Larch pays SOFR + 30bp on the long: $8m × 4.22% × 21 ÷ 360 = $19,693. It receives SOFR − 35bp on the short: $10m × 3.57% × 21 ÷ 360 = $20,825. Net +$1,132.",
+    "Trading. Entry and exit trade $36m in total. Spread and market impact at 4bp cost $14,400; commission at 0.75bp $2,700.",
+    "Net: $72,000 + $1,132 − $14,400 − $2,700 = $56,032. At 500% gross the trade uses $18m ÷ 5 = $3.6m of capital, so the return is 1.6% in three weeks.",
+    "Costs took almost a quarter of the gross profit, while financing nearly netted to zero. A quant fund wins on little more than half its trades."
+   ],
+   "src": "Primer ch. 33, 33.2 Fundamental and quantitative market neutral"
+  },
+  {
+   "t": "Margin on Larch’s book: rules-based against risk-based",
+   "tag": "Illustrative, Primer ch. 33, 33.4 Leverage, turnover and capacity",
+   "lines": [
+    "**Set-up.** Larch’s whole book, as if it sat in one US prime account: LMV $5bn, SMV $5bn, equity $2bn. Rules from Chapter 8; house figures illustrative.",
+    "Regulation T (Reg T), initial margin. The Federal Reserve’s Reg T requires 50% of the value of a long purchase and, for a short sale, 150% of the short value to be held, of which the short proceeds provide 100%. The fund must therefore put up 50% × $5bn + 50% × $5bn = $5.0bn. It has $2bn. Under Reg T the most Larch could hold is GMV = $2bn ÷ 50% = $4bn, 200% gross.",
+    "Maintenance under Rule 4210 of the Financial Industry Regulatory Authority (FINRA). FINRA requires 25% of long value and, for shorts priced at $5 or more, the greater of $5 a share or 30% of value. Requirement = 25% × $5bn + 30% × $5bn = $1.25bn + $1.50bn = $2.75bn, still above $2bn.",
+    "Portfolio margin under FINRA Rule 4210(g). Each position is revalued at price moves of ±15% for a single stock (narrow indices too; broad high-cap indices +6%/−8%), and the requirement is the worst loss in each class. Offsets apply only within a class, so a long in one stock does not offset a short in another: requirement ≈ 15% × $10bn = $1.5bn. Larch has $0.5bn of excess, and the rule would support at most $2bn ÷ 15% ≈ $13.3bn of gross, 667%.",
+    "A house risk-based model (illustrative; Chapters 52 and 84 explain the methods). Market scenario: −20% on the residual beta-adjusted net of $20m = $4m. Factor stress: 3% of GMV for a severe factor shock = $300m. Concentration: the 20 largest positions of $20m each × 30% = $120m. Liquidity add-on for positions above a share of daily volume: $50m. Residual sector exposure: $30m. Total = $504m, 5.0% of GMV.",
+    "Compare. Margin-to-equity is 250% under Reg T initial, 138% under FINRA maintenance, 75% under portfolio margin and 25% under the house model, leaving $1.5bn of excess. Kestrel’s directional book carries house margin of 18% of GMV (Chapter 10); on Larch’s $10bn the same rate would be $1.8bn, 90% of equity. The risk-based model is lower because it recognises that the long and short books hedge each other."
+   ],
+   "src": "Primer ch. 33, 33.4 Leverage, turnover and capacity"
+  }
+ ],
+ "table": {
+  "t": "EMN at a glance",
+  "h": [
+   "Item",
+   "EMN"
+  ],
+  "r": [
+   [
+    "Return source",
+    "Selection plus cash"
+   ],
+   [
+    "Gross / net",
+    "300–600% / ±10%"
+   ],
+   [
+    "Instruments",
+    "Cash, swaps, futures, ETFs"
+   ],
+   [
+    "Holding",
+    "Days to three months"
+   ],
+   [
+    "Turnover",
+    "3–10% of gross a day (quant)"
+   ]
+  ],
+  "cap": "Primer ch. 33, Table 33.1."
+ },
+ "desk": [
+  "Raw book: technology longs β 1.35 vs shorts 1.20; defensives 0.65 vs 0.55.",
+  "Main instruments: cash equities, portfolio swaps, index futures, ETFs.",
+  "Holding period: days to about three months.",
+  "The prime earns on swap spreads, borrow and financing, but EMN’s rapid de-grossing in a crowded unwind hits its balances and lending book together.",
+  "Primes report ‘crowding scores’ and factor exposures to EMN clients; when a factor unwinds, balances fall across the client base at once.",
+  "**On the desk.** At a large prime broker the quant clients’ rebalances are visible in the flow. Quant orders arrive in bursts, often near the open and in the last hour, as baskets of hundreds of names. The prime must answer the locates in seconds, recalculate margin before the next batch and warn which names will be hard to source tomorrow. A quant client that cannot get a quick locate answer drops the name and trades elsewhere. (Primer ch. 33)",
+  "**On the desk.** The prime’s risk and sales teams watch, for EMN clients: daily factor returns and crowded-long and crowded-short baskets; the systematic cohort’s de-grossing in the prime’s own flow data; each client’s margin-to-equity and how fast it moves; utilisation and fees in shared short names; and each client’s return on balance sheet against hurdle. (Primer ch. 33)",
+  "**How experts say it.** ‘We are running about 450 gross, flat beta, inside 1% on sector’: gross exposure about 450% of NAV, beta-adjusted net zero, sector nets within 1% of NAV. ‘Momentum is crowded and the book is long it’: the fund’s positions share a factor exposure with many other funds, so an unwind would hurt. ‘The quants are de-grossing’: systematic funds are cutting both longs and shorts, usually visible first in the prime’s flow data. ‘What is our idio share?’: what fraction of the book’s risk is specific rather than factor risk; quant funds want it high. (Primer ch. 33)"
+ ],
+ "wrong": [
+  "**Trap.** Calling a dollar-neutral book market neutral. With higher-beta longs and sector tilts, Larch’s raw book was 50% long the market.",
+  "**Ignoring the financing on a 500% gross book.** Larch runs $10bn of GMV on $2bn of NAV, so small changes in debit spreads, rebates and borrow fees move its net return materially."
+ ],
+ "links": [
+  "ST3",
+  "ST9",
+  "ST10",
+  "MK34"
+ ],
+ "recall": [
+  [
+   "Raw β-net?",
+   "+50%."
+  ],
+  [
+   "Quant gross 2026?",
+   "≈450%."
+  ],
+  [
+   "Pair profit?",
+   "$72,000."
+  ],
+  [
+   "Risk²?",
+   "Factor² + specific²."
+  ]
+ ],
+ "mem": {
+  "cue": "Neutral in dollars, sectors and beta",
+  "idea": "Only selection should be left.",
+  "pic": "seesaw"
+ }
+}

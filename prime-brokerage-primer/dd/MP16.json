@@ -1,0 +1,178 @@
+{
+ "why": "HFT is the background to modern equity market making. This chapter walks one **second** of trading, its **economics**, the **definition** and four **legal regimes**, and the history.\n\n**Why it matters.** Avocet Trading is one of Northbridge’s largest clearing clients, and firms like it trade a large part of all shares, futures and currencies. A prime broker that cannot say what high-frequency trading is cannot decide which clients need which kind of market access, which limits and which technology, and cannot explain to a risk committee why a client that ends every day nearly flat can still lose a fortune in a minute. The labels also carry legal weight. The EU treats a firm as a high-frequency trader by counting its messages, Japan by asking where its computers sit and mainland China by counting its orders, while the US has no definition at all, so the same client can be a registered high-speed trader in Tokyo and simply a broker-dealer in New York. For anyone heading into high-frequency trading, this chapter is the map to carry into the models of Chapters 49C to 49H. (Primer ch. 49A)",
+ "flow": {
+  "h": "One second in Halden",
+  "s": [
+   [
+    "0 ms",
+    "Quotes on three venues."
+   ],
+   [
+    "120 ms",
+    "Bid hit, long."
+   ],
+   [
+    "Re-quote",
+    "Hedge or offer."
+   ],
+   [
+    "Fill",
+    "Sell at the offer."
+   ],
+   [
+    "Flat",
+    "Net $4.17."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Second’s P&L",
+   "tex": "\\Pi=q\\,s+n\\,r-n\\,f",
+   "say": "Spread plus rebates less fees.",
+   "vars": [
+    [
+     "q",
+     "300"
+    ],
+    [
+     "s",
+     "$0.01"
+    ],
+    [
+     "n",
+     "600"
+    ],
+    [
+     "r",
+     "$0.002"
+    ],
+    [
+     "f",
+     "$0.00005"
+    ]
+   ],
+   "der": [
+    [
+     "P&L.",
+     "\\$4.17"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Definitions",
+   "tag": "Primer ch. 49A, Table 49A.2",
+   "lines": [
+    "**US:** no legal term; five SEC characteristics (2010).",
+    "**EU/UK:** HFAT technique in MiFID II.",
+    "**Japan:** registered high-speed traders; **China:** own rules."
+   ],
+   "r": "Definitions turn on infrastructure and message rates."
+  },
+  {
+   "t": "What the second earned",
+   "tag": "Illustrative, Primer ch. 49A, 49A.1 What high-frequency trading is",
+   "lines": [
+    "**Set-up.** Avocet bought 300 shares at $40.40 and sold them at $40.41. Its profits and costs for the second are:",
+    "The spread: 300 × $0.01 = $3.00.",
+    "The exchange rebates for resting orders that others traded against, at 0.20 cents a share (Table 132.1): 600 × $0.0020 = $1.20.",
+    "Northbridge’s clearing fee of $0.00005 a share (Chapter 49): 600 × $0.00005 = $0.03.",
+    "Net: $3.00 + $1.20 − $0.03 = $4.17, or about 0.7 cents for each of the 600 shares it traded. To earn it, Avocet sent 18 messages to the exchanges: six new orders, six changes to orders and six cancellations, but traded only twice. A message is anything a trader sends to a venue about an order: a new order, a change or a cancellation. This second went well. Across a whole day Avocet keeps only about $0.0004 a share, a seventeenth of this second’s 0.7 cents, because many of its fills are followed by moves against it, as the slower market maker’s was in Step 5, and its computers, data, links and staff cost a great deal (Chapter 49)."
+   ],
+   "src": "Primer ch. 49A, 49A.1 What high-frequency trading is"
+  },
+  {
+   "t": "Who is a high-frequency trader in Europe?",
+   "tag": "Illustrative, Primer ch. 49A, 49A.1 What high-frequency trading is",
+   "lines": [
+    "**Set-up.** Suppose Avocet also quotes Dutch shares on a venue in Amsterdam, through an EU subsidiary. The venue’s continuous trading runs from 09:00 to 17:30, so a trading day is 8.5 × 3,600 = 30,600 seconds.",
+    "Avocet, one share. In its busiest share Avocet sends 90,000 messages on an average day: 90,000 ÷ 30,600 = 2.94 a second. That is at least 2, so the first test is met.",
+    "Avocet, the venue. Across the 150 liquid shares it quotes there it sends 6 million messages a day. Adding up the rates share by share gives 6,000,000 ÷ 30,600 = 196 a second, far above",
+    "Avocet’s other features. Its computers are co-located and decide every order, so the infrastructure and system tests are met too. Avocet’s subsidiary uses a high-frequency algorithmic trading technique.",
+    "Larch. Its models send 60,000 messages a day to the same venue across 400 shares, by direct electronic access through Northbridge: 60,000 ÷ 30,600 = 1.96 a second, below",
+    "Its busiest share receives 1,500 messages a day, 0.05 a second, far below",
+    "Larch trades algorithmically, but it does not use a high-frequency technique.",
+    "Northbridge. The messages its direct electronic access clients send, Larch’s among them, are not counted as Northbridge’s own. Only its own trading desks’ messages count."
+   ],
+   "src": "Primer ch. 49A, 49A.1 What high-frequency trading is"
+  },
+  {
+   "t": "The race from Aurora",
+   "tag": "Illustrative, Primer ch. 49A, 49A.3 The toolkit",
+   "lines": [
+    "**Set-up.** Return to Step 3 of Table 49A.1. At 10:15:00.348 the S&P 500 futures price falls in Aurora.",
+    "Avocet’s microwave link brings the news to New Jersey in about 4.06 ms one way, the speed of the 2014 network (8.12 ÷ 2).",
+    "A rival market maker relying on fibre gets it in about 6.67 ms (13.33 ÷ 2).",
+    "Avocet’s computers need about 3.1 µs to read the news, decide and send their cancellations (Table 127.3), and Northbridge’s hardware risk gateway adds under 1 µs (Section 125.2).",
+    "The fibre rival’s bids therefore stay at the old price for about 6.67 − 4.06 = 2.61 ms after Avocet’s have gone. That is long enough for every firm with a microwave link to sell to them, which is what happened to the slower market maker in Step",
+    "Of the time between the futures move and Avocet’s cancellation, about 4,060 µs was spent travelling and about 4 µs deciding and checking. The journey took about a thousand times as long as the decision."
+   ],
+   "src": "Primer ch. 49A, 49A.3 The toolkit"
+  }
+ ],
+ "table": {
+  "t": "HFT features",
+  "h": [
+   "Feature",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "Speed",
+    "Edge depends on latency"
+   ],
+   [
+    "Co-location",
+    "Servers by the matching engine"
+   ],
+   [
+    "Messages",
+    "Very high rates, many cancels"
+   ],
+   [
+    "Holding",
+    "Short; flat at close"
+   ]
+  ],
+  "cap": "Primer ch. 49A."
+ },
+ "desk": [
+  "SEC 2010 characteristics: high speed, co-location, short holding times, many cancellations, flat at day end.",
+  "MiFID II: infrastructure, no human intervention, high intraday message rates.",
+  "Japan: high-speed traders must register under the FIEA.",
+  "The prime’s role: clearing, risk controls, market access.",
+  "‘Algo’ and ‘HFT’ are used loosely; regulators mean specific things.",
+  "**On the desk.** Northbridge sorts each new electronic client with five questions, and each answer sets part of the account. Who decides, and how fast? The answer sets the route to the market: direct market access through the software gateway, with a median delay of about 15 µs, for algorithms like Kestrel’s and Larch’s, or sponsored access through the hardware gateway, under 1 µs, for a firm like Avocet (Chapters 124 and 125). Whose money, and where? The answer sets the regulatory flags: broker-dealer status and FINRA membership in the US, a high-frequency technique in the EU, registration in Japan and reporting in mainland China (Section 49A.1). How large can it get in a minute? The answer sets the limits: Avocet’s $10bn of gross and $1bn of net intraday exposure, price collars, limits on messages and the kill switches of Chapter 125. How fast does its edge decay? The answer sets the credit view. A firm whose income depends on being fastest can lose it within months, so the credit officer covering Avocet watches its markouts, its spending on speed and its capital (Sections 3J.9 and 49A.6). What will it pay? The answer sets the revenue. Clearing 400 million shares a day at $0.00005 a share earns $20,000 a day, $5.04m over 252 days; with financing and borrow fees, about $6.7m a year (Chapter 49). (Primer ch. 49A)",
+  "**How experts say it.** ‘Tick-to-trade’ is the time from a market-data update reaching a firm to its order leaving. ‘Co-lo’ is short for co-location. ‘Flat by the close’ means holding no positions at the end of the day. ‘Alpha decay’ is the fading of a signal’s power to predict, the quantitative investor’s name for edge decay. ‘Latency arb’ is short for latency arbitrage: racing to trade against quotes that have not yet been updated. ‘We got bagged’ means a better-informed trader traded with the firm just before the price moved against it, the Instinet traders’ phrase of 1989. ‘Fading’ a quote means changing it so that it will not be traded against. ‘On microwave’ means connected between data centres by a microwave link rather than fibre. ‘The race’ means the contest among fast firms to be first to a stale quote. ‘OTR’ is short for order-to-trade ratio, the number of orders or messages a firm sends for each trade (Chapter 49B). (Primer ch. 49A)"
+ ],
+ "wrong": [
+  "**Trap.** Equating HFT with predatory trading. Most HFT volume is market making and arbitrage; legal definitions turn on infrastructure and message rates.",
+  "**Applying one definition of HFT across regions.** The EU tests infrastructure, intraday message rates and human intervention; other regimes use different tests, so a firm can be HFT in one market and not another."
+ ],
+ "links": [
+  "MP15",
+  "MP17",
+  "MP23"
+ ],
+ "recall": [
+  [
+   "Second’s P&L?",
+   "$4.17."
+  ],
+  [
+   "US legal definition?",
+   "None."
+  ],
+  [
+   "EU term?",
+   "HFAT technique."
+  ]
+ ],
+ "mem": {
+  "cue": "Speed is the edge",
+  "idea": "HFT is a way of trading, not a strategy: decisions in microseconds, most orders cancelled, flat by the close.",
+  "pic": "bolt"
+ }
+}

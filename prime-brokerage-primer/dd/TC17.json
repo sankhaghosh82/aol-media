@@ -1,0 +1,144 @@
+{
+ "why": "Pre-trade controls stop errors before they hit markets. This chapter maps checks to **rules**, applies Kestrel’s **limits**, describes **layers** and **kill switches**.\n\n**Why it matters.** A prime broker that gives a hedge fund direct market access lends it the broker’s own name at the exchange. Every order the fund’s software sends is, in law and in the clearing house’s eyes, the broker’s order, and every share bought must be paid for by the broker if the client cannot pay. Pre-trade controls are what make that loan of a name safe. They decide whether a runaway algorithm costs the broker a few thousand dollars or the firm itself, as it nearly did at Knight Capital. They are also a product: clients choose brokers whose checks are fast, predictable and transparent, and regulators fine brokers whose checks are slow, wide or easily overridden. (Primer ch. 125)",
+ "flow": {
+  "h": "Checks",
+  "s": [
+   [
+    "Credit",
+    "Daily gross."
+   ],
+   [
+    "Size",
+    "Max order."
+   ],
+   [
+    "Price",
+    "Collar."
+   ],
+   [
+    "Liquidity",
+    "% ADTV."
+   ],
+   [
+    "Lists",
+    "Restricted, short marking."
+   ],
+   [
+    "Kill",
+    "Cancel all."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Collar",
+   "tex": "p\\le m(1+c)",
+   "say": "Buy limit ceiling.",
+   "vars": [
+    [
+     "m",
+     "$50.00"
+    ],
+    [
+     "c",
+     "5%"
+    ]
+   ],
+   "der": [
+    [
+     "Ceiling.",
+     "\\$52.50"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Four orders",
+   "tag": "Illustrative (primer ch. 125)",
+   "lines": [
+    "Monday 9 November 2026, about 10:15 New York.",
+    "Company N’s NBBO is $49.99 bid, $50.01 offer, so the midpoint is $50.00 and the buy collar is $50.00 × 1.05 = $52.50;",
+    "N’s ADTV is 2 million shares.",
+    "Company R, an invented small-cap, has a $20.00 midpoint and an ADTV of 250,000 shares.",
+    "FIX messages are written tag=value; a rejection is an ExecutionReport (35=8) with ExecType 150=8 and OrdStatus 39=8, the reason in OrdRejReason (103) and free text in tag 58. , 1.",
+    "Order 1, Chapter 124’s order: buy 10,000 N at $50.02.",
+    "Value 10,000 × $50.02 = $500,200, below the $2m warning and the $5m cap."
+   ],
+   "r": "Value $2.5m is under the $5m cap and 2.5% of ADTV, but above the $2m warning, so it is held and the risk desk calls the trader before releasing it."
+  },
+  {
+   "t": "Layers",
+   "tag": "Primer ch. 125, Table 125.3",
+   "lines": [
+    "The **client’s system** applies its own limits first.",
+    "The **broker’s gateway** applies Rule 15c3-5 or RTS 6 checks: price collars, maximum order value and volume, duplicates and locates.",
+    "The **exchange** applies its own price bands, kill switches and message limits.",
+    "Kestrel’s limits at Northbridge stop an order priced 5.2% above the midpoint, one for 12% of ADTV and a short with no locate."
+   ],
+   "r": "Defence in depth: each layer catches what the one before misses, but the broker’s layer is the one the rules require."
+  }
+ ],
+ "table": {
+  "t": "Kestrel limits",
+  "h": [
+   "Limit",
+   "Setting"
+  ],
+  "r": [
+   [
+    "Max order",
+    "100,000 sh / $5m"
+   ],
+   [
+    "Warning",
+    "> $2m"
+   ],
+   [
+    "Liquidity",
+    "> 10% ADTV"
+   ],
+   [
+    "Collar",
+    "5%"
+   ]
+  ],
+  "cap": "Primer ch. 125, Table 125.2."
+ },
+ "desk": [
+  "Rejection: 35=8, 150=8, 39=8, 103=99, 58 = reason.",
+  "Daily gross use: $0.5m of $250m (0.2%).",
+  "RTS 6 Article 15 covers order value limits.",
+  "Kill switches must be tested and owned.",
+  "Desk shorthand: ‘Fat finger’ and ‘kill switch’.",
+  "**On the desk.** At a large prime broker the kill switch usually belongs to the electronic-trading risk desk, a small team watching every client’s usage, reject rates and drop copies through the trading day. Its runbook says who may pull which switch, on what evidence, and how to tell the client. Re-enabling is harder: the desk wants to know what went wrong, that it is fixed and that open positions are understood. The switch is tested on a schedule, not first used in a crisis. Deliberate abuse is a separate question, left to the bank’s surveillance team, which reviews the same orders after the event for patterns such as a client trading with itself or placing orders it never means to fill; Sections 3G.8 to 3G.10 explain from first principles what counts as manipulation and why intent is so hard to prove. (Primer ch. 125)"
+ ],
+ "wrong": [
+  "**Trap.** Relying on the client’s controls. Rule 15c3-5 requires the broker’s own, under its direct control.",
+  "**Checking stress limits in the order path.** Pre-trade checks use fast proxies (Northbridge’s gateway: median 15 µs, p99 40 µs); stress limits are checked post-trade from drop copies and the batch."
+ ],
+ "links": [
+  "TC4",
+  "TC16",
+  "MP15"
+ ],
+ "recall": [
+  [
+   "Collar?",
+   "5%."
+  ],
+  [
+   "Liquidity?",
+   "10%."
+  ],
+  [
+   "Reject?",
+   "150=8."
+  ]
+ ],
+ "mem": {
+  "cue": "Check before it leaves",
+  "idea": "Check size, price, liquidity and credit before an order leaves, in the broker’s own gateway.",
+  "pic": "shield"
+ }
+}

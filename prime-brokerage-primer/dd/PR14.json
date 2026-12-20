@@ -1,0 +1,128 @@
+{
+ "why": "History and schedule frame every decision. This chapter is the **master timeline**.\n\n**Why it matters.** Experts argue in dates: ‘since Archegos’, ‘before the 2019 repo spike’, ‘once the repo leg of the Treasury mandate bites in June 2027’. This chapter puts the main dates in the primer on one timeline, each with the section that explains it and carries its sources. (Primer ch. 204)",
+ "flow": {
+  "h": "Timeline",
+  "s": [
+   [
+    "1934",
+    "Reg T."
+   ],
+   [
+    "1949",
+    "First hedge fund."
+   ],
+   [
+    "2024",
+    "US T+1."
+   ],
+   [
+    "2026",
+    "Current."
+   ],
+   [
+    "2027+",
+    "Scheduled."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Lead time",
+   "tex": "\\Delta t=t_{event}-t_{now}",
+   "say": "Time to prepare.",
+   "vars": [
+    [
+     "t_{event}",
+     "11 Oct 2027"
+    ]
+   ],
+   "der": [
+    [
+     "From Nov 2026.",
+     "\\approx11\\ months"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Past",
+   "tag": "Primer ch. 204, Table 204.1",
+   "lines": [
+    "The timeline runs from Regulation T in **1934** and Alfred Winslow Jones’s first hedge fund in **1949** to November 2026.",
+    "History clusters around shocks: 1998, 2008, 2011, 2020, 2021 and 2024–26, and the rules follow each wave.",
+    "Market structure has its own line: the 1975 national market system mandate, decimal prices (2001), Reg NMS (2005), MiFID (2007) and MiFID II (2018).",
+    "Each entry cites the section that explains it."
+   ],
+   "r": "Experts argue in dates; the timeline gives each one its section and context."
+  },
+  {
+   "t": "Scheduled",
+   "tag": "Primer ch. 204, Table 204.2",
+   "lines": [
+    "Section 204.2 lists changes due to 2030, each with its status in bold.",
+    "Examples: Treasury clearing (31 December 2026 and June 2027), EU T+1 (11 October 2027) and the half-cent tick and 10-mil access-fee cap (November 2027).",
+    "Model and capital changes such as SIMM recalibrations and averaging of the G-SIB score also appear.",
+    "Status can change before the date: proposed rules may be amended, delayed or withdrawn."
+   ],
+   "r": "Treat scheduled dates as plans, not facts, until the status says final."
+  }
+ ],
+ "table": {
+  "t": "Upcoming",
+  "h": [
+   "Date",
+   "Item"
+  ],
+  "r": [
+   [
+    "16 Nov 2026",
+    "CSRC Order 234"
+   ],
+   [
+    "5 Dec 2026",
+    "SIMM 2.9"
+   ],
+   [
+    "11 Oct 2027",
+    "EU T+1"
+   ]
+  ],
+  "cap": "Primer ch. 204, Table 204.2."
+ },
+ "desk": [
+  "Jones put in $40,000 of his own.",
+  "CSRC Order 234: non-compliant business runs off.",
+  "SCB averaging final 30 Sep 2026.",
+  "Table 204.2 runs to 2030.",
+  "Desk shorthand: ‘Go-live’."
+ ],
+ "wrong": [
+  "**Trap.** Treating scheduled dates as certain. Status can change before the date.",
+  "**Losing the order of cause and rule.** Rules follow shocks: reading a rule without the crisis that produced it misses what it is meant to stop."
+ ],
+ "links": [
+  "PR13",
+  "PR5",
+  "GM15"
+ ],
+ "recall": [
+  [
+   "Reg T?",
+   "1934."
+  ],
+  [
+   "Jones?",
+   "1949."
+  ],
+  [
+   "EU T+1?",
+   "Oct 2027."
+  ]
+ ],
+ "mem": {
+  "cue": "Past and coming",
+  "idea": "Quote every date with its status, and check the owning section before relying on a scheduled change.",
+  "pic": "flag"
+ }
+}

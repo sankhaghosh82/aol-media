@@ -1,0 +1,145 @@
+{
+ "why": "Saudi shorting has a shared ceiling. This chapter computes **headroom** and the **cost** of a short.\n\n**Why it matters.** Saudi Arabia is the largest market in the Gulf and the largest emerging market a prime broker can still describe as newly open. Until January 2026 most foreign funds reached it through a qualified-investor licence or a dealer’s swap; since February 2026 any foreign investor may buy directly. That change moves business from the synthetic desk to the cash desk, but it does not remove the rules that make Saudi shorts scarce: every short must be borrowed and in place before the order, the market caps shorts in each name, and all foreigners together may own at most 49% of a company. A prime broker that cannot explain those three constraints, and compute them for a client’s name, will misprice the borrow, breach a cap or lose the client to a local broker. (Primer ch. 178)",
+ "flow": {
+  "h": "Saudi short",
+  "s": [
+   [
+    "Headroom",
+    "Market-wide."
+   ],
+   [
+    "Borrow",
+    "Edaa account."
+   ],
+   [
+    "Time",
+    "UTC+3."
+   ],
+   [
+    "Sell",
+    "10:00 open."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Headroom",
+   "tex": "H=\\min(10A,0.1F)-S",
+   "say": "Market-wide shares.",
+   "vars": [
+    [
+     "A",
+     "2.0m"
+    ],
+    [
+     "F",
+     "300m"
+    ],
+    [
+     "S",
+     "15m"
+    ]
+   ],
+   "der": [
+    [
+     "H.",
+     "5\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Company S",
+   "tag": "Illustrative (primer ch. 178)",
+   "lines": [
+    "On Monday 9 November 2026 its 60-day average daily trading volume is 2.0m shares, its free float is 300m shares, and the Exchange’s report shows 15m shares of total net short positions.",
+    "Petrel Capital, a London long/short fund and Northbridge prime client, wants to short it.",
+    "Cap A, days of volume: 10 × 2.0m = 20m shares.",
+    "Cap B, free float: 10% × 300m = 30m shares.",
+    "The binding cap is the lower, 20m shares.",
+    "Headroom = 20m − 15m = 5m shares for the whole market, not just for Petrel.",
+    "If market-wide net shorts reach 21m, Cap A is breached and no member may execute a short sale in Company S the next trading day."
+   ],
+   "r": "If 60-day volume fell to 1.5m shares, Cap A would drop to 15m and the name would already be at its limit with no new short possible."
+  },
+  {
+   "t": "Petrel",
+   "tag": "Illustrative (primer ch. 178)",
+   "lines": [
+    "The cost of a Saudi short for Petrel Petrel borrows SAR 20m of Company S (500,000 shares at an illustrative SAR 40.00) for 30 days, at an illustrative borrow fee of 2% a year, and sells on Monday 9 November 2026.",
+    "The loan is transferred to Petrel’s short-selling account at Edaa before the order goes in.",
+    "With London at UTC+0 and Riyadh at UTC+3, the 10:00 Riyadh open is 07:00 in London, so the borrow is arranged on Sunday November or before 07:00 London on Monday.",
+    "Price test: if the best bid is SAR 40.00, the tick at that price is SAR 0.02, so the lowest permitted short-sale price is SAR 40.02.",
+    "Borrow cost: SAR 20,000,000 × 2% × 30 ÷ 365 = SAR 32,877 (ACT/365, illustrative).",
+    "Collateral: at least 100% of market value, SAR 20m, marked daily (Article 6); a lender’s agreement would typically ask for more.",
+    "If Company S pays a dividend while Petrel is short, Petrel owes the lender a manufactured payment under the SBL agreement (Chapter 61)."
+   ],
+   "r": "If the price test keeps the order from filling for three days, Petrel pays about SAR 3,288 (3 ÷ 30 of the cost) for nothing."
+  },
+  {
+   "t": "A SAR 200m Saudi inventory pool",
+   "tag": "Illustrative, Primer ch. 178, 178.6 Inventory and internalisation",
+   "lines": [
+    "**Set-up.** Northbridge has SAR 200m of lendable Saudi shares from the three sources (I). It lends 40% of them (u = 40%) at an illustrative 2.0% a year (f). Its cost is 0.5% a year on the whole pool (c): the Lending Agent’s fee split on agency stock and the funding and capital cost of hedge shares. The fee is illustrative and below emerging-market specials because Saudi shorting is covered only and name-capped, which limits demand.",
+    "Fees earned: 0.40 × SAR 200m × 2.0% = SAR 1.6m a year.",
+    "Cost: 0.5% × SAR 200m = SAR 1.0m a year.",
+    "Net revenue: SAR 1.6m − SAR 1.0m = SAR 0.6m a year, 0.3% of the pool.",
+    "Break-even utilisation: 0.5% ÷ 2.0% = 25%.",
+    "The Saudi twist: utilisation is capped by the market, not only by demand. If Company S reaches its Article 5 limit, no new shorts can be made, and if names covering half the pool hit their caps while clients cover, utilisation can fall to 20%. Then fees are 0.20 × 200 × 2.0% = SAR 0.8m, against SAR 1.0m of cost: a loss of SAR 0.2m a year, because u is below u*. Compared with the China model of Chapter 186 (RMB 100m, 60% lent at 8%, a 3% uplift, break-even 37.5%), the Saudi pool has a lower fee and a lower cost; its risk is not the uplift but the cap."
+   ],
+   "src": "Primer ch. 178, 178.6 Inventory and internalisation"
+  }
+ ],
+ "table": {
+  "t": "Market",
+  "h": [
+   "Point",
+   "Value"
+  ],
+  "r": [
+   [
+    "Size",
+    "$2.43tn"
+   ]
+  ],
+  "cap": "Primer ch. 178, Table 178.1."
+ },
+ "desk": [
+  "Loan sits in Petrel’s Edaa short account before the trade.",
+  "10:00 Riyadh = 07:00 London.",
+  "New shorts blocked until ratios fall.",
+  "Main Market names only.",
+  "Desk shorthand: ‘Edaa’.",
+  "**How experts say it.** ‘Is it in the short account?’ asks whether the borrowed shares have reached the client’s short-selling account at Edaa, the precondition for the order. ‘Check the short ratio before you borrow’ means look at the Exchange’s daily net-short report: a borrow is wasted if the name is at its cap tomorrow. ‘Above the bid only’ is the Saudi price test: a short can join the offer, never hit the bid. ‘Sunday’s the busy day’ means the Saudi week starts when London and New York are shut. (Primer ch. 178)",
+  "**On the desk.** A prime broker’s Saudi checklist before a client trade has three numbers: the client’s own holding against 10%, the name’s total foreign ownership against 49% (or its lower by-law limit), and, for a short, the name’s net shorts against its two Article 5 caps. All three are public or the broker’s own data, all three change daily, and the last two are commons shared with the rest of the market. (Primer ch. 178)"
+ ],
+ "wrong": [
+  "**Trap.** Treating headroom as per client. It is one figure for the whole market.",
+  "**Borrowing before checking the Exchange’s net-short report.** If the name hits its cap tomorrow, the borrow is wasted; at a 2% fee, three days of an unusable SAR 20m loan cost about SAR 3,288."
+ ],
+ "links": [
+  "GM17",
+  "GM19",
+  "SL10"
+ ],
+ "recall": [
+  [
+   "Formula?",
+   "min − shorts."
+  ],
+  [
+   "H?",
+   "5m."
+  ],
+  [
+   "Breach?",
+   "Block next day."
+  ]
+ ],
+ "mem": {
+  "cue": "Shared headroom",
+  "idea": "Saudi short headroom is one figure for the whole market: the lower of ten days’ volume and 10% of free float, less open shorts.",
+  "pic": "hourglass"
+ }
+}

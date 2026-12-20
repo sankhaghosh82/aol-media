@@ -1,0 +1,141 @@
+{
+ "why": "Collateral secures every loan. This chapter covers **cash vs non-cash**, **tri-party**, schedules, **Asian rules**, **pledge** and collateral choice.\n\n**Why it matters.** Every securities loan has two legs: the shares that go out and the collateral that comes back. The first leg gets the attention, but the second decides whether the loan is safe for the lender and cheap for the borrower. A prime broker that borrows $85bn from agent lenders posts more than that amount in collateral every night, and the choice of what to post is worth tens of millions of dollars a year. It is where balance sheet, liquidity and legal risk meet. This chapter explains what is posted, where it sits and how it is optimised. (Primer ch. 60)",
+ "flow": {
+  "h": "Collateral flow",
+  "s": [
+   [
+    "Choose",
+    "Cheapest eligible collateral."
+   ],
+   [
+    "Allocate",
+    "Tri-party agent assigns."
+   ],
+   [
+    "Value",
+    "Daily marks with margin."
+   ],
+   [
+    "Substitute",
+    "Automatic."
+   ],
+   [
+    "Enforce",
+    "On default."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Required collateral",
+   "tex": "C=L\\times m",
+   "say": "Loan times margin.",
+   "vars": [
+    [
+     "L",
+     "$90m"
+    ],
+    [
+     "m",
+     "110%"
+    ]
+   ],
+   "der": [
+    [
+     "C.",
+     "\\$99\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Three schedules",
+   "tag": "Illustrative (primer ch. 60)",
+   "lines": [
+    "Choosing collateral for a $200m borrow across three schedules Northbridge borrows $200m of equities from three lenders (all figures illustrative; amounts are computed unrounded and shown rounded, so some sums differ in the last digit).",
+    "Thornfield for Saltmarsh: $90m, tri-party, G10 government bonds at 102%, main-index equities at 110% (the top of its range, which it applies to this borrower), tri-party fee 2bp a year.",
+    "Lender B: $50m, US Treasuries only at 102%.",
+    "Lender C: $60m, bilateral, US main-index equities at 105%, other equities at 110%, Treasuries at 102%, no single sector above 40% of the collateral.",
+    "Northbridge’s available collateral, with its treasury’s cost of encumbrance: US client equities in the box that it may reuse within the 140% limits, $70m in technology and $30m in other sectors, at 5bp a year; its own inventory of European main-index equities, $50m, at 15bp (110% at both equity lenders, because of the currency); and US Treasuries, $300m, at 40bp.",
+    "Baseline, Treasuries everywhere: $200m × 1.02 = $204.0m of Treasuries.",
+    "Cost: $91.8m × 0.42% = $385.6k at Thornfield (40bp plus the 2bp fee), $51.0m × 0.40% = $204.0k at Lender B and $61.2m × 0.40% = $244.8k at Lender C: $834.4k a year.",
+    "Solving the problem as a linear programme gives the same allocation."
+   ],
+   "r": "Collateral choice is an optimisation."
+  },
+  {
+   "t": "Asia-Pacific rules",
+   "tag": "Primer ch. 60, Table 60.2",
+   "lines": [
+    "In Asia exchanges and securities finance companies often set the collateral rules, not the parties.",
+    "**Hong Kong**: at least 100%, and 105% for short sales.",
+    "**Taiwan**: 140% and 120% under the local rules.",
+    "**Korea**: 105% for retail borrowing."
+   ],
+   "r": "Local rules override the agreement: a global schedule must be checked against each market’s floor."
+  }
+ ],
+ "table": {
+  "t": "Thornfield schedule",
+  "h": [
+   "Asset",
+   "Margin",
+   "Limit"
+  ],
+  "r": [
+   [
+    "G10 govts",
+    "102% (105%)",
+    "25% one non-US issuer"
+   ],
+   [
+    "Main-index equities",
+    "105–110%",
+    "5% one issuer"
+   ],
+   [
+    "Cash",
+    "102% (105%)",
+    "Gov MMF"
+   ]
+  ],
+  "cap": "Primer ch. 60, Table 60.1."
+ },
+ "desk": [
+  "Korea: retail cash collateral 105%, the institutional level, since March 2025.",
+  "Taiwan: stocks valued at 70%, bonds 90%; short-sale margin 130%.",
+  "Pledge: collateral stays with the borrower, lender has a charge.",
+  "Collateral choice minimises the cheapest-to-deliver cost across three lenders.",
+  "Collateral desks speak of ‘schedules’ and ‘optimisation runs’.",
+  "**On the desk.** Stock-loan traders track the pledge split in their book because it changes what a loan costs to hold. A title-transfer loan with 5% over-collateralisation to a lender with a weak capital treatment can cost the borrower more in capital than the fee itself. Large prime brokers typically price that difference into the allocation: lenders who accept pledge get first call on the borrow when supply is tight. (Primer ch. 60)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming the tri-party agent guarantees the loan. It administers; credit risk stays with the parties.",
+  "**Assuming US lending must be against cash.** Since the SEC’s March 2026 order broker-dealers can pledge diversified Russell 1000 or S&P 500 equities as collateral."
+ ],
+ "links": [
+  "SL6",
+  "SL9",
+  "SL10"
+ ],
+ "recall": [
+  [
+   "G10 margin?",
+   "102%."
+  ],
+  [
+   "Taiwan?",
+   "140%."
+  ],
+  [
+   "Tri-party guarantee?",
+   "No."
+  ]
+ ],
+ "mem": {
+  "cue": "Cash rebate, securities fee",
+  "idea": "Cash collateral earns a rebate, securities collateral pays a fee, and a tri-party agent moves the securities against each lender’s schedule.",
+  "pic": "vault"
+ }
+}

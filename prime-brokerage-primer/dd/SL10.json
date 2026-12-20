@@ -1,0 +1,156 @@
+{
+ "why": "The lender’s side of securities lending: **programme design**, economics, a **default** worked through, **fully paid lending**, governance and ESG.\n\n**Why it matters.** Half of the stock that Northbridge lends to its hedge fund clients is borrowed from someone else, mostly from agent lenders acting for pension funds, insurers and asset managers. Those owners decide which borrowers they accept, which shares they will lend, how much collateral they want and when they will recall. A stock-loan trader who understands the lender’s economics, governance and capital constraints can win supply when it is scarce; one who does not finds that the special the client needs went to a competitor ranked higher on the agent’s list. (Primer ch. 62)",
+ "flow": {
+  "h": "Programme",
+  "s": [
+   [
+    "Policy",
+    "Owner sets borrowers, collateral, limits."
+   ],
+   [
+    "Run",
+    "Agent lends and manages collateral."
+   ],
+   [
+    "Split",
+    "85/15."
+   ],
+   [
+    "Recall",
+    "For votes."
+   ],
+   [
+    "Review",
+    "Governance and ESG."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Programme revenue",
+   "tex": "F=L\\,u\\,f",
+   "say": "Fees on average loans.",
+   "vars": [
+    [
+     "L",
+     "$24bn"
+    ],
+    [
+     "u",
+     "10%"
+    ],
+    [
+     "f",
+     "25bp"
+    ]
+   ],
+   "der": [
+    [
+     "Gross.",
+     "\\$6.0\\text{m}"
+    ],
+    [
+     "Owner.",
+     "\\$5.1\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Larkspur default",
+   "tag": "Illustrative (primer ch. 62)",
+   "lines": [
+    "A borrower default covered by Thornfield’s indemnity An illustrative approved borrower, Larkspur Securities, fails on a Monday.",
+    "It has borrowed $200m of Japanese and Hong Kong equities from Saltmarsh against $214m (107%) of main-index equities in tri-party, and $60m of US equities against $61.2m (102%) of cash.",
+    "Thornfield takes the tri-party collateral and buys back the loaned shares over two days.",
+    "The loaned shares have risen 4% to $208.0m; the collateral, sold into a falling market, fetches 5% below its value: $214m × 0.95 = $203.3m.",
+    "Costs of the buy-in and sale are $0.5m.",
+    "Shortfall: $208.0m + $0.5m − $203.3m = $5.2m.",
+    "Thornfield redeems $61.2m from the money market fund and buys back the $60m of shares, now worth $62.4m.",
+    "Perspective: $6.4m is about seven years of the $0.9m Thornfield earns from Saltmarsh."
+   ],
+   "r": "Both legs move against the lender."
+  },
+  {
+   "t": "Saltmarsh’s programme economics in a year",
+   "tag": "Primer ch. 62, 62.1 How agency lending programmes work",
+   "lines": [
+    "Average on loan: $24bn × 10% = $2.4bn.",
+    "Gross fees at 25bp: $2.4bn × 0.25% = $6.0m a year.",
+    "Split 85/15: Saltmarsh $5.1m, Thornfield $0.9m.",
+    "Collateral: 70% non-cash ($1.68bn of loans) and 30% cash ($720m of loans, with 102% cash held). On cash loans Saltmarsh also earns or loses the reinvestment spread; in a government fund it is close to zero, so $5.1m is the right first answer.",
+    "Scale: $5.1m is about 2bp a year on the $24bn lendable, which is why owners ask whether lending is worth the governance effort.",
+    "The canonical Pellham loan inside it: Kestrel pays Northbridge 2.50% on $20m = $500,000. Northbridge pays the lender 2.00%, the $400,000 lending fee, and keeps $100,000. Thornfield takes 15% ($60,000) and Saltmarsh $340,000, plus or minus the reinvestment spread on $20.4m of cash. Strictly the rebate is applied to the cash, so the fee-equivalent is 2.00% × $20.4m = $408,000; the primer quotes fees on loan value, as Chapter 56 does."
+   ],
+   "src": "Primer ch. 62, 62.1 How agency lending programmes work"
+  }
+ ],
+ "table": {
+  "t": "Saltmarsh",
+  "h": [
+   "Item",
+   "Value"
+  ],
+  "r": [
+   [
+    "Lendable",
+    "$24bn"
+   ],
+   [
+    "On loan",
+    "$2.4bn"
+   ],
+   [
+    "Fee",
+    "25bp"
+   ],
+   [
+    "Split",
+    "85/15"
+   ],
+   [
+    "Collateral",
+    "70% non-cash, 30% cash"
+   ]
+  ],
+  "cap": "Primer ch. 62, Table 62.1."
+ },
+ "desk": [
+  "Tri-party: G10 governments at 102%, main-index equities at 105–110%.",
+  "Indemnity covers borrower default; not reinvestment.",
+  "Fully paid lending needs client consent and separate disclosure.",
+  "Asian channels differ: Japan bilateral and via JSF, Hong Kong designated securities, others through exchange SLB.",
+  "Trustees ask ‘are we lending our votes away?’",
+  "**On the desk.** Lenders review their programmes in a monthly report from the agent: balances and fees by asset class and market, utilisation, the top earners, revenue from specials, collateral mix, borrower exposures against limits and reinvestment performance. Many owners also benchmark their specials against market data from independent providers. A good agent explains where each dollar of fee came from; a weak one reports only the total. (Primer ch. 62)",
+  "**How experts say it.** ‘We’re capped at Thornfield’ means the prime has reached a borrower limit at the agent and must source elsewhere. ‘They’re recalling for the vote’ means the owner is pulling shares back before a record date; expect the borrow to tighten. ‘Is that indemnified?’ asks whether the agent stands behind borrower default; the next question is what the indemnity excludes. ‘What’s the reinvest spread?’ asks how much the lender earns on cash collateral above the rebate benchmark. (Primer ch. 62)"
+ ],
+ "wrong": [
+  "**Trap.** Judging a lending programme on gross fees. Net of split and governance, the return on lendable is a couple of basis points.",
+  "**Treating fully paid lending as margin lending.** In fully paid lending the broker borrows from its own client as principal and must post 100% collateral, marked daily, with a SIPA notice."
+ ],
+ "links": [
+  "SL9",
+  "SL11",
+  "SL12"
+ ],
+ "recall": [
+  [
+   "Net?",
+   "$5.1m."
+  ],
+  [
+   "bp on lendable?",
+   "≈2."
+  ],
+  [
+   "Split?",
+   "85/15."
+  ]
+ ],
+ "mem": {
+  "cue": "Lend on policy",
+  "idea": "An owner lends under its own policy, keeps 80–90% of gross revenue and recalls before a vote it cares about.",
+  "pic": "vault"
+ }
+}

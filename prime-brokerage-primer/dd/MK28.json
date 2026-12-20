@@ -1,0 +1,175 @@
+{
+ "why": "A dealer sells **immediacy**: it stands in for the trader who has not yet arrived and is paid the spread. The chapter identifies who deals in US shares in 2026 (ELPs, DMMs, wholesalers, bank desks), shows how dealers attract orders, runs **Avocet’s inventory rules step by step** through a falling morning, splits its P&L into spread and inventory, and explains **markouts**, the dealer’s tool for learning which clients are informed. These ideas reappear in a bank’s central risk book and in how primes price clients’ flow.\n\n**Why it matters.** A prime broker deals with dealers every day, on both sides of its business. Northbridge clears and finances Avocet, an electronic market maker, so the inventory Avocet carries is inventory Northbridge lends against (Chapter 49). The bank’s own desks are dealers too: they give clients risk prices and run a central risk book (Chapters 140 and 141). Its clients, from Kestrel to Saltmarsh, trade against dealers whenever they cross a spread or ask for a price, and what they pay depends on what dealers have learnt about them. And dealers live under rules of their own: a market maker may sell short without first arranging to borrow the shares (Section 59.1), and a bank may trade for its own account only within exemptions, such as market making, under the Volcker rule (Section 141.8). Knowing how dealers make and lose money explains the prices the bank’s clients receive, the risks of the firms it finances and the limits on its own desks. (Primer ch. 3H)",
+ "flow": {
+  "h": "Avocet buys into a falling market",
+  "s": [
+   [
+    "Normal",
+    "2,000 each side at the touch; buys 10,000 at $40.39."
+   ],
+   [
+    "Lean",
+    "1,000 bid, 5,000 offer; buys 8,000 more."
+   ],
+   [
+    "Lean",
+    "Holds 25,000 as the mid keeps falling."
+   ],
+   [
+    "Skew",
+    "Bid two ticks below, offer one tick inside; sells 5,000 at the mid."
+   ],
+   [
+    "Recover",
+    "Sells 10,000 a cent above the mid as the price recovers."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Dealer P&L decomposition",
+   "tex": "\\Pi=\\underbrace{\\sum q_i\\,|P_i-m_i|}_{\\text{spread}}+\\underbrace{\\sum I_t\\,\\Delta m_t}_{\\text{inventory}}",
+   "say": "Spread earned on each fill plus inventory marked to the moving mid.",
+   "vars": [
+    [
+     "q",
+     "10,000"
+    ],
+    [
+     "|P-m|",
+     "1c"
+    ],
+    [
+     "I\\,\\Delta m",
+     "10,000×(-2c)"
+    ]
+   ],
+   "der": [
+    [
+     "Step 1.",
+     "+100-200=-\\$100"
+    ],
+    [
+     "Step 3.",
+     "+90-500=-\\$410"
+    ]
+   ]
+  },
+  {
+   "n": "Markout",
+   "tex": "M_\\tau=s\\,\\frac{m_{t+\\tau}-P}{P}\\times10^4",
+   "say": "Price move after the trade, seen from the desk’s side; negative means informed flow.",
+   "vars": [
+    [
+     "s",
+     "±1"
+    ],
+    [
+     "\\tau",
+     "1 min, 30 min, 1 day"
+    ]
+   ],
+   "der": [
+    [
+     "Saltmarsh.",
+     "+2.0\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Two small trades at 09:45",
+   "tag": "Illustrative (primer ch. 3H)",
+   "lines": [
+    "Avocet bids **$40.39**, offers **$40.41**; mid $40.40.",
+    "A seller hits the bid (100 shares); a minute later a buyer lifts the offer.",
+    "Each paid **1¢** a share; Avocet is flat and **$2** richer."
+   ],
+   "r": "Had they met, they would have traded at $40.40 for free."
+  },
+  {
+   "t": "Matching the best price without setting it",
+   "tag": "Illustrative (primer ch. 3H)",
+   "lines": [
+    "13:00 Halden $40.40 × $40.41; Avocet set the $40.41 offer on an exchange.",
+    "Maya buys 100 through Pipit; the wholesaler fills at $40.41 or a fraction better.",
+    "Avocet, which set the price, does not trade."
+   ],
+   "r": "Order flow arrangements decide who trades, not only who quotes best."
+  }
+ ],
+ "table": {
+  "t": "Who deals in US shares, 2026",
+  "h": [
+   "Dealer",
+   "What it does",
+   "Obligations"
+  ],
+  "r": [
+   [
+    "ELPs",
+    "Computers quote on every exchange",
+    "Quote within bands if registered"
+   ],
+   [
+    "NYSE DMMs",
+    "One per listed share; run auctions",
+    "Quote at NBBO a set share of time"
+   ],
+   [
+    "Wholesalers",
+    "Fill retail orders off exchange",
+    "Best execution"
+   ],
+   [
+    "Bank desks",
+    "Risk prices for institutions",
+    "Best execution"
+   ]
+  ],
+  "cap": "Primer ch. 3H, Table 3H.1."
+ },
+ "desk": [
+  "Each trader in the 09:45 example paid 1¢ a share for not waiting; had they arrived together they could have traded at $40.40 for nothing.",
+  "DMMs must quote at the NBBO for a set share of the day and run NYSE opening and closing auctions.",
+  "A wholesaler fills Maya at $40.41 or better even though Avocet set that offer; Avocet does not trade.",
+  "Markouts by client: pension fund ≈ +2bp at 1 minute to 1 day; fast, informed clients show negative markouts and get wider prices.",
+  "‘What are the markouts on that flow?’ is the first question a desk asks before improving a client’s prices. Clean flow (positive markouts) gets tighter quotes and principal liquidity; toxic flow gets wider prices or agency only.",
+  "**On the desk.** Northbridge meets dealers in four ways. As clearing broker to Avocet it gives the firm intraday credit and must control it: the SEC’s market access rule, Rule 15c3-5, adopted on 3 November 2010, requires a broker that gives others access to an exchange to check every order against credit and risk limits before it reaches the market (Section 49.3). It finances Avocet’s overnight positions, and when Avocet sells short under the market maker exception, Northbridge must still find shares to deliver on settlement day (Section 59.1). As prime broker and agency broker to Kestrel, Larch and Harbour Point, Northbridge measures the markouts of its clients’ orders by venue and by the dealer that filled them, to decide where to send the next order (Chapter 126). A venue whose fills are regularly followed by moves against the client is one where faster dealers are picking off its orders. As a dealer itself, its risk desks quote clients risk prices, and its central risk book nets their purchases and sales before hedging what is left. The book uses the same tools as Avocet, leaning, skewing and limits, at a larger scale (Section 141.4), and must show under the Volcker rule that it is making markets for clients, not betting for itself (Section 141.8). And it must keep what it learns apart. The markouts that tell its desks which clients are informed, and the positions its prime brokerage desk finances, may not be used to trade against those clients, which is why the bank keeps information barriers between them (Chapter 148). (Primer ch. 3H)",
+  "**How experts say it.** To ‘make a market’ is to quote a bid and an offer and stand ready to trade at both; a ‘two-way price’ is the pair. An ‘axe’ is a dealer’s wish to buy or sell a particular share, often to reduce its inventory; a dealer ‘axed’ to sell will quote a keen offer. To ‘lean’ is to show more size on the side the dealer wants to trade; to ‘skew’ is to move both prices towards that side. A dealer is ‘flat’ when it has no position. To ‘warehouse’ risk is to hold a client’s position rather than offset it at once; to ‘run a book’ is to manage such positions. ‘Toxic flow’ is order flow followed by moves against whoever took the other side. A dealer whose stale quote is hit by a faster trader has been ‘picked off’. To ‘fade’ is to withdraw or cut a quote as others try to trade on it. To ‘back away’ is to refuse to honour a firm quote, which the rules forbid. A ‘stub quote’ is a placeholder quote far from the market, banned in US shares since December 2010. To ‘internalise’ is to fill a customer’s order from the firm’s own account rather than send it to a market. ‘Parity’ means sharing fills at the same price with other orders; ‘the look’ was the specialist’s advance view of incoming orders. DMM, SLP, LMM, ELP and CRB stand for designated market maker, supplemental liquidity provider, lead market maker, electronic liquidity provider and central risk book. (Primer ch. 3H)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming a dealer profits from every trade. It earns the spread but loses on inventory when the price trends against it; in one-way markets dealers withdraw.",
+  "**Thinking competition only cuts dealer profits.** In Dunlin, one dealer quotes 12 cents; with competition the spread halves to 6 cents, which is a direct saving to every client."
+ ],
+ "links": [
+  "MK4",
+  "MK29",
+  "IN3",
+  "IN8"
+ ],
+ "recall": [
+  [
+   "What does a dealer sell?",
+   "Immediacy."
+  ],
+  [
+   "Avocet’s four inventory modes?",
+   "Normal, lean, skew, trade out (then limit)."
+  ],
+  [
+   "What is a markout?",
+   "The price move after a trade, from the desk’s side."
+  ],
+  [
+   "Saltmarsh’s markout?",
+   "About +2bp: uninformed."
+  ]
+ ],
+ "mem": {
+  "cue": "The spread pays for the trader not yet here",
+  "idea": "Dealers rent out their balance sheet by the minute.",
+  "pic": "bridge"
+ }
+}

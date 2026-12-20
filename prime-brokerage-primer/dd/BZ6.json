@@ -1,1 +1,169 @@
-{"why": "A prime consumes **ten resources**: balance sheet, **leverage exposure (LE)**, RWA, liquidity, funding, scarce inventory, risk limits, headcount, technology and legal-entity capacity. **Only one or two bind** at any time. At Northbridge **leverage binds**: **$238.4bn of $240bn** is used (99.3%), and capital is **4% × 240 = $9.6bn**, against 13% × 28 = $3.6bn on RWA. Treasury sets the budgets; the resource council splits them; regions own clients and products own balance sheet. **Return on RWA flatters prime** (6.43% vs 2.08%), so measure on LE. Booked pre-tax is **30.8bp** of LE; with the wallet credit, **75bp**.", "flow": {"h": "Allocating the next $5bn", "s": [["A Specials", "+65.8bp."], ["B Harbour Point", "+2.9bp."], ["C Asian synthetic", "−1.3bp."], ["D Japan cash", "−20.5bp."], ["E US debits", "−41.9bp."], ["F Repo", "−61.4bp."]]}, "maths": [{"n": "Binding capital", "tex": "K=\\max(13\\%\\times RWA,\\ 4\\%\\times LE)", "say": "Whichever requirement is larger binds.", "vars": [["RWA", "\\$28bn"], ["LE", "\\$240bn"]], "der": [["RWA.", "\\$3.6\\text{bn}"], ["LE.", "\\$9.6\\text{bn}"]]}, {"n": "Score per $1bn of LE", "tex": "S=\\frac{Rev-Cost}{LE}-GSIB-h", "say": "Pre-tax return less G-SIB cost less the 64bp hurdle.", "vars": [["h", "64bp"]], "der": [["Specials.", "131.0-1.2-64=+65.8\\text{bp}"], ["US debits.", "34.0-11.9-64=-41.9\\text{bp}"]]}], "ex": [{"t": "Where to put the next $5bn", "tag": "Illustrative (primer ch. 162)", "lines": ["A. Specials and HTB capacity: 131.0bp, G-SIB 1.2bp → **+65.8bp**.", "B. Harbour Point growth: 78.6bp, G-SIB 11.7bp → **+2.9bp**.", "C. Asian synthetic for Sanderling: 83.6bp, G-SIB 20.9bp → −1.3bp.", "D. Japan cash: −20.5bp. E. US debits alone: −41.9bp. F. HF Treasury repo: −61.4bp.", "A gets $1.0bn, all that lenders' spare supply allows; then B."], "r": "Rank by return over hurdle on the binding resource."}], "desk": ["Name the binding resource before pricing.", "Measure on LE when leverage binds.", "Scarce supply, not balance sheet, caps specials."], "wrong": ["**Reporting return on RWA for a leverage-bound business.** It flatters prime.", "**Allocating by revenue.** Use return on the binding resource."], "links": ["BZ8", "BZ13", "BS5", "BS10"], "recall": [["Northbridge LE used?", "$238.4bn of $240bn (99.3%)."], ["Capital on LE vs RWA?", "$9.6bn vs $3.6bn."], ["Best use of the next $1bn?", "Specials and HTB capacity (+65.8bp)."]], "mem": {"cue": "Ten resources, one binds", "idea": "Price and allocate on whatever is scarcest.", "pic": "hourglass"}}
+{
+ "why": "A prime consumes **ten resources**: balance sheet, **leverage exposure (LE)**, RWA, liquidity, funding, scarce inventory, risk limits, headcount, technology and legal-entity capacity. **Only one or two bind** at any time. At Northbridge **leverage binds**: **$238.4bn of $240bn** is used (99.3%), and capital is **4% × 240 = $9.6bn**, against 13% × 28 = $3.6bn on RWA. Treasury sets the budgets; the resource council splits them; regions own clients and products own balance sheet. **Return on RWA flatters prime** (6.43% vs 2.08%), so measure on LE. Booked pre-tax is **30.8bp** of LE; with the wallet credit, **75bp**.",
+ "flow": {
+  "h": "Allocating the next $5bn",
+  "s": [
+   [
+    "A Specials",
+    "+65.8bp."
+   ],
+   [
+    "B Harbour Point",
+    "+2.9bp."
+   ],
+   [
+    "C Asian synthetic",
+    "−1.3bp."
+   ],
+   [
+    "D Japan cash",
+    "−20.5bp."
+   ],
+   [
+    "E US debits",
+    "−41.9bp."
+   ],
+   [
+    "F Repo",
+    "−61.4bp."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Binding capital",
+   "tex": "K=\\max(13\\%\\times RWA,\\ 4\\%\\times LE)",
+   "say": "Whichever requirement is larger binds.",
+   "vars": [
+    [
+     "RWA",
+     "$28bn"
+    ],
+    [
+     "LE",
+     "$240bn"
+    ]
+   ],
+   "der": [
+    [
+     "RWA.",
+     "\\$3.6\\text{bn}"
+    ],
+    [
+     "LE.",
+     "\\$9.6\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Score per $1bn of LE",
+   "tex": "S=\\frac{Rev-Cost}{LE}-GSIB-h",
+   "say": "Pre-tax return less G-SIB cost less the 64bp hurdle.",
+   "vars": [
+    [
+     "h",
+     "64bp"
+    ]
+   ],
+   "der": [
+    [
+     "Specials.",
+     "131.0-1.2-64=+65.8\\text{bp}"
+    ],
+    [
+     "US debits.",
+     "34.0-11.9-64=-41.9\\text{bp}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Where to put the next $5bn",
+   "tag": "Illustrative (primer ch. 162)",
+   "lines": [
+    "A. Specials and HTB capacity: 131.0bp, G-SIB 1.2bp → **+65.8bp**.",
+    "B. Harbour Point growth: 78.6bp, G-SIB 11.7bp → **+2.9bp**.",
+    "C. Asian synthetic for Sanderling: 83.6bp, G-SIB 20.9bp → −1.3bp.",
+    "D. Japan cash: −20.5bp. E. US debits alone: −41.9bp. F. HF Treasury repo: −61.4bp.",
+    "A gets $1.0bn, all that lenders' spare supply allows; then B."
+   ],
+   "r": "Rank by return over hurdle on the binding resource."
+  }
+ ],
+ "desk": [
+  "Name the binding resource before pricing.",
+  "Measure on LE when leverage binds.",
+  "Scarce supply, not balance sheet, caps specials."
+ ],
+ "wrong": [
+  "**Reporting return on RWA for a leverage-bound business.** It flatters prime.",
+  "**Allocating by revenue.** Use return on the binding resource."
+ ],
+ "links": [
+  "BZ8",
+  "BZ13",
+  "BS5",
+  "BS10"
+ ],
+ "recall": [
+  [
+   "Northbridge LE used?",
+   "$238.4bn of $240bn (99.3%)."
+  ],
+  [
+   "Capital on LE vs RWA?",
+   "$9.6bn vs $3.6bn."
+  ],
+  [
+   "Best use of the next $1bn?",
+   "Specials and HTB capacity (+65.8bp)."
+  ]
+ ],
+ "mem": {
+  "cue": "Ten resources, one binds",
+  "idea": "Price and allocate on whatever is scarcest.",
+  "pic": "hourglass"
+ },
+ "table": {
+  "t": "The head of prime trading’s year (illustrative)",
+  "h": [
+   "When",
+   "Event",
+   "What is decided"
+  ],
+  "r": [
+   [
+    "January",
+    "Budget lands: LE +$20bn against + $35bn of demand",
+    "Split by product and region; next $5bn placed; repricing letters for the $15bn"
+   ],
+   [
+    "February–March",
+    "Client reviews and pricing committees",
+    "Strategic-tier terms; first quarter-end, 31 March"
+   ],
+   [
+    "April–June",
+    "Mid-year resource review",
+    "Re-cut budgets to actual demand; 30 June quarter-end"
+   ],
+   [
+    "July–September",
+    "Annual repricing on renewals; financial year closes 30 September",
+    "Rate cards; headcount plan; full-year results (Chapter 163)"
+   ],
+   [
+    "October–November",
+    "Next year’s budget request; weekly council",
+    "G-SIB forecast against 630; year-end term pricing"
+   ],
+   [
+    "December",
+    "Year-end overlay",
+    "Balances moved or cut for ten days; 31 December snapshot"
+   ]
+  ],
+  "cap": "Primer ch. 162, Table 162.8."
+ }
+}

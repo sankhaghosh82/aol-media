@@ -1,0 +1,284 @@
+{
+ "why": "A fund that wants to **buy more than its capital**, **sell what it does not own** and still produce **one clean set of books** every night cannot do it alone. The prime broker solves all three at once by **lending cash**, **lending securities** and standing in the middle of the fund’s trading as **clearing agent, custodian and principal**. This chapter defines the eight-part bundle, the **give-up** model that lets a fund execute anywhere and settle in one place, the product lines, the separation from custodian and administrator, and the **balance sheet** a single client consumes.",
+ "flow": {
+  "h": "A trade given up to the prime",
+  "s": [
+   [
+    "1. Order",
+    "Kestrel sends an order to executing broker A."
+   ],
+   [
+    "2. Execute",
+    "Broker A executes on an exchange or venue."
+   ],
+   [
+    "3. Notify",
+    "Kestrel tells Northbridge the trade details."
+   ],
+   [
+    "4. Give up",
+    "Broker A gives the trade up to Northbridge."
+   ],
+   [
+    "5. Affirm or DK",
+    "Northbridge matches it to Kestrel’s notice, or DKs it."
+   ],
+   [
+    "6. Settle",
+    "DVP through the CCP and CSD (NSCC and DTC in the US)."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Account equity",
+   "tex": "E=LMV-SMV+\\text{net cash}",
+   "say": "Long value minus short value plus cash, with short proceeds credited.",
+   "vars": [
+    [
+     "LMV",
+     "1,110"
+    ],
+    [
+     "SMV",
+     "690"
+    ],
+    [
+     "\\text{net cash}",
+     "+690-510=180"
+    ]
+   ],
+   "der": [
+    [
+     "Equity.",
+     "1{,}110-690+180=\\$600\\text{m}"
+    ],
+    [
+     "Gross.",
+     "1{,}800/600=300\\%"
+    ],
+    [
+     "Net.",
+     "420/600=70\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Margin requirement and excess",
+   "tex": "Req=m\\cdot GMV+\\sum\\text{add-ons}",
+   "say": "Base rate on gross plus concentration and liquidity add-ons.",
+   "vars": [
+    [
+     "m",
+     "18%"
+    ],
+    [
+     "GMV",
+     "$1,800m"
+    ]
+   ],
+   "der": [
+    [
+     "Base.",
+     "0.18\\times1{,}800=324"
+    ],
+    [
+     "Total.",
+     "324+36+30=\\$390\\text{m}"
+    ],
+    [
+     "Excess.",
+     "600-390=\\$210\\text{m}=35\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Margin-to-equity",
+   "tex": "MTE=\\frac{Req}{E}",
+   "say": "How much of equity margin uses up; a quick distance-to-call measure.",
+   "vars": [
+    [
+     "Req",
+     "390"
+    ],
+    [
+     "E",
+     "600"
+    ]
+   ],
+   "der": [
+    [
+     "Ratio.",
+     "390/600=65\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Balance sheet used by one client",
+   "tex": "BS\\approx(LMV-E)+SMV",
+   "say": "The margin loan plus the securities borrowed to cover shorts, before netting.",
+   "vars": [
+    [
+     "LMV-E",
+     "$510m"
+    ],
+    [
+     "SMV",
+     "$690m"
+    ]
+   ],
+   "der": [
+    [
+     "Gross.",
+     "510+690\\approx\\$1.2\\text{bn}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s morning margin statement",
+   "tag": "Illustrative (primer ch. 10, Section 10.8)",
+   "lines": [
+    "Base 18% × $1,800m = **$324m**.",
+    "Concentration add-on (largest long vs book and ADTV) **$36m**.",
+    "Liquidity and borrow add-on (small-cap, hard-to-borrow shorts) **$30m**.",
+    "Requirement **$390m**; equity $600m; excess **$210m**; margin-to-equity **65%**."
+   ],
+   "r": "The treasurer reconciles it against the fund’s books and the other two primes."
+  },
+  {
+   "t": "A recall at 10:00",
+   "tag": "Illustrative (primer ch. 10, Section 10.8)",
+   "lines": [
+    "An agent lender recalls **300,000 Corvid Biotech**, worth $12m, because its pension fund sold.",
+    "Northbridge must find a replacement borrow or Kestrel faces a buy-in.",
+    "Hard-to-borrow names are where recalls bite and where the borrow add-on sits."
+   ],
+   "r": "Stock borrow is a promise that can be taken back."
+  },
+  {
+   "t": "How much balance sheet does Kestrel use?",
+   "tag": "Illustrative (primer ch. 10, Section 10.5)",
+   "lines": [
+    "Northbridge carries 60%: LMV $1.11bn, SMV $0.69bn, equity $600m.",
+    "Debit **$510m**; securities borrowed about **$690m**.",
+    "About **$1.2bn** of leverage-ratio assets for one $600m client before netting.",
+    "On a portfolio swap the bank holds the hedge instead; capital moves to counterparty risk."
+   ],
+   "r": "Every client is a claim on scarce balance sheet and capital."
+  },
+  {
+   "t": "Kestrel’s end-of-day position at Northbridge",
+   "tag": "Primer ch. 10, 10.8 Who’s who on a prime floor",
+   "lines": [
+    "Profit and loss on opening positions: longs −1.5% × $1,110m = −$16.65m; shorts fall 0.5% × $690m = $3.45m, a gain.",
+    "Dividends: +$405,000 − $300,000 = +$105,000.",
+    "Financing for the day (actual/360): debit interest $510m × 4.32% ÷ 360 = −$61,200; short rebate $690m × 3.62% ÷ 360 = +$69,383; net +$8,183. Corvid borrow fee at 11%: $12m × 11% ÷ 360 = −$3,667. Commissions −$24,750.",
+    "Day’s profit and loss: −$16.65m + $3.45m + $0.105m + $0.008m − $0.004m − $0.025m = −$13.115m.",
+    "Closing equity: $600m − $13.115m = $586.885m.",
+    "Closing positions on a trade-date basis: LMV $1,110m − $16.65m + $34.0m − $16.0m = $1,111.35m; SMV $690m − $3.45m + $22.5m = $709.05m; GMV $1,820.4m; gross leverage 310% and net 69%.",
+    "Closing requirement: base 18% × $1,820.4m = $327.67m; concentration add-on raised to $42m because the Aurora position has grown; liquidity and borrow add-on $34m; total $403.67m.",
+    "Margin excess: $586.885m − $403.67m = $183.2m, or 31% of equity. No call today."
+   ],
+   "src": "Primer ch. 10, 10.8 Who’s who on a prime floor"
+  }
+ ],
+ "table": {
+  "t": "Who does what",
+  "h": [
+   "Task",
+   "Prime broker",
+   "Custodian",
+   "Administrator"
+  ],
+  "r": [
+   [
+    "Settle trades",
+    "Prime trades",
+    "Assets it holds",
+    "No"
+   ],
+   [
+    "Hold assets",
+    "Margin and fully paid",
+    "Segregated",
+    "No"
+   ],
+   [
+    "Lend cash or securities",
+    "Yes",
+    "Rarely",
+    "No"
+   ],
+   [
+    "Reuse assets",
+    "Within limits",
+    "No",
+    "No"
+   ],
+   [
+    "Calculate margin",
+    "Yes",
+    "No",
+    "No"
+   ],
+   [
+    "Official NAV, register",
+    "No",
+    "No",
+    "Yes"
+   ]
+  ],
+  "cap": "Primer ch. 10, Table 10.4."
+ },
+ "desk": [
+  "Give-up steps: the fund orders, the executing broker executes, gives the trade up to the prime, the prime affirms (or DKs) and settles DVP at the CCP and CSD.",
+  "1994 letter: prime broker net capital at least $1.5m; customer shortfall must be cured by noon on the fifth business day or every executing broker is told.",
+  "Product lines: cash prime, synthetic prime, fixed income prime (repo), FX prime brokerage, futures and OTC clearing, prime custody.",
+  "A prime broker is not a custodian and not an administrator: it reuses assets within limits and calculates margin; the administrator keeps the official NAV and register.",
+  "Morgan Stanley’s Equity line was $5,799m and JPMorgan’s Equity Markets $4,954m in 3Q26; only Goldman’s line is mainly financing.",
+  "Inside a prime the bundle is ‘**financing plus everything else**’: financing earns the revenue, everything else wins and keeps the mandate; nobody leaves a prime over two basis points but many leave over a missed margin call. ‘Who are you giving it up to?’ asks which prime settles. ‘They’re an away broker’ means one that executes but is not the prime. ‘What’s their margin-to-equity?’ measures distance to a call.",
+  "**On the desk.** Inside a prime broker, the bundle is spoken of as ‘financing plus everything else’. Financing (margin loans, stock borrow and swaps) is where the revenue is made; the ‘everything else’ (clearing, custody, reporting, cap intro, consulting) is what wins and keeps the mandate. A head of prime will often say that nobody leaves a prime broker over a two-basis-point difference in financing, but they do leave after one bad corporate-action error or a reporting outage on a volatile day. (Primer ch. 10)",
+  "**How experts say it.** ‘Who are you giving it up to?’ asks the client which prime broker will settle the trade. ‘We DK’d it’ means the prime broker rejected a trade that did not match or breached limits, leaving it with the executing broker. ‘They’re an away broker’ means a broker that executes for the fund but is not its prime; an ‘away trade’ is one executed there. ‘Prime and execution are one wallet, not two’ means the bank wants to be paid for its balance sheet with execution commissions as well as financing spreads. (Primer ch. 10)",
+  "**On the desk.** Funds in a multi-prime relationship move balances between prime brokers continually, and prime brokers watch their share of each client’s ‘wallet’ closely. A common arrangement is one lead prime that holds most of the cash book, provides the most service and gets the most revenue, with one or two others used for hard-to-borrow stock, synthetic exposure in particular markets, or as a back-up. Moving a whole cash book between prime brokers takes weeks of preparation and is visible to everyone in the market; moving swap exposure can be done by closing at one bank and reopening at another. (Primer ch. 10)"
+ ],
+ "wrong": [
+  "**Trap.** Calling the prime broker a lender. The fund’s three exposures to it are the cash it is owed, the assets it holds or has reused, and the derivatives it has with it: that is why funds diversify primes.",
+  "**Thinking the bundle can be split freely.** Clearing, custody, financing, lending and synthetics sit around one account; moving one service changes the netting and the price of the rest."
+ ],
+ "links": [
+  "MK1",
+  "MK7",
+  "MG1",
+  "SY1",
+  "BZ1"
+ ],
+ "recall": [
+  [
+   "The client’s three problems?",
+   "Finance longs, borrow for shorts, settle and keep one version of the truth."
+  ],
+  [
+   "Eight services?",
+   "Clearing, custody, margin, stock lending, synthetic, reporting, cap intro, consulting."
+  ],
+  [
+   "The 1994 letter’s customer minimum?",
+   "$500,000 net equity ($100,000 per RIA-managed account)."
+  ],
+  [
+   "Kestrel’s margin excess?",
+   "$210m, 35% of equity."
+  ],
+  [
+   "Balance sheet for one $600m client?",
+   "About $1.2bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Finance, borrow, keep",
+  "idea": "One account solves three problems because each lender wants to hold what it lends against.",
+  "pic": "compass"
+ }
+}

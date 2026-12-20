@@ -1,1 +1,176 @@
-{"why": "A **margin engine** turns positions, prices, reference data and parameters into **requirement, equity and excess**. It runs TIMS and the house model and reports the higher. **Real-time margin uses the same code** as the 19:00 New York batch, on live inputs. **What-if** tools rerun on hypothetical trades; **attribution** shows what drives the number. Risk technology has **four layers**: data, calculation, aggregation and reporting. Primes sell **data products**: client data, analytics and aggregated prime-book colour. **ML for specials**: accuracy misleads for rare events, so use **precision and recall** (illustratively 60% and 75%; a miss costs **17.5×** a false alarm).", "flow": {"h": "Margin engine", "s": [["Inputs", "Positions, prices, ref data."], ["Models", "TIMS and house."], ["Higher of", "Requirement."], ["Excess", "Equity − req."], ["What-if", "Hypothetical trade."], ["Attribution", "Drivers."]]}, "maths": [{"n": "Precision and recall", "tex": "P=\\frac{TP}{TP+FP},\\quad R=\\frac{TP}{TP+FN}", "say": "Share of alerts that are right; share of events caught.", "vars": [["TP", "30"], ["FP", "20"], ["FN", "10"]], "der": [["Precision.", "30/50=60\\%"], ["Recall.", "30/40=75\\%"], ["Accuracy.", "970/1{,}000=97\\%"]]}, {"n": "Requirement", "tex": "R=\\max(R_{TIMS},R_{house})", "say": "Report the higher of the two models.", "vars": [], "der": []}], "ex": [{"t": "Specials model", "tag": "Illustrative (primer ch. 136)", "lines": ["1,000 most-shorted names; 40 go special next month; model flags 50, 30 right.", "Precision **60%**; recall **75%**; 10 missed; 20 false alarms.", "Accuracy **97%**, but a model that never flags scores 96%.", "A miss costs 17.5× a false alarm, so the desk lowers the threshold to lift recall."], "r": "For rare events, count hits and misses, not accuracy."}, {"t": "Kestrel's 50,000-share short", "tag": "Primer ch. 134", "lines": ["07:45 NY: locate by API for 50,000 N (2.5% of ADTV); ETB list, approved at once.", "10:30: sells short at $50.00 = $2.5m, marked short (54=5) with the locate ID.", "19:00 batch: requirement and excess updated with the same code as real-time."], "r": "Locate, order and margin share one record."}], "desk": ["Same code intraday and batch, or clients see two numbers.", "Use attribution to explain every call to the client.", "Margin rules stay explainable; ML ranks alerts around them."], "wrong": ["**Running different code for intraday and batch margin.** Clients see one number intraday and a different call.", "**Judging a rare-event model on accuracy.** Never flagging scores 96%."], "links": ["MG1", "SL4", "RK3", "TC2"], "recall": [["Official margin batch?", "19:00 New York."], ["Specials model precision / recall?", "60% / 75%."], ["Four risk-tech layers?", "Data, calculation, aggregation, reporting."]], "mem": {"cue": "Same code, every time", "idea": "One engine for intraday and batch keeps the call explainable.", "pic": "compass"}}
+{
+ "why": "A **margin engine** turns positions, prices, reference data and parameters into **requirement, equity and excess**. It runs TIMS and the house model and reports the higher. **Real-time margin uses the same code** as the 19:00 New York batch, on live inputs. **What-if** tools rerun on hypothetical trades; **attribution** shows what drives the number. Risk technology has **four layers**: data, calculation, aggregation and reporting. Primes sell **data products**: client data, analytics and aggregated prime-book colour. **ML for specials**: accuracy misleads for rare events, so use **precision and recall** (illustratively 60% and 75%; a miss costs **17.5×** a false alarm).",
+ "flow": {
+  "h": "Margin engine",
+  "s": [
+   [
+    "Inputs",
+    "Positions, prices, ref data."
+   ],
+   [
+    "Models",
+    "TIMS and house."
+   ],
+   [
+    "Higher of",
+    "Requirement."
+   ],
+   [
+    "Excess",
+    "Equity − req."
+   ],
+   [
+    "What-if",
+    "Hypothetical trade."
+   ],
+   [
+    "Attribution",
+    "Drivers."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Precision and recall",
+   "tex": "P=\\frac{TP}{TP+FP},\\quad R=\\frac{TP}{TP+FN}",
+   "say": "Share of alerts that are right; share of events caught.",
+   "vars": [
+    [
+     "TP",
+     "30"
+    ],
+    [
+     "FP",
+     "20"
+    ],
+    [
+     "FN",
+     "10"
+    ]
+   ],
+   "der": [
+    [
+     "Precision.",
+     "30/50=60\\%"
+    ],
+    [
+     "Recall.",
+     "30/40=75\\%"
+    ],
+    [
+     "Accuracy.",
+     "970/1{,}000=97\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Requirement",
+   "tex": "R=\\max(R_{TIMS},R_{house})",
+   "say": "Report the higher of the two models.",
+   "vars": [],
+   "der": [
+    [
+     "Regulatory TIMS grid on OCC values and the house model (illustrative).",
+     "R_{TIMS}=\\$15\\text{m},\\ R_{house}=\\$22\\text{m}"
+    ],
+    [
+     "Report the higher; keep the regulatory figure alongside.",
+     "R=\\max(15,22)=\\$22\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Specials model",
+   "tag": "Illustrative (primer ch. 136)",
+   "lines": [
+    "1,000 most-shorted names; 40 go special next month; model flags 50, 30 right.",
+    "Precision **60%**; recall **75%**; 10 missed; 20 false alarms.",
+    "Accuracy **97%**, but a model that never flags scores 96%.",
+    "A miss costs 17.5× a false alarm, so the desk lowers the threshold to lift recall."
+   ],
+   "r": "For rare events, count hits and misses, not accuracy."
+  },
+  {
+   "t": "Kestrel's 50,000-share short",
+   "tag": "Primer ch. 134",
+   "lines": [
+    "07:45 NY: locate by API for 50,000 N (2.5% of ADTV); ETB list, approved at once.",
+    "10:30: sells short at $50.00 = $2.5m, marked short (54=5) with the locate ID.",
+    "19:00 batch: requirement and excess updated with the same code as real-time."
+   ],
+   "r": "Locate, order and margin share one record."
+  }
+ ],
+ "desk": [
+  "Same code intraday and batch, or clients see two numbers.",
+  "Use attribution to explain every call to the client.",
+  "Margin rules stay explainable; ML ranks alerts around them."
+ ],
+ "wrong": [
+  "**Running different code for intraday and batch margin.** Clients see one number intraday and a different call.",
+  "**Judging a rare-event model on accuracy.** Never flagging scores 96%."
+ ],
+ "links": [
+  "MG1",
+  "SL4",
+  "RK3",
+  "TC2"
+ ],
+ "recall": [
+  [
+   "Official margin batch?",
+   "19:00 New York."
+  ],
+  [
+   "Specials model precision / recall?",
+   "60% / 75%."
+  ],
+  [
+   "Four risk-tech layers?",
+   "Data, calculation, aggregation, reporting."
+  ]
+ ],
+ "mem": {
+  "cue": "Same code, every time",
+  "idea": "One engine for intraday and batch keeps the call explainable.",
+  "pic": "compass"
+ },
+ "table": {
+  "t": "An illustrative eligibility schedule for a securities borrow",
+  "h": [
+   "Asset (illustrative schedule)",
+   "Haircut or margin",
+   "Limit"
+  ],
+  "r": [
+   [
+    "Cash (US dollars)",
+    "102%",
+    "None"
+   ],
+   [
+    "US Treasuries",
+    "102%",
+    "None"
+   ],
+   [
+    "Main-index equities, same currency",
+    "105%",
+    "One issuer at most 10%; one sector at most 40%"
+   ],
+   [
+    "Main-index equities, other currency",
+    "110%",
+    "As above"
+   ],
+   [
+    "Giver’s own or affiliates’ securities",
+    "Not eligible",
+    "Wrong-way exclusion"
+   ]
+  ],
+  "cap": "Primer ch. 134, Table 134.3."
+ }
+}

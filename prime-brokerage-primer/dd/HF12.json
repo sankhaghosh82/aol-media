@@ -1,0 +1,247 @@
+{
+ "why": "Fees and terms set what investors pay and how fast money can leave, which the prime models in its liquidity and margin terms. This chapter formalises **management and performance fees**, lists 2026 averages, works an **HWM with a hard hurdle** over three years, explains **crystallisation**, and shows why **equalisation** or **series accounting** is needed when investors enter at different NAVs.\n\n**Why it matters.** The offering documents of a hedge fund set two things the prime broker cares about more than almost anything else: how much the manager is paid, which decides whether the business survives a bad year, and how fast investors can take their money back, which decides whether the fund survives a run. A fund that promises monthly liquidity while holding assets that take a quarter to sell, and finances them with margin that the prime broker can reprice overnight, carries a mismatch that no amount of trading skill can fix. A credit officer who can read the fee and liquidity terms knows how quickly a fund can be forced to sell, and whether the prime broker or the investors will be first to the exit. (Primer ch. 20)",
+ "flow": {
+  "h": "Performance fee each year",
+  "s": [
+   [
+    "Gross value",
+    "Opening NAV × (1 + r)."
+   ],
+   [
+    "Mgmt fee",
+    "Opening NAV × 1.5%."
+   ],
+   [
+    "Reference",
+    "HWM × (1 + hurdle)."
+   ],
+   [
+    "Fee",
+    "20% × max(0, pre-fee NAV − reference)."
+   ],
+   [
+    "Close",
+    "New NAV; new HWM if fee charged."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Performance fee",
+   "tex": "F_p=p\\max\\!\\big(0,\\ NAV^{pre}-HWM(1+h)\\big)",
+   "say": "Charged only above the high-water mark raised by the hurdle.",
+   "vars": [
+    [
+     "p",
+     "20%"
+    ],
+    [
+     "h",
+     "4%"
+    ]
+   ],
+   "der": [
+    [
+     "Year 1.",
+     "20\\%(113.50-104.00)=\\$1.90"
+    ],
+    [
+     "Year 2.",
+     "98.77<111.60\\Rightarrow0"
+    ],
+    [
+     "Year 3.",
+     "20\\%(119.01-116.06)=\\$0.59"
+    ]
+   ]
+  },
+  {
+   "n": "Equalisation credit",
+   "tex": "EC=p\\,(GAV_{entry}-HWM)",
+   "say": "Paid in at entry, returned as shares if the gain holds.",
+   "vars": [
+    [
+     "GAV",
+     "$120"
+    ],
+    [
+     "HWM",
+     "$100"
+    ]
+   ],
+   "der": [
+    [
+     "Credit.",
+     "\\$4"
+    ],
+    [
+     "B at $130.",
+     "124+4=\\$128"
+    ]
+   ]
+  },
+  {
+   "n": "Management fee",
+   "tex": "F_m=NAV\\times f\\times\\frac{d}{365}",
+   "say": "Accrued daily.",
+   "vars": [
+    [
+     "NAV",
+     "$1bn"
+    ],
+    [
+     "f",
+     "1.5%"
+    ]
+   ],
+   "der": [
+    [
+     "Annual.",
+     "\\$15\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel’s management company",
+   "tag": "Illustrative (primer ch. 20)",
+   "lines": [
+    "Mgmt fee **$15.0m**; fixed costs **$8.7m**.",
+    "Good year +10%: perf fee **$20m**, revenue $35m.",
+    "Assets −30%: fee $10.5m, margin **$1.8m**; break-even **$580m**."
+   ],
+   "r": "The management fee is the floor."
+  },
+  {
+   "t": "Series roll-up",
+   "tag": "Illustrative (primer ch. 20)",
+   "lines": [
+    "Each subscription gets its own series and HWM.",
+    "At year-end, series above their HWM roll into the lead series.",
+    "A series below its own HWM is not rolled, or holders would pay fees on a catch-up."
+   ],
+   "r": "Series accounting replaces equalisation with bookkeeping."
+  },
+  {
+   "t": "Kestrel: a performance fee with a high-water mark and a hard hurdle over three years",
+   "tag": "Illustrative, Primer ch. 20, 20.2 High-water marks, hurdles and crystallisation",
+   "lines": [
+    "**Set-up.** An investor puts $100m into an institutional class of Kestrel Capital Offshore Fund Ltd. The class charges a 1.5% management fee on opening NAV, a 20% performance fee crystallised annually, an HWM, and a 4% hard hurdle applied to the HWM for each performance year. The gross returns are illustrative: +15%, −10% and +22%. Figures are in $m.",
+    "Year",
+    "Gross value $100 × 1.15 = $115.00. Management fee $100 × 1.5% = $1.50, leaving $113.50. Hurdle level $100 × 1.04 = $104.00. Fee 20% × ($113.50 − $104.00) = $1.90. Closing NAV $111.60, which becomes the new HWM.",
+    "Year",
+    "Gross value $111.60 × 0.90 = $100.44. Management fee $111.60 × 1.5% = $1.67, leaving $98.77. The account is below the HWM of $111.60, so there is no performance fee. The HWM stays at $111.60.",
+    "Year",
+    "Gross value $98.77 × 1.22 = $120.49. Management fee $98.77 × 1.5% = $1.48, leaving $119.01. Hurdle level $111.60 × 1.04 = $116.06. Fee 20% × ($119.01 − $116.06) = $0.59. Closing NAV $118.42, the new HWM.",
+    "Totals. Management fees $1.50 + $1.67 + $1.48 = $4.66 (from unrounded figures); performance fees $1.90 + $0.59 = $2.49. The portfolio earned 26.3% gross (1.15 × 0.90 × 1.22 = 1.263); the investor kept 18.4%.",
+    "Variations. With a soft hurdle, the year 3 fee would be 20% × ($119.01 − $111.60) = $1.48, because the hurdle was cleared. With no HWM, a fee charged on each year’s gain above 4% would have been 20% × ($119.01 − $98.77 × 1.04) = $3.26 in year",
+    "If the hurdle compounded from the date the HWM was set, the year 3 level would be $111.60 × 1.04² = $120.71 and no fee would be due."
+   ],
+   "src": "Primer ch. 20, 20.2 High-water marks, hurdles and crystallisation"
+  },
+  {
+   "t": "Equalisation credit and debit in one year",
+   "tag": "Illustrative, Primer ch. 20, 20.3 Equalisation and series accounting",
+   "lines": [
+    "**Set-up.** An illustrative fund with a 20% performance fee starts the year at $100 a share, its HWM. Fees crystallise on 31 December. All figures are per share.",
+    "Investor A buys on 1 January at $100.",
+    "On 31 March the gross asset value is $120. The accrued fee is 20% × ($120 − $100) = $4, so the published NAV is $116. Investor B pays $116 plus an equalisation credit of $4: $120 in all.",
+    "Case 1: on 31 December the gross value is $130. The class-wide fee is 20% × $30 = $6 and the NAV is $124. A’s fee is $6 on a $30 gain: correct. B is charged $6 too, but B’s own gain was $10 and the right fee is $2. B’s $4 credit is returned as new shares, so B holds $124 + $4 = $128, which is $130 less a $2 fee: correct.",
+    "Case 2: on 31 December the gross value is $110. The accrual is 20% × $10 = $2 and the NAV is $108. B made a loss from $120 to $110 and should pay nothing. The credit is now worth only the $2 accrual it was set against. B holds $108 + $2 = $110, the full gross value: no fee, correct.",
+    "Debit: Investor C buys on 30 June, when the gross value and NAV are $90, below the HWM. At year end the gross value is $110, the class-wide fee is 20% × ($110 − $100) = $2 and the NAV is $108. C gained $20 and should pay $4. The equalisation debit of 20% × ($100 − $90) = $2 is collected by redeeming $2 of C’s shares, leaving $106 = $110 − $4: correct."
+   ],
+   "src": "Primer ch. 20, 20.3 Equalisation and series accounting"
+  },
+  {
+   "t": "Rolling up a series",
+   "tag": "Illustrative, Primer ch. 20, 20.3 Equalisation and series accounting",
+   "lines": [
+    "**Set-up.** An illustrative investor holds 1,000 shares of an April series. After the 31 December crystallisation the April series NAV is $1,050 a share and the lead (January) series is $1,120; both have just paid fees and stand at their HWMs.",
+    "Value of the April holding: 1,000 × $1,050 = $1,050,000.",
+    "Lead series shares issued: $1,050,000 ÷ $1,120 = 937.5 shares.",
+    "The April series is closed. A series that ended the year below its own HWM would not be rolled up, because merging it would give its holders the lead series’ HWM and they would pay a fee on a recovery that is really a fee-free catch-up."
+   ],
+   "src": "Primer ch. 20, 20.3 Equalisation and series accounting"
+  }
+ ],
+ "table": {
+  "t": "Average fees, 2026",
+  "h": [
+   "Source",
+   "Population",
+   "Mgmt",
+   "Perf"
+  ],
+  "r": [
+   [
+    "HFR 2Q26",
+    "Industry",
+    "1.32%",
+    "15.74%"
+   ],
+   [
+    "HFR 2Q26",
+    "2Q26 launches",
+    "1.26%",
+    "17.50%"
+   ],
+   [
+    "AIMA/Marex 2026",
+    "Up to $1bn",
+    "1.43%",
+    "16.24%"
+   ],
+   [
+    "Goldman allocator survey",
+    "Allocators",
+    "1.64%",
+    "17.8%"
+   ]
+  ],
+  "cap": "Primer ch. 20, Table 20.1."
+ },
+ "desk": [
+  "A good year (+10%) gives Kestrel $15m + $20m = $35m; a flat year only $15m.",
+  "If assets fall 30% to $700m, the management fee falls to $10.5m, $1.8m over fixed costs.",
+  "Crystallisation annually is the norm; quarterly crystallisation favours the manager.",
+  "Gates and lock-ups slow redemptions; primes model them in liquidity stress and margin lock-up terms.",
+  "‘Below the mark’ funds have no performance fee to pay bonuses, which is when key staff leave and primes watch for wind-down risk.",
+  "**On the desk.** Fund documents differ in details that change the fee: whether the hurdle resets each year or compounds, whether the HWM is reset after a set period (some funds reset after a number of loss years, which investors resist), and whether the management fee is charged on opening, average or closing NAV. Operational due diligence teams ask the administrator to recompute a sample of fee calculations from the documents, because this is where errors and disputes arise. (Primer ch. 20)",
+  "**How experts say it.** ‘We’re running series, rolled up annually’ means each subscription carries its own high-water mark until year end. ‘The class is under water’ means the NAV per share is below the HWM, so new money is coming in with an embedded fee holiday. ‘Check the equalisation’ is a due diligence instruction to confirm how late subscribers are charged. (Primer ch. 20)",
+  "**On the desk.** An MFN election process typically runs like this. After a closing, or each time a material new side letter is signed, the manager, usually with its counsel, prepares a compendium of side letter terms with investor names removed, sorted into terms any investor of at least the same size may elect, terms available only to investors that also share the same legal, tax or regulatory status, and terms that cannot be elected. Each MFN investor receives the compendium, or a version tailored to its size tier, with an election form. The investor returns the form within the time limit set in its MFN clause; late elections may be refused. The manager records the elections in a side letter matrix that maps every term to the investors entitled to it, and the compliance team and administrator use that matrix to make sure every promised report, notice and fee rate is delivered. (Primer ch. 20)"
+ ],
+ "wrong": [
+  "**Trap.** Charging every investor on the class-wide NAV gain. Without equalisation, late entrants pay fees on gains they never earned.",
+  "**Comparing fees on the old ‘2 and 20’.** Industry averages have fallen to about 1.32% and 15.74%, and the hurdle, high-water mark and crystallisation period change what an investor actually pays."
+ ],
+ "links": [
+  "HF2",
+  "HF9",
+  "HF13",
+  "HF4"
+ ],
+ "recall": [
+  [
+   "Year 3 fee?",
+   "$0.59."
+  ],
+  [
+   "B’s credit at entry?",
+   "$4."
+  ],
+  [
+   "Kestrel break-even AUM?",
+   "$580m."
+  ],
+  [
+   "HFR average perf fee?",
+   "15.74%."
+  ]
+ ],
+ "mem": {
+  "cue": "Fee only above the mark",
+  "idea": "Each investor pays for its own gain.",
+  "pic": "stairs"
+ }
+}

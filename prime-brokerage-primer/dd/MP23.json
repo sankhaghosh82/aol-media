@@ -1,0 +1,167 @@
+{
+ "why": "How much is speed worth, and why do orders **cluster**? This chapter prices **latency**, measures book change speed and fits **Hawkes** processes.\n\n**Why it matters.** Every firm in this book trades against the clock. Avocet’s quotes are only as good as its last update, and a quote left standing a few microseconds too long is bought or sold by a faster firm (Section 49B.3). Northbridge’s gateway adds a delay to every order its clients send, and its algorithms decide second by second whether a child order can wait in a queue (Chapters 125 and 126). The orders all of them send arrive in bursts: a trade sets off orders, which set off more, so that the market is quiet for seconds and frantic for milliseconds. For anyone heading into high-frequency trading, the cost of a delay and the shape of the bursts are the two facts about time that decide how fast a firm must be and how much capacity it needs. For a prime broker they decide how its gateways are built and sized, what its algorithms do in the busiest milliseconds, and how it tells a market that is merely busy from one that is feeding on itself. (Primer ch. 49H)",
+ "flow": {
+  "h": "Latency and bursts",
+  "s": [
+   [
+    "Delay",
+    "Δt."
+   ],
+   [
+    "Move",
+    "σ√Δt."
+   ],
+   [
+    "Cost",
+    "Shade to avoid pick-off."
+   ],
+   [
+    "Bursts",
+    "Each event raises intensity."
+   ],
+   [
+    "Branching",
+    "n = α/β."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Latency cost",
+   "tex": "\\frac{\\sigma\\sqrt{\\Delta t}}{\\delta}\\sqrt{\\ln\\frac{\\delta^2}{2\\pi\\sigma^2\\Delta t}}",
+   "say": "Share of the spread lost to delay.",
+   "vars": [
+    [
+     "\\sigma",
+     "0.25c/√s"
+    ],
+    [
+     "\\delta",
+     "1c"
+    ],
+    [
+     "\\Delta t",
+     "875 μ s"
+    ]
+   ],
+   "der": [
+    [
+     "Cost.",
+     "2.1\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Hawkes",
+   "tex": "n=\\frac{\\alpha}{\\beta},\\quad\\bar\\lambda=\\frac{\\mu}{1-n}",
+   "say": "Self-exciting arrivals.",
+   "vars": [
+    [
+     "\\mu",
+     "0.2/s"
+    ],
+    [
+     "\\alpha",
+     "6/s"
+    ],
+    [
+     "\\beta",
+     "10/s"
+    ]
+   ],
+   "der": [
+    [
+     "n.",
+     "0.6"
+    ],
+    [
+     "Rate.",
+     "0.5/s"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel at 875 µs",
+   "tag": "Illustrative (primer ch. 49H)",
+   "lines": [
+    "Kestrel’s child order at 875 µs Halden’s σ is 0.25 cents for a second, the spread δ is a cent, and the delay Δt is Kestrel’s one-way 875 µs, 0.000875 seconds.",
+    "The typical move during the delay: 0.25 × √0.000875 = 0.25 × 0.0296, about 0.0074 cents.",
+    "The factor: δ2 ÷ (2π × σ2 × Δt) = 1 ÷ (2π × 0.0625 × 0.000875) = 1 ÷ 0.000344, about 2,910.",
+    "Its natural logarithm is 7.98, and the square root of that is 2.82.",
+    "The shading: 2.82 × 0.0074, about 0.021 cents.",
+    "The seller prices its offer 0.021 cents below a cent above the bid it saw.",
+    "The cost: 0.021 cents of the cent, 2.1% of the spread, about $2 on 10,000 shares.",
+    "The delay costs about a twenty-fourth of that, which is why Kestrel does not need to pay for speed (Section 127.2)."
+   ],
+   "r": "Patient investors need not buy speed."
+  },
+  {
+   "t": "Branching ratio",
+   "tag": "Observed (primer ch. 49H, Table 49H.6)",
+   "lines": [
+    "A Hawkes process lets each event raise the rate of future events; the branching ratio n = α/β is the average number of events each one triggers.",
+    "Filimonov and Sornette estimated n for E-mini futures at about **0.3** in the late 1990s.",
+    "It rose to **0.6 and above** in later years as electronic and algorithmic trading grew.",
+    "n near 1 means most activity is a reaction to earlier activity, not to news."
+   ],
+   "r": "Markets became more self-excited, which matters for queue risk, latency budgets and how fast stress can build."
+  }
+ ],
+ "table": {
+  "t": "Latency cost by delay",
+  "h": [
+   "Delay",
+   "Cost, share of spread"
+  ],
+  "r": [
+   [
+    "3.1 µs (co-located)",
+    "0.16%"
+   ],
+   [
+    "875 µs (Kestrel)",
+    "≈2.1%"
+   ]
+  ],
+  "cap": "Primer ch. 49H, Table 49H.1."
+ },
+ "desk": [
+  "Avocet’s co-located loop: 3.1 µs one way.",
+  "Market orders cluster: more very short waits than Poisson predicts.",
+  "n close to 1 means activity is mostly self-generated (near-critical).",
+  "Hawkes fits explain bursts better than Poisson.",
+  "‘Microseconds matter’ is true for quoters.",
+  "**On the desk.** Northbridge’s head of electronic trading risk asks five questions of every system that touches clients’ orders. How long does it take, and when? The median and the 99th and 99.9th percentiles of its delay, measured just after market orders and on the busiest days as well as at ordinary moments (Sections 49H.1 and 49H.3). What does the delay cost our clients? For patient orders, the latency cost of formula (49H.1) at the measured delay; for clients who race, whether they still arrive first (Section 49H.2). Can it take the busiest millisecond? Its capacity against the bursts of its worst real days and of Hawkes simulations across all shares and venues together, not against the average second (Sections 49H.3 and 49H.7). Do our own orders leave a trail? Whether the algorithms’ child orders form runs that others could recognise, and how much activity follows each one (Section 49H.6). Is the market feeding on itself? A rolling branching ratio, measured the same way each day, beside volatility and spreads, and the kill switches, throttles and limits that cut the chain as it nears (Sections 49H.5 and 49H.6). (Primer ch. 49H)",
+  "**How experts say it.** ‘Tick-to-trade’ is the time from a market-data message arriving to the firm’s order leaving, the firm’s own part of the loop; ‘wire-to-wire’ measures it from the cable in to the cable out; a ‘round trip’ runs from sending an order to receiving its acknowledgement. ‘Jitter’ is the variation of latency from one message to the next; ‘p50’, ‘p99’ and ‘p99.9’ are its median and its 99th and 99.9th percentiles. ‘Getting picked off’, ‘stale quotes’ and ‘latency arbitrage’ describe the races of Section 49B.3, in which faster firms trade against quotes that have not yet caught up with the news. ‘Microbursts’ are bursts of messages lasting microseconds to milliseconds, measured in short windows because averages over a second hide them. ‘Reflexivity’ and ‘endogeneity’ are Filimonov and Sornette’s words for the share of activity that a market generates itself, measured by the branching ratio, which they also call the ‘criticality index’. ‘Kernel’, ‘excitation function’, ‘response function’ and ‘memory kernel’ mean the same thing; a kernel is ‘exponential’ if its effect falls by the same fraction in each equal stretch of time and ‘power-law’ if it fades as a power of the time. ‘Immigrants’, ‘background events’ or ‘exogenous events’ are those arriving at the baseline rate, and ‘offspring’, ‘children’ or ‘triggered events’ the rest; the ‘cluster representation’ is Hawkes and Oakes’s construction from families. ‘Nearly unstable’ or ‘near-critical’ Hawkes processes are those whose branching ratio is close to 1. ‘Ogata’s algorithm’ or ‘Ogata thinning’ is the standard way of simulating a point process from its intensity. The ‘compensator’ is the expected number of events up to a given time, the area under the intensity; ‘residual analysis’ is another name for the time-rescaling test. ‘Realised variance’ is the sum of the squared price changes over intervals of a given length; a signature plot shows it, divided by the time, against the length of the interval. (Primer ch. 49H)"
+ ],
+ "wrong": [
+  "**Trap.** Assuming all traders need microsecond speed. The cost of delay grows with how often you are picked off, which is a market maker’s problem.",
+  "**Reading high activity as high news flow.** With a branching ratio near 1 most events are reactions to earlier events, not to new information."
+ ],
+ "links": [
+  "MP16",
+  "MP18",
+  "MP22"
+ ],
+ "recall": [
+  [
+   "n?",
+   "α/β."
+  ],
+  [
+   "Kestrel cost?",
+   "0.021c."
+  ],
+  [
+   "Rate?",
+   "µ/(1 − n)."
+  ]
+ ],
+ "mem": {
+  "cue": "Orders breed orders",
+  "idea": "Orders breed orders: the branching ratio n = α/β is the share of activity triggered by earlier activity.",
+  "pic": "bolt"
+ }
+}

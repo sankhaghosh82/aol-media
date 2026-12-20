@@ -1,1 +1,175 @@
-{"why": "Korea is worth **KRW6,601tn**; foreigners hold **34.8%**; it is **19.66%** of MSCI EM, with two-thirds in two chip names. Trading is on KRX and Nextrade (an ATS), with KSD as depository; settlement is **T+2**. Under the **new regime**, institutions need balance systems, or borrowed shares, **before the order**, and report daily balances to the **NSDS**. An uptick rule applies; loans run **90 days, renewable to 12 months**, against **105% cash collateral**. Penalties are **4–6 times the unfair profit**, with prison where profit reaches KRW5bn. Net shorts are disclosed at **0.01%** (and KRW100m) or KRW1bn. **Swaps do not count** towards the 5% rule, so the hedging bank is disclosed. The average fee is **2.55%**.", "flow": {"h": "The new Korean regime", "s": [["Borrow first", "Before the order."], ["NSDS", "Daily balances."], ["Loans", "90 days to 12m."], ["Collateral", "105% cash."], ["Penalty", "4–6× profit."]]}, "maths": [{"n": "Penalty range", "tex": "F\\in[4\\pi,\\ 6\\pi]", "say": "The fine is four to six times the unfair profit.", "vars": [["\\pi", "\\text{KRW }2bn"]], "der": [["New range.", "\\text{KRW }8\\text{–}12\\text{bn}"], ["Old 3–5×.", "\\text{KRW }6\\text{–}10\\text{bn}"]]}], "ex": [{"t": "The penalty arithmetic", "tag": "Illustrative (primer ch. 188)", "lines": ["Naked short, unfair profit **KRW2bn**.", "Fine **KRW8bn–12bn** (was 6–10bn).", "Below KRW5bn, so no aggravated imprisonment.", "Surcharges and trading bans can be added."], "r": "A naked short never pays."}], "desk": ["Borrow before the order, always.", "Report balances daily to the NSDS.", "For swaps, the hedging bank is disclosed."], "wrong": ["**Assuming a swap client is disclosed.** The hedging bank is.", "**Relying on a locate.** Shares must be borrowed before the order."], "links": ["AS6", "SY4", "RG1"], "recall": [["Korea weight in MSCI EM?", "19.66%."], ["Loan collateral?", "105% cash."], ["Fine multiple?", "4–6× unfair profit."]], "mem": {"cue": "Borrow, then order", "idea": "Korea's regime punishes naked shorts by multiples.", "pic": "shield"}}
+{
+ "why": "Korea is worth **KRW6,601tn**; foreigners hold **34.8%**; it is **19.66%** of MSCI EM, with two-thirds in two chip names. Trading is on KRX and Nextrade (an ATS), with KSD as depository; settlement is **T+2**. Under the **new regime**, institutions need balance systems, or borrowed shares, **before the order**, and report daily balances to the **NSDS**. An uptick rule applies; loans run **90 days, renewable to 12 months**, against **105% cash collateral**. Penalties are **4–6 times the unfair profit**, with prison where profit reaches KRW5bn. Net shorts are disclosed at **0.01%** (and KRW100m) or KRW1bn. **Swaps do not count** towards the 5% rule, so the hedging bank is disclosed. The average fee is **2.55%**.",
+ "flow": {
+  "h": "The new Korean regime",
+  "s": [
+   [
+    "Borrow first",
+    "Before the order."
+   ],
+   [
+    "NSDS",
+    "Daily balances."
+   ],
+   [
+    "Loans",
+    "90 days to 12m."
+   ],
+   [
+    "Collateral",
+    "105% cash."
+   ],
+   [
+    "Penalty",
+    "4–6× profit."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Penalty range",
+   "tex": "F\\in[4\\pi,\\ 6\\pi]",
+   "say": "The fine is four to six times the unfair profit.",
+   "vars": [
+    [
+     "\\pi",
+     "KRW 2bn"
+    ]
+   ],
+   "der": [
+    [
+     "New range.",
+     "\\text{KRW }8\\text{–}12\\text{bn}"
+    ],
+    [
+     "Old 3–5×.",
+     "\\text{KRW }6\\text{–}10\\text{bn}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The penalty arithmetic",
+   "tag": "Illustrative (primer ch. 188)",
+   "lines": [
+    "An institution is found to have sold shares short without borrowing them and to have made an unfair profit of KRW2bn.",
+    "All figures are illustrative.",
+    "The criminal fine range is four to six times the unfair profit: 4 × KRW2bn = KRW8bn to 6 × KRW2bn = KRW12bn.",
+    "Under the old range of three to five times, it would have been KRW6bn to KRW10bn.",
+    "The profit is below KRW5bn, so the aggravated imprisonment provision does not apply; at KRW5bn or more it would.",
+    "A penalty surcharge and trading and executive bans can be added; the fine alone is four to six times the profit, so a naked short never pays."
+   ],
+   "r": "A naked short never pays."
+  }
+ ],
+ "desk": [
+  "Borrow before the order, always.",
+  "Report balances daily to the NSDS.",
+  "For swaps, the hedging bank is disclosed."
+ ],
+ "wrong": [
+  "**Assuming a swap client is disclosed.** The hedging bank is.",
+  "**Relying on a locate.** Shares must be borrowed before the order."
+ ],
+ "links": [
+  "AS6",
+  "SY4",
+  "RG1"
+ ],
+ "recall": [
+  [
+   "Korea weight in MSCI EM?",
+   "19.66%."
+  ],
+  [
+   "Loan collateral?",
+   "105% cash."
+  ],
+  [
+   "Fine multiple?",
+   "4–6× unfair profit."
+  ]
+ ],
+ "mem": {
+  "cue": "Borrow, then order",
+  "idea": "Korea's regime punishes naked shorts by multiples.",
+  "pic": "shield"
+ },
+ "table": {
+  "t": "Korean market reforms, December 2023 to January 2027",
+  "h": [
+   "Date",
+   "Change",
+   "Status at 7 Nov 2026"
+  ],
+  "r": [
+   [
+    "14 Dec 2023",
+    "IRC abolished; LEI accounts; monthly omnibus reporting",
+    "In force"
+   ],
+   [
+    "13 Jun 2024",
+    "Ban extended to 30 Mar 2025; reform package",
+    "Superseded"
+   ],
+   [
+    "26 Sep / 22 Oct 2024",
+    "FSCMA revision passed and promulgated",
+    "In force from 31 Mar 2025"
+   ],
+   [
+    "1 Dec 2024",
+    "Short disclosure from 0.01% or KRW1bn",
+    "In force"
+   ],
+   [
+    "4 Mar 2025",
+    "Nextrade opens",
+    "In force"
+   ],
+   [
+    "31 Mar 2025",
+    "Short selling fully reinstated; NSDS; 90day loans",
+    "In force"
+   ],
+   [
+    "1 Jan 2026",
+    "STT 0.20% on sales (Chapter 5)",
+    "In force"
+   ],
+   [
+    "21 May / 14 Aug 2026",
+    "MSCI roadmap: 25, then of tasks done",
+    "Three more due by end-2026"
+   ],
+   [
+    "23 Jun 2026",
+    "MSCI review: no consultation on reclassification",
+    "Monitoring continues"
+   ],
+   [
+    "6 Jul 2026",
+    "24-hour onshore FX market",
+    "In force"
+   ],
+   [
+    "14 Sep 2026",
+    "KRX after-market 16:00–20:00",
+    "In force"
+   ],
+   [
+    "9 Nov 2026",
+    "140% margin collateral rule waived for three months",
+    "Announced 6 Nov"
+   ],
+   [
+    "Jan 2027",
+    "Offshore won settlement network, full operation",
+    "Planned"
+   ]
+  ],
+  "cap": "Primer ch. 188, Table 188.3."
+ }
+}

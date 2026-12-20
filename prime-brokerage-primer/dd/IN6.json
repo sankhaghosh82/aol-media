@@ -1,1 +1,178 @@
-{"why": "**Funding internalisation** uses client short proceeds, free credits and the box to fund client debits before the street or treasury. Northbridge's $100bn stack is **68% internal, 22% street, 10% treasury**, at **4, 20 and 30bp** over SOFR, a blend of **10.12bp**. Ten points of box funding are worth **$16.0m** a year; a fall to 40% internal costs about **$60m**. The saving belongs to the bank; clients share it only through pricing tiers. In **FX**, dealers offset one client against another before hedging: spot internalisation was **63%** in 2016 (BIS) and **above 80%** in major hubs in 2025. **Skew** shades quotes to attract flow that reduces inventory.", "flow": {"h": "The funding stack", "s": [["Internal 68%", "4bp."], ["Street 22%", "20bp."], ["Treasury 10%", "30bp."], ["Blend", "10.12bp."], ["+10 pts box", "8.52bp."]]}, "maths": [{"n": "Blended funding", "tex": "c=\\sum w_i c_i", "say": "Weights times costs.", "vars": [["w", "68/22/10"], ["c", "4/20/30\\text{bp}"]], "der": [["Today.", "2.72+4.4+3.0=10.12\\text{bp}"], ["78/12/10.", "8.52\\text{bp}"], ["Saving.", "1.60\\text{bp}\\times\\$100\\text{bn}=\\$16.0\\text{m}"]]}, {"n": "FX internalisation value", "tex": "V=N\\iota s+N(1-\\iota)(s-h)-N(s-h)", "say": "Internal matches keep the full spread; hedged flow pays the inter-dealer cost.", "vars": [["N", "\\$30bn/day"], ["\\iota", "85\\%"], ["s", "0.3bp"], ["h", "0.1bp"]], "der": [["With.", "\\$0.855\\text{m/day}"], ["Without.", "\\$0.6\\text{m/day}"], ["Year.", "\\$63.75\\text{m}"]]}], "ex": [{"t": "$10bn more covered from the box", "tag": "Illustrative (primer ch. 145)", "lines": ["Stack 68/22/10 → 78/12/10.", "Blend 10.12 → **8.52bp**: **$16.0m** a year (16bp on the $10bn moved).", "Plus GC lending fee no longer paid: $8.6m. Together **$24.6m**."], "r": "Each dollar moved from street to box saves 16bp."}, {"t": "Northbridge's FX internalisation", "tag": "Illustrative (primer ch. 146)", "lines": ["$30bn a day; quoted mid ± 0.3bp (about a third of a EUR/USD pip).", "Internal 85%: $0.765m a day; hedged 15% at 0.1bp: $0.09m.", "Total $213.75m a year vs $150.0m without; worth **$63.75m** (29.8% of spread income)."], "r": "What's saved is the inter-dealer hedge."}], "desk": ["Fences (entity, currency, 15c3-3) cap funding netting.", "Skew quotes to pull in offsetting flow.", "Pricing tiers are how clients share the saving."], "wrong": ["**Assuming client cash nets one for one.** Entity, currency and 15c3-3 fences limit it.", "**Crediting the saving to clients automatically.** It is the bank's."], "links": ["BS7", "BS8", "IN5", "FX1"], "recall": [["Northbridge's blended funding?", "10.12bp."], ["Value of ten points of box funding?", "$16.0m a year."], ["FX spot internalisation, major hubs 2025?", "Above 80%."]], "mem": {"cue": "Fund debits with shorts", "idea": "Client cash is the cheapest funding the prime has.", "pic": "seesaw"}}
+{
+ "why": "**Funding internalisation** uses client short proceeds, free credits and the box to fund client debits before the street or treasury. Northbridge's $100bn stack is **68% internal, 22% street, 10% treasury**, at **4, 20 and 30bp** over SOFR, a blend of **10.12bp**. Ten points of box funding are worth **$16.0m** a year; a fall to 40% internal costs about **$60m**. The saving belongs to the bank; clients share it only through pricing tiers. In **FX**, dealers offset one client against another before hedging: spot internalisation was **63%** in 2016 (BIS) and **above 80%** in major hubs in 2025. **Skew** shades quotes to attract flow that reduces inventory.",
+ "flow": {
+  "h": "The funding stack",
+  "s": [
+   [
+    "Internal 68%",
+    "4bp."
+   ],
+   [
+    "Street 22%",
+    "20bp."
+   ],
+   [
+    "Treasury 10%",
+    "30bp."
+   ],
+   [
+    "Blend",
+    "10.12bp."
+   ],
+   [
+    "+10 pts box",
+    "8.52bp."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Blended funding",
+   "tex": "c=\\sum w_i c_i",
+   "say": "Weights times costs.",
+   "vars": [
+    [
+     "w",
+     "68/22/10"
+    ],
+    [
+     "c",
+     "4/20/30bp"
+    ]
+   ],
+   "der": [
+    [
+     "Today.",
+     "2.72+4.4+3.0=10.12\\text{bp}"
+    ],
+    [
+     "78/12/10.",
+     "8.52\\text{bp}"
+    ],
+    [
+     "Saving.",
+     "1.60\\text{bp}\\times\\$100\\text{bn}=\\$16.0\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "FX internalisation value",
+   "tex": "V=N\\iota s+N(1-\\iota)(s-h)-N(s-h)",
+   "say": "Internal matches keep the full spread; hedged flow pays the inter-dealer cost.",
+   "vars": [
+    [
+     "N",
+     "$30bn/day"
+    ],
+    [
+     "\\iota",
+     "85%"
+    ],
+    [
+     "s",
+     "0.3bp"
+    ],
+    [
+     "h",
+     "0.1bp"
+    ]
+   ],
+   "der": [
+    [
+     "With.",
+     "\\$0.855\\text{m/day}"
+    ],
+    [
+     "Without.",
+     "\\$0.6\\text{m/day}"
+    ],
+    [
+     "Year.",
+     "\\$63.75\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "$10bn more covered from the box",
+   "tag": "Illustrative (primer ch. 145)",
+   "lines": [
+    "Stack 68/22/10 → 78/12/10.",
+    "Blend 10.12 → **8.52bp**: **$16.0m** a year (16bp on the $10bn moved).",
+    "Plus GC lending fee no longer paid: $8.6m. Together **$24.6m**."
+   ],
+   "r": "Each dollar moved from street to box saves 16bp."
+  },
+  {
+   "t": "Northbridge's FX internalisation",
+   "tag": "Illustrative (primer ch. 146)",
+   "lines": [
+    "$30bn a day; quoted mid ± 0.3bp (about a third of a EUR/USD pip).",
+    "Internal 85%: $0.765m a day; hedged 15% at 0.1bp: $0.09m.",
+    "Total $213.75m a year vs $150.0m without; worth **$63.75m** (29.8% of spread income)."
+   ],
+   "r": "What's saved is the inter-dealer hedge."
+  }
+ ],
+ "desk": [
+  "Fences (entity, currency, 15c3-3) cap funding netting.",
+  "Skew quotes to pull in offsetting flow.",
+  "Pricing tiers are how clients share the saving."
+ ],
+ "wrong": [
+  "**Assuming client cash nets one for one.** Entity, currency and 15c3-3 fences limit it.",
+  "**Crediting the saving to clients automatically.** It is the bank's."
+ ],
+ "links": [
+  "BS7",
+  "BS8",
+  "IN5",
+  "FX1"
+ ],
+ "recall": [
+  [
+   "Northbridge's blended funding?",
+   "10.12bp."
+  ],
+  [
+   "Value of ten points of box funding?",
+   "$16.0m a year."
+  ],
+  [
+   "FX spot internalisation, major hubs 2025?",
+   "Above 80%."
+  ]
+ ],
+ "mem": {
+  "cue": "Fund debits with shorts",
+  "idea": "Client cash is the cheapest funding the prime has.",
+  "pic": "seesaw"
+ },
+ "table": {
+  "t": "Two internalisation gains at Northbridge",
+  "h": [
+   "Gain",
+   "Mechanism",
+   "Value a year"
+  ],
+  "r": [
+   [
+    "Funding from the box",
+    "Stack 68/22/10 → 78/12/10; blend 10.12bp → 8.52bp",
+    "$16.0m"
+   ],
+   [
+    "GC lending fee avoided",
+    "Shares covered internally",
+    "$8.6m"
+   ],
+   [
+    "FX internalisation",
+    "85% of $30bn a day matched internally at ±0.3bp",
+    "$63.75m (29.8% of spread income)"
+   ]
+  ],
+  "cap": "Primer ch. 145 and 146; illustrative."
+ }
+}

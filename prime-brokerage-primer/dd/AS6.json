@@ -1,1 +1,152 @@
-{"why": "Taiwan is **28.88%** of MSCI EM and **TSMC is 41.64%** of the TAIEX: a Taiwan book is a **semiconductor book**. Shares trade in 1,000-share lots with a ±10% limit and settle **T+2**. Foreigners register as **FINIs**; investor IDs make omnibus accounts hard, and pre-funding persists. The TWD is **not freely convertible**, so SBL cash collateral cannot be converted. There is no tax on gains; **STT is 0.3%** on sales and WHT 21%. SBL comes as a fixed 3.5% rate, auction or negotiated loans (auction capped at **16%**); guaranteed loans need **140%** collateral, maintained at 120%, for six months, extendable twice. Lending revenue was **$547m** at **4.12%**.", "flow": {"h": "Three ways to borrow in Taiwan", "s": [["Fixed", "3.5%."], ["Auction", "Up to 16%."], ["Negotiated", "Bilateral."], ["Collateral", "140% / 120%."], ["Term", "6m × 2 ext."]]}, "maths": [{"n": "Borrow cost", "tex": "C=N\\times r\\times\\frac{d}{365}", "say": "Daily accrual on an annual rate (365-day year assumed).", "vars": [["N", "\\text{NT\\$}100m"], ["d", "30"]], "der": [["Fixed 3.5%.", "\\text{NT\\$}287{,}671"], ["Cap 16%.", "\\text{NT\\$}1{,}315{,}068"], ["Negotiated 1.5%.", "\\text{NT\\$}123{,}288"]]}], "ex": [{"t": "What NT$100m of borrow costs for 30 days", "tag": "Illustrative (primer ch. 189)", "lines": ["Fixed rate: **NT$287,671**.", "Auction cap: **NT$1,315,068**, the most any guaranteed borrow can cost.", "Negotiated 1.5%: NT$123,288 plus 0.02% TWSE fee (NT$1,644)."], "r": "Negotiated is cheaper for GC; 16% caps specials."}], "desk": ["Keep TWD collateral onshore.", "Size Taiwan risk as TSMC risk.", "Watch crisis rules: 3% short cap, 130% short margin."], "wrong": ["**Posting TWD collateral offshore.** It cannot be converted.", "**Treating Taiwan as a diversified market.**"], "links": ["AS5", "AS4", "SL4"], "recall": [["TSMC share of TAIEX?", "41.64%."], ["Auction fee cap?", "16%."], ["Average lending fee Q3 2026?", "4.12%."]], "mem": {"cue": "One chip, one currency wall", "idea": "Taiwan is TSMC plus a non-convertible dollar.", "pic": "bolt"}}
+{
+ "why": "Taiwan is **28.88%** of MSCI EM and **TSMC is 41.64%** of the TAIEX: a Taiwan book is a **semiconductor book**. Shares trade in 1,000-share lots with a ±10% limit and settle **T+2**. Foreigners register as **FINIs**; investor IDs make omnibus accounts hard, and pre-funding persists. The TWD is **not freely convertible**, so SBL cash collateral cannot be converted. There is no tax on gains; **STT is 0.3%** on sales and WHT 21%. SBL comes as a fixed 3.5% rate, auction or negotiated loans (auction capped at **16%**); guaranteed loans need **140%** collateral, maintained at 120%, for six months, extendable twice. Lending revenue was **$547m** at **4.12%**.",
+ "flow": {
+  "h": "Three ways to borrow in Taiwan",
+  "s": [
+   [
+    "Fixed",
+    "3.5%."
+   ],
+   [
+    "Auction",
+    "Up to 16%."
+   ],
+   [
+    "Negotiated",
+    "Bilateral."
+   ],
+   [
+    "Collateral",
+    "140% / 120%."
+   ],
+   [
+    "Term",
+    "6m × 2 ext."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Borrow cost",
+   "tex": "C=N\\times r\\times\\frac{d}{365}",
+   "say": "Daily accrual on an annual rate (365-day year assumed).",
+   "vars": [
+    [
+     "N",
+     "NT$100m"
+    ],
+    [
+     "d",
+     "30"
+    ]
+   ],
+   "der": [
+    [
+     "Fixed 3.5%.",
+     "\\text{NT\\$}287{,}671"
+    ],
+    [
+     "Cap 16%.",
+     "\\text{NT\\$}1{,}315{,}068"
+    ],
+    [
+     "Negotiated 1.5%.",
+     "\\text{NT\\$}123{,}288"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "What NT$100m of borrow costs for 30 days",
+   "tag": "Illustrative (primer ch. 189)",
+   "lines": [
+    "Fixed rate: **NT$287,671**.",
+    "Auction cap: **NT$1,315,068**, the most any guaranteed borrow can cost.",
+    "Negotiated 1.5%: NT$123,288 plus 0.02% TWSE fee (NT$1,644)."
+   ],
+   "r": "Negotiated is cheaper for GC; 16% caps specials."
+  }
+ ],
+ "desk": [
+  "Keep TWD collateral onshore.",
+  "Size Taiwan risk as TSMC risk.",
+  "Watch crisis rules: 3% short cap, 130% short margin."
+ ],
+ "wrong": [
+  "**Posting TWD collateral offshore.** It cannot be converted.",
+  "**Treating Taiwan as a diversified market.**"
+ ],
+ "links": [
+  "AS5",
+  "AS4",
+  "SL4"
+ ],
+ "recall": [
+  [
+   "TSMC share of TAIEX?",
+   "41.64%."
+  ],
+  [
+   "Auction fee cap?",
+   "16%."
+  ],
+  [
+   "Average lending fee Q3 2026?",
+   "4.12%."
+  ]
+ ],
+ "mem": {
+  "cue": "One chip, one currency wall",
+  "idea": "Taiwan is TSMC plus a non-convertible dollar.",
+  "pic": "bolt"
+ },
+ "table": {
+  "t": "The three SBL methods (TWSE rules as amended 3 November 2025)",
+  "h": [
+   "Feature",
+   "Fixed-rate",
+   "Competitive auction",
+   "Negotiated"
+  ],
+  "r": [
+   [
+    "Fee",
+    "3.5% a year, set by TWSE",
+    "Bid, at most 16%, tick 0.1%",
+    "Agreed, at most 16%, tick 0.01%"
+   ],
+   [
+    "Default risk",
+    "TWSE as guarantor",
+    "TWSE as guarantor",
+    "Lender"
+   ],
+   [
+    "Collateral",
+    "Cash, margin-eligible stocks at 70% (TPEx 60%), bank guarantees, government bonds at 90% of face",
+    "As fixed-rate",
+    "Agreed; FINIs may give onshore or offshore collateral"
+   ],
+   [
+    "Recall",
+    "Notice of 1, or business days",
+    "As fixed-rate",
+    "Agreed"
+   ],
+   [
+    "Exchange fee",
+    "2% of the SBL fee from each party, 80% to TWSE and 20% to the broker",
+    "As fixed-rate",
+    "0.02% a year of value from each party"
+   ],
+   [
+    "Share of 2025 value",
+    "0.0001%",
+    "2.1%",
+    "97.9%"
+   ]
+  ],
+  "cap": "Primer ch. 189, Table 189.3."
+ }
+}

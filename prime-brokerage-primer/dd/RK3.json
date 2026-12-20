@@ -1,1 +1,144 @@
-{"why": "A prime's exposure to a client is **what it could lose if the client defaults and positions must be closed out**: a distribution, not a number. **PFE** is a high percentile (97.5%: 1.96σ√t); **expected exposure (EE)** is the average of the positive part (0.399σ√t). The **margin period of risk (MPOR)** is the time from last good margin to close-out: Basel floors **10 business days**, **20** for large or illiquid netting sets. Regulatory EAD under IMM is **1.4 ×** effective EPE. **Netting** relies on ISDA opinions in **90+ jurisdictions**. Models are **back-tested**: realised changes above the 95th percentile should occur about 5% of the time.", "flow": {"h": "Exposure over time", "s": [["Book", "GMV and volatility."], ["Horizon", "MPOR 10–20 days."], ["PFE", "97.5th percentile."], ["EE", "Average positive part."], ["Resets / VM", "Pull exposure to zero."], ["IA", "Cushion above zero."]]}, "maths": [{"n": "PFE and EE", "tex": "PFE_{97.5}=1.96\\,\\sigma\\sqrt t,\\quad EE=0.399\\,\\sigma\\sqrt t", "say": "Normal approximation with zero mean.", "vars": [["\\sigma", "$60m a year"]], "der": [["One year.", "PFE\\ \\$117.6\\text{m};\\ EE\\ \\$23.9\\text{m}"], ["Monthly reset.", "PFE\\ 1.96\\times60\\sqrt{21/252}=\\$33.9\\text{m}"]]}, {"n": "Regulatory exposure", "tex": "EAD=1.4\\times\\text{effective EPE}", "say": "The Basel alpha.", "vars": [], "der": []}], "ex": [{"t": "PFE of Larch's portfolio swap", "tag": "Illustrative (primer ch. 83)", "lines": ["$3bn GMV ($1.5bn each side), IA $0.45bn, book vol 2% of GMV: σ = $60m.", "No margin: PFE **$117.6m**, EE $23.9m, EPE $16.0m.", "Monthly resets, no VM: peak PFE **$33.9m**, peak EE $6.9m, EPE $4.6m.", "Daily VM with a 10-day MPOR cuts it further; the IA covers it."], "r": "Resets and VM shrink the horizon; the IA covers what is left."}], "table": {"t": "Exposure parameters", "h": ["Parameter", "Value"], "r": [["MPOR floor", "10 business days"], ["Large / illiquid netting sets", "20 days"], ["Basel alpha", "1.4"], ["Netting opinions", "90+ jurisdictions"]], "cap": "Primer ch. 83, 201."}, "desk": ["Use 10–20 days, not one day, for hedge fund books.", "Back-test exceedances by client and portfolio.", "Netting only counts where opinions are clean."], "wrong": ["**Using a one-day horizon for a hedge fund.**", "**Reading PFE as a single number.**"], "links": ["RK4", "RK5", "LG2", "BS3"], "recall": [["PFE 97.5%?", "1.96σ√t."], ["EE?", "0.399σ√t."], ["Larch PFE with no margin?", "$117.6m."]], "mem": {"cue": "Root time, not time", "idea": "Exposure grows with √t until margin resets it.", "pic": "umbrella"}}
+{
+ "why": "A prime's exposure to a client is **what it could lose if the client defaults and positions must be closed out**: a distribution, not a number. **PFE** is a high percentile (97.5%: 1.96σ√t); **expected exposure (EE)** is the average of the positive part (0.399σ√t). The **margin period of risk (MPOR)** is the time from last good margin to close-out: Basel floors **10 business days**, **20** for large or illiquid netting sets. Regulatory EAD under IMM is **1.4 ×** effective EPE. **Netting** relies on ISDA opinions in **90+ jurisdictions**. Models are **back-tested**: realised changes above the 95th percentile should occur about 5% of the time.",
+ "flow": {
+  "h": "Exposure over time",
+  "s": [
+   [
+    "Book",
+    "GMV and volatility."
+   ],
+   [
+    "Horizon",
+    "MPOR 10–20 days."
+   ],
+   [
+    "PFE",
+    "97.5th percentile."
+   ],
+   [
+    "EE",
+    "Average positive part."
+   ],
+   [
+    "Resets / VM",
+    "Pull exposure to zero."
+   ],
+   [
+    "IA",
+    "Cushion above zero."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "PFE and EE",
+   "tex": "PFE_{97.5}=1.96\\,\\sigma\\sqrt t,\\quad EE=0.399\\,\\sigma\\sqrt t",
+   "say": "Normal approximation with zero mean.",
+   "vars": [
+    [
+     "\\sigma",
+     "$60m a year"
+    ]
+   ],
+   "der": [
+    [
+     "One year.",
+     "PFE\\ \\$117.6\\text{m};\\ EE\\ \\$23.9\\text{m}"
+    ],
+    [
+     "Monthly reset.",
+     "PFE\\ 1.96\\times60\\sqrt{21/252}=\\$33.9\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Regulatory exposure",
+   "tex": "EAD=1.4\\times\\text{effective EPE}",
+   "say": "The Basel alpha.",
+   "vars": [],
+   "der": [
+    [
+     "Effective EPE: average simulated exposure over a year, not allowed to fall.",
+     "EEPE=\\$50\\text{m}"
+    ],
+    [
+     "Basel alpha covers wrong-way risk and model error.",
+     "EAD=1.4\\times50=\\$70\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "PFE of Larch's portfolio swap",
+   "tag": "Illustrative (primer ch. 83)",
+   "lines": [
+    "$3bn GMV ($1.5bn each side), IA $0.45bn, book vol 2% of GMV: σ = $60m.",
+    "No margin: PFE **$117.6m**, EE $23.9m, EPE $16.0m.",
+    "Monthly resets, no VM: peak PFE **$33.9m**, peak EE $6.9m, EPE $4.6m.",
+    "Daily VM with a 10-day MPOR cuts it further; the IA covers it."
+   ],
+   "r": "Resets and VM shrink the horizon; the IA covers what is left."
+  }
+ ],
+ "table": {
+  "t": "Exposure parameters",
+  "h": [
+   "Parameter",
+   "Value"
+  ],
+  "r": [
+   [
+    "MPOR floor",
+    "10 business days"
+   ],
+   [
+    "Large / illiquid netting sets",
+    "20 days"
+   ],
+   [
+    "Basel alpha",
+    "1.4"
+   ],
+   [
+    "Netting opinions",
+    "90+ jurisdictions"
+   ]
+  ],
+  "cap": "Primer ch. 83, 201."
+ },
+ "desk": [
+  "Use 10–20 days, not one day, for hedge fund books.",
+  "Back-test exceedances by client and portfolio.",
+  "Netting only counts where opinions are clean."
+ ],
+ "wrong": [
+  "**Using a one-day horizon for a hedge fund.**",
+  "**Reading PFE as a single number.**"
+ ],
+ "links": [
+  "RK4",
+  "RK5",
+  "LG2",
+  "BS3"
+ ],
+ "recall": [
+  [
+   "PFE 97.5%?",
+   "1.96σ√t."
+  ],
+  [
+   "EE?",
+   "0.399σ√t."
+  ],
+  [
+   "Larch PFE with no margin?",
+   "$117.6m."
+  ]
+ ],
+ "mem": {
+  "cue": "Root time, not time",
+  "idea": "Exposure grows with √t until margin resets it.",
+  "pic": "umbrella"
+ }
+}

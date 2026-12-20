@@ -1,0 +1,237 @@
+{
+ "why": "History in this primer is taught as **cause and effect**: each episode explains a clause, a margin add-on or a business decision that exists today. Jones’s hedged fund invented the structure; LTCM showed what 26× does when hedges fail; the 2000s boom taught de-grossing; Lehman made rehypothecation a client question; MF Global made segregation one; the basis trade turned haircuts into funding shocks; Archegos made concentration across banks the central risk question.\n\n**Why it matters.** Almost every page of a modern prime brokerage agreement, margin methodology or client onboarding pack is a scar from a past event. The cap on how much of a client’s assets a prime may re-use goes back to the loss of client assets at Lehman’s London broker in 2008. The concentration add-on in a margin model is a direct answer to Archegos. The requirement to know a hedge fund’s total leverage across all its brokers was first written down after LTCM in 1998. If you know the history you can explain why a rule exists, judge whether it still fits, and recognise the early signs of the next episode. This chapter tells that history as a chain of cause and effect, and ends with twelve lessons that every prime broker still applies. (Primer ch. 11)",
+ "flow": {
+  "h": "From each crisis to today’s rule",
+  "s": [
+   [
+    "LTCM 1998",
+    "Stress-test PFE; watch total leverage across primes."
+   ],
+   [
+    "Lehman 2008",
+    "Reuse caps, multi-prime, excess assets to custody."
+   ],
+   [
+    "MF Global 2011",
+    "Client fund segregation enforced."
+   ],
+   [
+    "Basis trade 2020",
+    "Haircut floors; Treasury clearing mandate."
+   ],
+   [
+    "Archegos 2021",
+    "Concentration add-ons; disclosure of positions held elsewhere."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Wipe-out move",
+   "tex": "x^*=\\frac{E}{A}",
+   "say": "The asset fall that eliminates equity.",
+   "vars": [
+    [
+     "E",
+     "$4.8bn"
+    ],
+    [
+     "A",
+     "$125bn"
+    ]
+   ],
+   "der": [
+    [
+     "LTCM.",
+     "3.84\\%"
+    ],
+    [
+     "Leverage.",
+     "\\approx26\\times"
+    ]
+   ]
+  },
+  {
+   "n": "Cash-leg leverage of a basis trade",
+   "tex": "L=\\frac{1}{h}",
+   "say": "A repo haircut sets how much equity each bond needs.",
+   "vars": [
+    [
+     "h",
+     "2%"
+    ]
+   ],
+   "der": [
+    [
+     "Leverage.",
+     "50\\times"
+    ],
+    [
+     "Haircut to 4%.",
+     "+\\$200\\text{m on }\\$10\\text{bn}"
+    ]
+   ]
+  },
+  {
+   "n": "Jones’s exposures",
+   "tex": "G=\\frac{L+S}{E},\\ N=\\frac{L-S}{E}",
+   "say": "Gross and net as shares of capital.",
+   "vars": [
+    [
+     "L",
+     "$1.3m"
+    ],
+    [
+     "S",
+     "$0.5m"
+    ],
+    [
+     "E",
+     "$1.0m"
+    ]
+   ],
+   "der": [
+    [
+     "Gross.",
+     "180\\%"
+    ],
+    [
+     "Net.",
+     "80\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Jones’s fund in today’s terms",
+   "tag": "Illustrative (primer ch. 11)",
+   "lines": [
+    "$1.0m capital; long **$1.3m**, short **$0.5m**.",
+    "Gross **180%**, net **80%**; borrows $0.3m cash and $0.5m of shares.",
+    "Gains 25% ($0.25m); 20% incentive fee **$0.05m**."
+   ],
+   "r": "The 1949 structure is today’s long/short fund."
+  },
+  {
+   "t": "Kestrel at a failed prime",
+   "tag": "Illustrative (primer ch. 11)",
+   "lines": [
+    "Northbridge slice: longs $1.11bn, shorts $0.69bn, equity $600m, debit $510m.",
+    "Under unlimited reuse, **$0.9bn** of longs rehypothecated: those now belong to the recipients.",
+    "Kestrel recovers **$0.21bn** of custodied assets and has a netted claim for the rest."
+   ],
+   "r": "Reuse caps exist because of this."
+  },
+  {
+   "t": "Why 26 times leverage is fragile",
+   "tag": "Primer ch. 11, 11.2 The 1990s",
+   "lines": [
+    "LTCM’s equity was about $4.8bn and its assets more than $125bn. Leverage = $125bn ÷ $4.8bn ≈ 26 times.",
+    "The fall in asset values that wipes out the equity = $4.8bn ÷ $125bn = 3.84%.",
+    "A 3.84% net fall sounds unlikely for hedged positions, but when hedges stop working both legs can move against the fund at once, as in August and September 1998.",
+    "For a lender the question is not the fund’s average leverage but how much prices can move before the equity is gone, and whether the broker would know in time."
+   ],
+   "src": "Primer ch. 11, 11.2 The 1990s"
+  },
+  {
+   "t": "Why the basis trade needs so much funding",
+   "tag": "Illustrative, Primer ch. 11, 11.3 The 2000s boom",
+   "lines": [
+    "A fund buys $10bn of Treasury bonds and sells the matching futures. Its repo lender takes a 2% haircut, so the fund puts up $10bn × 2% = $200m of its own money and borrows the rest.",
+    "Leverage on the cash leg = $10bn ÷ $200m = 50 times.",
+    "If the haircut doubles to 4%, the fund must find another $200m at once, or sell half its bonds."
+   ],
+   "src": "Primer ch. 11, 11.3 The 2000s boom"
+  },
+  {
+   "t": "Static and dynamic margin on a concentrated swap",
+   "tag": "Illustrative, Primer ch. 11, 11.3 The 2000s boom",
+   "lines": [
+    "A client holds a $1bn swap on a single stock with 15% static margin: $150m.",
+    "The stock falls 30%. Loss = $1bn × 30% = $300m. Uncovered loss if the client cannot pay = $300m − $150m = $150m.",
+    "A dynamic model that sees the position is, say, five days’ average trading volume and a large share of the free float would add a concentration and liquidity add-on, taking margin to perhaps 35%: $350m, enough to cover the 30% fall.",
+    "The difference is $200m of extra margin that the client either posts or avoids by holding a smaller position. Both outcomes protect the bank."
+   ],
+   "src": "Primer ch. 11, 11.3 The 2000s boom"
+  }
+ ],
+ "table": {
+  "t": "Episodes and what they left",
+  "h": [
+   "Year",
+   "Episode",
+   "Left behind"
+  ],
+  "r": [
+   [
+    "1949",
+    "A.W. Jones",
+    "Hedged, levered fund; 20% incentive fee"
+   ],
+   [
+    "1998",
+    "LTCM",
+    "Leverage and PFE scrutiny"
+   ],
+   [
+    "2008",
+    "Lehman/LBIE",
+    "Reuse caps; multi-prime"
+   ],
+   [
+    "2011",
+    "MF Global",
+    "Segregation enforcement"
+   ],
+   [
+    "2021",
+    "Archegos",
+    "Concentration add-ons; swap transparency"
+   ]
+  ],
+  "cap": "Primer ch. 11."
+ },
+ "desk": [
+  "LTCM: founded 1994 by John Meriwether; net returns 20%, 43%, 41%, 17% in 1994–97; recapitalised by 14 banks in September 1998.",
+  "De-grossing: selling longs and buying back shorts together; net barely changes, balance sheet falls.",
+  "After Lehman, funds split books across several primes, insisted on caps on reuse and moved excess assets to custody.",
+  "Archegos: concentrated US and Chinese names held through swaps at several banks; no single bank saw the whole position.",
+  "Desks argue in dates: ‘since Archegos’, ‘post-Lehman docs’. Knowing which clause came from which crisis wins the negotiation.",
+  "**On the desk.** On a heavy de-grossing day the prime desk is busy in three places at once. Prime sales and capital introduction teams field calls from clients asking what others are doing; the desk shares aggregated, anonymised flow data, such as net selling by sector and changes in gross and net leverage, but never another client’s positions. Stock loan sees a wave of short covering and returns, and recalls from lenders who want their shares back. Margin and credit teams watch for clients whose concentration or liquidity add-ons are rising faster than they are cutting, and call them early. The most important number at the end of the day is not revenue but which clients are close to their margin limits if the move continues tomorrow. (Primer ch. 11)",
+  "**How experts say it.** ‘The street’s de-grossing’ means funds across many primes are cutting both longs and shorts at once; prices of crowded names move against their holders. ‘Net is flat but gross is down’ means the fund has kept its market direction but cut leverage, so balance sheet and prime revenue fall. ‘It’s a Lehman clause’ refers to a negotiated limit on rehypothecation or a requirement to hold excess assets in segregated custody. ‘We added an Archegos add-on’ means the margin model now charges extra for concentration, liquidity or exposure hidden in swaps. (Primer ch. 11)"
+ ],
+ "wrong": [
+  "**Trap.** Reading history as a list of frauds. Most episodes were leverage meeting a hedge that stopped working, and a lender that could not see the whole position.",
+  "**Treating LTCM’s leverage as visible at the time.** About $4.8bn of equity supported more than $125bn of assets, and no single counterparty saw the total."
+ ],
+ "links": [
+  "MK12",
+  "HF8",
+  "CS2",
+  "CS11"
+ ],
+ "recall": [
+  [
+   "Jones’s incentive fee?",
+   "20%."
+  ],
+  [
+   "LTCM wipe-out move?",
+   "3.84%."
+  ],
+  [
+   "Basis cash-leg leverage at 2% haircut?",
+   "50×."
+  ],
+  [
+   "Archegos’s hiding place?",
+   "Swaps at several banks."
+  ]
+ ],
+ "mem": {
+  "cue": "Every clause has a crisis behind it",
+  "idea": "Rules are scars from past losses.",
+  "pic": "anchor"
+ }
+}

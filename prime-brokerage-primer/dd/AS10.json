@@ -1,1 +1,135 @@
-{"why": "**Pakistan, Sri Lanka, Bangladesh and Kazakhstan** are MSCI frontier markets where lending and shorting are '**either not developed or completely prohibited**'. PSX capitalisation is **PKR20.20tn** ($72.61bn), up 32.5%, and moved to **T+1 on 9 February 2026**. Sri Lanka's capitalisation rose 41.7% in 2025; Bangladesh removed floor prices in June 2026. Access to frontier markets is long-only or through **swaps and P-notes**, and financing is cash, not margin. The regional table compares every APAC market on access, short rules, supply and settlement.", "flow": {"h": "A frontier P-note hedge", "s": [["Hedge", "PKR2,000m."], ["Lent", "0%."], ["Fee", "Nil."], ["Cost", "1.0%."], ["Net", "−PKR20m a year."]]}, "maths": [{"n": "Pool with no lending", "tex": "\\Pi=u\\,I\\,f-c\\,I,\\quad u=0", "say": "With nothing lendable, the hedge only costs.", "vars": [["I", "\\text{PKR }2{,}000m"], ["c", "1.0\\%"]], "der": [["Net.", "-\\text{PKR }20\\text{m a year}"], ["Break-even.", "\\text{undefined}"]]}], "ex": [{"t": "Holding a Pakistani P-note hedge", "tag": "Illustrative (primer ch. 194)", "lines": ["Implied rate PKR278.2 per dollar (PSX FY26 figures).", "Northbridge holds PKR2,000m (~US$7.19m) of Company M as the hedge.", "Nothing can be lent: fee nil; cost 1.0% → **−PKR20m** a year.", "No level of lending breaks even: the cost must sit in the P-note spread."], "r": "Frontier hedges are pure cost."}], "desk": ["Price frontier swaps to cover hedge carry.", "Don't offer synthetic shorts without a borrow.", "Cash financing only."], "wrong": ["**Offering swap shorts in a frontier market without a hedge borrow.**", "**Assuming margin financing in frontier markets.**"], "links": ["AS9", "AS1", "SY2"], "recall": [["Pakistan T+1 date?", "9 Feb 2026."], ["PSX market cap?", "PKR20.20tn ($72.61bn)."], ["Frontier access routes?", "Long-only, swaps, P-notes."]], "mem": {"cue": "Long-only or synthetic", "idea": "Frontier markets give access but no lending.", "pic": "compass"}}
+{
+ "why": "**Pakistan, Sri Lanka, Bangladesh and Kazakhstan** are MSCI frontier markets where lending and shorting are '**either not developed or completely prohibited**'. PSX capitalisation is **PKR20.20tn** ($72.61bn), up 32.5%, and moved to **T+1 on 9 February 2026**. Sri Lanka's capitalisation rose 41.7% in 2025; Bangladesh removed floor prices in June 2026. Access to frontier markets is long-only or through **swaps and P-notes**, and financing is cash, not margin. The regional table compares every APAC market on access, short rules, supply and settlement.",
+ "flow": {
+  "h": "A frontier P-note hedge",
+  "s": [
+   [
+    "Hedge",
+    "PKR2,000m."
+   ],
+   [
+    "Lent",
+    "0%."
+   ],
+   [
+    "Fee",
+    "Nil."
+   ],
+   [
+    "Cost",
+    "1.0%."
+   ],
+   [
+    "Net",
+    "−PKR20m a year."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Pool with no lending",
+   "tex": "\\Pi=u\\,I\\,f-c\\,I,\\quad u=0",
+   "say": "With nothing lendable, the hedge only costs.",
+   "vars": [
+    [
+     "I",
+     "PKR 2,000m"
+    ],
+    [
+     "c",
+     "1.0%"
+    ]
+   ],
+   "der": [
+    [
+     "Net.",
+     "-\\text{PKR }20\\text{m a year}"
+    ],
+    [
+     "Break-even.",
+     "\\text{undefined}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Holding a Pakistani P-note hedge",
+   "tag": "Illustrative (primer ch. 194)",
+   "lines": [
+    "Implied rate PKR278.2 per dollar (PSX FY26 figures).",
+    "Northbridge holds PKR2,000m (~US$7.19m) of Company M as the hedge.",
+    "Nothing can be lent: fee nil; cost 1.0% → **−PKR20m** a year.",
+    "No level of lending breaks even: the cost must sit in the P-note spread."
+   ],
+   "r": "Frontier hedges are pure cost."
+  }
+ ],
+ "desk": [
+  "Price frontier swaps to cover hedge carry.",
+  "Don't offer synthetic shorts without a borrow.",
+  "Cash financing only."
+ ],
+ "wrong": [
+  "**Offering swap shorts in a frontier market without a hedge borrow.**",
+  "**Assuming margin financing in frontier markets.**"
+ ],
+ "links": [
+  "AS9",
+  "AS1",
+  "SY2"
+ ],
+ "recall": [
+  [
+   "Pakistan T+1 date?",
+   "9 Feb 2026."
+  ],
+  [
+   "PSX market cap?",
+   "PKR20.20tn ($72.61bn)."
+  ],
+  [
+   "Frontier access routes?",
+   "Long-only, swaps, P-notes."
+  ]
+ ],
+ "mem": {
+  "cue": "Long-only or synthetic",
+  "idea": "Frontier markets give access but no lending.",
+  "pic": "compass"
+ },
+ "table": {
+  "t": "Frontier Asia at a glance, as at November 2026",
+  "h": [
+   "Point",
+   "Pakistan",
+   "Sri Lanka",
+   "Bangladesh",
+   "Kazakhstan"
+  ],
+  "r": [
+   [
+    "Size",
+    "PKR20.20tn (US$72.61bn), Jun 2026",
+    "Market cap +41.7% in 2025",
+    "Not covered here",
+    "KZT39.0tn on KASE, end-2025, +18.7%"
+   ],
+   [
+    "Settlement",
+    "T+1 from 9 Feb 2026",
+    "Not covered here",
+    "Not covered here",
+    "T+2 (liquid shares); partial pre-funding"
+   ],
+   [
+    "Access",
+    "Special rupee account; no omnibus or overdraft",
+    "Prior regulator approval; no overdraft",
+    "Taka account; no omnibus or overdraft",
+    "Legalised documents; no offshore tenge"
+   ]
+  ],
+  "cap": "Primer ch. 194, Table 194.1."
+ }
+}

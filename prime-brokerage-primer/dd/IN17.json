@@ -1,0 +1,167 @@
+{
+ "why": "FX dealers internalise most client flow. This chapter values it, explains **skew** and **last look**, and separates **prime** from **dealer**.\n\n**Why it matters.** FX is the market in which internalisation went furthest. The Bank for International Settlements (BIS) finds that dealers now match more than four-fifths of customer trades in their own books before anything reaches the inter-dealer market, so most of the FX that hedge funds trade never touches a public venue. For a prime broker this matters twice. Its FX prime brokerage clients trade in its name with dealers whose internal matching it cannot see (Chapter 76); and its own dealing desk competes for that flow, earning a spread that can dwarf the prime’s ticket fee. An FX e-trading head and a client’s FX execution analyst argue about this every week, in a vocabulary of skew, hold times, reject rates and markouts. (Primer ch. 146)",
+ "flow": {
+  "h": "FX flow",
+  "s": [
+   [
+    "Quote",
+    "mid ± 0.3bp."
+   ],
+   [
+    "Match",
+    "Internal."
+   ],
+   [
+    "Skew",
+    "Attract offset."
+   ],
+   [
+    "Hedge",
+    "Inter-dealer."
+   ],
+   [
+    "Last look",
+    "Accept or reject."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Desk P&L",
+   "tex": "\\Pi=F[\\rho s+(1-\\rho)(s-c)]",
+   "say": "Daily.",
+   "vars": [
+    [
+     "F",
+     "$30bn"
+    ],
+    [
+     "\\rho",
+     "85%"
+    ],
+    [
+     "s",
+     "0.3"
+    ],
+    [
+     "c",
+     "0.1"
+    ]
+   ],
+   "der": [
+    [
+     "\\Pi.",
+     "\\$0.855\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Northbridge FX",
+   "tag": "Illustrative (primer ch. 146)",
+   "lines": [
+    "Northbridge’s FX desk, booked in Northbridge Bank, N.A. and Northbridge International plc, receives $30bn a day of client spot and forwards and internalises 85%, consistent with the BIS’s ‘upwards of 80%’.",
+    "All Northbridge figures are illustrative.",
+    "Pricing: clients are quoted mid ± 0.3bp.",
+    "A basis point (bp) is one hundredth of a percentage point.",
+    "For scale, one EUR/USD pip (0.0001) at 1.1200 is 0.0001 ÷ 1.12 = 0.89bp, so 0.3bp is about a third of a pip.",
+    "Internal matches keep the whole 0.3bp: $30bn × 85% × 0.3bp = $0.765m a day.",
+    "The other 15% is hedged in the inter-dealer market at 0.1bp, so the desk keeps 0.2bp: $30bn × 15% × 0.2bp = $0.09m a day."
+   ],
+   "r": "What the bank gives up is certainty: it carries inventory between offsetting trades."
+  },
+  {
+   "t": "Barclays",
+   "tag": "Case study (primer ch. 146)",
+   "lines": [
+    "In November 2015 the NYDFS announced that Barclays would pay a further **$150m** penalty over last look on its BARX FX platform.",
+    "The consent order described a **hold period** between receiving and accepting an order, during which the bank rejected trades if the price moved against it beyond a threshold in the tens and hundreds of milliseconds after the order.",
+    "It found last look was applied ‘broadly and indiscriminately’ as a filter for orders Barclays predicted would be unprofitable, and clients who asked got vague answers.",
+    "Eighteen months later the FX Global Code’s Principle 17 required last look to be a risk control and to be disclosed."
+   ],
+   "r": "Last look rules now: ask every dealer for its hold period and whether it adds delay."
+  },
+  {
+   "t": "The prime and the dealer (what-if on Alder’s Chapter 76 profile)",
+   "tag": "Primer ch. 146, 146.3 FX prime brokerage and internalisation",
+   "lines": [
+    "**Set-up.** Chapter 76 sets Alder Macro’s give-ups at about $400bn a year of G10 spot and forwards, at $4 per million. This example uses that profile only as a what-if; it is not a new Alder trade.",
+    "Ticket fees to Northbridge as prime: 400,000 millions × $4 = $1.60m a year, or 0.04bp of the notional.",
+    "Suppose 20% of such flow, $80bn, were executed with Northbridge’s own dealing desk at mid ± 0.3bp. The dealing spread would be $80bn × 0.3bp = $2.4m a year.",
+    "The dealing spread on a fifth of the flow is 1.5 times the whole ticket fee. If Northbridge internalised 85% of it, as in the first worked example, it would keep most of that $2.4m without an outside hedge.",
+    "What the client gains: one dealer among several in competition, firm prices and no extra give-up step for those trades. What it risks giving up is discussed next."
+   ],
+   "src": "Primer ch. 146, 146.3 FX prime brokerage and internalisation"
+  },
+  {
+   "t": "Skew, last look and markouts on Pochard’s euro purchase",
+   "tag": "Illustrative, Primer ch. 146, 146.4 Measurement",
+   "lines": [
+    "**Set-up.** Pochard, a macro FX fund, asks Northbridge’s single-dealer platform to buy €500m at 09:00 New York. EUR/USD mid is 1.12000. All Northbridge and Pochard figures are illustrative.",
+    "Last look: the request passes the validity check (Pochard has credit) and the price check (the requested price is within Northbridge’s symmetric tolerance) in under 5ms, with no added hold. Northbridge sells €500m at mid + 0.3bp = 1.12000 × 1.00003 = 1.1200336. Pochard pays $560,016,800; the spread to mid is $560m × 0.3bp = $16,800.",
+    "Northbridge is now short €500m against an illustrative inventory limit of €300m. It buys €200m at once in the inter-dealer market at 0.1bp: $224m × 0.1bp = $2,240.",
+    "Skew: on the remaining €300m short it raises its euro bid and offer by 0.1bp, to mid − 0.2bp and mid + 0.4bp. Buyers slow; over the next fifteen minutes other clients sell it €250m at mid − 0.2bp. Northbridge earns $280m × 0.2bp = $5,600, against $8,400 at the unskewed bid; the sellers keep the $2,800 difference.",
+    "The last €50m is hedged outside at 0.1bp: $56m × 0.1bp = $560. Northbridge’s spread income on the €750m of client flow is $16,800 − $2,240 + $5,600 − $560 = $19,600.",
+    "Compare hedging every trade at once, assuming the same sellers had come at the unskewed bid of mid − 0.3bp. Northbridge would have bought €500m outside after Pochard’s trade and sold €250m outside after the sellers’: 0.1bp on €750m ($8,400) against $16,800 + $8,400 of spread, leaving $16,800. Matching the sellers’ €250m against Pochard’s short avoids two hedges of €250m, 0.2bp on $280m = $5,600. The skew passes 0.1bp of that, $2,800, to the sellers, and the bank keeps $2,800 ($19,600 against $16,800). The split is even only because the 0.1bp skew is half the 0.2bp saved; a wider skew would give the sellers more. Pochard paid 0.3bp in both cases.",
+    "Markouts for Pochard on its fill, with the mid at 1.12004 after 1 second, 1.12010 after 60 seconds and 1.12025 after 5 minutes: +0.06bp, +0.59bp and +1.93bp. For Northbridge, the counterparty, they are the same with the sign reversed. Had Northbridge left the €300m short unhedged, the 2.5-pip rise to 1.12025 would have cost it $75,000, almost four times the spread income in step",
+    "That is why inventory limits and quick hedges exist, and why consistently positive markouts for a client lead to wider prices for that client."
+   ],
+   "src": "Primer ch. 146, 146.4 Measurement"
+  }
+ ],
+ "table": {
+  "t": "Prime vs dealer",
+  "h": [
+   "Role",
+   "Earns"
+  ],
+  "r": [
+   [
+    "Prime",
+    "$4 per million"
+   ],
+   [
+    "Dealer",
+    "Spread"
+   ]
+  ],
+  "cap": "Primer ch. 146."
+ },
+ "desk": [
+  "One EUR/USD pip at 1.12 = 0.89bp.",
+  "Booked in Northbridge Bank, N.A. and International plc.",
+  "Prime ticket fees are 0.04bp of notional.",
+  "The FX Global Code defines last look.",
+  "Desk shorthand: ‘Skew’ and ‘LL’.",
+  "**On the desk.** Large FX dealers typically run their spot books as an automated system: a pricing engine that streams quotes, a skew module that moves them with inventory, and a hedger that goes to the inter-dealer market when inventory breaches a limit or has been held too long. Humans set the parameters: maximum inventory by currency pair, skew per million of inventory and how long inventory may be held. (Primer ch. 146)"
+ ],
+ "wrong": [
+  "**Trap.** Confusing FX prime with dealing. The prime earns tiny ticket fees; the dealing desk earns spread.",
+  "**Using last look as a profit filter.** Last look must be a risk control that is disclosed (FX Global Code Principle 17); using it to reject unprofitable trades cost Barclays $150m in 2015."
+ ],
+ "links": [
+  "IN6",
+  "FX8",
+  "IN13"
+ ],
+ "recall": [
+  [
+   "Ratio?",
+   "85%."
+  ],
+  [
+   "Value?",
+   "$63.75m."
+  ],
+  [
+   "Barclays?",
+   "$150m."
+  ]
+ ],
+ "mem": {
+  "cue": "Match, skew, hedge",
+  "idea": "An FX dealer matches clients against each other, skews to attract offsetting flow and hedges only at limits.",
+  "pic": "magnet"
+ }
+}

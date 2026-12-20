@@ -1,0 +1,205 @@
+{
+ "why": "Primes lose money when clients fail, so each failure is a lesson in what to monitor. This chapter groups failures into **market and leverage**, **fraud, conduct and valuation**, and **concentration and liquidity**, with timelines, exposures and the response each taught.\n\n**Why it matters.** A prime broker earns a thin spread for lending against a hedge fund’s assets, and the rare client failure can wipe out years of that spread in a week. Almost every rule a credit officer applies today, from concentration add-ons to net asset value triggers, was written in response to a particular collapse. Knowing the cases is the quickest way to understand why the rules look as they do, and to recognise the next failure while there is still time to act. (Primer ch. 29)",
+ "flow": {
+  "h": "How failures reach the prime",
+  "s": [
+   [
+    "Losses",
+    "Equity falls; leverage rises."
+   ],
+   [
+    "Margin",
+    "Calls; cure periods."
+   ],
+   [
+    "Liquidity",
+    "Redemptions, gates, forced sales."
+   ],
+   [
+    "Default",
+    "Close-out of collateral."
+   ],
+   [
+    "Shortfall",
+    "Loss if collateral < claims."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Leverage as equity falls",
+   "tex": "L=\\frac{A}{E}",
+   "say": "Losses raise leverage without trades.",
+   "vars": [
+    [
+     "A",
+     "$125bn"
+    ],
+    [
+     "E",
+     "$4.8→$2.3bn"
+    ]
+   ],
+   "der": [
+    [
+     "Before.",
+     "26\\times"
+    ],
+    [
+     "After.",
+     "54\\times"
+    ],
+    [
+     "Wipe-out.",
+     "1.84\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Levered loss",
+   "tex": "\\ell_L=k\\,\\ell",
+   "say": "Leverage multiplies a strategy’s loss.",
+   "vars": [
+    [
+     "\\ell",
+     "2.83%"
+    ],
+    [
+     "k",
+     "4"
+    ]
+   ],
+   "der": [
+    [
+     "Levered.",
+     "11.33\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Amaranth, 2006",
+   "tag": "Observed (primer ch. 29 case study)",
+   "lines": [
+    "About **$8bn** AUM; risk mostly in natural gas.",
+    "$7.4bn at start of 2006; peaked at **$9.2bn** in August.",
+    "Lost almost **$6bn**, 65%, in September; sold the energy book."
+   ],
+   "r": "Concentration in one market is leverage by another name."
+  },
+  {
+   "t": "Fraud and valuation failures",
+   "tag": "Observed (primer ch. 29)",
+   "lines": [
+    "**Madoff:** Ponzi; about $20bn of principal; 150 years.",
+    "**SAC:** $1.8bn penalty; stopped outside money.",
+    "**Infinity Q:** mismarked OTC vol; redemptions suspended.",
+    "**Structured Alpha:** >$7bn lost; hedges not in place."
+   ],
+   "r": "Independent pricing and custody checks matter."
+  },
+  {
+   "t": "How LTCM’s leverage rose as its capital fell",
+   "tag": "Primer ch. 29, 29.1 Market and leverage failures",
+   "lines": [
+    "**Set-up.** Balance-sheet leverage is assets divided by equity. Using the PWG figures:",
+    "On the 1 January 1998 capital of $4.8bn, the 31 August balance sheet of over $125bn gives $125bn ÷ $4.8bn = 26 times (the PWG says ‘more than 25-to-1’; LTCM had not reduced its positions after returning capital).",
+    "On the end-August capital of $2.3bn, the same $125bn gives $125bn ÷ $2.3bn = 54 times.",
+    "At 54 times, a fall of 1 ÷ 54.3 ≈ 1.84% in the value of the assets would erase the remaining equity. Losses raise leverage before anyone adds a trade. A lender that tests leverage only at onboarding misses the point at which it doubles."
+   ],
+   "src": "Primer ch. 29, 29.1 Market and leverage failures"
+  },
+  {
+   "t": "Why Archegos’s margin could not cover its loss at Credit Suisse",
+   "tag": "Primer ch. 29, 29.3 Concentration and liquidity failures",
+   "lines": [
+    "**Set-up.** The Paul, Weiss report gives Credit Suisse’s gross Archegos exposure on 23 March 2021 as about $27bn, with average swap margin of about 9.4%. Treating the whole book at the swap average as an approximation:",
+    "Margin held ≈ $27bn × 9.4% = $2.54bn.",
+    "Loss of $5.5bn ÷ $27bn ≈ 20.4% of gross exposure.",
+    "Uncovered loss ≈ $5.5bn − $2.54bn = $2.96bn. A fall of about 20% across a few concentrated names, sold in a fire sale, is not a tail event. Margin sized for one name’s volatility, not for liquidating positions that were a large share of each stock’s trading, was always going to fall short."
+   ],
+   "src": "Primer ch. 29, 29.3 Concentration and liquidity failures"
+  },
+  {
+   "t": "Kestrel after a bad month at Northbridge",
+   "tag": "Illustrative, Primer ch. 29, 29.4 Early-warning signs",
+   "lines": [
+    "**Set-up.** Kestrel Capital’s book at Northbridge starts with equity of $600m, a requirement of $390m, excess of $210m and margin-to-equity of 65%. In an illustrative bad month Kestrel loses 12%, and squeezed shorts raise its concentration add-on by $40m.",
+    "Equity: $600m × (1 − 0.12) = $528m.",
+    "Requirement: $390m + $40m = $430m.",
+    "Excess: $528m − $430m = $98m, down $112m or 53%.",
+    "Margin-to-equity: $430m ÷ $528m = 81%. A 15% monthly NAV trigger has not fired, yet excess has more than halved. The credit officer moves Kestrel to the watch list, asks for its positions at other primes and reviews the short book (Chapter 89). All figures are illustrative."
+   ],
+   "src": "Primer ch. 29, 29.4 Early-warning signs"
+  }
+ ],
+ "table": {
+  "t": "Failure types and prime responses",
+  "h": [
+   "Type",
+   "Examples",
+   "Response"
+  ],
+  "r": [
+   [
+    "Market and leverage",
+    "LTCM, Amaranth, BSAM, 2007",
+    "Dynamic margin; stress tests"
+   ],
+   [
+    "Fraud and valuation",
+    "Madoff, Infinity Q, AGI",
+    "Independent pricing; custody checks"
+   ],
+   [
+    "Concentration and liquidity",
+    "Archegos",
+    "Concentration and liquidity add-ons"
+   ]
+  ],
+  "cap": "Primer ch. 29."
+ },
+ "desk": [
+  "LTCM had returned $2.7bn to investors at end-1997 without cutting positions.",
+  "Bear Stearns High-Grade: about 60% of collateral subprime CDOs financed by repo.",
+  "SAC Capital: guilty plea November 2013; $900m fine and $900m forfeiture; stopped managing outside money.",
+  "Infinity Q: about $3bn in OTC volatility strategies; SEC suspended redemptions in February 2021 after mismarking.",
+  "Risk teams track ‘leverage drift’ daily, because failures start as equity falling under an unchanged book.",
+  "**On the desk.** ‘Tell me something I can’t see in the margin report’ is the question a senior credit officer asks at the weekly review. The answer is usually outside the account: a new hire at the fund leaving, a change of administrator, a rival prime pulling a line, a large stake in a filing, a delay in a monthly NAV. (Primer ch. 29)",
+  "**How experts say it.** ‘Show me the swap book at the other primes’ is the post-Archegos question; a client that will not answer is priced for opacity. ‘Whose mark is that?’ asks whether a price came from the client, its administrator or an independent source. ‘Margin erosion’ is the fall in effective margin on a static swap as the position rises in value. (Primer ch. 29)"
+ ],
+ "wrong": [
+  "**Trap.** Testing leverage only at onboarding. Losses raise leverage without trades; margin must be recalculated as equity falls.",
+  "Onboarding checks alone miss the doubling of leverage that losses cause."
+ ],
+ "links": [
+  "HF8",
+  "MK35",
+  "RK1",
+  "CS2"
+ ],
+ "recall": [
+  [
+   "LTCM end-August leverage?",
+   "54×."
+  ],
+  [
+   "Amaranth September loss?",
+   "Almost $6bn."
+  ],
+  [
+   "Madoff principal lost?",
+   "About $20bn."
+  ],
+  [
+   "Quant quake levered loss day 2?",
+   "11.33%."
+  ]
+ ],
+ "mem": {
+  "cue": "Losses lever you up",
+  "idea": "Watch leverage drift as equity falls.",
+  "pic": "bolt"
+ }
+}

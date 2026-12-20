@@ -1,0 +1,166 @@
+{
+ "why": "The CRB is where internalisation pays most. This chapter **nets** a day’s flows, **hedges** the residual and decides **warehouse or externalise**.\n\n**Why it matters.** A prime broker’s clients do not only borrow money and shares. They also trade, and the bank’s trading desks, swap book and lending desk all end the day holding pieces of the same equity risk. The central risk book is where those pieces meet. Every hedge fund chief operating officer who has asked for a risk bid, every portfolio-trading head who has priced a basket and every treasurer whose swap was hedged ‘internally’ has dealt with one, often without being told. Understanding how a CRB nets, hedges and warehouses a day’s flow explains why a bank can show a tight risk price, why its swap book needs fewer hedges, where the saving goes and what conflicts the bank must control. (Primer ch. 141)",
+ "flow": {
+  "h": "CRB loop",
+  "s": [
+   [
+    "Collect",
+    "All flows."
+   ],
+   [
+    "Net",
+    "Within and across."
+   ],
+   [
+    "Hedge",
+    "Futures."
+   ],
+   [
+    "Warehouse",
+    "Wait."
+   ],
+   [
+    "Unwind",
+    "Next day."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Internalisation rate",
+   "tex": "\\rho=\\frac{\\sum|f_i|-|\\sum f_i|}{\\sum|f_i|}",
+   "say": "Share netted away.",
+   "vars": [
+    [
+     "\\sum|f|",
+     "2,000"
+    ],
+    [
+     "\\sum f",
+     "150"
+    ]
+   ],
+   "der": [
+    [
+     "\\rho.",
+     "92.5\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Example 1: Netting a day’s flows, from $2bn gross to $150m residual",
+   "tag": "Illustrative, Primer ch. 141, 141.3 How a CRB works",
+   "lines": [
+    "**Set-up.** Northbridge runs one equities CRB from New York, with London and Hong Kong books, under Table 86.4’s limits. On Monday 9 November 2026 its flows are those in Table 141.1 (in $m; + means the CRB gets longer).",
+    "Facilitation. In the Americas, clients sell the CRB $122m, of which $120m is Bittern’s block of Company G (an illustrative US technology stock with a 20-day average daily traded value (ADTV) of $1.5bn) and $2.0m is the 50,000 shares of Company D bought from Lapwing at $39.94 ($1,997,000; Chapter 138). Clients buy $82m.",
+    "Programmes. A client sells a $363m programme to the CRB on a risk bid; other clients buy $213m.",
+    "ETFs. The CRB, as AP, delivers $150m of basket shares into creations and receives $90m from redemptions.",
+    "Swap hedges. Clients’ new long swaps need $130m of long hedge, which the CRB passes to the swap book; clients’ new short swaps release $140m of stock to the CRB. The $130m includes 20,000 shares of D ($0.80m), passed at the $39.94 hedge price as the hedge for Larch’s new $0.8m long swap (saving Larch $1,400, or 17.5bp, against the arrival offer; Table 138.4); the other 30,000 shares of D ($1.20m) stay in the US basket residual.",
+    "Prime. Short covering by prime clients takes $70m; deleveraging (clients selling longs) adds $40m.",
+    "Totals. Gross flow is $1,400m in the Americas, $400m in Europe and $200m in Asia: $2,000m. Net is +$110m, + $30m and +$10m: +$150m. The book netted $1,850m, an internalisation rate of (2,000 − 150) ÷ 2,000 = 92.5%.",
+    "Company G. Bittern’s $120m nets to +$40m: $45m goes to client buyers, $20m is delivered into ETF creations and $15m goes to the swap book. +$40m breaches the $25m single-name limit. (The limit is the lower of $25m and 5 days of ADTV; at Chapter 86’s 20% participation rate, 5 days of G’s $1.5bn ADTV is 5 × 20% × $1.5bn = $1.5bn, so the $25m binds.) Assuming, for illustration, that 20% of the other $70m of US net is technology, the sector is at $40m plus $14m: $54m against the $50m sector limit.",
+    "The CRB sells $20m of G by algorithm, 1.3% of a day’s ADTV. G ends at $20m and the sector at $34m. Stock held falls from $150m to $130m.",
+    "Hedges. In beta dollars (G’s beta 1.2, the rest 1.0), the US book is $20m × 1.2 + $70m × 1.0 = $94m: the CRB sells $94m of US index futures. Europe sells $30m of European index futures; Asia sells $10m of futures on the Tokyo Stock Price Index (TOPIX). Total futures $134m against $130m of stock, a dollar hedge ratio of 103%.",
+    "Residuals. The Americas are −$4m in dollars ($90m − $94m) and zero in beta dollars; Europe and Asia are nil.",
+    "Risk. With specific volatilities of 25% a year for G, 6% for the diversified US basket and 8% for Europe and Asia, the idiosyncratic residual is √[(20 × 25%)² + (70 × 6%)² + (30 × 8%)² + (10 × 8%)²] = about $7.0m a year, or $7.0m ÷ √252 = $0.44m a day. The 99% one-day value at risk (VaR) is 2.326 × $0.44m = about $1.03m. Before hedging, the $150m net at 18% market volatility carried a VaR of about $3.96m."
+   ],
+   "src": "Primer ch. 141, 141.3 How a CRB works"
+  },
+  {
+   "t": "Example 1 continued: Day two, when the later flow arrives",
+   "tag": "Illustrative, Primer ch. 141, 141.3 How a CRB works",
+   "lines": [
+    "**Set-up.** On Tuesday 10 November, clients buy $45m of the US shares that the CRB warehoused overnight, in the same mix.",
+    "The CRB sells them the $45m from its book, at mid plus an illustrative half-spread of 3bp: the clients pay $45m × 3bp = $13,500.",
+    "The futures hedge is now too large. The US stock falls from $90m to $45m, so the CRB buys back half of its $94m of US futures, $47m, at 0.5bp: $47m × 0.5bp = $2,350.",
+    "The alternative: had the CRB sold the $45m in the market on Monday at about 6bp, it would have paid $27,000, and the clients would then have bought the same stock in the market on Tuesday, paying their own spread and impact on top.",
+    "Who keeps what: the CRB keeps the $13,500, less the $2,350 of futures cost and any overnight loss on the stock-specific residual. The clients keep the impact they did not cause, because no one sold the shares into the market on Monday for them to buy back on Tuesday.",
+    "If Tuesday’s flow had been more selling, the warehouse would have cost money instead. The residual of about $1.03m of one-day VaR is what the CRB put at risk to earn it."
+   ],
+   "src": "Primer ch. 141, 141.3 How a CRB works"
+  },
+  {
+   "t": "Example 2: Axing ‘sell G’ to the bank’s own algorithms",
+   "tag": "Illustrative, Primer ch. 141, 141.4 Skews and axes",
+   "lines": [
+    "**Set-up.** After the steps in Example 1, the CRB still wants to sell $20m of Company G. Instead of working it through the market, it axes ‘sell G’ to Northbridge’s agency algorithms and offers them $20m at mid − 1bp.",
+    "Cost to the CRB of the axe: 1bp × $20m = $2,000.",
+    "Cost of selling $20m of G in the market at an assumed 8bp of spread and impact: 8bp × $20m = $16,000.",
+    "The CRB saves $14,000 if algorithm buyers take the whole $20m.",
+    "The buyers, client orders already working to buy G, are filled 1bp below mid. If G’s quoted half-spread is 1bp (assumed), each saves 2bp against buying at the offer, $4,000 across the $20m, and their purchase does not push up the price.",
+    "What the buyers give up: their orders interact with a principal who knows it wants to sell. If G keeps falling, their markout (Section 141.9) is negative; the opt-out and markout tiering of Northbridge’s ATS exist for this reason (Chapter 139)."
+   ],
+   "src": "Primer ch. 141, 141.4 Skews and axes"
+  }
+ ],
+ "table": {
+  "t": "By type",
+  "h": [
+   "Type",
+   "Netted"
+  ],
+  "r": [
+   [
+    "Facilitation",
+    "76.7%"
+   ],
+   [
+    "Programmes",
+    "77.4%"
+   ],
+   [
+    "ETF",
+    "75.9%"
+   ],
+   [
+    "Swap hedges",
+    "98.8%"
+   ],
+   [
+    "Prime",
+    "78.8%"
+   ]
+  ],
+  "cap": "Primer ch. 141, Table 141.2."
+ },
+ "desk": [
+  "Inputs include Bittern’s $120m block of Company G.",
+  "CRB bought Lapwing’s 50,000 D at $39.94.",
+  "Limits from Table 86.4.",
+  "Axes advertise positions to offset.",
+  "Desk shorthand: ‘The CRB has an axe’.",
+  "**How experts say it.** ‘We’re axed to sell G, show it at mid minus one’ means the CRB wants to reduce a long in G and will pay 1bp to do so. ‘Skew the bid’ means lower the price at which the book buys, to discourage more of the same risk. ‘Is that a natural?’ asks whether the other side has genuine interest or is a dealer laying off risk. ‘Put it in the warehouse’ means hold the residual overnight instead of trading it out. ‘It nets down against the creation’ means an ETF basket due at the close will absorb the position. (Primer ch. 141)",
+  "**On the desk.** The CRB’s market risk manager starts the day with four questions. Is the book flat in beta dollars by region, and was any limit breached overnight and why? Which names are largest in days of ADTV, and which of them have earnings or index events this week? Which hedges belong to which swap clients, and what is each client’s credit grade (Chapter 86)? And did yesterday’s P&L come from spread, from markouts or from holding risk? A book whose earnings come mainly from the last of these is taking a directional view, whatever it calls itself. (Primer ch. 141)",
+  "**On the desk.** A platform’s head of trading asks a bank’s portfolio-trading desk for a risk bid on a $300m residual basket. The bank’s price depends almost entirely on its CRB: if the basket offsets what the CRB already holds, the bid is close to the market; if it adds to it, the bid widens. Experienced buyers send the same basket to several banks at once, knowing that each bank’s price says as much about its book that day as about the basket. (Primer ch. 141)"
+ ],
+ "wrong": [
+  "**Trap.** Measuring internalisation within one desk. The largest saving comes from netting across desks.",
+  "**Warehousing a residual without checking what will absorb it.** A position held overnight because an ETF creation is expected becomes market risk if the creation does not come."
+ ],
+ "links": [
+  "IN12",
+  "IN3",
+  "SY7"
+ ],
+ "recall": [
+  [
+   "Rate?",
+   "92.5%."
+  ],
+  [
+   "Residual?",
+   "$150m."
+  ],
+  [
+   "Day two?",
+   "$13,500."
+  ]
+ ],
+ "mem": {
+  "cue": "Net first",
+  "idea": "Net all desks’ flows first, then hedge only the residual in beta dollars.",
+  "pic": "funnel"
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "why": "Primes connect to a manager’s systems and people every day. This chapter walks through the **front, middle and back office**, compliance and legal, the **OMS, EMS and PMS** with an IBOR, how a 250,000-share order is executed and **allocated** across three primes, the 2026 vendor landscape, **outsourced trading** and **governance** lessons from Weavering.\n\n**Why it matters.** A prime broker never lends to a ‘hedge fund’ in the abstract. It lends to a fund whose decisions are made, booked, checked and paid for by people in a management company, on systems that send the prime broker files every few minutes. When a prime broker’s credit officer asks whether a fund is well run, the question is about this firm: whether the traders allocate on time, whether operations reconcile every break, whether treasury knows where every dollar sits, whether compliance can stop a trade, and whether an independent board would notice if the valuations were wrong. This chapter is the map of that firm, its systems and its costs. (Primer ch. 21)",
+ "flow": {
+  "h": "Trade date for Kestrel’s order",
+  "s": [
+   [
+    "Decision",
+    "PM: buy 250,000."
+   ],
+   [
+    "OMS",
+    "Pre-trade compliance; order created."
+   ],
+   [
+    "EMS",
+    "A sales trader 150,000; B algo 100,000."
+   ],
+   [
+    "Average",
+    "$40.124."
+   ],
+   [
+    "Allocate",
+    "60/20/20 to the primes."
+   ],
+   [
+    "Files",
+    "Give-ups by 7pm; primes affirm."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Average price",
+   "tex": "\\bar P=\\frac{\\sum q_iP_i}{\\sum q_i}",
+   "say": "Volume-weighted fill price applied to every account.",
+   "vars": [
+    [
+     "q,P",
+     "150,000@40.10; 100,000@40.16"
+    ]
+   ],
+   "der": [
+    [
+     "Average.",
+     "\\$40.124"
+    ],
+    [
+     "Consideration.",
+     "\\$10{,}031{,}000"
+    ]
+   ]
+  },
+  {
+   "n": "Allocation",
+   "tex": "q_j=Q\\,w_j",
+   "say": "Pre-set split by GMV share.",
+   "vars": [
+    [
+     "Q",
+     "250,000"
+    ],
+    [
+     "w",
+     "60/20/20"
+    ]
+   ],
+   "der": [
+    [
+     "Northbridge.",
+     "150{,}000=\\$6{,}018{,}600"
+    ],
+    [
+     "Others.",
+     "50{,}000=\\$2{,}006{,}200"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Vendors in November 2026",
+   "tag": "Observed (primer ch. 21, Table 21.1)",
+   "lines": [
+    "**Enfusion:** cloud OMS/PMS; bought by Clearwater (~$1.5bn, April 2025), Clearwater taken private June 2026.",
+    "**SS&C Eze:** front-to-back; SS&C listed on Nasdaq.",
+    "**Charles River:** State Street, base of State Street Alpha.",
+    "**Bloomberg AIM:** multi-asset OEMS with IBOR."
+   ],
+   "r": "Prime file formats must fit each."
+  },
+  {
+   "t": "Weavering, 2009",
+   "tag": "Observed (primer ch. 21 case study)",
+   "lines": [
+    "Cayman macro fund booked large swaps with a **related fund** with no substantial assets.",
+    "Swaps inflated NAV; the fund collapsed.",
+    "Lesson: independent valuation, directors who check, and related-party controls."
+   ],
+   "r": "Governance failures look like valuation failures."
+  }
+ ],
+ "table": {
+  "t": "Systems",
+  "h": [
+   "System",
+   "Holds / does",
+   "Prime touchpoint"
+  ],
+  "r": [
+   [
+    "OMS",
+    "Orders, compliance, allocation",
+    "Give-up and allocation files"
+   ],
+   [
+    "EMS",
+    "Working orders, TCA",
+    "Broker connectivity"
+   ],
+   [
+    "PMS / IBOR",
+    "Positions, P&L, what-if",
+    "Daily reconciliation"
+   ],
+   [
+    "OEMS",
+    "Combined",
+    "Both"
+   ]
+  ],
+  "cap": "Primer ch. 21."
+ },
+ "desk": [
+  "Front office includes risk managers who police limits but sit apart.",
+  "Vendors (Nov 2026): Enfusion (Clearwater, taken private June 2026), SS&C Eze, Charles River (State Street), Bloomberg AIM.",
+  "Outsourced trading: co-sourcing keeps some traders; full outsourcing replaces the desk.",
+  "Weavering Macro Fixed Income (Cayman, collapsed 2009): swaps with a related fund with no assets inflated NAV.",
+  "‘Did the allocs go?’ by the evening cut-off is the first T+1 question at any prime.",
+  "**On the desk.** A Kestrel operations analyst arrives at 7am to find that Northbridge shows 1,150,000 shares of a stock and Kestrel’s own system shows 1,200,000. The cause is a 50,000-share trade executed late the previous evening with an executing broker that Northbridge rejected (‘don’t know’, or DK, in the jargon) because the give-up details did not match. Until it is fixed, Kestrel’s risk report, the administrator’s records and Northbridge’s margin calculation all disagree. The analyst corrects the allocation with the executing broker and Northbridge’s client service team before the morning margin run. (Primer ch. 21)",
+  "**How experts say it.** ‘Is it on the restricted list?’ asks compliance whether the firm may trade a stock about which someone has received inside information. ‘Did we get a locate?’ asks whether the trader obtained a prime broker’s confirmation that stock can be borrowed before shorting it. ‘Breaks are clean’ means operations has reconciled every position and cash balance with the prime brokers and administrator. ‘The NAV triggers are too tight’ means the GC thinks the prime brokerage agreement lets the prime broker terminate too early after losses. (Primer ch. 21)"
+ ],
+ "wrong": [
+  "**Trap.** Allocating fills by account preference. Cherry-picking better fills into favoured accounts breaches fiduciary duty; allocation must be pre-set and at one average.",
+  "**Letting PMs police their own limits.** Risk managers must measure and enforce limits independently of the portfolio managers whose P&L they constrain."
+ ],
+ "links": [
+  "HF3",
+  "HF17",
+  "OP1",
+  "IN7"
+ ],
+ "recall": [
+  [
+   "Average price?",
+   "$40.124."
+  ],
+  [
+   "Northbridge allocation?",
+   "150,000 shares."
+  ],
+  [
+   "What failed at Weavering?",
+   "Valuation via related-party swaps."
+  ],
+  [
+   "What is an IBOR?",
+   "The firm’s own intraday book of record."
+  ]
+ ],
+ "mem": {
+  "cue": "OMS allocates, EMS executes, PMS remembers",
+  "idea": "One average price for every account.",
+  "pic": "gear"
+ }
+}

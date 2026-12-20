@@ -1,0 +1,213 @@
+{
+ "why": "CTAs trade futures by rules. This chapter defines a CTA and Godwit’s book, builds **trend signals** and a **volatility-targeted** model, surveys other signals, and shows how **correlation** turns 120 per-market budgets into total fund risk.\n\n**Why it matters.** A managed-futures fund is a different kind of prime client. It borrows no stock, takes no margin loan and rarely holds a security other than Treasury bills, yet it can run ten or twenty times its capital in futures notional across every major exchange from Chicago to Osaka, Hong Kong and Sydney. Its relationship is with the clearing side of the bank: the FCM that guarantees its trades, holds its margin, pays it interest and absorbs the loss if a limit move or a negative price leaves the account in deficit. Because many CTAs follow similar signals, their trading also moves markets, which is why every desk on the trading floor watches estimates of what the ‘trend followers’ will buy or sell next. (Primer ch. 42)",
+ "flow": {
+  "h": "Daily CTA loop",
+  "s": [
+   [
+    "Signals",
+    "Trend, carry, macro per market."
+   ],
+   [
+    "Volatility",
+    "60-day $ vol per contract."
+   ],
+   [
+    "Size",
+    "Budget ÷ $ vol × signal."
+   ],
+   [
+    "Aggregate",
+    "Check total risk with correlations."
+   ],
+   [
+    "Execute",
+    "Futures via executing brokers, give-up to FCM."
+   ],
+   [
+    "Margin",
+    "T-bills as collateral."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Trend signal",
+   "tex": "s_i=\\text{sign}(r_{i,L})\\ \\ \\text{or}\\ \\ \\min\\!\\big(1,\\tfrac{r_{i,L}}{\\sigma_i\\sqrt L}\\big)",
+   "say": "Time-series momentum.",
+   "vars": [
+    [
+     "L",
+     "lookback"
+    ]
+   ],
+   "der": [
+    [
+     "Crossover.",
+     "+1\\ \\text{if}\\ MA_{20}>MA_{120}"
+    ]
+   ]
+  },
+  {
+   "n": "Volatility-targeted size",
+   "tex": "n_i=s_i\\frac{b}{\\sigma_{\\$,i}}",
+   "say": "Contracts so each market carries the same risk.",
+   "vars": [
+    [
+     "b",
+     "$4.5m"
+    ]
+   ],
+   "der": [
+    [
+     "Rises in calm.",
+     "falls in stress"
+    ]
+   ]
+  },
+  {
+   "n": "Total risk",
+   "tex": "\\sigma_P=b\\sqrt{N+N(N-1)\\rho}",
+   "say": "Correlation sets aggregate risk.",
+   "vars": [
+    [
+     "N",
+     "120"
+    ],
+    [
+     "\\rho",
+     "0, 0.1"
+    ]
+   ],
+   "der": [
+    [
+     "ρ = 0.",
+     "\\$49.3\\text{m}"
+    ],
+    [
+     "ρ = 0.1.",
+     "\\$177\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Godwit’s registration",
+   "tag": "Illustrative (primer ch. 42, Table 42.2)",
+   "lines": [
+    "Registered **CPO and CTA**, NFA member, SEC adviser.",
+    "Margin ≈**12%** of NAV: no 4.13(a)(3) exemption.",
+    "Singapore affiliate holds an MAS fund management licence."
+   ],
+   "r": "CTAs are regulated by their futures use."
+  },
+  {
+   "t": "Correlation in stress",
+   "tag": "Illustrative (primer ch. 42)",
+   "lines": [
+    "At ρ = 0.1, risk ≈ target **$180m**.",
+    "When bonds and equities move together, ρ rises and risk overshoots.",
+    "Funds cut budgets or cap sector risk."
+   ],
+   "r": "Diversification is a calm-weather number."
+  },
+  {
+   "t": "Godwit’s risk budget and the correlation problem",
+   "tag": "Illustrative, Primer ch. 42, 42.4 Position sizing",
+   "lines": [
+    "**Set-up.** Godwit runs 120 markets, each at $4.5m of annual risk at full signal.",
+    "If positions were uncorrelated (ρ = 0): $4.5m × √120 = $49.3m, 3.3% of NAV. Diversification alone would leave the fund far below its target.",
+    "Positions are not independent: bond futures move together, and so do equity indices. At an average ρ of 0.1: $4.5m × √(120 × 12.9) = $177m, 11.8% of NAV, close to the 12% target ($180m).",
+    "In a crisis many trends line up: long bonds, short equities, long the dollar. At ρ = 0.3: $4.5m × √(120 × 36.7) = $299m, 19.9% of NAV.",
+    "To stay at 12%, the portfolio overlay must cut every position by 180 ÷ 299 = 0.60. Godwit therefore estimates correlations daily and scales the book down when trends converge, which also cuts margin."
+   ],
+   "src": "Primer ch. 42, 42.4 Position sizing"
+  },
+  {
+   "t": "What Northbridge earns from Godwit",
+   "tag": "Illustrative, Primer ch. 42, 42.8 Prime economics and risks",
+   "lines": [
+    "**Set-up.** Godwit trades about 500,000 round turns a year. Northbridge clears half its futures, executes a quarter of its volume, holds $81m of its initial margin ($69m in bills, $12m in cash) and $37.5m of its excess cash, and is its FX prime broker.",
+    "Clearing: 250,000 round turns × $1.00 = $0.25m.",
+    "Execution: 125,000 round turns × $1.50 = $0.19m.",
+    "Cash spread: $49.5m of cash × 25bp below the rate Northbridge earns = $0.12m.",
+    "Share-class hedging: $450m rolled monthly, $5.4bn a year × 1bp = $0.54m.",
+    "FX prime fees on forwards and NDFs given up by other dealers: about $60bn a year × $4 per million = $0.24m.",
+    "Total about $1.34m a year, 9bp of Godwit’s NAV. Against it, Northbridge’s capital requirement rises by 8% of the risk margin, essentially the exchange maintenance margin, on Godwit’s positions: about $6m if maintenance margin is $74m (the $81m of initial margin divided by a typical 1.1 ratio of initial to maintenance margin): a small amount of capital for the revenue, but a large gap risk if markets move beyond the margin."
+   ],
+   "src": "Primer ch. 42, 42.8 Prime economics and risks"
+  }
+ ],
+ "table": {
+  "t": "Managed futures at a glance",
+  "h": [
+   "Item",
+   "CTA"
+  ],
+  "r": [
+   [
+    "Return",
+    "Trends, carry, T-bill interest"
+   ],
+   [
+    "Vol target",
+    "10–15%"
+   ],
+   [
+    "Margin/equity",
+    "≈10%"
+   ],
+   [
+    "Gross notional",
+    "10–25× NAV"
+   ],
+   [
+    "Instruments",
+    "Bond, rate, index, FX, commodity futures; NDFs"
+   ]
+  ],
+  "cap": "Primer ch. 42, Table 42.1."
+ },
+ "desk": [
+  "Godwit: New York LP with a Singapore team; registered CPO and CTA, NFA member, SEC adviser; Cayman master.",
+  "Instruments: bond, short-rate, equity-index, currency and commodity futures; forwards and NDFs.",
+  "Other signals: carry, value, macro data, seasonality.",
+  "The prime’s role is FCM clearing, give-ups, FX prime and cross-margining; collateral is mostly T-bills.",
+  "CTA clients ask primes for FCM clearing, FX prime and margin offsets; their positions are public-ish through CFTC COT data.",
+  "**On the desk.** The desk watches four indicators for CTA flows. The CFTC’s Commitments of Traders reports show, from each Tuesday’s positions, ‘leveraged funds’ in financial futures (hedge funds, registered CTAs and CPOs) and ‘managed money’ in commodities. Bank estimates of CTA positioning and trigger levels, the prices at which models flip, are estimates and should be quoted as such. Trend-strength measures, such as the gap between short and long moving averages or the SG Trend Indicator’s reversal prices, show how close flips are. And exchange margin changes, which force all CTAs to reduce or fund positions at once. (Primer ch. 42)",
+  "**How experts say it.** ‘We are at 9% margin-to-equity, rolling bonds this week’: initial margin is 9% of NAV and the quarterly bond roll is under way. ‘The CTAs are max long and the trigger is 2% away’: bank models show trend followers fully long, and a 2% fall would flip them to selling. ‘We are running at 70% of vol target’: correlation or volatility has risen, and the overlay has cut positions. (Primer ch. 42)"
+ ],
+ "wrong": [
+  "**Trap.** Adding markets to diversify without modelling correlation. Total risk depends on ρ, which rises in stress exactly when it matters.",
+  "**Quoting one industry size for managed futures.** BarclayHedge reported $353.7bn in Q2 2026 while Form PF covers $64bn in 41 large funds; SG and HFR indices measure performance, not assets."
+ ],
+ "links": [
+  "MP2",
+  "MP14",
+  "FX5",
+  "FX6"
+ ],
+ "recall": [
+  [
+   "Risk at ρ = 0?",
+   "$49.3m."
+  ],
+  [
+   "At ρ = 0.1?",
+   "$177m."
+  ],
+  [
+   "Typical vol target?",
+   "10–15%."
+  ],
+  [
+   "Margin to NAV?",
+   "≈12% at Godwit."
+  ]
+ ],
+ "mem": {
+  "cue": "Follow trend, size by vol",
+  "idea": "Correlation decides total risk.",
+  "pic": "compass"
+ }
+}

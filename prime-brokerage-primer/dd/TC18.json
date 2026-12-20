@@ -1,0 +1,175 @@
+{
+ "why": "Why do order signs persist yet prices stay unpredictable? This chapter measures **sign memory** and builds the **propagator**.\n\n**Why it matters.** Every algorithm Northbridge runs for its clients turns one large order into a long run of small orders on the same side, and every market maker it clears for has to live with those runs. The runs make order flow predictable: a purchase is usually followed by another purchase, for hundreds of orders. If each purchase pushed the price up for good, prices would trend and anyone could profit from the trend. They do not, and the reason is that the impact of each order fades in just the way needed to cancel the predictability. For anyone heading into high-frequency trading, the memory of order flow is one of the most reliable signals there is, and the fading of impact decides how long an edge lasts. For a prime broker, the same facts decide how its algorithms should hide their orders, how its transaction-cost analysis should separate the impact that fades from the impact that stays, and how much one-sided flow its market-maker clients must be able to absorb. (Primer ch. 126A)",
+ "flow": {
+  "h": "Memory and decay",
+  "s": [
+   [
+    "Split",
+    "Metaorders into children."
+   ],
+   [
+    "Persist",
+    "Signs correlate."
+   ],
+   [
+    "Impact",
+    "Each order moves price."
+   ],
+   [
+    "Decay",
+    "G(ℓ) falls."
+   ],
+   [
+    "Balance",
+    "Prices stay unpredictable."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Propagator",
+   "tex": "m_t=m_0+\\sum_{s<t}G(t-s)\\varepsilon_s",
+   "say": "Decaying impact of past orders.",
+   "vars": [
+    [
+     "G(\\ell)",
+     "0.10/ℓ⁰·²⁵"
+    ]
+   ],
+   "der": [
+    [
+     "Ten buys.",
+     "0.70\\text{c}"
+    ]
+   ]
+  },
+  {
+   "n": "Persistence",
+   "tex": "P=\\frac{1+C(1)}{2}",
+   "say": "Chance next sign repeats.",
+   "vars": [
+    [
+     "C(1)",
+     "0.33"
+    ]
+   ],
+   "der": [
+    [
+     "P.",
+     "0.67"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Ten purchases",
+   "tag": "Illustrative (primer ch. 126A)",
+   "lines": [
+    "Ten purchases in Halden Suppose each Halden market order moves the price 0.10 cents by the next order, and that its impact then fades as the lag to the power −0.25: G(ℓ) = 0.10 ÷ ℓ0.25 cents.",
+    "Between 10:00:00 and 10:00:02, ten purchases arrive in a row, and nothing else happens.",
+    "Just before the eleventh order, the first purchase is ten orders old and contributes G(10) = 0.10 ÷ 100.25 = 0.056 cents.",
+    "The last is one order old and contributes G(1) = 0.10 cents.",
+    "Adding up all ten, G(1) + G(2) + … + G(10), gives 0.10 × 6.96 = 0.70 cents.",
+    "With permanent impact the ten would have added 10 × 0.10 = 1.00 cent.",
+    "The fading has taken back 0.30 cents while the purchases were still arriving."
+   ],
+   "r": "If the next hundred orders are evenly balanced, the ten purchases keep fading: a hundred orders after the last of them, what is left is about 0.31 cents, under a third of what permanent impact would leave."
+  },
+  {
+   "t": "Imbalance",
+   "tag": "Illustrative (primer ch. 126A)",
+   "lines": [
+    "Imbalance in a hundred Halden orders Suppose Halden’s order flow has Intel’s memory, and Larch measures the share of purchases in each window of 100 market orders.",
+    "If signs were coin tosses, the net imbalance, purchases minus sales, divided by 100, would have a standard deviation of √100 ÷ 100 = 0.10.",
+    "A typical window would hold between 45 and 55 purchases.",
+    "With Intel’s memory the variance is 13.4 times larger, so the standard deviation is √13.4 × 0.10, about 0.36.",
+    "A typical window holds between 32 and 68 purchases, and a window of 80 purchases and 20 sales is not unusual.",
+    "An imbalance of 0.5, at least 75 orders on one side, is five standard deviations for coin tosses, rarer than one window in a million."
+   ],
+   "r": "In Intel’s day a quarter of all windows of 100 orders were that one-sided, most of them towards sales; in Microsoft and Amazon, about one in eleven."
+  },
+  {
+   "t": "Ten orders in Halden",
+   "tag": "Primer ch. 126A, 126A.1 What order flow is",
+   "lines": [
+    "**Set-up.** Between 10:00:00 and 10:00:04 on Wednesday 16 December 2026, Halden’s tape shows ten market orders: purchase, purchase, purchase, sale, purchase, purchase, purchase, purchase, sale, sale.",
+    "The signs are +1, +1, +1, −1, +1, +1, +1, +1, −1 and −1.",
+    "There are nine pairs of neighbours. Six agree: the first two pairs, the three pairs inside the run of four purchases and the last pair of sales. Three disagree.",
+    "Each agreeing pair gives a product of +1 and each disagreeing pair −1, so C(1) = (6 − 3) ÷ 9 = 0.33.",
+    "The chance of the same sign is (1 + 0.33) ÷ 2 = 0.67, the six pairs in nine.",
+    "Ten orders are far too few to measure anything. Intel’s 9,088 market orders that day gave C(1) = 0.625: the next order had the same sign 81% of the time."
+   ],
+   "src": "Primer ch. 126A, 126A.1 What order flow is"
+  },
+  {
+   "t": "How much has come back?",
+   "tag": "Illustrative, Primer ch. 126A, 126A.8 What it means for Northbridge",
+   "lines": [
+    "**Set-up.** Kestrel’s algorithm buys 200,000 Halden steadily from 10:00 to 15:00, and when the last child order is filled the mid-price is 12 cents above where it was at 10:00. Suppose all of the rise is impact, none of it news, and that each child order’s impact fades as Intel’s did between ten and 500 orders after an order, with a power of about 0.26. Adding up the fading impacts of five hours of child orders, as formula (126A.4) does, gives the share of the rise still in the price at each moment after the last fill.",
+    "After 30 minutes, about 89% is still there: 10.7 cents. A report that measures reversion at 30 minutes sees only 1.3 cents come back.",
+    "At the close, an hour after the last fill, about 84%: 10.1 cents.",
+    "At 15:00 the next day, a full trading day of six and a half hours later, about 64%: 7.7 cents.",
+    "A report that treated the 30-minute price as the permanent level would put 10.7 cents down to information, when most of it is fading impact that the order itself caused."
+   ],
+   "src": "Primer ch. 126A, 126A.8 What it means for Northbridge"
+  }
+ ],
+ "table": {
+  "t": "Concepts",
+  "h": [
+   "Term",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "C(ℓ)",
+    "Sign autocorrelation"
+   ],
+   [
+    "γ",
+    "Decay exponent"
+   ],
+   [
+    "G(ℓ)",
+    "Propagator kernel"
+   ]
+  ],
+  "cap": "Primer ch. 126A."
+ },
+ "desk": [
+  "γ = α − 1 links sign memory to metaorder size distribution.",
+  "With Intel’s memory, 100-order imbalance is far more variable than 0.10.",
+  "Propagator kernels are fitted from data.",
+  "Impact decay matters for execution scheduling.",
+  "Desk shorthand: Quants fit kernels to tick data."
+ ],
+ "wrong": [
+  "**Trap.** Assuming impact is permanent. Most of a single order’s impact fades; only the information part stays.",
+  "**Reading persistent order flow as predictable prices.** Buy and sell signs are long-memory, but fading impact cancels it, so returns remain close to uncorrelated."
+ ],
+ "links": [
+  "TC6",
+  "TC19",
+  "MP18"
+ ],
+ "recall": [
+  [
+   "P(same)?",
+   "[1 + C(1)]/2."
+  ],
+  [
+   "Ten buys?",
+   "0.70c."
+  ],
+  [
+   "Cause?",
+   "Splitting."
+  ]
+ ],
+ "mem": {
+  "cue": "Signs persist, impact fades",
+  "idea": "Order signs persist for hours while each order’s impact fades; the two offset so prices stay unpredictable.",
+  "pic": "seesaw"
+ }
+}

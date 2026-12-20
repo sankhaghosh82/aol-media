@@ -1,0 +1,148 @@
+{
+ "why": "Clients run on prime data. This chapter covers the **report suite**, **channels** and **definitions**.\n\n**Why it matters.** A hedge fund never sees its prime broker’s ledgers. It sees reports. Every number the treasurer acts on, from the morning margin excess to the fee on a crowded short, arrives as a file, a screen or a message, and the fund’s administrator, auditor, investors and regulators all build on the same data. When the data is late the fund trades blind; when it is wrong, the error flows into the net asset value (NAV), the risk report and, at worst, a regulatory filing that carries the manager’s signature. For the prime, reporting is the part of the service a client judges every morning, and a regulatory exposure in its own right: the largest banks have paid millions of dollars for errors in short interest, trade data and swap data. (Primer ch. 116)",
+ "flow": {
+  "h": "Data flow",
+  "s": [
+   [
+    "Ledgers",
+    "Books and records."
+   ],
+   [
+    "Batch",
+    "Statements."
+   ],
+   [
+    "Files",
+    "SFTP."
+   ],
+   [
+    "Real time",
+    "Drop copy."
+   ],
+   [
+    "API",
+    "Intraday."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "P&L attribution",
+   "tex": "PnL=\\Delta P+\\Delta FX+F+D",
+   "say": "Split by source.",
+   "vars": [
+    [
+     "F",
+     "financing"
+    ],
+    [
+     "D",
+     "dividends"
+    ]
+   ],
+   "der": [
+    [
+     "Daily.",
+     "and MTD"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Channels",
+   "tag": "Primer ch. 116, Table 116.2",
+   "lines": [
+    "**Portal**: screens for people, such as the treasurer checking morning excess.",
+    "**SFTP file**: batch files for systems, such as the administrator’s position and cash loads.",
+    "**FIX drop copy**: real-time copies of fills for the fund’s OMS and risk.",
+    "**API** and **Swift** messages: MT535 for holdings, MT536 for transactions and MT950 for cash.",
+    "The statement after the batch remains the document of record whatever the channel."
+   ],
+   "r": "Choose the channel by use: people read portals, systems need files and messages, and only the statement settles a dispute."
+  },
+  {
+   "t": "Dictionary",
+   "tag": "Primer ch. 116",
+   "lines": [
+    "A data dictionary defines every field in every report: its name, format and allowed values.",
+    "It says, for example, whether a quantity is trade-date or settled, which source and time the price uses, and which FX rate converts it.",
+    "Together with a service schedule of delivery times it is part of the service the fund buys.",
+    "Without it two systems can read the same file differently and reconcile to the wrong answer."
+   ],
+   "r": "Data needs definitions: ask for the dictionary before the first file, not after the first break."
+  },
+  {
+   "t": "Linnet’s October month-end pack",
+   "tag": "Illustrative, Primer ch. 116, 116.5 Data quality and reconciliation",
+   "lines": [
+    "From Northbridge. October’s last business day was Friday 30 October. The month-end statement and the position, P&L, financing, borrow and cash files land by SFTP early on Saturday October, Hong Kong time, at official closes. The financing and borrow invoice follows on the third business day; swap statements show the monthly reset on Linnet’s $0.4bn of Korean, Taiwanese, Indian and China A swaps.",
+    "To the administrator. With Linnet’s authority Northbridge sends the same files plus MT535 holdings and MT950 cash statements. The administrator reconciles both primes against its books and strikes the October NAV.",
+    "Back to Northbridge. Linnet sends the administrator’s NAV, a monthly risk report and, under its information covenant, any name above 1% of shares outstanding: Company Q, at 2.5%, is on the list.",
+    "The short-position check. Each day, and for the Friday markets on 6 November, Linnet’s compliance team combines both primes and its swaps, divides by shares outstanding from its golden source and tests against Table 116.5. E, Q and V are reportable; W is not Linnet’s.",
+    "The break. On Tuesday 3 November the reconciliation showed the administrator with 2.1m shares short in E but Linnet’s position engine with 1.7m. Before the split Linnet was short 0.55m at Northbridge and 0.4m at the second prime: 0.95m of 200m, or 0.475%. On 2 November the split doubled both and Linnet sold 0.2m more at Northbridge: 1.1m + 0.2m = 1.3m. The second prime’s file still showed 0.4m.",
+    "Why it mattered. Linnet’s engine computed (1.3m + 0.4m) ÷ 400m = 0.425%, below 0.5%. The truth was (1.3m + 0.8m) ÷ 400m = 0.525%, so Linnet would be named. The calculation date was Monday 2 November; Tuesday 3 November was a Japanese holiday, so the report was due at Northbridge Securities Japan, the broker that executed the trades, by 10:00 on Thursday 5 November.",
+    "Cause and fix. The second prime had applied the split factor to long positions but not to the stock-loan side of the short, where the event awaited the lender’s confirmation. It corrected its file on 4 November; Linnet reported that day and logged a reference-data break, aged one day, resolved."
+   ],
+   "src": "Primer ch. 116, 116.5 Data quality and reconciliation"
+  }
+ ],
+ "table": {
+  "t": "Reports",
+  "h": [
+   "Report",
+   "Frequency"
+  ],
+  "r": [
+   [
+    "Position",
+    "Daily, intraday"
+   ],
+   [
+    "P&L",
+    "Daily, month-end"
+   ],
+   [
+    "Margin",
+    "Daily"
+   ]
+  ],
+  "cap": "Primer ch. 116, Table 116.1."
+ },
+ "desk": [
+  "Drop copies come over FIX from executing brokers or venues.",
+  "SFTP files: positions, trades, cash, margin, financing, borrow, CAs.",
+  "Data dictionaries prevent field misreads.",
+  "What-if margin tools let clients test trades.",
+  "Desk shorthand: ‘Recs’ and ‘breaks’.",
+  "**On the desk.** Desk vocabulary differs between banks, and the same word can mean different things at two primes. ‘The file landed’ means a daily file arrived. ‘Tie out’ means to reconcile two sets of numbers to zero difference. A ‘stale price’ has not updated when it should have. A ‘golden copy’ is the agreed master version of a piece of data, and ‘static’ is reference data that rarely changes, such as an identifier or a settlement instruction. Ask what a term means before relying on it. (Primer ch. 116)"
+ ],
+ "wrong": [
+  "**Trap.** Treating a portal screen as the record. The statement after the batch is the document of record.",
+  "**Letting the administrator rely on the manager’s copy of prime data.** It should take data directly from each prime, with the fund’s authority, so errors are caught independently."
+ ],
+ "links": [
+  "OP4",
+  "TC13",
+  "OP6"
+ ],
+ "recall": [
+  [
+   "Record?",
+   "Statement."
+  ],
+  [
+   "Fastest?",
+   "Drop copy."
+  ],
+  [
+   "Dictionary?",
+   "Field definitions."
+  ]
+ ],
+ "mem": {
+  "cue": "One ledger, many views",
+  "idea": "One ledger feeds many views; reconcile the prime’s statement against the fund’s records every day.",
+  "pic": "lens"
+ }
+}

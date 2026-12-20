@@ -1,0 +1,163 @@
+{
+ "why": "Finance people need the basics of **computers and networks** to understand speed. This chapter covers cycles, the **memory ladder**, the kernel, **TCP/UDP** and **latency**.\n\n**Why it matters.** Every product a prime broker sells now runs through machines. Direct market access, sponsored access, smart order routing, real-time margin and locates all depend on how fast a computer reacts, how reliably a network delivers and how accurately a clock stamps each event. A head of electronic trading who cannot say why a software risk check takes microseconds while a hardware one takes nanoseconds cannot price the product, size its risk or answer a client who is choosing between two primes. This chapter gives a reader with no technical background the vocabulary of computers, networks and time that the rest of Volume X assumes, with every speed expressed in numbers that can be compared. (Primer ch. 120)",
+ "flow": {
+  "h": "A message’s journey",
+  "s": [
+   [
+    "CPU",
+    "Cycles."
+   ],
+   [
+    "Memory",
+    "Cache to RAM."
+   ],
+   [
+    "Kernel",
+    "Context switch."
+   ],
+   [
+    "NIC",
+    "Serialise."
+   ],
+   [
+    "Fibre",
+    "Propagate."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Propagation",
+   "tex": "t_p=\\frac{d\\,n}{c}",
+   "say": "Distance over signal speed.",
+   "vars": [
+    [
+     "n",
+     "1.468"
+    ],
+    [
+     "d",
+     "100 km"
+    ]
+   ],
+   "der": [
+    [
+     "t_p.",
+     "489.7\\ \\mu s"
+    ]
+   ]
+  },
+  {
+   "n": "Serialisation",
+   "tex": "t_s=\\frac{8B}{R}",
+   "say": "Bits over line rate.",
+   "vars": [
+    [
+     "B",
+     "1,500"
+    ],
+    [
+     "R",
+     "10 Gbit/s"
+    ]
+   ],
+   "der": [
+    [
+     "t_s.",
+     "1.2\\ \\mu s"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Pipe vs distance",
+   "tag": "Primer ch. 120",
+   "lines": [
+    "Sending **1 MB** takes about **800 µs** at 10 Gb/s and **80 µs** at 100 Gb/s: bandwidth matters for bulk data.",
+    "An order message is a few hundred bytes, so its serialisation time is tiny at either speed.",
+    "Over **100 km** of fibre, at 4.897 µs per km, it still takes **489.7 µs** one way whatever the line speed.",
+    "Only moving closer, or a straighter or faster medium, cuts that."
+   ],
+   "r": "Distance wins for orders: co-locate rather than buy a fatter pipe."
+  },
+  {
+   "t": "Where a microsecond goes",
+   "tag": "Primer ch. 120, 120.4 Bandwidth and latency",
+   "lines": [
+    "**Set-up.** All inputs are from the sources cited in Sections 120.1 to 120.4; the arithmetic is checked in Python.",
+    "Clock. At GHz one cycle is 1 ÷ 4 = 0.25 ns.",
+    "Memory. On the Skylake measurement a RAM fetch is 42 × 0.25 + 51 = 61.5 ns, or 246 cycles. Norvig’s typical 100 ns is 100 ÷ 0.25 = 400 cycles. One cache miss to RAM costs the core hundreds of steps.",
+    "The kernel. A context switch of 3.0–4.5 µs is 3,000 ÷ 0.5 = 6,000 to 4,500 ÷ 0.5 = 9,000 L1 fetches at Norvig’s 0.5 ns; even pinned to one core, 1.3 µs is 2,600.",
+    "The wire. Serialising a 1,500-byte packet at 10 Gbit/s takes 12,000 ÷ 10 = 1,200 ns = 1.2 µs, the time light takes through 1.2 ÷ 4.897 = 0.245 km, about 245 m, of fibre.",
+    "Bandwidth against latency. A file of 1 megabyte (1,000,000 bytes, 8,000,000 bits) takes 8,000,000 ÷ 10,000,000,000 s = 800 µs to send at 10 Gbit/s and 80 µs at 100 Gbit/s. But 100 km of fibre still takes 100 × 4.897 = 489.7 µs at any line rate. A faster pipe shortens the send time; it never shortens the distance.",
+    "Kestrel’s order (illustrative, Chapter 124). The 600 µs one-way leg from Kestrel’s vendor-hosted execution management system (EMS) in Manhattan to Northbridge’s gateway in Secaucus would be 600 ÷ 4.897 = 122.5 km of fibre if it were pure distance. It is not: Manhattan and Secaucus are neighbours in the New York metropolitan area, and most of the 600 µs is the vendor network’s switches, routers, queues and software. By contrast, the metro fibre from Secaucus to Carteret, about 41 km of route at 4.897 µs per km, is 41 × 4.897 = 200.8 µs, about 200 µs, almost all of it propagation; the straight line of about 27.7 km between the town centres would be 27.7 × 4.897 = 135.6 µs. Finding which part of a delay is physics and which is equipment is the theme of Chapter 127."
+   ],
+   "src": "Primer ch. 120, 120.4 Bandwidth and latency"
+  }
+ ],
+ "table": {
+  "t": "TCP vs UDP",
+  "h": [
+   "",
+   "TCP",
+   "UDP"
+  ],
+  "r": [
+   [
+    "Loss",
+    "Resent",
+    "Lost"
+   ],
+   [
+    "Order",
+    "Guaranteed",
+    "Not"
+   ],
+   [
+    "Use",
+    "Orders, FIX",
+    "Market data"
+   ]
+  ],
+  "cap": "Primer ch. 120, Table 120.2."
+ },
+ "desk": [
+  "1 ms = 1,000 µs = 1,000,000 ns.",
+  "Norvig: L1 0.5 ns, L2 7 ns, RAM 100 ns, disk seek 8 ms.",
+  "Fibre group index ≈1.468.",
+  "Pinning a thread to a core cuts a context switch to ~1.3 µs.",
+  "Desk shorthand: ‘Kernel bypass’ and ‘multicast’.",
+  "**On the desk.** When a prime’s electronic-trading team reviews a slow day, it asks for the latency distribution, not the average, and it asks where the p99 moved. A median that rose from 15 µs to 16 µs is noise. A p99 that rose from 40 µs to 400 µs during the open means something queued or something was switched out, and the client whose orders sat in that tail will have noticed. (Primer ch. 120)",
+  "**How experts say it.** ‘We dropped packets on the A feed but the B feed filled it’ means the firm takes two identical multicast copies of the market data over separate paths and merges them, so a packet lost on one is usually present on the other (Chapter 123). ‘The session bounced’ means a TCP order-entry connection dropped and was re-established; with cancel-on-disconnect on, the client’s resting orders were cancelled when it dropped (Chapter 125). ‘That’s a hop’ means one more switch or router on the path, each adding delay. (Primer ch. 120)",
+  "**On the desk.** A prime’s time team owns the grandmasters, the GPS antennas and the PTP network in every site, and monitors each server’s offset from UTC. If the GPS signal fails, a good grandmaster ‘holds over’ on its own oscillator for a while and raises an alarm. The question to ask a technology head is not ‘do you use PTP?’ but ‘what is your worst server’s offset at the p99, how do you prove it to the regulator, and what happens when the roof antenna goes dark?’ (Primer ch. 120)"
+ ],
+ "wrong": [
+  "**Trap.** Buying bandwidth to cut latency. For small order messages the distance and the software path dominate.",
+  "**Optimising clock speed before memory.** Cache misses, not clock rate, dominate most trading code: about 1 ns from L1 against 60–100 ns from RAM."
+ ],
+ "links": [
+  "TC1",
+  "TC11",
+  "MP23"
+ ],
+ "recall": [
+  [
+   "Cycle?",
+   "0.25 ns."
+  ],
+  [
+   "Per km?",
+   "4.897 µs."
+  ],
+  [
+   "Market data?",
+   "UDP."
+  ]
+ ],
+ "mem": {
+  "cue": "Width vs length",
+  "idea": "Bandwidth is the width of the pipe, latency its length: for small order messages distance and the software path dominate.",
+  "pic": "pipe"
+ }
+}

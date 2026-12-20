@@ -1,0 +1,204 @@
+{
+ "why": "A prime’s stress testing draws on history. This casebook defines **stress exposure**, then works through crises from 1987 to 2026 by **what broke, who lost, and what failed**, and what each added to house scenarios and rules.\n\n**Why it matters.** Every control in this volume was written after somebody lost money. The concentration add-on in Chapter 52 exists because of Archegos; the 140% reuse limit and the daily client-asset report in Chapter 54 exist because of Lehman; the gap component of the house scenario exists because of the Swiss franc. A credit officer who knows which crisis produced which control can defend it in committee. This chapter reads twenty episodes for their risk lessons. The stories themselves are told elsewhere: Chapter 11 has the history, Chapter 3M why liquidity vanished in the crashes and the circuit breakers that followed, Chapter 29 the fund failures, Chapter 48 the de-grossing episodes of 2024–2026 and Chapter 71 Archegos. (Primer ch. 91)",
+ "flow": {
+  "h": "Using a case as a scenario",
+  "s": [
+   [
+    "What broke",
+    "The market mechanism."
+   ],
+   [
+    "Who lost",
+    "Funds, primes, lenders."
+   ],
+   [
+    "What failed",
+    "The assumption."
+   ],
+   [
+    "Scenario",
+    "Shock size and correlation."
+   ],
+   [
+    "Rule",
+    "Add-on, limit or process."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stress exposure",
+   "tex": "SE=\\max(0,\\ L_{stress}-R)",
+   "say": "Loss in the severe scenario beyond the requirement.",
+   "vars": [
+    [
+     "L_{stress}",
+     "house scenario"
+    ],
+    [
+     "R",
+     "margin requirement"
+    ]
+   ],
+   "der": [
+    [
+     "Why R not equity.",
+     "excess can be withdrawn"
+    ]
+   ]
+  },
+  {
+   "n": "Quant quake size",
+   "tex": "z=\\frac{\\ell}{\\sigma_d}",
+   "say": "Loss relative to normal daily volatility.",
+   "vars": [
+    [
+     "\\ell",
+     "6.85%"
+    ],
+    [
+     "\\sigma_d",
+     "0.52%"
+    ]
+   ],
+   "der": [
+    [
+     "Primer’s multiple.",
+     "7.6\\times"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "19 October 1987",
+   "tag": "Observed (primer ch. 91)",
+   "lines": [
+    "Dow **−22.6%** (508 points), S&P −20.5%.",
+    "Portfolio insurers sold index futures as prices fell.",
+    "Lesson: dynamic hedges assume continuous markets."
+   ],
+   "r": "Gap risk belongs in scenarios."
+  },
+  {
+   "t": "AIG securities lending, 2008",
+   "tag": "Observed (primer ch. 91)",
+   "lines": [
+    "US pool **$76bn** at the 2007 height; **60%** in RMBS.",
+    "Loss came from reinvesting cash collateral, not lending.",
+    "Lesson: the cash leg of lending is a risk book."
+   ],
+   "r": "Collateral reinvestment can sink a lender."
+  },
+  {
+   "t": "An Archegos-like book under Northbridge’s framework",
+   "tag": "Illustrative, Primer ch. 91, 91.2 2015 to 2021",
+   "lines": [
+    "**Set-up.** Turnstone Family Office, an illustrative client that is not a cast member, holds $10bn of long portfolio swaps at Northbridge, beta 1.2. Its five largest positions total $7bn, each about 15 days of ADTV at 20% participation. Northbridge holds a 10% independent amount, $1.0bn.",
+    "Market leg: $10bn × 20% × 1.2 = $2.4bn. Five largest longs, further −40%: $7bn × 40% = $2.8bn.",
+    "Crowded longs among the other $3bn, assumed $1bn: $1bn × 15% = $0.15bn. Close-out on the top five, assumed at 5%: $0.35bn.",
+    "Stress loss = $5.7bn; stress exposure = $5.7bn − $1.0bn = $4.7bn.",
+    "That is about 12 times the HF-1 maximum of $400m and almost four times the board’s $1.2bn appetite. As a family office Turnstone needs credit committee approval at any size, and any excess above 25% goes to the chief risk officer (CRO) and, within two business days, the chair of the board risk committee."
+   ],
+   "src": "Primer ch. 91, 91.2 2015 to 2021"
+  },
+  {
+   "t": "Osprey’s excess on November",
+   "tag": "Illustrative, Primer ch. 91, 91.4 2024 to 2026",
+   "lines": [
+    "**Set-up.** Osprey Technology Partners, a $1.5bn technology fund graded HF-5, has a $75m limit. Its exposure went from $68m (91%) to $92m.",
+    "Excess = $92m − $75m = $17m, or 22.7% of the limit.",
+    "An excess of 10–25% is for the head of hedge fund credit, who allows a temporary excess to Friday 13 November with a remediation plan; above 10%, it goes in the November report to the board risk committee.",
+    "It would go to the CRO if it grew above 25% (exposure above $93.75m) or lasted more than ten business days. Osprey’s 60-day margin lock-up means Northbridge cannot simply raise margin; the fund has to cut its largest longs or post margin voluntarily (Chapters 81 and 108)."
+   ],
+   "src": "Primer ch. 91, 91.4 2024 to 2026"
+  }
+ ],
+ "table": {
+  "t": "Crises and what failed",
+  "h": [
+   "Year",
+   "What broke",
+   "What failed"
+  ],
+  "r": [
+   [
+    "1987",
+    "Portfolio insurance",
+    "Continuity"
+   ],
+   [
+    "1998",
+    "LTCM",
+    "Hedges and leverage"
+   ],
+   [
+    "2007",
+    "Quant factors",
+    "Crowding"
+   ],
+   [
+    "2008",
+    "Bear, Lehman, AIG",
+    "Funding; reinvestment"
+   ],
+   [
+    "2015",
+    "CHF floor, China margin",
+    "Pegs; margin loops"
+   ],
+   [
+    "2018",
+    "Inverse VIX",
+    "Hedging feedback"
+   ],
+   [
+    "2020",
+    "Treasuries",
+    "Liquidity"
+   ]
+  ],
+  "cap": "Primer ch. 91."
+ },
+ "desk": [
+  "China 2015: margin balances ≈2.27tn yuan; Shanghai −30% by 9 July; >1,400 companies suspended.",
+  "Volmageddon: XIV ($1.9bn) lost 96.3% and closed; end-of-day hedging bought volatility as it rose.",
+  "Lehman: LBIE clients became unsecured creditors for rehypothecated assets.",
+  "AIG lost not on lending securities but on long-dated RMBS bought with the cash collateral.",
+  "Risk committees name scenarios after crises: ‘run the 2015 franc’, ‘run March 2020’.",
+  "**On the desk.** Credit officers keep a ‘replay library’: each crisis turned into a scenario and run against the current book every quarter. When a new crisis happens, the first question in the credit committee is how much the replay of the last one would have lost, and whether the new one was worse. (Primer ch. 91)"
+ ],
+ "wrong": [
+  "**Trap.** Using recent volatility as the stress scenario. Crises are jumps, crowding and closures that recent history does not show.",
+  "**Assuming a price scenario covers every crisis.** Legal, suspension and limit-move risk, as in Asia in 1997–98 and China in 2015, does not appear in a price shock."
+ ],
+ "links": [
+  "HF8",
+  "HF21",
+  "RK4",
+  "RK6"
+ ],
+ "recall": [
+  [
+   "Stress exposure?",
+   "Stress loss − requirement, ≥ 0."
+  ],
+  [
+   "Dow fall 1987?",
+   "22.6%."
+  ],
+  [
+   "AIG pool in RMBS?",
+   "60%."
+  ],
+  [
+   "HF Treasury sales March 2020?",
+   "$173bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Stress loss minus requirement",
+  "idea": "History is the scenario library.",
+  "pic": "hourglass"
+ }
+}

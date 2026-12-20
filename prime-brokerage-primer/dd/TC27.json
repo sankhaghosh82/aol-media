@@ -1,0 +1,157 @@
+{
+ "why": "HFT firms are prime clients with tiny margins and huge flow. This chapter covers their **strategies**, **edge**, **messaging** and the prime’s **clearing economics** and **stress**.\n\n**Why it matters.** A high-frequency firm is a strange client for a prime broker. It ends most days nearly flat, borrows little overnight and pays fees measured in thousandths of a cent a share, yet for six and a half hours a day it can carry billions of dollars of positions that the broker has guaranteed to the clearing house. If its software misfires, the losses arrive in minutes and land on the clearing broker before anyone has spoken to the client. Clearing these firms is a good business only for a broker whose limits, technology and people work at the client’s speed. (Primer ch. 132)",
+ "flow": {
+  "h": "HFT at the prime",
+  "s": [
+   [
+    "Trade",
+    "Billions of shares."
+   ],
+   [
+    "Clear",
+    "Via the prime."
+   ],
+   [
+    "Limit",
+    "Gross and net."
+   ],
+   [
+    "Stress",
+    "6% net + 0.4% gross."
+   ],
+   [
+    "Earn",
+    "Clearing, financing, borrow."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Stress proxy",
+   "tex": "S=0.06|N|+0.004G",
+   "say": "Intraday stress.",
+   "vars": [
+    [
+     "N",
+     "$0.65bn"
+    ],
+    [
+     "G",
+     "$7.2bn"
+    ]
+   ],
+   "der": [
+    [
+     "S.",
+     "\\$67.8\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Avocet’s day",
+   "tag": "Illustrative (primer ch. 132)",
+   "lines": [
+    "Northbridge holds $500m of Avocet’s equity; limits $10bn gross and $1bn net.",
+    "Avocet trades 400 million shares over a 6.5-hour session: 400,000,000 ÷ (6.5 × 3,600) ≈ 17,100 shares a second.",
+    "Clearing: 400,000,000 × $0.00005 = $20,000 for the day, × 252 = $5.04m a year.",
+    "With $1.05m of financing spread and $0.63m of borrow fees, the total is about $6.7m, or 1.34% of the $500m equity.",
+    "Stress at the limits.",
+    "Full use of both limits gives 6% × $1bn + 0.4% × $10bn = $60m + $40m = $100m, 20% of equity.",
+    "This is the most the pre-trade limits allow."
+   ],
+   "r": "If Avocet’s OCC account carries $120m of risk charges (a separate number from the stress limit), losses above 50% of that, $60m, by about noon Chicago time would trigger a call that Northbridge must meet within 60 minutes."
+  },
+  {
+   "t": "Knight",
+   "tag": "Primer ch. 132",
+   "lines": [
+    "Knight’s positions through Avocet’s stress measure 1.",
+    "Gross = $3.5bn + $3.15bn = $6.65bn; net = $3.5bn − $3.15bn = $0.35bn long.",
+    "Stress = 6% × $0.35bn + 0.4% × $6.65bn = $21.0m + $26.6m = $47.6m.",
+    "The actual loss was more than $460m, about 9.7 times the stress figure."
+   ],
+   "r": "Knight’s positions would also have passed Avocet’s pre-trade limits: $6.65bn gross is below $10bn and $0.35bn net below $1bn."
+  },
+  {
+   "t": "A futures firm’s messaging score",
+   "tag": "Illustrative, Primer ch. 132, 132.2 Business model",
+   "lines": [
+    "**Set-up.** In one CME product group during regular hours a firm sends 70,000 new orders, 40,000 modifications and 60,000 cancellations, has 10,000 fill-and-kill orders eliminated, and trades 5,000 contracts.",
+    "Raw messages = 70,000 + 40,000 + 60,000 + 10,000 = 180,000. Above 150,000, the firm is held to the full product-group benchmark rather than a multiple of it.",
+    "Messaging score = 40,000 × 1 + 60,000 × 3 + 10,000 × 3 = 250,000.",
+    "Volume ratio = 250,000 ÷ 5,000 =",
+    "If the published benchmark were (an illustrative number; CME publishes the real ones each quarter), the firm would pay $1,000 for the day unless a waiver applied. Cancelling less, or trading more for the same messages, brings the ratio down."
+   ],
+   "src": "Primer ch. 132, 132.2 Business model"
+  }
+ ],
+ "table": {
+  "t": "Edge",
+  "h": [
+   "Item",
+   "c/share"
+  ],
+  "r": [
+   [
+    "Half spread",
+    "+0.50"
+   ],
+   [
+    "Rebate",
+    "+0.20"
+   ],
+   [
+    "Adverse selection",
+    "−0.55"
+   ],
+   [
+    "Fees",
+    "−0.11"
+   ],
+   [
+    "Net",
+    "+0.04"
+   ]
+  ],
+  "cap": "Primer ch. 132, Table 132.1."
+ },
+ "desk": [
+  "CME messaging: 180,000 raw messages, volume ratio 50.",
+  "Avocet grade HF-4; stress limit $120m, utilisation 29%.",
+  "Knight’s positions would have passed Avocet’s limits.",
+  "Stress proxies understate software-error losses.",
+  "Desk shorthand: ‘PTF’ = principal trading firm.",
+  "**On the desk.** On a clearing desk for PTFs the morning conversation is not about balances but about limits and plumbing: which sessions are live, whether last night’s kill-switch test passed, what the clearing houses’ margin numbers look like after an overnight move, and whether any client has asked for a temporary limit increase for an index rebalance or an options expiry. Pricing is reviewed against volume tiers each quarter, and the larger PTFs benchmark their clearing fee against self-clearing. (Primer ch. 132)",
+  "**How experts say it.** ‘What’s their gross at the peak?’ asks for the intraday high, not the closing book. ‘They’re inside the box’ means a client is within both its gross and net limits. ‘Flip them to reduce-only’ means allow only orders that shrink positions. ‘Pull the plug’ or ‘hit the kill switch’ means cancel every resting order and block new ones. ‘The OTR’s blown out’ means the order-to-trade ratio has jumped, often the first sign of a misbehaving algorithm. ‘Who’s the GCM?’ asks which general clearing member guarantees the client to the CCP. (Primer ch. 132)"
+ ],
+ "wrong": [
+  "**Trap.** Treating HFT as low risk because it ends the day flat. The intraday book can be many times the overnight one.",
+  "**Applying one definition of HFT everywhere.** MiFID II uses numerical message-rate tests; other regimes do not, so classification differs by market."
+ ],
+ "links": [
+  "TC23",
+  "TC17",
+  "RK11"
+ ],
+ "recall": [
+  [
+   "Edge?",
+   "0.04c."
+  ],
+  [
+   "Stress?",
+   "6% net + 0.4% gross."
+  ],
+  [
+   "Knight?",
+   "> $460m."
+  ]
+ ],
+ "mem": {
+  "cue": "Tiny edge, huge volume",
+  "idea": "Tiny edge times huge volume, with intraday risk many times the overnight book.",
+  "pic": "bolt"
+ }
+}
