@@ -1,0 +1,891 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 3,
+"p1": 5,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1",
+"t": "The Bushveld and the other deposits",
+"p": 6,
+"p1": 9,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "2",
+"t": "Mining and concentrating",
+"p": 9,
+"p1": 13,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "3",
+"t": "Smelting and refining",
+"p": 13,
+"p1": 17,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "4",
+"t": "Sponge, ingot, autocatalysts and recycling",
+"p": 17,
+"p1": 21,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "5",
+"t": "Vaults, logistics and industrial uses",
+"p": 22,
+"p1": 26,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "6",
+"t": "The PGM family: metals, basket, supply and demand",
+"p": 27,
+"p1": 32,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "7",
+"t": "Costs, players, cycles and ratios",
+"p": 32,
+"p1": 37,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "8",
+"t": "Module 1: precious and industrial",
+"p": 38,
+"p1": 39,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "9",
+"t": "Module 2: the ecosystem and instruments",
+"p": 39,
+"p1": 41,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "10",
+"t": "Module 3: the auction and NYMEX",
+"p": 42,
+"p1": 45,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "11",
+"t": "Module 4: macro drivers",
+"p": 46,
+"p1": 47,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "12",
+"t": "Module 5: price action and regimes",
+"p": 48,
+"p1": 49,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "13",
+"t": "Module 6: risk, sizing and the journal",
+"p": 49,
+"p1": 51,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "14",
+"t": "Module 7: lease rates, forwards and arbitrage",
+"p": 52,
+"p1": 54,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "15",
+"t": "Module 8: positioning and ratios",
+"p": 54,
+"p1": 56,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "16",
+"t": "Module 9: options and structured hedges",
+"p": 56,
+"p1": 58,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "17",
+"t": "Module 10: order flow and the supply chain",
+"p": 59,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "18",
+"t": "Module 11: quantitative strategies",
+"p": 60,
+"p1": 61,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "19",
+"t": "Module 12: institutional practice and compliance",
+"p": 61,
+"p1": 63,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "20",
+"t": "Platinum: balance, supply and demand",
+"p": 64,
+"p1": 67,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "21",
+"t": "Platinum: hydrogen, investment and the squeeze",
+"p": 67,
+"p1": 69,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "22",
+"t": "Platinum: microstructure, QIS, hedgers and scenarios",
+"p": 70,
+"p1": 72,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "23",
+"t": "Palladium: balance, Russia and the car",
+"p": 73,
+"p1": 75,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "24",
+"t": "Palladium: sanctions, recycling and microstructure",
+"p": 75,
+"p1": 77,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "25",
+"t": "Palladium: QIS, hedgers and scenarios",
+"p": 77,
+"p1": 79,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "26",
+"t": "Rhodium",
+"p": 80,
+"p1": 82,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "27",
+"t": "Iridium, ruthenium and osmium",
+"p": 82,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "28",
+"t": "How banks make money in PGMs",
+"p": 86,
+"p1": 88,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "29",
+"t": "Metal leasing",
+"p": 88,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "30",
+"t": "Producer hedging: basket and rand",
+"p": 90,
+"p1": 91,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "31",
+"t": "Forward sales and average-price swaps",
+"p": 92,
+"p1": 93,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "32",
+"t": "Car-maker hedges: the Ford lesson",
+"p": 93,
+"p1": 94,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "33",
+"t": "Prepays and streaming",
+"p": 94,
+"p1": 96,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "34",
+"t": "Inventory finance, consignment and toll metal accounts",
+"p": 96,
+"p1": 97,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "35",
+"t": "Recycling-chain finance",
+"p": 97,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "36",
+"t": "Investor products and QIS",
+"p": 99,
+"p1": 100,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "37",
+"t": "Accounting: IFRS 9, ASC 815 and the bank side",
+"p": 100,
+"p1": 100,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "38",
+"t": "Regulation and capital",
+"p": 101,
+"p1": 101,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "39",
+"t": "Risk management",
+"p": 101,
+"p1": 103,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "40",
+"t": "Refiner-traders, logistics and project finance",
+"p": 104,
+"p1": 105,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "41",
+"t": "Crises, 1997 to 2015",
+"p": 105,
+"p1": 109,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "42",
+"t": "Crises, 2020 to 2026",
+"p": 109,
+"p1": 111,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "43",
+"t": "Market macro, microstructure and the PGM QIS fact sheet",
+"p": 112,
+"p1": 113,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 113,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "",
+"t": "Glossary",
+"p": 117,
+"p1": 119,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "",
+"t": "Sources",
+"p": 120,
+"p1": 128,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "P0.0",
+"t": "How to use Part 0: the prerequisite map",
+"p": 128,
+"p1": 131,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "P0.1",
+"t": "The six metals: atoms, properties and rarity",
+"p": 131,
+"p1": 137,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "P0.2",
+"t": "Catalysis: why exhaust needs platinum, palladium and rhodium",
+"p": 137,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "P0.3",
+"t": "Bushveld geology: how a magma chamber made thin layers of platinum",
+"p": 142,
+"p1": 148,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "P0.4",
+"t": "The other deposits: Norilsk, the Great Dyke, the Platreef and Stillwater",
+"p": 148,
+"p1": 152,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "P0.5",
+"t": "Deep mining: depth, heat, narrow stopes and people",
+"p": 152,
+"p1": 157,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "P0.6",
+"t": "Crushing, grinding and flotation: from rock to concentrate",
+"p": 158,
+"p1": 163,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "P0.7",
+"t": "Smelting and converting: concentrate to matte",
+"p": 163,
+"p1": 166,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "P0.8",
+"t": "Refining: separating six metals that behave alike",
+"p": 166,
+"p1": 171,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "P0.9",
+"t": "Products, purity and units: sponge, ingot and the troy ounce",
+"p": 171,
+"p1": 174,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "P0.10",
+"t": "Autocatalysts: loadings, thrifting, substitution and the demand model",
+"p": 174,
+"p1": 178,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "P0.11",
+"t": "Recycling: the urban mine",
+"p": 178,
+"p1": 181,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "P0.12",
+"t": "Industry and hydrogen: glass, chemicals, electronics, fuel cells and electrolysers",
+"p": 182,
+"p1": 185,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "P0.13",
+"t": "Market plumbing: Zurich, London, New York and China",
+"p": 185,
+"p1": 189,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "P0.14",
+"t": "Prices and contracts: benchmarks, futures and margin",
+"p": 189,
+"p1": 192,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "P0.15",
+"t": "Lease rates and forwards: the price of borrowing metal",
+"p": 192,
+"p1": 196,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "P0.16",
+"t": "Options and volatility: Black-76, average-price options and jumps",
+"p": 196,
+"p1": 199,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "P0.17",
+"t": "Bank rules: capital and funding",
+"p": 199,
+"p1": 202,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "P0.18",
+"t": "Glossary: the words used in every later part",
+"p": 203,
+"p1": 205,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "M1",
+"t": "Lease and forward maths: carry, implied lease curves and the cost of being short metal",
+"p": 205,
+"p1": 208,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "M2",
+"t": "Balances, stocks and price: from supply and demand to a price signal",
+"p": 209,
+"p1": 212,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "M3",
+"t": "Basket price, cost curve and incentive price: what a PGM mine earns and what it takes to build one",
+"p": 212,
+"p1": 216,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "M4",
+"t": "Demand forecasting and substitution: scenarios, lags and the switch between platinum and palladium",
+"p": 216,
+"p1": 219,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "M5",
+"t": "What predicts what: testing simple forecasts on 25 years of PGM prices",
+"p": 220,
+"p1": 224,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "M6",
+"t": "Mean reversion and jumps: how fast PGM prices come back, and how often they leap",
+"p": 224,
+"p1": 228,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "M7",
+"t": "Monte Carlo: simulating PGM prices to value average-price options, and testing the model",
+"p": 228,
+"p1": 231,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "M8",
+"t": "Black-76, the Greeks and Levy’s approximation for averages",
+"p": 231,
+"p1": 235,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "K1",
+"t": "The market in numbers: size, fragility and the dual nature",
+"p": 235,
+"p1": 239,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "K2",
+"t": "Balances for 2025–2027: whose balance, and what is in it?",
+"p": 239,
+"p1": 243,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "K3",
+"t": "Supply in 2026: South Africa, Russia, recycling and the rand",
+"p": 243,
+"p1": 247,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "K4",
+"t": "Demand drivers: cars, rules, hydrogen, industry and investors",
+"p": 247,
+"p1": 250,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "K5",
+"t": "The ecosystem, the instruments and the benchmarks",
+"p": 250,
+"p1": 254,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "K6",
+"t": "Exchanges and contract specifications: NYMEX, GFEX and the Shanghai market",
+"p": 254,
+"p1": 257,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "K7",
+"t": "Lease rates, the forward curve and EFP: the price of borrowing metal",
+"p": 258,
+"p1": 262,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "K8",
+"t": "Participants and positioning: COT, ETFs and exchange stocks",
+"p": 262,
+"p1": 265,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "K9",
+"t": "Price regimes, volatility and skew",
+"p": 266,
+"p1": 270,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "K10",
+"t": "Liquidity, order flow, position sizing and supply-chain intelligence",
+"p": 270,
+"p1": 273,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "K11",
+"t": "Ratios and spreads: platinum against palladium, gold and rhodium",
+"p": 273,
+"p1": 276,
+"b": 0
+},
+{
+"k": "c85",
+"lab": "K12",
+"t": "QIS foundations: carry, roll yield, seasonality, trend, value and the volatility premium",
+"p": 276,
+"p1": 280,
+"b": 0
+},
+{
+"k": "c86",
+"lab": "K13",
+"t": "The weekly trader board: mid-December 2026",
+"p": 280,
+"p1": 284,
+"b": 0
+},
+{
+"k": "c87",
+"lab": "T1",
+"t": "Leasing 60,000 oz of platinum and 4,000 oz of rhodium to a glass-fibre maker for one year",
+"p": 284,
+"p1": 290,
+"b": 0
+},
+{
+"k": "c88",
+"lab": "T2",
+"t": "A producer sells 120,000 oz of 2027 platinum forward at a fixed dollar price",
+"p": 290,
+"p1": 296,
+"b": 0
+},
+{
+"k": "c89",
+"lab": "T3",
+"t": "A carmaker caps its 2027 palladium cost with a zero-cost collar on 200,000 oz",
+"p": 296,
+"p1": 302,
+"b": 0
+},
+{
+"k": "c90",
+"lab": "T4",
+"t": "A carmaker switches 60,000 oz from palladium to platinum and caps the platinum cost at 1.6 times palladium",
+"p": 302,
+"p1": 307,
+"b": 0
+},
+{
+"k": "c91",
+"lab": "T5",
+"t": "Financing a junior miner’s refinery pipeline with a metal advance instead of a cash loan",
+"p": 307,
+"p1": 312,
+"b": 0
+},
+{
+"k": "c92",
+"lab": "T6",
+"t": "A $150 million prepay to a Zimbabwe producer, repaid in platinum and palladium over three years",
+"p": 312,
+"p1": 317,
+"b": 0
+},
+{
+"k": "c93",
+"lab": "T7",
+"t": "A recycler’s borrowing base: hedge on purchase, lend against assayed metal",
+"p": 318,
+"p1": 322,
+"b": 0
+},
+{
+"k": "c94",
+"lab": "T8",
+"t": "Redeeming ETF shares for metal as authorised participant, and lending the ounces",
+"p": 323,
+"p1": 327,
+"b": 0
+},
+{
+"k": "c95",
+"lab": "T9",
+"t": "Exchanging 100 NYMEX platinum futures for 5,000 oz of London metal",
+"p": 327,
+"p1": 332,
+"b": 0
+},
+{
+"k": "c96",
+"lab": "T10",
+"t": "A six-month rhodium forward for a catalyst maker, with no exchange to hedge on",
+"p": 332,
+"p1": 336,
+"b": 0
+},
+{
+"k": "c97",
+"lab": "T11",
+"t": "Leasing iridium and platinum to a PEM electrolyser maker for five years",
+"p": 337,
+"p1": 341,
+"b": 0
+},
+{
+"k": "c98",
+"lab": "C1",
+"t": "Russian export delays, 1997–2000: when one country’s paperwork sets the palladium price",
+"p": 342,
+"p1": 347,
+"b": 0
+},
+{
+"k": "c99",
+"lab": "C2",
+"t": "The 2001 palladium squeeze: Ford buys at the top and writes off $1bn",
+"p": 347,
+"p1": 352,
+"b": 0
+},
+{
+"k": "c100",
+"lab": "C3",
+"t": "Eskom, 2008: power cuts shut the mines and platinum hits a record, then halves",
+"p": 353,
+"p1": 358,
+"b": 0
+},
+{
+"k": "c101",
+"lab": "C4",
+"t": "Marikana, 2012: 34 miners killed and a change in South African labour risk",
+"p": 358,
+"p1": 363,
+"b": 0
+},
+{
+"k": "c102",
+"lab": "C5",
+"t": "The 2014 strike: five months, 70,000 workers and a price that barely moved",
+"p": 363,
+"p1": 368,
+"b": 0
+},
+{
+"k": "c103",
+"lab": "C6",
+"t": "Dieselgate, 2015: an emissions scandal moves demand from platinum to palladium",
+"p": 368,
+"p1": 373,
+"b": 0
+},
+{
+"k": "c104",
+"lab": "C7",
+"t": "Rhodium, 2020–21: one converter plant, one small market and a fivefold rise",
+"p": 374,
+"p1": 379,
+"b": 0
+},
+{
+"k": "c105",
+"lab": "C8",
+"t": "2022: Russia’s invasion of Ukraine and the palladium record",
+"p": 379,
+"p1": 384,
+"b": 0
+},
+{
+"k": "c106",
+"lab": "C9",
+"t": "The 2025–26 platinum squeeze and crash: scarce metal, then investors leave",
+"p": 385,
+"p1": 391,
+"b": 0
+},
+{
+"k": "c107",
+"lab": "C10",
+"t": "The 2026 US palladium case: large margins, no injury, no duties",
+"p": 391,
+"p1": 397,
+"b": 0
+},
+{
+"k": "c108",
+"lab": "",
+"t": "Photo credits",
+"p": 397,
+"p1": 397,
+"b": 0
+},
+{
+"k": "c109",
+"lab": "",
+"t": "Sources",
+"p": 398,
+"p1": 405,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/pgm-rd/",
+"pages": {
+"n": 405,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 988
+}

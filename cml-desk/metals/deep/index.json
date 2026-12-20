@@ -1,0 +1,715 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 5,
+"p1": 8,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1",
+"t": "Atoms, ores and mines",
+"p": 9,
+"p1": 20,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "2",
+"t": "Grinding, flotation, smelting and electricity",
+"p": 20,
+"p1": 30,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "3",
+"t": "Aluminium and nickel routes",
+"p": 30,
+"p1": 37,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "4",
+"t": "Batteries, end uses and logistics",
+"p": 38,
+"p1": 48,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "5",
+"t": "The maths of the market: carry, options, forecasts and scrap",
+"p": 48,
+"p1": 59,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "6",
+"t": "Mines, concentrators and concentrate",
+"p": 60,
+"p1": 67,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "7",
+"t": "Copper and aluminium metal: smelters, refineries and casthouses",
+"p": 67,
+"p1": 77,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "8",
+"t": "Nickel and lithium routes",
+"p": 77,
+"p1": 84,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "9",
+"t": "Warehouses, warrants and the battery chain",
+"p": 84,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "10",
+"t": "The metals system: value chain, the LME and China",
+"p": 91,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "11",
+"t": "Cost curves, premiums, electrification and the players",
+"p": 100,
+"p1": 108,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "12",
+"t": "Industrial profiles",
+"p": 109,
+"p1": 113,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "13",
+"t": "The LME prompt-date system and the venues",
+"p": 113,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "14",
+"t": "Units, premiums and margin",
+"p": 117,
+"p1": 121,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "15",
+"t": "Smelter economics: TC/RCs and cost floors",
+"p": 122,
+"p1": 126,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "16",
+"t": "China macro, steel and battery chemistry",
+"p": 126,
+"p1": 130,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "17",
+"t": "Inventories and risk sizing",
+"p": 130,
+"p1": 135,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "18",
+"t": "Carries, squeezes and lending rules",
+"p": 136,
+"p1": 140,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "19",
+"t": "Arbitrage between exchanges",
+"p": 140,
+"p1": 144,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "20",
+"t": "Average pricing and volatility",
+"p": 144,
+"p1": 149,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "21",
+"t": "Concentrates and quotational periods",
+"p": 150,
+"p1": 153,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "22",
+"t": "Quant: CTA flows and nowcasting",
+"p": 153,
+"p1": 157,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "23",
+"t": "Financing, fraud controls and sanctions",
+"p": 157,
+"p1": 161,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "24",
+"t": "Copper: price, supply and demand",
+"p": 162,
+"p1": 169,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "25",
+"t": "Copper: smelters, scrap and three exchanges",
+"p": 169,
+"p1": 174,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "26",
+"t": "Copper: microstructure, options, QIS and scenarios",
+"p": 174,
+"p1": 184,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "27",
+"t": "Aluminium: power, alumina and sanctions",
+"p": 185,
+"p1": 191,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "28",
+"t": "Aluminium: premiums, China, scrap and warehouses",
+"p": 191,
+"p1": 197,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "29",
+"t": "Aluminium: microstructure, QIS, hedgers and scenarios",
+"p": 198,
+"p1": 206,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "30",
+"t": "Nickel: classes, Indonesia and Tsingshan",
+"p": 207,
+"p1": 214,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "31",
+"t": "Nickel: demand, cost curve and the LME after 2022",
+"p": 214,
+"p1": 220,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "32",
+"t": "Nickel: intermediates, QIS, hedgers and scenarios",
+"p": 221,
+"p1": 228,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "33",
+"t": "Lithium: chemistry, feedstocks and demand",
+"p": 229,
+"p1": 236,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "34",
+"t": "Lithium: price discovery and the cycles",
+"p": 236,
+"p1": 242,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "35",
+"t": "Lithium: finance, QIS, hedgers and scenarios",
+"p": 243,
+"p1": 249,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "36",
+"t": "How banks and trading houses make money in metals",
+"p": 250,
+"p1": 253,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "37",
+"t": "Miners: collars, put programmes and forward sales",
+"p": 253,
+"p1": 254,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "38",
+"t": "Fabricators: average-price swaps and premium hedges",
+"p": 255,
+"p1": 256,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "39",
+"t": "Smelters and refiners: quotational period and inventory hedges",
+"p": 256,
+"p1": 257,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "40",
+"t": "Consumers: battery makers, car makers and utilities",
+"p": 257,
+"p1": 259,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "41",
+"t": "Prepays and offtake",
+"p": 259,
+"p1": 260,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "42",
+"t": "Inventory finance and metal repo",
+"p": 260,
+"p1": 261,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "43",
+"t": "Warrant financing and cash-and-carry",
+"p": 262,
+"p1": 263,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "44",
+"t": "Investor products: indices and QIS",
+"p": 263,
+"p1": 264,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "45",
+"t": "Accounting for client and bank",
+"p": 264,
+"p1": 268,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "46",
+"t": "Regulation: CFTC, EMIR, MiFID II, FRTB and the LME",
+"p": 268,
+"p1": 269,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "47",
+"t": "Risk: Greeks, VaR, stress, basis, credit and liquidity",
+"p": 269,
+"p1": 272,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "48",
+"t": "Copper producer zero-cost collar: a Capstone-style 2027 hedge",
+"p": 273,
+"p1": 280,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "49",
+"t": "Copper smelter: negative treatment charges, the quotational-period swap and free metal",
+"p": 280,
+"p1": 287,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "50",
+"t": "LME copper warrant financing: the repo, the carry and why the contango is cheap money",
+"p": 287,
+"p1": 292,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "51",
+"t": "Aluminium off-warrant inventory repo: haircuts from volatility and the Qingdao lesson",
+"p": 292,
+"p1": 297,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "52",
+"t": "Cable maker fixed-price copper swap: turning a fixed-price cable order into floating metal cost",
+"p": 297,
+"p1": 303,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "53",
+"t": "Aluminium average-price calls for a can maker: buying a cap and paying for it upfront",
+"p": 303,
+"p1": 308,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "54",
+"t": "US Midwest aluminium premium swap: hedging the tariff, not the metal",
+"p": 308,
+"p1": 314,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "55",
+"t": "The nickel squeeze of March 2022: an OTC short, a bank and an exchange that cancelled trades",
+"p": 314,
+"p1": 318,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "56",
+"t": "Lithium offtake prepayment: a loan repaid in spodumene, priced like project finance",
+"p": 318,
+"p1": 323,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "57",
+"t": "Battery maker hedge: lithium hydroxide and nickel swaps in one netting set",
+"p": 323,
+"p1": 328,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "58",
+"t": "Euro galvaniser: a zinc swap and FX forwards that fix the price in euros",
+"p": 329,
+"p1": 334,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "59",
+"t": "Lithium price floor: an interest-free prepayment, a $1,000 floor and the bank that takes the risk",
+"p": 334,
+"p1": 339,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "60",
+"t": "Tri-exchange arbitrage: SHFE–LME import parity, COMEX–LME and an import-margin swap",
+"p": 339,
+"p1": 347,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "61",
+"t": "Mine project finance: a lender-required copper collar and a Chilean peso cost hedge",
+"p": 347,
+"p1": 354,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "62",
+"t": "Iron ore: an SGX 62% Fe swap that fixes a steel mill’s ore bill for 2027",
+"p": 355,
+"p1": 361,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "63",
+"t": "Battery transition metals: a cobalt swap and low-carbon aluminium with CBAM pass-through",
+"p": 361,
+"p1": 368,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "64",
+"t": "After the nickel squeeze: brand deliverability and a margin-liquidity stress test for a producer’s OTC hedges",
+"p": 369,
+"p1": 375,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "65",
+"t": "Offshore dollar GFEX lithium swap with a CNH quanto: a Korean cathode maker fixes its carbonate cost",
+"p": 375,
+"p1": 381,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "66",
+"t": "GFEX against CIF Asia basis swap: a Japanese cell maker swaps a Fastmarkets price for a Guangzhou price",
+"p": 381,
+"p1": 386,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "67",
+"t": "Argentine brine prepayment under RIGI: a loan repaid in lithium carbonate, with volume flex and an offshore account",
+"p": 387,
+"p1": 391,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "68",
+"t": "NdPr offtake receivables with a $110 floor: a Japanese-style offtake turned into bank credit",
+"p": 391,
+"p1": 395,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "69",
+"t": "Indonesian HPAL loan on MHP payables: the nickel price, the payable and the sulphur bill",
+"p": 395,
+"p1": 398,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "70",
+"t": "DRC cobalt inventory finance under the quota: lending against metal that may not be allowed to leave",
+"p": 399,
+"p1": 402,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "71",
+"t": "Project debt sized on a US price floor: how a government floor sets the loan, and what the upside share takes back",
+"p": 402,
+"p1": 405,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "72",
+"t": "Miner against metal: an offshore swap on Chinese lithium equities with a GFEX futures hedge",
+"p": 406,
+"p1": 409,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "73",
+"t": "Western copper-linked term loan against Chinese policy-bank finance: why the sponsor chooses one or the other",
+"p": 409,
+"p1": 413,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "74",
+"t": "Guangzhou lithium and who sets the price",
+"p": 414,
+"p1": 423,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "75",
+"t": "Refining dominance and pricing rare earths",
+"p": 423,
+"p1": 431,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "76",
+"t": "Shanghai, Dalian and getting into Chinese markets",
+"p": 431,
+"p1": 438,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "77",
+"t": "Rare earths, price floors and the Chinese producers",
+"p": 439,
+"p1": 453,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "78",
+"t": "Indonesia, Latin America and the rest of the world",
+"p": 453,
+"p1": 463,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "79",
+"t": "Policy, the chokehold atlas, the shock simulator and the producer map",
+"p": 463,
+"p1": 474,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "80",
+"t": "Trading houses: Glencore, Trafigura, Mercuria and the physical arbitrage",
+"p": 475,
+"p1": 480,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "81",
+"t": "Crises, 1985 to 2020",
+"p": 480,
+"p1": 495,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "82",
+"t": "Crises, 2022 to 2026",
+"p": 495,
+"p1": 510,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "83",
+"t": "Casebook: when bank trades blow up",
+"p": 510,
+"p1": 522,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "84",
+"t": "Market macro, microstructure and the metals QIS fact sheet",
+"p": 522,
+"p1": 523,
+"b": 0
+},
+{
+"k": "c85",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 524,
+"p1": 541,
+"b": 0
+},
+{
+"k": "c86",
+"lab": "",
+"t": "Glossary",
+"p": 541,
+"p1": 544,
+"b": 0
+},
+{
+"k": "c87",
+"lab": "",
+"t": "Sources",
+"p": 544,
+"p1": 563,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/metals-rd/",
+"pages": {
+"n": 563,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 1012
+}

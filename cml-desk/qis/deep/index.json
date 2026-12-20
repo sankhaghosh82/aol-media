@@ -1,0 +1,727 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 4,
+"p1": 8,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1.1",
+"t": "What a commodity QIS index is",
+"p": 9,
+"p1": 12,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "1.2",
+"t": "Where commodity risk premia come from",
+"p": 12,
+"p1": 15,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "2.1",
+"t": "Index beta, the roll and its footprint",
+"p": 15,
+"p1": 18,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "2.2",
+"t": "Enhanced, optimised and deferred roll",
+"p": 18,
+"p1": 23,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "3.1",
+"t": "Pricing a future from nothing: no-arbitrage and the risk premium",
+"p": 23,
+"p1": 27,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "3.2",
+"t": "The theory of storage, built properly",
+"p": 27,
+"p1": 32,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "4.1",
+"t": "Who pays the premium: the hedging-pressure equilibrium",
+"p": 32,
+"p1": 36,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "4.2",
+"t": "Models of the whole curve: Schwartz, Gibson–Schwartz and Schwartz–Smith",
+"p": 36,
+"p1": 40,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "5.1",
+"t": "How much skill is needed: the fundamental law and breadth",
+"p": 40,
+"p1": 44,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "5.2",
+"t": "Why premia survive: risk, behaviour and limits to arbitrage",
+"p": 44,
+"p1": 49,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "6.1",
+"t": "Carry: definition and measurement",
+"p": 49,
+"p1": 52,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "6.2",
+"t": "What drives carry",
+"p": 52,
+"p1": 55,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "7.1",
+"t": "Designing a carry strategy",
+"p": 55,
+"p1": 58,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "7.2",
+"t": "Curve strategies and basis-momentum",
+"p": 58,
+"p1": 63,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "8.1",
+"t": "Momentum: cross-sectional and time series",
+"p": 63,
+"p1": 66,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "8.2",
+"t": "What pays the momentum premium",
+"p": 66,
+"p1": 69,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "9.1",
+"t": "Combining momentum, carry and basis-momentum",
+"p": 69,
+"p1": 72,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "9.2",
+"t": "Value and mean reversion",
+"p": 72,
+"p1": 76,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "10.1",
+"t": "The volatility risk premium in commodities",
+"p": 76,
+"p1": 78,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "10.2",
+"t": "Designing volatility carry strategies",
+"p": 78,
+"p1": 82,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "11.1",
+"t": "Microstructure-driven strategies",
+"p": 82,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "11.2",
+"t": "Building a multi-factor commodity index",
+"p": 85,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "12.1",
+"t": "Why trend following makes money: the variance-difference theorem",
+"p": 90,
+"p1": 94,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "12.2",
+"t": "Signals as filters: kernels, lag and the speed trade-off",
+"p": 94,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "13.1",
+"t": "Optimal trend estimation: signal-to-noise and the Kalman filter",
+"p": 99,
+"p1": 103,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "13.2",
+"t": "Carry, mathematically: expected return, seasonality and crash risk",
+"p": 103,
+"p1": 107,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "14.1",
+"t": "The volatility premium, mathematically: variance swaps and the gamma–theta identity",
+"p": 107,
+"p1": 111,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "14.2",
+"t": "Relative value: spreads, cointegration and mean-reversion trading",
+"p": 111,
+"p1": 118,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "15.1",
+"t": "Carry ranking: the algorithm, step by step",
+"p": 118,
+"p1": 123,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "15.2",
+"t": "Time-series momentum: the algorithm, step by step",
+"p": 123,
+"p1": 128,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "16.1",
+"t": "Basis-momentum: the algorithm, step by step",
+"p": 128,
+"p1": 131,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "16.2",
+"t": "Value (five-year reversal): the algorithm, step by step",
+"p": 131,
+"p1": 135,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "17.1",
+"t": "Optimal roll (curve position): the algorithm, step by step",
+"p": 135,
+"p1": 139,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "17.2",
+"t": "Front-running the index roll: the algorithm, step by step",
+"p": 139,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "18.1",
+"t": "Volatility carry: the algorithm, step by step",
+"p": 142,
+"p1": 146,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "18.2",
+"t": "Turtle breakout: the algorithm, step by step",
+"p": 146,
+"p1": 151,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "19.1",
+"t": "EWMAC (Carver): the algorithm, step by step",
+"p": 151,
+"p1": 155,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "19.2",
+"t": "Multi-signal blend: the algorithm, step by step",
+"p": 155,
+"p1": 161,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "20.1",
+"t": "Measuring risk: volatility estimators and volatility management",
+"p": 161,
+"p1": 165,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "20.2",
+"t": "Combining markets: mean-variance, shrinkage, risk parity and Kelly",
+"p": 165,
+"p1": 169,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "21.1",
+"t": "Trading costs: square-root impact, optimal execution and no-trade zones",
+"p": 169,
+"p1": 174,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "21.2",
+"t": "Research science: why most backtests lie and how to test honestly",
+"p": 174,
+"p1": 178,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "22.1",
+"t": "Combining strategies and living with drawdowns",
+"p": 178,
+"p1": 182,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "22.2",
+"t": "Regimes and conditioning: when strategies work and when they do not",
+"p": 182,
+"p1": 187,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "23.1",
+"t": "What a CTA is and why trend works",
+"p": 187,
+"p1": 189,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "23.2",
+"t": "A history of trend following",
+"p": 189,
+"p1": 192,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "24.1",
+"t": "Generation 1: breakouts and the Turtle system",
+"p": 192,
+"p1": 195,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "24.2",
+"t": "Generation 2: moving averages and time-series momentum",
+"p": 195,
+"p1": 198,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "25.1",
+"t": "Generation 3: continuous multi-speed signals",
+"p": 198,
+"p1": 201,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "25.2",
+"t": "Position sizing and portfolio construction",
+"p": 201,
+"p1": 203,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "26.1",
+"t": "Generation 4: adaptive signals, new markets and machine learning",
+"p": 203,
+"p1": 206,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "26.2",
+"t": "Execution, rolls, capacity and replication",
+"p": 206,
+"p1": 208,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "27.1",
+"t": "Positioning, trigger levels and market impact",
+"p": 208,
+"p1": 210,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "27.2",
+"t": "Performance anatomy: convexity, drawdowns and regimes",
+"p": 210,
+"p1": 215,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "28.1",
+"t": "Benchmarking CTAs: lookback straddles and trend-following factors",
+"p": 215,
+"p1": 217,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "28.2",
+"t": "Does CTA performance persist?",
+"p": 218,
+"p1": 220,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "29.1",
+"t": "Survivorship, dissolution and the life of a CTA",
+"p": 220,
+"p1": 223,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "29.2",
+"t": "Fees and the economics of managed futures",
+"p": 223,
+"p1": 226,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "30.1",
+"t": "Measuring risk-adjusted performance beyond the Sharpe ratio",
+"p": 226,
+"p1": 229,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "30.2",
+"t": "The role of managed futures in a portfolio",
+"p": 229,
+"p1": 234,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "31.1",
+"t": "Curve factors: level, slope and curvature",
+"p": 234,
+"p1": 236,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "31.2",
+"t": "Positioning, skewness and other cross-sectional factors",
+"p": 236,
+"p1": 238,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "32.1",
+"t": "Seasonality strategies",
+"p": 238,
+"p1": 240,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "32.2",
+"t": "Option-based commodity strategies: skew, term structure and dispersion",
+"p": 240,
+"p1": 244,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "33",
+"t": "How banks build, sell and hedge commodity QIS",
+"p": 245,
+"p1": 248,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "34",
+"t": "Trade dossier Q1: a pension buys a multi-factor carry index",
+"p": 248,
+"p1": 252,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "35",
+"t": "Trade dossier Q2: an insurer buys a trend index with volatility control",
+"p": 252,
+"p1": 255,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "36",
+"t": "Trade dossier Q3: a hedge fund buys commodity volatility carry",
+"p": 255,
+"p1": 258,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "37",
+"t": "Accounting, regulation and capital for commodity QIS",
+"p": 259,
+"p1": 262,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "38.1",
+"t": "2008: index money, the crash and crisis alpha",
+"p": 263,
+"p1": 264,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "38.2",
+"t": "2018: OptionSellers and the natural gas call",
+"p": 264,
+"p1": 266,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "38.3",
+"t": "April 2020: negative WTI and the roll",
+"p": 266,
+"p1": 268,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "38.4",
+"t": "March 2022: nickel and the halted market",
+"p": 268,
+"p1": 269,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "38.5",
+"t": "2023 and 2025: reversals that hurt trend",
+"p": 270,
+"p1": 271,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "38.6",
+"t": "2024: cocoa, the trend that broke the market",
+"p": 271,
+"p1": 272,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "39",
+"t": "Market macro, microstructure and the strategy fact sheet",
+"p": 273,
+"p1": 276,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "40.1",
+"t": "Benchmark index swaps: S&P GSCI, BCOM and CMCI",
+"p": 277,
+"p1": 282,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "40.2",
+"t": "The Goldman roll, TAS, MOC and BTIC: executing the index",
+"p": 282,
+"p1": 287,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "41.1",
+"t": "Total return decomposition and roll optimisation",
+"p": 287,
+"p1": 292,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "41.2",
+"t": "Congestion and pre-roll carry: trading the known flow",
+"p": 292,
+"p1": 297,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "41.3",
+"t": "Market-neutral QIS rulebook swaps: four premia in one wrapper",
+"p": 297,
+"p1": 302,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "42",
+"t": "Cross-asset hybrids and cross-gamma",
+"p": 302,
+"p1": 307,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "43.1",
+"t": "Weather derivatives: HDD, CDD, wind and hydro",
+"p": 307,
+"p1": 312,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "43.2",
+"t": "Fertilisers, petrochemicals and niche feedstocks",
+"p": 313,
+"p1": 318,
+"b": 0
+},
+{
+"k": "c85",
+"lab": "44.1",
+"t": "Market disruption events and the annual rebalancing",
+"p": 318,
+"p1": 323,
+"b": 0
+},
+{
+"k": "c86",
+"lab": "44.2",
+"t": "The five books side by side: index, QIS, hybrids, weather and specialty",
+"p": 323,
+"p1": 327,
+"b": 0
+},
+{
+"k": "c87",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 327,
+"p1": 336,
+"b": 0
+},
+{
+"k": "c88",
+"lab": "",
+"t": "Glossary",
+"p": 336,
+"p1": 338,
+"b": 0
+},
+{
+"k": "c89",
+"lab": "",
+"t": "Sources",
+"p": 338,
+"p1": 344,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/qis-rd/",
+"pages": null,
+"nimg": 564
+}

@@ -1,0 +1,371 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 3,
+"p1": 5,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1",
+"t": "The softs family: four crops and a juice",
+"p": 6,
+"p1": 8,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "2",
+"t": "The tropical belt: where softs grow and why weather rules",
+"p": 8,
+"p1": 10,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "3",
+"t": "Who matters: producers, consumers, governments and merchants",
+"p": 10,
+"p1": 12,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "4",
+"t": "Money in softs: merchants, funds, indices and banks",
+"p": 12,
+"p1": 15,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "5",
+"t": "The chain at a glance",
+"p": 16,
+"p1": 17,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "6",
+"t": "Sugar: cane, mill, refinery and port",
+"p": 17,
+"p1": 24,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "7",
+"t": "Coffee: tree, processing and logistics",
+"p": 24,
+"p1": 29,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "8",
+"t": "Cocoa: tree, farm, boards, grinders and chocolate",
+"p": 29,
+"p1": 36,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "9",
+"t": "Cotton and orange juice",
+"p": 36,
+"p1": 39,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "10",
+"t": "Storage, freight and who earns what",
+"p": 39,
+"p1": 44,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "11",
+"t": "Sugar: benchmarks, the white premium, Brazil and India",
+"p": 45,
+"p1": 55,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "12",
+"t": "Coffee: benchmarks, differentials, certified stocks and origins",
+"p": 55,
+"p1": 64,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "13",
+"t": "Cocoa: benchmarks, the boards, grind, balance and EUDR",
+"p": 64,
+"p1": 72,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "14",
+"t": "Cotton and orange juice: benchmarks, on-call, China and the balance",
+"p": 72,
+"p1": 80,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "15",
+"t": "Crop calendars and weather",
+"p": 81,
+"p1": 84,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "16",
+"t": "USDA reports and the other agencies",
+"p": 84,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "17",
+"t": "Balances, stocks-to-use and macro",
+"p": 90,
+"p1": 93,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "18",
+"t": "Specifications, the curve and seasonality",
+"p": 93,
+"p1": 98,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "19",
+"t": "Basis, spreads and options",
+"p": 99,
+"p1": 103,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "20",
+"t": "Microstructure and index money",
+"p": 104,
+"p1": 107,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "21",
+"t": "The trading-house model",
+"p": 108,
+"p1": 111,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "22",
+"t": "Merchant risk, the houses, trade rules and sustainability",
+"p": 111,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "23",
+"t": "Quantitative investment strategies for softs",
+"p": 117,
+"p1": 127,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "24",
+"t": "How banks make money in softs",
+"p": 128,
+"p1": 130,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "25",
+"t": "Producer hedging: mills, cooperatives and boards",
+"p": 130,
+"p1": 133,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "26",
+"t": "Consumer hedging: roasters, chocolate makers, spinners and drinks makers",
+"p": 133,
+"p1": 137,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "27",
+"t": "Prepays and pre-export finance",
+"p": 137,
+"p1": 140,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "28",
+"t": "Inventory and repo finance",
+"p": 140,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "29",
+"t": "Offtake agreements",
+"p": 142,
+"p1": 144,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "30",
+"t": "Warehouse receipts and collateral management",
+"p": 144,
+"p1": 145,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "31",
+"t": "Accounting: IFRS 9 and ASC 815 for clients and banks",
+"p": 145,
+"p1": 148,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "32",
+"t": "Fair value and XVA on a softs book",
+"p": 148,
+"p1": 149,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "33",
+"t": "Regulation: position limits, EMIR, MiFID II and FRTB",
+"p": 150,
+"p1": 151,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "34",
+"t": "Risk management for a softs book",
+"p": 152,
+"p1": 154,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "35",
+"t": "Crises and case studies, 1974 to 2026",
+"p": 155,
+"p1": 164,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "36",
+"t": "Market macro, microstructure and the softs QIS fact sheet",
+"p": 165,
+"p1": 167,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "",
+"t": "Weekly trader board",
+"p": 167,
+"p1": 168,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 169,
+"p1": 178,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "",
+"t": "Glossary",
+"p": 178,
+"p1": 181,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "",
+"t": "Sources",
+"p": 181,
+"p1": 186,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "1",
+"t": "How to read this volume",
+"p": 187,
+"p1": 189,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "2",
+"t": "Market macro and microstructure",
+"p": 189,
+"p1": 193,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "3",
+"t": "Trade dossiers",
+"p": 193,
+"p1": 243,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "4",
+"t": "Casebook: when softs trades blew up",
+"p": 243,
+"p1": 249,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/softs-rd/",
+"pages": {
+"n": 249,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 455
+}

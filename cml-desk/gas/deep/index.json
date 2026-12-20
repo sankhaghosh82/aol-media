@@ -1,0 +1,691 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 4,
+"p1": 7,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "0.1",
+"t": "What natural gas is and how much energy it carries",
+"p": 8,
+"p1": 12,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "0.2",
+"t": "Units and price conversions",
+"p": 12,
+"p1": 17,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "0.3",
+"t": "Gas laws, compressibility and linepack",
+"p": 17,
+"p1": 21,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "0.4",
+"t": "Where gas comes from: geology, reservoirs and decline",
+"p": 22,
+"p1": 26,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "0.5",
+"t": "Processing: from raw gas to pipeline gas and NGLs",
+"p": 26,
+"p1": 30,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "0.6",
+"t": "Moving gas: pipeline flow and compression",
+"p": 30,
+"p1": 34,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "0.7",
+"t": "Storage: inventory, deliverability and value",
+"p": 34,
+"p1": 38,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "0.8",
+"t": "LNG: liquefaction, shipping and the arbitrage",
+"p": 39,
+"p1": 42,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "0.9",
+"t": "Gas demand: power stations and industry",
+"p": 43,
+"p1": 47,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "0.10",
+"t": "Weather and demand forecasting",
+"p": 47,
+"p1": 51,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "0.11",
+"t": "The forward curve: seasonality, carry and basis",
+"p": 51,
+"p1": 55,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "0.12",
+"t": "The pricing and risk toolkit",
+"p": 55,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "1",
+"t": "The well: drilling and completion",
+"p": 61,
+"p1": 64,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "2",
+"t": "Associated gas and processing",
+"p": 64,
+"p1": 67,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "3",
+"t": "Transmission pipelines and compressor stations",
+"p": 67,
+"p1": 70,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "4",
+"t": "Underground storage",
+"p": 70,
+"p1": 71,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "5",
+"t": "Liquefaction, tanks and loading",
+"p": 71,
+"p1": 74,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "6",
+"t": "LNG carriers and the voyage",
+"p": 74,
+"p1": 77,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "7",
+"t": "Regasification, FSRUs and the city gate",
+"p": 77,
+"p1": 83,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "8",
+"t": "Gas in the energy family",
+"p": 84,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "9",
+"t": "The map of gas: three regions and one ocean bridge",
+"p": 85,
+"p1": 87,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "10",
+"t": "The 2026 shock: Hormuz, Qatar and the European winter",
+"p": 87,
+"p1": 88,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "11",
+"t": "Three benchmarks and how they connect",
+"p": 88,
+"p1": 91,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "12",
+"t": "The molecule, production and processing",
+"p": 92,
+"p1": 96,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "13",
+"t": "Pipelines, hubs and basis",
+"p": 96,
+"p1": 101,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "14",
+"t": "Contracts: Henry Hub, TTF, NBP, JKM and the gas day",
+"p": 101,
+"p1": 107,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "15",
+"t": "The balance, weather and power burn",
+"p": 108,
+"p1": 112,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "16",
+"t": "Storage: physics, value and Europe in 2026",
+"p": 112,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "17",
+"t": "The curve, the widow-maker and volatility",
+"p": 117,
+"p1": 121,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "18",
+"t": "The LNG chain, contracts and arbitrage",
+"p": 122,
+"p1": 126,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "19",
+"t": "Shipping, regasification and portfolio players",
+"p": 126,
+"p1": 130,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "20",
+"t": "Swing, storage and transport options",
+"p": 130,
+"p1": 134,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "21",
+"t": "Microstructure, participants and price reporting",
+"p": 135,
+"p1": 138,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "22",
+"t": "Data, quantitative strategies and fair value",
+"p": 138,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "23",
+"t": "Operations, risk and spark spreads",
+"p": 142,
+"p1": 147,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "24",
+"t": "How banks and trading houses make money in gas",
+"p": 148,
+"p1": 150,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "25",
+"t": "Producers: Henry Hub swaps, collars and basis",
+"p": 150,
+"p1": 152,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "26",
+"t": "Utilities: asset management agreements and storage finance",
+"p": 152,
+"p1": 154,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "27",
+"t": "LNG offtakers: hedging the Henry Hub–TTF spread",
+"p": 154,
+"p1": 156,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "28",
+"t": "Consumers: European collars and Asian oil-slope hedges",
+"p": 156,
+"p1": 158,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "29",
+"t": "Power generators: tolling and spark-spread hedges",
+"p": 158,
+"p1": 160,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "30",
+"t": "LNG project finance and prepays",
+"p": 160,
+"p1": 162,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "31",
+"t": "Accounting deep dive: client and bank",
+"p": 162,
+"p1": 164,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "32",
+"t": "Regulation: CFTC, FERC, EMIR, MiFID II, REMIT and FRTB",
+"p": 164,
+"p1": 166,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "33",
+"t": "Risk and liquidity: margin calls and the 2022 lesson",
+"p": 166,
+"p1": 167,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "34",
+"t": "Investor products: indices, QIS and notes on gas",
+"p": 167,
+"p1": 169,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "35",
+"t": "Trading houses and portfolio players",
+"p": 170,
+"p1": 175,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "36",
+"t": "What else matters: documents, conduct and policy",
+"p": 176,
+"p1": 179,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "37",
+"t": "Crises and blowouts, 2000 to 2026",
+"p": 179,
+"p1": 188,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "38",
+"t": "Market macro, microstructure and the gas QIS fact sheet",
+"p": 188,
+"p1": 191,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "",
+"t": "The trade book at a glance",
+"p": 192,
+"p1": 192,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "",
+"t": "The global hub architecture: Americas, Europe and Asia-Pacific",
+"p": 193,
+"p1": 194,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "T.1",
+"t": "Storage intrinsic value: locking the summer–winter spread for a salt cavern",
+"p": 194,
+"p1": 199,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "T.2",
+"t": "Storage extrinsic value: leasing capacity and owning the optionality",
+"p": 199,
+"p1": 204,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "T.3",
+"t": "LNG cargo optionality: selling the Asia diversion right",
+"p": 204,
+"p1": 210,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "T.4",
+"t": "Tolling: buying a combined-cycle plant’s optionality",
+"p": 210,
+"p1": 215,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "T.5",
+"t": "Transport capacity: the Permian-to-Gulf spread as an option",
+"p": 215,
+"p1": 220,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "T.6",
+"t": "Utility hedging: a zero-cost collar on winter gas",
+"p": 220,
+"p1": 225,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "T.7",
+"t": "TTF–Henry Hub arbitrage: locking the transatlantic LNG margin",
+"p": 225,
+"p1": 230,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "T.8",
+"t": "Producer hedging: a Henry Hub swap with a Waha basis swap",
+"p": 230,
+"p1": 234,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "T.9",
+"t": "The 2022 TTF margin calls: funding a hedger’s collateral",
+"p": 234,
+"p1": 239,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "T.10",
+"t": "Uniper: wrong-way risk on a gas importer",
+"p": 239,
+"p1": 243,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "T.11",
+"t": "Freeport LNG, June 2022: hedges without cargoes",
+"p": 243,
+"p1": 248,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "T.12",
+"t": "Oil-indexed LNG: fixing a Brent slope for an Asian buyer",
+"p": 248,
+"p1": 252,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "T.13",
+"t": "Utility storage: an asset management agreement and an inventory repo",
+"p": 252,
+"p1": 257,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "T.14",
+"t": "LNG project finance: sizing the debt and hedging the rate",
+"p": 257,
+"p1": 261,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "T.15",
+"t": "A quantitative investment strategy: a seasonal-carry gas index swap",
+"p": 261,
+"p1": 265,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "T.16",
+"t": "A North American pipeline asset management agreement",
+"p": 265,
+"p1": 271,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "T.17",
+"t": "Destination-free US LNG: a best-of netback option on seven summer cargoes",
+"p": 271,
+"p1": 279,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "T.18",
+"t": "Converting oil-indexed to hub-indexed LNG: a JKM float-for-float swap",
+"p": 279,
+"p1": 285,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "T.19",
+"t": "A Henry Hub three-way collar for a reserve-based-lending producer",
+"p": 285,
+"p1": 291,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "",
+"t": "Standards and rules used in Part T",
+"p": 291,
+"p1": 293,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "",
+"t": "The casebook at a glance",
+"p": 294,
+"p1": 294,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "K.1",
+"t": "Enron, 2001: prepays, a trading platform and a collapse",
+"p": 294,
+"p1": 298,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "K.2",
+"t": "Amaranth, 2006: the widow-maker and the exit that was not there",
+"p": 298,
+"p1": 302,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "K.3",
+"t": "Bank of Montreal, 2007: the options book that marked itself",
+"p": 302,
+"p1": 305,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "K.4",
+"t": "Europe, 2022: the margin spiral and the Uniper rescue",
+"p": 305,
+"p1": 309,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "K.5",
+"t": "Winter Storm Uri, February 2021: the gas side",
+"p": 309,
+"p1": 313,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "",
+"t": "Red flags and the controls that catch them",
+"p": 313,
+"p1": 314,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "",
+"t": "Which control would have stopped it",
+"p": 314,
+"p1": 315,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "",
+"t": "The weekly trader board and key readings",
+"p": 315,
+"p1": 317,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 317,
+"p1": 323,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "",
+"t": "Glossary",
+"p": 323,
+"p1": 326,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "",
+"t": "Sources",
+"p": 326,
+"p1": 333,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/gas-rd/",
+"pages": {
+"n": 333,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 600
+}

@@ -1,0 +1,763 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 3,
+"p1": 5,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1.1",
+"t": "The ships: sizes, shapes and what each one carries",
+"p": 6,
+"p1": 8,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "1.2",
+"t": "Ports and cargo handling: where time is money",
+"p": 8,
+"p1": 10,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "1.3",
+"t": "The voyage: ballast, laden, speed and chokepoints",
+"p": 10,
+"p1": 12,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "1.4",
+"t": "Bunkers: the fuel, the barge and the scrubber",
+"p": 12,
+"p1": 13,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "1.5",
+"t": "Shipyards, sale and purchase, and the scrapyard",
+"p": 13,
+"p1": 15,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "1.6",
+"t": "Crew, flag, class and insurance",
+"p": 15,
+"p1": 17,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "1.7",
+"t": "End to end: one cargo of iron ore from the Pilbara to a Chinese mill",
+"p": 17,
+"p1": 20,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "2",
+"t": "History and cycles: from the Baltic coffee house to the BDI",
+"p": 21,
+"p1": 22,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "3",
+"t": "Seaborne trade and tonne-miles",
+"p": 23,
+"p1": 25,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "4",
+"t": "Fleet supply, the orderbook and scrapping",
+"p": 25,
+"p1": 27,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "5",
+"t": "Demand drivers: steel, coal, grain, oil and boxes",
+"p": 27,
+"p1": 29,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "6",
+"t": "Voyage, time, bareboat and contracts of affreightment",
+"p": 29,
+"p1": 31,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "7",
+"t": "Charter-party terms: laycan, laytime, demurrage, off-hire and Worldscale",
+"p": 31,
+"p1": 33,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "8",
+"t": "The Baltic dry indices: BDI, C5TC, P5TC, S10TC and HS7TC",
+"p": 34,
+"p1": 36,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "9",
+"t": "Tanker indices, Worldscale and the TD3C benchmark",
+"p": 36,
+"p1": 38,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "10",
+"t": "Container indices and container freight derivatives",
+"p": 38,
+"p1": 40,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "11",
+"t": "Who is in the market: owners, operators, charterers, brokers and clearers",
+"p": 40,
+"p1": 42,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "12.1",
+"t": "Voyage estimates and the time-charter equivalent",
+"p": 42,
+"p1": 44,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "12.2",
+"t": "FFA contract maths and clearing at SGX, EEX and CME",
+"p": 44,
+"p1": 46,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "12.3",
+"t": "The freight clock: panels, screens and the trading day",
+"p": 46,
+"p1": 49,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "13.1",
+"t": "What moves freight: the balance of ships and cargoes",
+"p": 50,
+"p1": 51,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "13.2",
+"t": "China, sanctions and war: the macro drivers by segment",
+"p": 51,
+"p1": 53,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "13.3",
+"t": "The freight calendar: seasons, holidays and weather",
+"p": 53,
+"p1": 54,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "14.1",
+"t": "Structure and mean reversion: how freight prices behave",
+"p": 55,
+"p1": 56,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "14.2",
+"t": "Index windows: settlement averages and the known part of the month",
+"p": 56,
+"p1": 58,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "14.3",
+"t": "Freight volatility: the most volatile major commodity",
+"p": 58,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "15.1",
+"t": "Sizing in lots and days",
+"p": 60,
+"p1": 61,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "15.2",
+"t": "Size spreads, route spreads and correlation",
+"p": 62,
+"p1": 63,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "15.3",
+"t": "The trading journal and expectancy",
+"p": 63,
+"p1": 65,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "16.1",
+"t": "The FFA curve: shape, value and the period market",
+"p": 66,
+"p1": 67,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "16.2",
+"t": "Bunkers: price, forward curve, scrubber spread and hedging",
+"p": 67,
+"p1": 69,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "16.3",
+"t": "Carbon and regulation: IMO 2020, CII, EU ETS and FuelEU",
+"p": 69,
+"p1": 71,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "17.1",
+"t": "Data and positioning: AIS, ballasters, congestion and chokepoints",
+"p": 71,
+"p1": 73,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "17.2",
+"t": "Vessel values and the asset play",
+"p": 73,
+"p1": 75,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "17.3",
+"t": "Ratios and spreads that freight traders watch",
+"p": 75,
+"p1": 77,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "18.1",
+"t": "Freight options: Asian by design, volatile by nature",
+"p": 77,
+"p1": 79,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "18.2",
+"t": "Greeks for freight: delta in days, vega in dollars",
+"p": 79,
+"p1": 80,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "18.3",
+"t": "Strategies: charterer caps, owner floors and collars",
+"p": 80,
+"p1": 83,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "19.1",
+"t": "Microstructure: voice brokers, screens and the order book",
+"p": 84,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "19.2",
+"t": "Clearing, margin and the benchmark: who stands behind the trade",
+"p": 85,
+"p1": 86,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "19.3",
+"t": "Liquidity, open interest and funds",
+"p": 87,
+"p1": 88,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "20.1",
+"t": "Fair value: modelling freight from fleet and cargo",
+"p": 88,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "20.2",
+"t": "Systematic strategies in freight",
+"p": 90,
+"p1": 91,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "20.3",
+"t": "Backtesting freight: costs, roll and honesty",
+"p": 91,
+"p1": 93,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "21.1",
+"t": "Trading houses and banks in freight",
+"p": 93,
+"p1": 94,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "21.2",
+"t": "Vessel finance in brief: loans, leases and covenants",
+"p": 94,
+"p1": 96,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "21.3",
+"t": "Tail-risk regimes: how freight breaks",
+"p": 96,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "22",
+"t": "The bank and trading-house freight book: product families",
+"p": 100,
+"p1": 101,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "23",
+"t": "Cargo-side hedges: miners and grain houses",
+"p": 101,
+"p1": 105,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "24",
+"t": "Owner hedges: swaps, collars and covenants",
+"p": 105,
+"p1": 108,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "25",
+"t": "Charterer options: caps in a backwardated curve",
+"p": 108,
+"p1": 110,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "26",
+"t": "Tanker freight: TD3C and the war-risk market",
+"p": 110,
+"p1": 112,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "27",
+"t": "Bunkers and carbon: fuel swaps, scrubber spreads and EU allowances",
+"p": 112,
+"p1": 114,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "28",
+"t": "Vessel finance in brief: loans, leases and covenants",
+"p": 114,
+"p1": 116,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "29",
+"t": "Period charters, index-linked hire and container FFAs",
+"p": 116,
+"p1": 119,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "30",
+"t": "Accounting matrix for client and bank",
+"p": 119,
+"p1": 121,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "31",
+"t": "Regulation, capital and risk for the freight book",
+"p": 121,
+"p1": 123,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "32",
+"t": "Trading houses as freight players",
+"p": 123,
+"p1": 125,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "33.1",
+"t": "Rules of the freight market: contracts, benchmarks, derivatives and the IMO",
+"p": 126,
+"p1": 127,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "33.2",
+"t": "Conduct cases: bribery, benchmark manipulation and the lessons",
+"p": 127,
+"p1": 129,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "33.3",
+"t": "Sanctions, the shadow fleet and know-your-ship",
+"p": 129,
+"p1": 130,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "34.1",
+"t": "Freight crises from 1973 to 2026",
+"p": 130,
+"p1": 132,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "34.2",
+"t": "The 2008 crash: from 11,793 to 663",
+"p": 132,
+"p1": 134,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "34.3",
+"t": "The 2016 trough: when the glut arrived",
+"p": 134,
+"p1": 135,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "34.4",
+"t": "The 2019 COSCO sanctions spike and the 2020 floating-storage boom",
+"p": 135,
+"p1": 137,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "34.5",
+"t": "The 2021 container boom and the Ever Given",
+"p": 137,
+"p1": 138,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "34.6",
+"t": "The Red Sea and Panama, 2023–24: chokepoints and tonne-miles",
+"p": 138,
+"p1": 140,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "34.7",
+"t": "The 2026 Hormuz war and the million-dollar VLCC",
+"p": 140,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "34.8",
+"t": "The freight crisis playbook",
+"p": 142,
+"p1": 143,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "35.1",
+"t": "Freight in systematic strategies: the fact sheet",
+"p": 144,
+"p1": 145,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "35.2",
+"t": "QIS foundations for freight: carry, roll, seasonality, trend, value and volatility premium",
+"p": 145,
+"p1": 147,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 147,
+"p1": 151,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "",
+"t": "Glossary",
+"p": 152,
+"p1": 154,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "",
+"t": "Sources",
+"p": 155,
+"p1": 161,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "",
+"t": "Bank book volume: how to read this volume",
+"p": 162,
+"p1": 162,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "",
+"t": "M1: Desk architecture: who the desk sits between and what it transforms",
+"p": 162,
+"p1": 163,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "",
+"t": "M2: Venues and microstructure: SGX, DCE/SHFE, CME, LME, ICE, EEX, INE",
+"p": 163,
+"p1": 164,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "",
+"t": "M3: The two desk formulas: virtual mill margin and CFR-to-FOB netback",
+"p": 165,
+"p1": 166,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "",
+"t": "M4: SGX portfolio margin: the “up to 50%” offset, and what a bank can offer",
+"p": 166,
+"p1": 166,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "",
+"t": "M5: Convex vessel supply: why freight spikes and how to price it",
+"p": 166,
+"p1": 167,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "",
+"t": "M6: ESG financing perimeter: what banks may finance in coal, and where the risk moves",
+"p": 167,
+"p1": 168,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "",
+"t": "M7: Freight as a share of landed cost",
+"p": 168,
+"p1": 169,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "",
+"t": "Trade dossier R1: Capesize owner sells Cal-27 5TC FFAs on two ships and collars a third",
+"p": 169,
+"p1": 176,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "",
+"t": "Trade dossier R2: Pilbara miner buys C5 West Australia–Qingdao voyage FFAs on its CFR sales (pairs with F5)",
+"p": 176,
+"p1": 182,
+"b": 0
+},
+{
+"k": "c85",
+"lab": "",
+"t": "Trade dossier R3: Grain house caps Panamax hire (P5TC Asian call) and fixes Supramax hire (S10TC swap)",
+"p": 182,
+"p1": 188,
+"b": 0
+},
+{
+"k": "c86",
+"lab": "",
+"t": "Trade dossier R4: Hormuz chokepoint hedge: TD3C VLCC FFA plus an out-of-the-money Brent call for an Asian refiner (pairs with crude C13)",
+"p": 188,
+"p1": 195,
+"b": 0
+},
+{
+"k": "c87",
+"lab": "",
+"t": "Trade dossier R5: European refiner fixes West African and US Gulf crude freight: TD20 (Suezmax) and TD25 (Aframax) FFAs",
+"p": 195,
+"p1": 202,
+"b": 0
+},
+{
+"k": "c88",
+"lab": "",
+"t": "Trade dossier R6: Products trader fixes the transatlantic triangle: TC2 (Rotterdam–New York) and TC14 (US Gulf–Continent) FFAs",
+"p": 202,
+"p1": 208,
+"b": 0
+},
+{
+"k": "c89",
+"lab": "",
+"t": "Trade dossier R7: European importer fixes Asia–North Europe container freight with FBX11 FFAs; SCFIS futures on INE as the onshore alternative",
+"p": 208,
+"p1": 215,
+"b": 0
+},
+{
+"k": "c90",
+"lab": "",
+"t": "Trade dossier R8: Scrubber owner locks the VLSFO–HSFO spread and buys EU allowances for its EU voyages",
+"p": 215,
+"p1": 221,
+"b": 0
+},
+{
+"k": "c91",
+"lab": "",
+"t": "Trade dossier R9: Index-linked period charter: the charterer pays 103% of the 5TC; the owner converts it to fixed with FFAs",
+"p": 221,
+"p1": 227,
+"b": 0
+},
+{
+"k": "c92",
+"lab": "",
+"t": "Trade dossier R10: Convex supply: a Q4-27 Capesize $60,000 call for a charterer afraid of a utilisation spike",
+"p": 227,
+"p1": 234,
+"b": 0
+},
+{
+"k": "c93",
+"lab": "",
+"t": "Casebook: when bulk and freight trades blew up",
+"p": 234,
+"p1": 242,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/freight-rd/",
+"pages": {
+"n": 242,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 435
+}

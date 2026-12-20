@@ -1,0 +1,427 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 3,
+"p1": 5,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1",
+"t": "The physical chain: from the coal seam to the stockpile",
+"p": 5,
+"p1": 33,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "2",
+"t": "Indonesia and Australia: the two giants",
+"p": 33,
+"p1": 37,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "3",
+"t": "South Africa, Colombia, Russia and the United States",
+"p": 38,
+"p1": 43,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "4",
+"t": "China, Mongolia, India and the importers",
+"p": 44,
+"p1": 50,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "5",
+"t": "Grades, blending and conversions",
+"p": 50,
+"p1": 54,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "6",
+"t": "Trade flows, freight and contracts",
+"p": 54,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "7",
+"t": "Indices: how coal prices are made",
+"p": 60,
+"p1": 66,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "8",
+"t": "ICE futures and options",
+"p": 66,
+"p1": 67,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "9",
+"t": "Policy prices: China, India and Indonesia",
+"p": 67,
+"p1": 72,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "10",
+"t": "Coal in the power stack: dark spreads and switching",
+"p": 72,
+"p1": 75,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "11",
+"t": "The 2021–22 crisis and the EU embargo",
+"p": 76,
+"p1": 78,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "12",
+"t": "ESG, transition and the 2026 rally",
+"p": 78,
+"p1": 81,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "13",
+"t": "Balances, stocks and the curve",
+"p": 81,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "14",
+"t": "Clearing, liquidity and volatility",
+"p": 85,
+"p1": 87,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "15",
+"t": "Data and risk",
+"p": 88,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "16",
+"t": "Trading houses: the model and the big names",
+"p": 90,
+"p1": 94,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "17",
+"t": "Noble Group: from $6 billion to restructuring",
+"p": 94,
+"p1": 96,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "18",
+"t": "Producer hedging: the Australian miner’s NEWC swap and collar (trade K1)",
+"p": 96,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "19",
+"t": "Utility hedging: the European coal buyer’s API2 and carbon hedge (trade K2)",
+"p": 99,
+"p1": 101,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "20",
+"t": "Clean dark spread hedge and plant tolling (trade K3)",
+"p": 101,
+"p1": 102,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "21",
+"t": "Asian options for an Indian independent power producer (trade K4)",
+"p": 102,
+"p1": 104,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "22",
+"t": "Prepayment finance for an Indonesian miner (trade K5)",
+"p": 104,
+"p1": 105,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "23",
+"t": "Offtake agreements: the Colombian mine (trade K6)",
+"p": 106,
+"p1": 107,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "24",
+"t": "Inventory finance and repo at ARA (trade K7)",
+"p": 107,
+"p1": 108,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "25",
+"t": "Accounting for coal hedges: client and bank",
+"p": 108,
+"p1": 109,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "26",
+"t": "Regulation: position limits, reporting and conduct",
+"p": 110,
+"p1": 110,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "27",
+"t": "Risk management for the coal desk: Greeks, basis, credit and liquidity",
+"p": 110,
+"p1": 112,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "28",
+"t": "Crises and blowouts, 2008 to 2026",
+"p": 112,
+"p1": 119,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "29",
+"t": "What else matters: documents, conduct and sanctions",
+"p": 119,
+"p1": 120,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "30",
+"t": "Market macro, microstructure and the coal QIS fact sheet",
+"p": 120,
+"p1": 121,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 121,
+"p1": 126,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "",
+"t": "Glossary",
+"p": 126,
+"p1": 127,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "",
+"t": "Sources",
+"p": 127,
+"p1": 137,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "",
+"t": "Trade dossier K1: Hunter Ridge Coal, Cal-2027 NEWC swap and collar",
+"p": 137,
+"p1": 143,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "",
+"t": "Trade dossier K2: Vistula Energia, Cal-2027 API2 and carbon purchase",
+"p": 143,
+"p1": 148,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "",
+"t": "Trade dossier K3: Rheinland Kraft, 1 TWh clean dark spread hedge",
+"p": 148,
+"p1": 152,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "",
+"t": "Trade dossier K4: Konkan Power, Cal-2027 API4 average price calls",
+"p": 152,
+"p1": 156,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "",
+"t": "Trade dossier K5: Mahakam Bara, $100 million prepayment",
+"p": 157,
+"p1": 161,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "",
+"t": "Trade dossier K6: Cesar Carbón, 2 Mtpa API2-linked offtake",
+"p": 161,
+"p1": 165,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "",
+"t": "Trade dossier K7: Lowlands Bulk, 150,000 tonne inventory repo at ARA",
+"p": 165,
+"p1": 169,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "",
+"t": "Bank book volume: how to read this volume",
+"p": 170,
+"p1": 172,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "",
+"t": "M1: Desk architecture: who the desk sits between and what it transforms",
+"p": 172,
+"p1": 173,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "",
+"t": "M2: Venues and microstructure: SGX, DCE/SHFE, CME, LME, ICE, EEX, INE",
+"p": 173,
+"p1": 174,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "",
+"t": "M3: The two desk formulas: virtual mill margin and CFR-to-FOB netback",
+"p": 175,
+"p1": 176,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "",
+"t": "M4: SGX portfolio margin: the “up to 50%” offset",
+"p": 176,
+"p1": 176,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "",
+"t": "M5: Convex vessel supply: why freight spikes and how to price it",
+"p": 176,
+"p1": 177,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "",
+"t": "M6: ESG financing perimeter: what banks may finance in coal",
+"p": 177,
+"p1": 178,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "",
+"t": "M7: Freight as a share of landed cost",
+"p": 178,
+"p1": 179,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "",
+"t": "Trade dossier K8: Indonesian low-CV producer sells SGX M42 swaps for Cal-27",
+"p": 179,
+"p1": 185,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "",
+"t": "Trade dossier K9: Thermal coal under an ESG perimeter: a cleared-only API2 hedge",
+"p": 185,
+"p1": 190,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "",
+"t": "Casebook: when bulk and freight trades blew up",
+"p": 190,
+"p1": 199,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/coal-rd/",
+"pages": {
+"n": 199,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 352
+}

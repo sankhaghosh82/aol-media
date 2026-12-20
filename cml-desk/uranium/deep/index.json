@@ -1,0 +1,595 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 3,
+"p1": 5,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1",
+"t": "The physical fuel cycle: from ore body to spent fuel",
+"p": 6,
+"p1": 25,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "2",
+"t": "History, the fuel-cost stack and supply",
+"p": 26,
+"p1": 32,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "3",
+"t": "Demand, market structure and price reporters",
+"p": 32,
+"p1": 38,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "4",
+"t": "Contracts, delivery and origin",
+"p": 38,
+"p1": 43,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "5",
+"t": "Costs, the balance and the contracting cycle",
+"p": 44,
+"p1": 49,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "6",
+"t": "Kazakhstan, Russia and Niger",
+"p": 50,
+"p1": 55,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "7",
+"t": "United States and China",
+"p": 55,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "8",
+"t": "The term–spot spread, the curve and floors and ceilings",
+"p": 61,
+"p1": 66,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "9",
+"t": "Enriched uranium, volatility and options",
+"p": 66,
+"p1": 73,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "10",
+"t": "Spot mechanics and the CME UX future",
+"p": 74,
+"p1": 77,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "11",
+"t": "Physical funds, equities and liquidity",
+"p": 77,
+"p1": 82,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "12",
+"t": "Fair value",
+"p": 83,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "13",
+"t": "The bank and trading-house uranium book: product families",
+"p": 86,
+"p1": 87,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "14",
+"t": "Hedges and term contracts: U1 to U3",
+"p": 87,
+"p1": 93,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "15",
+"t": "Structured finance: U4 to U6",
+"p": 93,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "16",
+"t": "Fuel-cycle swaps, investor products and relative value: U7 to U10",
+"p": 99,
+"p1": 107,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "17",
+"t": "Trading houses, accounting, regulation and risk",
+"p": 107,
+"p1": 114,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "18",
+"t": "What else matters: rules and sources",
+"p": 115,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "19",
+"t": "Crises and blowouts",
+"p": 117,
+"p1": 127,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "20",
+"t": "Uranium in systematic strategies and its foundations",
+"p": 127,
+"p1": 130,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "",
+"t": "The weekly trader board: 15 December 2026",
+"p": 130,
+"p1": 131,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 131,
+"p1": 136,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "",
+"t": "Glossary",
+"p": 136,
+"p1": 138,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "",
+"t": "Companion formats and sources",
+"p": 138,
+"p1": 148,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "U0.0",
+"t": "How to use Part 0: the prerequisite map",
+"p": 148,
+"p1": 150,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "U0.1",
+"t": "The atom: isotopes, radioactive decay and half-life",
+"p": 150,
+"p1": 154,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "U0.2",
+"t": "Fission: where the energy comes from",
+"p": 154,
+"p1": 158,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "U0.3",
+"t": "The chain reaction: criticality, moderation and why fuel is enriched to 4–5%",
+"p": 158,
+"p1": 163,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "U0.4",
+"t": "From heat to electricity: the steam cycle, efficiency and what a reactor needs each year",
+"p": 163,
+"p1": 167,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "U0.5",
+"t": "Geology and conventional mining: grades, ground freezing and open pits",
+"p": 167,
+"p1": 173,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "U0.6",
+"t": "In-situ leach and milling: the chemistry from rock to yellowcake",
+"p": 173,
+"p1": 179,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "U0.7",
+"t": "Conversion: why uranium becomes a gas, and the chemistry of UF6",
+"p": 179,
+"p1": 183,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "U0.8",
+"t": "Enrichment: centrifuge physics, the mass balance and the separative work unit",
+"p": 183,
+"p1": 188,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "U0.9",
+"t": "Fabrication and the fuel-cost stack: pellets, rods, assemblies and what a MWh of fuel costs",
+"p": 188,
+"p1": 193,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "U0.10",
+"t": "Moving and storing uranium: drums, cylinders, book transfers, location and flag swaps",
+"p": 194,
+"p1": 198,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "U0.11",
+"t": "The back end: decay heat, used fuel, reprocessing, repositories and secondary supply",
+"p": 198,
+"p1": 202,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "U0.12",
+"t": "Units, price reporters, and spot against term",
+"p": 202,
+"p1": 206,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "U0.13",
+"t": "How utilities buy: tenders, term contracts, base-escalated and market-related pricing",
+"p": 206,
+"p1": 210,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "U0.14",
+"t": "The forward curve, cost of carry and the CME UX future",
+"p": 210,
+"p1": 213,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "U0.15",
+"t": "Options on uranium: Black-76, volatility, averaging and collars",
+"p": 213,
+"p1": 217,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "U0.16",
+"t": "Bank rules for uranium: SA-CCR, FRTB, NSFR, accounting and nuclear safeguards",
+"p": 217,
+"p1": 220,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "U0.17",
+"t": "Glossary: every uranium term in one place",
+"p": 220,
+"p1": 222,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "M1",
+"t": "Enrichment optimisation: the value function, feed, SWU and the optimal tails assay",
+"p": 222,
+"p1": 226,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "M2",
+"t": "The fuel-cost stack and why utilities hardly react to price",
+"p": 226,
+"p1": 229,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "M3",
+"t": "The incentive price: what uranium must sell for before a new mine is built",
+"p": 229,
+"p1": 233,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "M4",
+"t": "Forecasting demand: reactor requirements, contract coverage and the uncovered gap",
+"p": 233,
+"p1": 236,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "M5",
+"t": "Spot, term and what predicts what: testing forecasts on 27 years of prices",
+"p": 236,
+"p1": 239,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "M6",
+"t": "Mean reversion: estimating how fast uranium prices return, and what it does to forecasts and volatility",
+"p": 240,
+"p1": 243,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "M7",
+"t": "Monte Carlo: simulating prices to value averaging options, and checking the shortcut",
+"p": 243,
+"p1": 246,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "M8",
+"t": "Black-76, the Greeks and Levy’s approximation for averages",
+"p": 246,
+"p1": 250,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "U1",
+"t": "Producer zero-cost collar on the 2027 uranium average: $80 floor and $108 cap",
+"p": 250,
+"p1": 256,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "U2",
+"t": "Market-related contract with floor and ceiling: a trader sells 3.5 Mlb to a US utility, 2028 to 2034",
+"p": 257,
+"p1": 263,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "U3",
+"t": "Base-escalated contract: a trader sells 1.5 Mlb for 2029 to 2033 and hedges by buying and storing",
+"p": 264,
+"p1": 270,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "U4",
+"t": "Prepay: a bank advances $150m to a uranium developer and is repaid in pounds, 2029 to 2033",
+"p": 271,
+"p1": 277,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "U5",
+"t": "Inventory repo: a bank finances 1 Mlb of a trader’s uranium at Port Hope for a year",
+"p": 277,
+"p1": 284,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "U6",
+"t": "Uranium loan: a utility lends 500,000 lb to a producer through a bank for three years",
+"p": 284,
+"p1": 290,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "U7",
+"t": "SWU swap with a tails flex: fixing enrichment cost while keeping the choice of tails assay",
+"p": 290,
+"p1": 295,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "U8",
+"t": "Capital-protected note: three years of uranium upside with the principal guaranteed",
+"p": 296,
+"p1": 301,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "U9",
+"t": "SPUT discount trade: buy the trust below its asset value, short UX futures against the pounds",
+"p": 301,
+"p1": 306,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "U10",
+"t": "Location and obligation swap: moving 100,000 lb across the Atlantic without shipping anything",
+"p": 306,
+"p1": 312,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "U11",
+"t": "CME UX swap: a utility fixes the price of its 2027–28 spot purchases",
+"p": 312,
+"p1": 316,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "U12",
+"t": "Spot-to-forward carry: the bank buys pounds today and sells them one year forward",
+"p": 317,
+"p1": 322,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "X1",
+"t": "Westinghouse, 1975: selling uranium forward at fixed prices without owning it",
+"p": 323,
+"p1": 328,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "X2",
+"t": "Cigar Lake, 2006–07: a mine flood, fund buying and a price that doubled in six months",
+"p": 328,
+"p1": 333,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "X3",
+"t": "Fukushima, 2011: a demand shock that lasted five years",
+"p": 333,
+"p1": 338,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "X4",
+"t": "Supply cuts, 2017–18: a 30% rally that gave itself back in four months",
+"p": 339,
+"p1": 344,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "X5",
+"t": "The Sprott squeeze, 2021: a fund that buys pounds every time it sells units",
+"p": 344,
+"p1": 349,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "X6",
+"t": "Russia, 2022–24: enrichment and conversion prices double, then a ban",
+"p": 349,
+"p1": 354,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "X7",
+"t": "Niger, 2023–26: a coup, a nationalised mine and uranium nobody can buy",
+"p": 354,
+"p1": 359,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "X8",
+"t": "Kazatomprom, 2023–26: acid shortages, guidance cuts and a record term price",
+"p": 360,
+"p1": 366,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "",
+"t": "Photo credits",
+"p": 366,
+"p1": 366,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "",
+"t": "Sources",
+"p": 366,
+"p1": 371,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/uranium-rd/",
+"pages": {
+"n": 371,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 891
+}

@@ -1,0 +1,299 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Revenue pools",
+"p": 3,
+"p1": 3,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "",
+"t": "The seven business lines",
+"p": 3,
+"p1": 4,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "",
+"t": "Where the trades cluster",
+"p": 4,
+"p1": 6,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "",
+"t": "United States",
+"p": 7,
+"p1": 18,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "",
+"t": "Canada",
+"p": 19,
+"p1": 22,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "",
+"t": "Latin America",
+"p": 23,
+"p1": 26,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "",
+"t": "Europe, UK and Switzerland",
+"p": 27,
+"p1": 31,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "",
+"t": "Middle East",
+"p": 32,
+"p1": 33,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "",
+"t": "Africa",
+"p": 34,
+"p1": 36,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "",
+"t": "China",
+"p": 37,
+"p1": 39,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "",
+"t": "Japan and Korea",
+"p": 40,
+"p1": 41,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "",
+"t": "India",
+"p": 42,
+"p1": 43,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "",
+"t": "Singapore and South-East Asia",
+"p": 44,
+"p1": 45,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "",
+"t": "Australia",
+"p": 46,
+"p1": 48,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "",
+"t": "Financing",
+"p": 48,
+"p1": 50,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "",
+"t": "Hedging",
+"p": 50,
+"p1": 51,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "",
+"t": "Intermediation",
+"p": 52,
+"p1": 53,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "",
+"t": "Market making: funds and investors",
+"p": 53,
+"p1": 53,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "",
+"t": "Private banks and wealth",
+"p": 53,
+"p1": 54,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "",
+"t": "Yield enhancement",
+"p": 54,
+"p1": 54,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "",
+"t": "Tax, accounting and balance sheet",
+"p": 54,
+"p1": 56,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "",
+"t": "The outcome codes",
+"p": 56,
+"p1": 56,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "",
+"t": "Outcome map",
+"p": 56,
+"p1": 58,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "",
+"t": "Prepay classification and the 90% test",
+"p": 58,
+"p1": 59,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "",
+"t": "Hedge accounting: what qualifies",
+"p": 59,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "",
+"t": "Where IFRS and US GAAP part company",
+"p": 60,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "",
+"t": "Instrument pages: Financing",
+"p": 60,
+"p1": 72,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "",
+"t": "Instrument pages: Hedging",
+"p": 72,
+"p1": 77,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "",
+"t": "Instrument pages: Physical and intermediation",
+"p": 77,
+"p1": 84,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "",
+"t": "Instrument pages: Investor and wealth",
+"p": 84,
+"p1": 86,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "",
+"t": "Instrument pages: Tax and balance sheet",
+"p": 86,
+"p1": 89,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "",
+"t": "Deal book: Power",
+"p": 89,
+"p1": 107,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "",
+"t": "Deal book: Natural gas",
+"p": 107,
+"p1": 122,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "",
+"t": "Deal book: Crude and products",
+"p": 123,
+"p1": 140,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "",
+"t": "Deal book: Precious metals",
+"p": 140,
+"p1": 157,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "",
+"t": "Deal book: Base metals",
+"p": 157,
+"p1": 172,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/business-rd/",
+"pages": {
+"n": 172,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 193
+}

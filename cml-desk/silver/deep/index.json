@@ -1,0 +1,723 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 3,
+"p1": 5,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "1",
+"t": "The physical metal: from mine to solar panel",
+"p": 6,
+"p1": 16,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "2",
+"t": "Money and metal: five thousand years in one page",
+"p": 17,
+"p1": 19,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "3",
+"t": "Stock, flow and the by-product problem",
+"p": 19,
+"p1": 21,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "4",
+"t": "Supply, demand and the structural deficit",
+"p": 21,
+"p1": 23,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "5",
+"t": "Industrial demand: solar, electronics, vehicles and thrifting",
+"p": 23,
+"p1": 25,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "6",
+"t": "The physical chain: concentrate, smelter, doré and refinery",
+"p": 25,
+"p1": 27,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "7",
+"t": "Bars, grades and Good Delivery",
+"p": 27,
+"p1": 29,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "8",
+"t": "London OTC: loco London, allocated and unallocated",
+"p": 29,
+"p1": 31,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "9",
+"t": "The LBMA Silver Price: the noon auction",
+"p": 31,
+"p1": 33,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "10",
+"t": "COMEX, Shanghai and India: the three other hubs",
+"p": 33,
+"p1": 35,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "11",
+"t": "ETFs, vaults, miners and streamers",
+"p": 35,
+"p1": 37,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "12",
+"t": "Units, contract maths and the trading clock",
+"p": 37,
+"p1": 44,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "13",
+"t": "Macro drivers: gold beta, industry, policy and the calendar",
+"p": 45,
+"p1": 50,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "14",
+"t": "Price action: structure, sessions and volatility",
+"p": 50,
+"p1": 55,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "15",
+"t": "Risk: sizing, concentration and the journal",
+"p": 55,
+"p1": 60,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "16",
+"t": "The curve, the EFP and the Asian premiums",
+"p": 61,
+"p1": 66,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "17",
+"t": "Positioning, vaults and the gold–silver ratio",
+"p": 66,
+"p1": 70,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "18",
+"t": "Options and volatility",
+"p": 71,
+"p1": 76,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "19",
+"t": "Microstructure: the order book, volume profile and dealer gamma",
+"p": 77,
+"p1": 80,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "20",
+"t": "Quantitative methods: fair value, systematic strategies and backtests",
+"p": 80,
+"p1": 84,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "21",
+"t": "Bullion banking, the balance sheet and tail risk",
+"p": 85,
+"p1": 90,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "22",
+"t": "The bank trading book in silver: product families",
+"p": 91,
+"p1": 92,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "23",
+"t": "Producer hedging: collars and quotational periods",
+"p": 92,
+"p1": 95,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "24",
+"t": "Solar manufacturer hedge: average-price swap and consignment",
+"p": 96,
+"p1": 98,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "25",
+"t": "Leasing and consignment: India after the 2026 rules",
+"p": 98,
+"p1": 100,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "26",
+"t": "Cash-and-carry, EFP and location swaps",
+"p": 101,
+"p1": 102,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "27",
+"t": "Structured notes: autocalls and principal protection",
+"p": 103,
+"p1": 106,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "28",
+"t": "Prepays, streams and trading-house finance",
+"p": 106,
+"p1": 109,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "29",
+"t": "Benchmark execution: auctions, ETF creations and the ratio switch",
+"p": 109,
+"p1": 111,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "30",
+"t": "Accounting matrix for client and bank",
+"p": 111,
+"p1": 113,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "31",
+"t": "Regulation, capital and risk for the silver book",
+"p": 113,
+"p1": 115,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "32",
+"t": "Trading houses and refiners in silver",
+"p": 115,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "33",
+"t": "What else matters: rules, cases and sourcing",
+"p": 118,
+"p1": 122,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "34",
+"t": "Crises and blowouts",
+"p": 122,
+"p1": 133,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "35",
+"t": "Market macro, microstructure and the silver QIS fact sheet",
+"p": 133,
+"p1": 135,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 135,
+"p1": 140,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "",
+"t": "Glossary",
+"p": 140,
+"p1": 143,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "",
+"t": "Companion formats and sources",
+"p": 143,
+"p1": 152,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "G0.0",
+"t": "How to use Part 0: the prerequisite map",
+"p": 152,
+"p1": 154,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "G0.1",
+"t": "Units: the troy ounce, fineness and fine weight",
+"p": 154,
+"p1": 157,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "G0.2",
+"t": "Geology: where gold and silver come from, and ore grade",
+"p": 157,
+"p1": 162,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "G0.3",
+"t": "Mining and processing: from rock to doré, and what it costs",
+"p": 162,
+"p1": 166,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "G0.4",
+"t": "Refining: the Miller and Wohlwill processes, and refining terms",
+"p": 166,
+"p1": 170,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "G0.5",
+"t": "Assay: fire assay by cupellation, and what fineness means",
+"p": 170,
+"p1": 174,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "G0.6",
+"t": "The London Good Delivery bar",
+"p": 174,
+"p1": 178,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "G0.7",
+"t": "Vaulting: where the metal sits, and what storage costs",
+"p": 179,
+"p1": 182,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "G0.8",
+"t": "Allocated against unallocated metal",
+"p": 182,
+"p1": 185,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "G0.9",
+"t": "Benchmarks: the LBMA Gold and Silver Price auctions",
+"p": 185,
+"p1": 188,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "G0.10",
+"t": "Exchanges: COMEX, Shanghai and MCX, and converting their prices",
+"p": 188,
+"p1": 192,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "G0.11",
+"t": "Lease rates, GOFO, swaps and the forward identity F = S(1 + (r − l)τ)",
+"p": 192,
+"p1": 196,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "G0.12",
+"t": "EFP: exchange for physical, and why New York and London can split",
+"p": 196,
+"p1": 200,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "G0.13",
+"t": "Options on gold and silver: Black-76, put-call parity and skew",
+"p": 200,
+"p1": 203,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "G0.14",
+"t": "The gold–silver ratio and how to trade it",
+"p": 203,
+"p1": 206,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "G0.15",
+"t": "Central-bank demand and the gold balance",
+"p": 206,
+"p1": 209,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "G0.16",
+"t": "Silver supply and demand: by-product supply, industry and solar",
+"p": 210,
+"p1": 213,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "G0.17",
+"t": "Bank rules for bullion: SA-CCR, FRTB, NSFR and the gold-as-FX legacy",
+"p": 213,
+"p1": 217,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "G0.18",
+"t": "Glossary of precious-metals terms",
+"p": 217,
+"p1": 219,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "T1",
+"t": "Gold lease to a refiner: 20,000 ounces of working stock for six months",
+"p": 219,
+"p1": 226,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "T2",
+"t": "Jeweller consignment: 150 kilobars on the bank’s books until the jeweller fixes the price",
+"p": 226,
+"p1": 232,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "T3",
+"t": "Gold loan to a miner: 50,000 ounces lent, sold and repaid from production",
+"p": 232,
+"p1": 238,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "T4",
+"t": "Producer hedge: a forward sale and a zero-cost collar for 100,000 ounces",
+"p": 239,
+"p1": 245,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "T5",
+"t": "Central-bank gold deposit and gold swap: earning on reserves and raising dollars against them",
+"p": 245,
+"p1": 252,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "T6",
+"t": "Exchange for physical: buying London gold, selling New York futures and flying the bars",
+"p": 252,
+"p1": 258,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "T7",
+"t": "Allocated and unallocated gold: custody of the client’s own bars against a claim on the bank",
+"p": 258,
+"p1": 264,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "T8",
+"t": "Gold-linked structured note: principal protection plus a capped share of the gold price rise",
+"p": 265,
+"p1": 271,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "T9",
+"t": "Silver prepay against a stream: two ways to pay a miner today for silver delivered later",
+"p": 271,
+"p1": 277,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "T10",
+"t": "Solar silver hedge: fixing the silver cost of a year of solar-cell production",
+"p": 278,
+"p1": 284,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "T11",
+"t": "Options market-making with skew: selling volatility to clients and living with gamma",
+"p": 284,
+"p1": 290,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "T12",
+"t": "Gold repo: lending dollars to a fund against its allocated bars",
+"p": 290,
+"p1": 295,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "T13",
+"t": "Gold–silver ratio trade: long silver against short gold, dollar for dollar",
+"p": 296,
+"p1": 301,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "T14",
+"t": "Physical gold loans to Indian and Chinese banks",
+"p": 301,
+"p1": 315,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "T15",
+"t": "The Shanghai and India import corridors, and the map of the world’s bullion hubs",
+"p": 315,
+"p1": 325,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "T16",
+"t": "The bullion swap book: market-making the forward curve, netting in London and the NSFR cost",
+"p": 325,
+"p1": 333,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "T17",
+"t": "FX-style gold options: risk reversals, central-bank overwriting, dual-currency deposits and quanto gold",
+"p": 334,
+"p1": 342,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "T18",
+"t": "Greenfield mine project finance: gold prepays, mandatory collars and put strips, and by-product hedges",
+"p": 342,
+"p1": 350,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "T19",
+"t": "Shanghai and price discovery: the SGE benchmark, the premium, the licences and the arbitrage, for gold and silver",
+"p": 350,
+"p1": 361,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "C1",
+"t": "The Hunt brothers and Silver Thursday, 1979–80: a corner financed on margin",
+"p": 361,
+"p1": 366,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "C2",
+"t": "The Washington Agreement and Ashanti, 1999: a hedger squeezed by a rally",
+"p": 366,
+"p1": 372,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "C3",
+"t": "The gold crash of April 2013: crowded investors leave at once",
+"p": 372,
+"p1": 377,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "C4",
+"t": "The EFP blow-out of March 2020: when London gold could not reach New York",
+"p": 377,
+"p1": 382,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "C5",
+"t": "The London silver squeeze of October 2025: lease rates near 40%",
+"p": 383,
+"p1": 388,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "C6",
+"t": "The silver and gold crash of 30 January 2026: margin calls at record prices",
+"p": 388,
+"p1": 393,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "C7",
+"t": "The tariff EFP dislocations of 2025: 393 tonnes flown to New York, and a customs ruling on bar sizes",
+"p": 394,
+"p1": 399,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "C8",
+"t": "Spoofing on the precious-metals desks, 2008–2016: JPMorgan’s $920m and Scotiabank’s $127.4m",
+"p": 399,
+"p1": 405,
+"b": 0
+},
+{
+"k": "c85",
+"lab": "C9",
+"t": "The London gold and silver fixes, 2004–2016: a digital option, a fined bank and a new benchmark",
+"p": 405,
+"p1": 410,
+"b": 0
+},
+{
+"k": "c86",
+"lab": "C10",
+"t": "Kingold, 2015–2020: 83 tonnes of gilded copper pledged as gold",
+"p": 410,
+"p1": 416,
+"b": 0
+},
+{
+"k": "c87",
+"lab": "",
+"t": "Photo credits",
+"p": 416,
+"p1": 416,
+"b": 0
+},
+{
+"k": "c88",
+"lab": "",
+"t": "Sources",
+"p": 416,
+"p1": 427,
+"b": 0
+}
+],
+"img": "https://github.com/sankhaghosh82/aol-media/releases/download/silver-rd/",
+"pages": {
+"n": 427,
+"off": 0,
+"pat": "p%04d"
+},
+"nimg": 995
+}

@@ -1,0 +1,927 @@
+{
+"chapters": [
+{
+"k": "c0",
+"lab": "",
+"t": "Introduction",
+"p": 4,
+"p1": 7,
+"b": 0
+},
+{
+"k": "c1",
+"lab": "0.1",
+"t": "The tonne of CO₂ and the CO₂ equivalent",
+"p": 8,
+"p1": 12,
+"b": 0
+},
+{
+"k": "c2",
+"lab": "0.2",
+"t": "Combustion and emission factors",
+"p": 12,
+"p1": 17,
+"b": 0
+},
+{
+"k": "c3",
+"lab": "0.3",
+"t": "How electricity is made, and why carbon sets its price",
+"p": 17,
+"p1": 22,
+"b": 0
+},
+{
+"k": "c4",
+"lab": "0.4",
+"t": "Process emissions: steel, cement, aluminium, hydrogen and ammonia",
+"p": 22,
+"p1": 27,
+"b": 0
+},
+{
+"k": "c5",
+"lab": "0.5",
+"t": "Measuring emissions: calculation, mass balance and stack monitors",
+"p": 27,
+"p1": 32,
+"b": 0
+},
+{
+"k": "c6",
+"lab": "0.6",
+"t": "Capturing and storing CO₂",
+"p": 32,
+"p1": 36,
+"b": 0
+},
+{
+"k": "c7",
+"lab": "0.7",
+"t": "Forest biology and carbon stocks",
+"p": 36,
+"p1": 40,
+"b": 0
+},
+{
+"k": "c8",
+"lab": "0.8",
+"t": "The chemistry of removals: direct air capture, rock weathering and biochar",
+"p": 40,
+"p1": 45,
+"b": 0
+},
+{
+"k": "c9",
+"lab": "0.9",
+"t": "Methane projects and cookstoves: the maths of avoided emissions",
+"p": 45,
+"p1": 48,
+"b": 0
+},
+{
+"k": "c10",
+"lab": "0.10",
+"t": "Grid physics: how power moves and why certificates are bookkeeping",
+"p": 49,
+"p1": 52,
+"b": 0
+},
+{
+"k": "c11",
+"lab": "0.11",
+"t": "The cap as a stock-flow system: balance, banking and carry",
+"p": 52,
+"p1": 57,
+"b": 0
+},
+{
+"k": "c12",
+"lab": "0.12",
+"t": "The trader’s maths toolkit: options, risk and forecasting",
+"p": 57,
+"p1": 62,
+"b": 0
+},
+{
+"k": "c13",
+"lab": "1.1",
+"t": "The power station stack",
+"p": 63,
+"p1": 64,
+"b": 0
+},
+{
+"k": "c14",
+"lab": "1.2",
+"t": "Heavy industry: steel, cement, aluminium and chemicals",
+"p": 64,
+"p1": 66,
+"b": 0
+},
+{
+"k": "c15",
+"lab": "2.1",
+"t": "Monitoring: calculation, measurement and tiers",
+"p": 66,
+"p1": 68,
+"b": 0
+},
+{
+"k": "c16",
+"lab": "2.2",
+"t": "Reporting and verification",
+"p": 68,
+"p1": 69,
+"b": 0
+},
+{
+"k": "c17",
+"lab": "3.1",
+"t": "The Union Registry and surrender",
+"p": 69,
+"p1": 71,
+"b": 0
+},
+{
+"k": "c18",
+"lab": "3.2",
+"t": "The EEX auction room",
+"p": 71,
+"p1": 73,
+"b": 0
+},
+{
+"k": "c19",
+"lab": "4.1",
+"t": "Abatement on site: fuel switch, CCS and electrification",
+"p": 73,
+"p1": 75,
+"b": 0
+},
+{
+"k": "c20",
+"lab": "4.2",
+"t": "Ships and planes in the ETS",
+"p": 75,
+"p1": 76,
+"b": 0
+},
+{
+"k": "c21",
+"lab": "4.3",
+"t": "CBAM at the border",
+"p": 76,
+"p1": 78,
+"b": 0
+},
+{
+"k": "c22",
+"lab": "5.1",
+"t": "A forest project: REDD+",
+"p": 78,
+"p1": 80,
+"b": 0
+},
+{
+"k": "c23",
+"lab": "5.2",
+"t": "Cookstoves, landfill gas and methane",
+"p": 80,
+"p1": 81,
+"b": 0
+},
+{
+"k": "c24",
+"lab": "5.3",
+"t": "Engineered removals: DAC, BECCS, biochar and rock weathering",
+"p": 81,
+"p1": 83,
+"b": 0
+},
+{
+"k": "c25",
+"lab": "6.1",
+"t": "Validation, verification, issuance and retirement",
+"p": 83,
+"p1": 85,
+"b": 0
+},
+{
+"k": "c26",
+"lab": "6.2",
+"t": "From the meter to a Guarantee of Origin or REC",
+"p": 85,
+"p1": 87,
+"b": 0
+},
+{
+"k": "c27",
+"lab": "7",
+"t": "Carbon in the energy family",
+"p": 88,
+"p1": 89,
+"b": 0
+},
+{
+"k": "c28",
+"lab": "8",
+"t": "The map of carbon pricing",
+"p": 89,
+"p1": 91,
+"b": 0
+},
+{
+"k": "c29",
+"lab": "9",
+"t": "The 2026 picture: energy shock, review and links",
+"p": 92,
+"p1": 93,
+"b": 0
+},
+{
+"k": "c30",
+"lab": "10",
+"t": "Three markets: compliance, voluntary and certificates",
+"p": 94,
+"p1": 96,
+"b": 0
+},
+{
+"k": "c31",
+"lab": "11.1",
+"t": "The cap and the linear reduction factor",
+"p": 97,
+"p1": 99,
+"b": 0
+},
+{
+"k": "c32",
+"lab": "11.2",
+"t": "Allocation: auctions, free allowances and benchmarks",
+"p": 99,
+"p1": 100,
+"b": 0
+},
+{
+"k": "c33",
+"lab": "11.3",
+"t": "The compliance cycle and the penalty",
+"p": 101,
+"p1": 103,
+"b": 0
+},
+{
+"k": "c34",
+"lab": "12.1",
+"t": "The Market Stability Reserve and the surplus",
+"p": 103,
+"p1": 104,
+"b": 0
+},
+{
+"k": "c35",
+"lab": "12.2",
+"t": "Auctions on EEX and the supply calendar",
+"p": 105,
+"p1": 106,
+"b": 0
+},
+{
+"k": "c36",
+"lab": "12.3",
+"t": "Banking, hedging demand and the shape of the surplus",
+"p": 106,
+"p1": 108,
+"b": 0
+},
+{
+"k": "c37",
+"lab": "13.1",
+"t": "EUA futures on ICE Endex",
+"p": 108,
+"p1": 110,
+"b": 0
+},
+{
+"k": "c38",
+"lab": "13.2",
+"t": "EUA options, spot and the over-the-counter market",
+"p": 110,
+"p1": 112,
+"b": 0
+},
+{
+"k": "c39",
+"lab": "13.3",
+"t": "The December curve and the cost of carry",
+"p": 112,
+"p1": 116,
+"b": 0
+},
+{
+"k": "c40",
+"lab": "14.1",
+"t": "Power demand: clean dark and spark spreads",
+"p": 116,
+"p1": 117,
+"b": 0
+},
+{
+"k": "c41",
+"lab": "14.2",
+"t": "Industrial demand and carbon leakage",
+"p": 117,
+"p1": 119,
+"b": 0
+},
+{
+"k": "c42",
+"lab": "14.3",
+"t": "Aviation, maritime, weather and the economy",
+"p": 119,
+"p1": 121,
+"b": 0
+},
+{
+"k": "c43",
+"lab": "15.1",
+"t": "The 2030 and 2040 targets and the 2026 review",
+"p": 121,
+"p1": 123,
+"b": 0
+},
+{
+"k": "c44",
+"lab": "15.2",
+"t": "CBAM and the fight over free allocation",
+"p": 123,
+"p1": 125,
+"b": 0
+},
+{
+"k": "c45",
+"lab": "15.3",
+"t": "ETS2: buildings and road transport from 2028",
+"p": 125,
+"p1": 127,
+"b": 0
+},
+{
+"k": "c46",
+"lab": "16.1",
+"t": "The UK ETS and linkage with the EU",
+"p": 127,
+"p1": 129,
+"b": 0
+},
+{
+"k": "c47",
+"lab": "16.2",
+"t": "California–Québec, Washington and the LCFS",
+"p": 129,
+"p1": 131,
+"b": 0
+},
+{
+"k": "c48",
+"lab": "16.3",
+"t": "RGGI: the north-east power market",
+"p": 131,
+"p1": 132,
+"b": 0
+},
+{
+"k": "c49",
+"lab": "17.1",
+"t": "China’s national ETS and CCER",
+"p": 132,
+"p1": 134,
+"b": 0
+},
+{
+"k": "c50",
+"lab": "17.2",
+"t": "Korea’s K-ETS",
+"p": 134,
+"p1": 135,
+"b": 0
+},
+{
+"k": "c51",
+"lab": "17.3",
+"t": "New Zealand, Japan, India and Brazil",
+"p": 135,
+"p1": 139,
+"b": 0
+},
+{
+"k": "c52",
+"lab": "18.1",
+"t": "Voluntary registries and the credit lifecycle",
+"p": 139,
+"p1": 140,
+"b": 0
+},
+{
+"k": "c53",
+"lab": "18.2",
+"t": "Additionality, permanence, leakage and baselines",
+"p": 140,
+"p1": 142,
+"b": 0
+},
+{
+"k": "c54",
+"lab": "18.3",
+"t": "The ICVCM Core Carbon Principles, VCMI and ratings",
+"p": 142,
+"p1": 143,
+"b": 0
+},
+{
+"k": "c55",
+"lab": "19.1",
+"t": "Article 6.2: bilateral deals and ITMOs",
+"p": 143,
+"p1": 145,
+"b": 0
+},
+{
+"k": "c56",
+"lab": "19.2",
+"t": "Article 6.4: the Paris Agreement crediting mechanism",
+"p": 145,
+"p1": 146,
+"b": 0
+},
+{
+"k": "c57",
+"lab": "19.3",
+"t": "CORSIA: airlines and offset demand",
+"p": 147,
+"p1": 148,
+"b": 0
+},
+{
+"k": "c58",
+"lab": "20.1",
+"t": "Removals against avoidance",
+"p": 148,
+"p1": 150,
+"b": 0
+},
+{
+"k": "c59",
+"lab": "20.2",
+"t": "Pricing indices: CBL GEO, N-GEO and the CEEU",
+"p": 150,
+"p1": 151,
+"b": 0
+},
+{
+"k": "c60",
+"lab": "20.3",
+"t": "RECs and Guarantees of Origin",
+"p": 151,
+"p1": 155,
+"b": 0
+},
+{
+"k": "c61",
+"lab": "21.1",
+"t": "Venues, participants and positioning data",
+"p": 155,
+"p1": 156,
+"b": 0
+},
+{
+"k": "c62",
+"lab": "21.2",
+"t": "Volatility, skew and option behaviour",
+"p": 156,
+"p1": 158,
+"b": 0
+},
+{
+"k": "c63",
+"lab": "21.3",
+"t": "Price reporting, data and the analyst toolkit",
+"p": 158,
+"p1": 159,
+"b": 0
+},
+{
+"k": "c64",
+"lab": "22.1",
+"t": "Carry and convenience yield",
+"p": 159,
+"p1": 161,
+"b": 0
+},
+{
+"k": "c65",
+"lab": "22.2",
+"t": "Seasonality: compliance deadlines and the August auction gap",
+"p": 161,
+"p1": 163,
+"b": 0
+},
+{
+"k": "c66",
+"lab": "22.3",
+"t": "Trend and the volatility premium",
+"p": 163,
+"p1": 164,
+"b": 0
+},
+{
+"k": "c67",
+"lab": "23.1",
+"t": "Value at risk, stress tests and margin",
+"p": 164,
+"p1": 166,
+"b": 0
+},
+{
+"k": "c68",
+"lab": "23.2",
+"t": "Registry operations, KYC and settlement risk",
+"p": 166,
+"p1": 167,
+"b": 0
+},
+{
+"k": "c69",
+"lab": "23.3",
+"t": "The switching price and the marginal abatement cost model",
+"p": 167,
+"p1": 170,
+"b": 0
+},
+{
+"k": "c70",
+"lab": "24",
+"t": "How banks and trading houses make money in carbon",
+"p": 171,
+"p1": 173,
+"b": 0
+},
+{
+"k": "c71",
+"lab": "25",
+"t": "EUA repos and monetisation",
+"p": 173,
+"p1": 175,
+"b": 0
+},
+{
+"k": "c72",
+"lab": "26",
+"t": "Forward sales for industrials",
+"p": 176,
+"p1": 177,
+"b": 0
+},
+{
+"k": "c73",
+"lab": "27",
+"t": "Utility hedging: power, fuel and carbon together",
+"p": 178,
+"p1": 179,
+"b": 0
+},
+{
+"k": "c74",
+"lab": "28",
+"t": "Compliance-buyer options for airlines and shipping",
+"p": 179,
+"p1": 181,
+"b": 0
+},
+{
+"k": "c75",
+"lab": "29",
+"t": "Structured offtake for project developers",
+"p": 181,
+"p1": 183,
+"b": 0
+},
+{
+"k": "c76",
+"lab": "30",
+"t": "Carbon-linked bonds and loans",
+"p": 183,
+"p1": 185,
+"b": 0
+},
+{
+"k": "c77",
+"lab": "31",
+"t": "Prepaid credit streaming",
+"p": 185,
+"p1": 187,
+"b": 0
+},
+{
+"k": "c78",
+"lab": "32",
+"t": "Accounting for allowances and hedges",
+"p": 188,
+"p1": 190,
+"b": 0
+},
+{
+"k": "c79",
+"lab": "33",
+"t": "Regulation: MiFID II, MAR, EMIR and capital",
+"p": 190,
+"p1": 192,
+"b": 0
+},
+{
+"k": "c80",
+"lab": "34",
+"t": "Investor products: ETFs, funds and QIS",
+"p": 192,
+"p1": 195,
+"b": 0
+},
+{
+"k": "c81",
+"lab": "35.1",
+"t": "The trading-house model in carbon",
+"p": 196,
+"p1": 197,
+"b": 0
+},
+{
+"k": "c82",
+"lab": "35.2",
+"t": "The compliance-buyer model",
+"p": 197,
+"p1": 198,
+"b": 0
+},
+{
+"k": "c83",
+"lab": "35.3",
+"t": "Developers, brokers and exchanges in voluntary carbon",
+"p": 198,
+"p1": 200,
+"b": 0
+},
+{
+"k": "c84",
+"lab": "35.4",
+"t": "Registry logistics and client service",
+"p": 200,
+"p1": 203,
+"b": 0
+},
+{
+"k": "c85",
+"lab": "36.1",
+"t": "Documentation: EFET, IETA, ISDA and the ERPA",
+"p": 203,
+"p1": 204,
+"b": 0
+},
+{
+"k": "c86",
+"lab": "36.2",
+"t": "Conduct: market abuse, greenwashing and claims",
+"p": 204,
+"p1": 205,
+"b": 0
+},
+{
+"k": "c87",
+"lab": "36.3",
+"t": "VAT, tax and fraud controls",
+"p": 205,
+"p1": 207,
+"b": 0
+},
+{
+"k": "c88",
+"lab": "37.1",
+"t": "The 2006 data shock and the Phase 1 collapse",
+"p": 207,
+"p1": 208,
+"b": 0
+},
+{
+"k": "c89",
+"lab": "37.2",
+"t": "The 2008–2013 surplus and the CER collapse",
+"p": 208,
+"p1": 209,
+"b": 0
+},
+{
+"k": "c90",
+"lab": "37.3",
+"t": "The VAT carousel fraud, 2008–2009",
+"p": 210,
+"p1": 210,
+"b": 0
+},
+{
+"k": "c91",
+"lab": "37.4",
+"t": "Recycled CERs and the 2011 registry thefts",
+"p": 210,
+"p1": 212,
+"b": 0
+},
+{
+"k": "c92",
+"lab": "37.5",
+"t": "Backloading and the road to the MSR, 2014–2019",
+"p": 212,
+"p1": 213,
+"b": 0
+},
+{
+"k": "c93",
+"lab": "37.6",
+"t": "The 2018–2021 rally",
+"p": 213,
+"p1": 214,
+"b": 0
+},
+{
+"k": "c94",
+"lab": "37.7",
+"t": "The 2022 sell-off",
+"p": 214,
+"p1": 216,
+"b": 0
+},
+{
+"k": "c95",
+"lab": "37.8",
+"t": "The 2023 integrity crisis: Verra and Kariba",
+"p": 216,
+"p1": 217,
+"b": 0
+},
+{
+"k": "c96",
+"lab": "37.9",
+"t": "California’s May 2020 auction",
+"p": 217,
+"p1": 218,
+"b": 0
+},
+{
+"k": "c97",
+"lab": "37.10",
+"t": "2026: energy shock, review and volatility",
+"p": 218,
+"p1": 220,
+"b": 0
+},
+{
+"k": "c98",
+"lab": "38",
+"t": "Market macro, microstructure and the carbon QIS fact sheet",
+"p": 220,
+"p1": 222,
+"b": 0
+},
+{
+"k": "c99",
+"lab": "39.1",
+"t": "How a bank environmental desk is built",
+"p": 223,
+"p1": 224,
+"b": 0
+},
+{
+"k": "c100",
+"lab": "39.2",
+"t": "EUA and UKA market-making, auctions and the 2025 price",
+"p": 225,
+"p1": 226,
+"b": 0
+},
+{
+"k": "c101",
+"lab": "39.3",
+"t": "Carbon repo and cost-of-carry parity",
+"p": 226,
+"p1": 229,
+"b": 0
+},
+{
+"k": "c102",
+"lab": "40.1",
+"t": "North American cap-and-trade and the CCA floor-backed carry curve",
+"p": 229,
+"p1": 231,
+"b": 0
+},
+{
+"k": "c103",
+"lab": "40.2",
+"t": "RINs, the RVO and low-carbon fuel credits",
+"p": 231,
+"p1": 234,
+"b": 0
+},
+{
+"k": "c104",
+"lab": "41.1",
+"t": "CBAM certificate pricing and quarterly-average EUA swaps",
+"p": 234,
+"p1": 236,
+"b": 0
+},
+{
+"k": "c105",
+"lab": "41.2",
+"t": "Power attribute certificates, virtual PPAs and 24/7 matching",
+"p": 236,
+"p1": 238,
+"b": 0
+},
+{
+"k": "c106",
+"lab": "41.3",
+"t": "CORSIA units and project-financed voluntary carbon",
+"p": 239,
+"p1": 240,
+"b": 0
+},
+{
+"k": "c107",
+"lab": "42",
+"t": "The global map and two structural risks",
+"p": 240,
+"p1": 243,
+"b": 0
+},
+{
+"k": "c108",
+"lab": "43.1",
+"t": "Case card: the EU ETS VAT carousel, 2008–2010",
+"p": 244,
+"p1": 246,
+"b": 0
+},
+{
+"k": "c109",
+"lab": "43.2",
+"t": "Case card: the 2010–2011 registry thefts",
+"p": 247,
+"p1": 250,
+"b": 0
+},
+{
+"k": "c110",
+"lab": "43.3",
+"t": "Red flags and which control would have stopped it",
+"p": 250,
+"p1": 252,
+"b": 0
+},
+{
+"k": "c111",
+"lab": "",
+"t": "The weekly trader board and key readings",
+"p": 252,
+"p1": 255,
+"b": 0
+},
+{
+"k": "c112",
+"lab": "",
+"t": "Recap and memory aids",
+"p": 255,
+"p1": 263,
+"b": 0
+},
+{
+"k": "c113",
+"lab": "",
+"t": "Glossary",
+"p": 263,
+"p1": 265,
+"b": 0
+},
+{
+"k": "c114",
+"lab": "",
+"t": "Sources",
+"p": 265,
+"p1": 272,
+"b": 0
+}
+],
+"img": "https://sankhaghosh82.github.io/aol-media/carbon-rd/",
+"pages": null,
+"nimg": 184
+}
