@@ -42,8 +42,24 @@
    ],
    "der": [
     [
+     "Idiosyncratic part.",
+     "1/120=0.00833"
+    ],
+    [
+     "Common part.",
+     "(119/120)\\times0.05=0.04958"
+    ],
+    [
+     "Total.",
+     "\\sqrt{0.05792}=0.241"
+    ],
+    [
      "Floor.",
      "\\sigma\\sqrt\\rho"
+    ],
+    [
+     "Floor.",
+     "\\sqrt{0.05}=0.224"
     ]
    ]
   },

@@ -38,8 +38,24 @@
    ],
    "der": [
     [
+     "Volume under the reference price waiver.",
+     "\\text{EUR }150\\text{m}"
+    ],
+    [
+     "Total EU volume in the share.",
+     "\\text{EUR }2{,}000\\text{m}"
+    ],
+    [
+     "Divide.",
+     "150\\div2{,}000"
+    ],
+    [
      "d.",
      "7.5\\%"
+    ],
+    [
+     "Above the 7% cap.",
+     "7.5\\%>7\\%"
     ]
    ]
   }

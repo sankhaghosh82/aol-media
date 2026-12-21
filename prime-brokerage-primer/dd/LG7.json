@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Fixed amount.",
+     "\\$15\\text{m}"
+    ],
+    [
+     "1.5% of a $1bn NAV.",
+     "1.5\\%\\times1{,}000=\\$15\\text{m}"
+    ],
+    [
+     "The smaller binds; here they are equal.",
+     "\\min(15,15)"
+    ],
+    [
      "$1bn NAV.",
      "\\$15\\text{m}"
     ]

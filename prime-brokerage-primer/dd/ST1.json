@@ -67,6 +67,18 @@
    ],
    "der": [
     [
+     "Fund A’s largest family.",
+     "\\max w=60\\%\\ (\\text{equity})"
+    ],
+    [
+     "SEC threshold 50%.",
+     "60\\%>50\\%\\Rightarrow\\text{equity}"
+    ],
+    [
+     "OFR threshold 75%.",
+     "60\\%<75\\%\\Rightarrow\\text{multi-strategy}"
+    ],
+    [
      "Fund A: 60% equity, 40% merger.",
      "\\text{SEC: equity; OFR: multi-strategy}"
     ]

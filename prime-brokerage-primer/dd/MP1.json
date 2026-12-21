@@ -1,1 +1,161 @@
-{"why": "Discretionary macro trades **rates, FX, equity indices, commodities and credit indices** on top-down views. It expresses a view in the **cheapest and most convex** instrument and controls risk with vol targets, VaR, stops and options. It uses **little prime balance sheet but much futures and FX clearing**: macro managers use **3.85** primes on average against 4.4–5.2 for other strategies. **Carry is earned slowly and lost quickly**: the yen carry unwinds of 2007 and 2024 erased months of carry in days, and the Nikkei fell **12.4%** on 5 August 2024. HFRI macro lost **2.98%** in November 2026 while currency funds made 7.63% (HFR via Hedgeweek).", "flow": {"h": "From view to position", "s": [["View", "Top-down: Fed, curve, FX."], ["Instrument", "Cheapest, most convex."], ["Size", "DV01 or vol target."], ["Clear", "Futures and FX."], ["Control", "Stops, VaR, options."], ["Unwind", "Carry gaps in days."]]}, "maths": [{"n": "DV01-weighted steepener", "tex": "n_i=\\frac{D^{*}}{DV01_i},\\quad h=\\frac{DV01_{TY}}{DV01_{TU}}", "say": "Equal DV01 per leg makes the trade neutral to parallel moves.", "vars": [["D^{*}", "$500,000 per bp"], ["DV01", "TU $39, TY $66"]], "der": [["TU.", "500{,}000/39\\Rightarrow12{,}821\\text{ long}"], ["TY.", "500{,}000/66\\Rightarrow7{,}576\\text{ short}"], ["Hedge ratio.", "1.69"]]}, {"n": "Slope P&L", "tex": "\\pi\\approx D^{*}\\times\\Delta(y_{10}-y_{2})", "say": "A 25bp steepening on $500,000 per bp per leg.", "vars": [], "der": [["25bp.", "\\approx\\$12.5\\text{m}"]]}], "ex": [{"t": "Alder's 2s10s Treasury futures steepener", "tag": "Illustrative (primer ch. 41)", "lines": ["View: Fed slower than feared; term premium rising.", "Long 12,821 TU ($2.56bn face), short 7,576 TY ($758m face).", "Leg DV01s $500,019 and $500,016: net $3 per bp.", "A 25bp steepening (2y −12.5bp, 10y +12.5bp) earns on both legs.", "Clearing via FCM; little prime balance sheet."], "r": "Macro needs margin efficiency and clearing, not debit."}], "table": {"t": "Macro markers", "h": ["Marker", "Value"], "r": [["HFRI macro, Nov 2026", "−2.98%"], ["Currency funds, Nov 2026", "+7.63%"], ["Nikkei, 5 Aug 2024", "−12.4%"], ["Primes per macro manager", "3.85"]], "cap": "Primer ch. 41, 91, 202; Hedgeweek (HFR)."}, "desk": ["Margin FX carry on gap scenarios: CHF 2015 moved about 30%.", "Macro uses futures, FX prime and OTC clearing more than cash prime.", "Cross-margin futures and OTC to win the wallet."], "wrong": ["**Margining an FX carry book on recent volatility.**", "**Treating macro as low risk because balance sheet use is small.**"], "links": ["MP2", "FX1", "FX3", "CS10"], "recall": [["Primes per macro manager?", "3.85."], ["TU/TY hedge ratio?", "1.69."], ["Nikkei fall 5 Aug 2024?", "12.4%."]], "mem": {"cue": "Carry up the stairs, down the lift", "idea": "Macro earns slowly and loses quickly; margin the gap.", "pic": "globe"}}
+{
+ "why": "Discretionary macro trades **rates, FX, equity indices, commodities and credit indices** on top-down views. It expresses a view in the **cheapest and most convex** instrument and controls risk with vol targets, VaR, stops and options. It uses **little prime balance sheet but much futures and FX clearing**: macro managers use **3.85** primes on average against 4.4–5.2 for other strategies. **Carry is earned slowly and lost quickly**: the yen carry unwinds of 2007 and 2024 erased months of carry in days, and the Nikkei fell **12.4%** on 5 August 2024. HFRI macro lost **2.98%** in November 2026 while currency funds made 7.63% (HFR via Hedgeweek).",
+ "flow": {
+  "h": "From view to position",
+  "s": [
+   [
+    "View",
+    "Top-down: Fed, curve, FX."
+   ],
+   [
+    "Instrument",
+    "Cheapest, most convex."
+   ],
+   [
+    "Size",
+    "DV01 or vol target."
+   ],
+   [
+    "Clear",
+    "Futures and FX."
+   ],
+   [
+    "Control",
+    "Stops, VaR, options."
+   ],
+   [
+    "Unwind",
+    "Carry gaps in days."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "DV01-weighted steepener",
+   "tex": "n_i=\\frac{D^{*}}{DV01_i},\\quad h=\\frac{DV01_{TY}}{DV01_{TU}}",
+   "say": "Equal DV01 per leg makes the trade neutral to parallel moves.",
+   "vars": [
+    [
+     "D^{*}",
+     "$500,000 per bp"
+    ],
+    [
+     "DV01",
+     "TU $39, TY $66"
+    ]
+   ],
+   "der": [
+    [
+     "TU.",
+     "500{,}000/39\\Rightarrow12{,}821\\text{ long}"
+    ],
+    [
+     "TY.",
+     "500{,}000/66\\Rightarrow7{,}576\\text{ short}"
+    ],
+    [
+     "Hedge ratio.",
+     "1.69"
+    ]
+   ]
+  },
+  {
+   "n": "Slope P&L",
+   "tex": "\\pi\\approx D^{*}\\times\\Delta(y_{10}-y_{2})",
+   "say": "A 25bp steepening on $500,000 per bp per leg.",
+   "vars": [],
+   "der": [
+    [
+     "Leg DV01s about $500,000 each.",
+     "\\text{DV01}\\approx\\$500{,}000"
+    ],
+    [
+     "Long two-year: yield −12.5bp.",
+     "500{,}019\\times12.5=\\$6.25\\text{m}"
+    ],
+    [
+     "Short ten-year: yield +12.5bp.",
+     "500{,}016\\times12.5=\\$6.25\\text{m}"
+    ],
+    [
+     "25bp.",
+     "\\approx\\$12.5\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Alder's 2s10s Treasury futures steepener",
+   "tag": "Illustrative (primer ch. 41)",
+   "lines": [
+    "View: Fed slower than feared; term premium rising.",
+    "Long 12,821 TU ($2.56bn face), short 7,576 TY ($758m face).",
+    "Leg DV01s $500,019 and $500,016: net $3 per bp.",
+    "A 25bp steepening (2y −12.5bp, 10y +12.5bp) earns on both legs.",
+    "Clearing via FCM; little prime balance sheet."
+   ],
+   "r": "Macro needs margin efficiency and clearing, not debit."
+  }
+ ],
+ "table": {
+  "t": "Macro markers",
+  "h": [
+   "Marker",
+   "Value"
+  ],
+  "r": [
+   [
+    "HFRI macro, Nov 2026",
+    "−2.98%"
+   ],
+   [
+    "Currency funds, Nov 2026",
+    "+7.63%"
+   ],
+   [
+    "Nikkei, 5 Aug 2024",
+    "−12.4%"
+   ],
+   [
+    "Primes per macro manager",
+    "3.85"
+   ]
+  ],
+  "cap": "Primer ch. 41, 91, 202; Hedgeweek (HFR)."
+ },
+ "desk": [
+  "Margin FX carry on gap scenarios: CHF 2015 moved about 30%.",
+  "Macro uses futures, FX prime and OTC clearing more than cash prime.",
+  "Cross-margin futures and OTC to win the wallet."
+ ],
+ "wrong": [
+  "**Margining an FX carry book on recent volatility.**",
+  "**Treating macro as low risk because balance sheet use is small.**"
+ ],
+ "links": [
+  "MP2",
+  "FX1",
+  "FX3",
+  "CS10"
+ ],
+ "recall": [
+  [
+   "Primes per macro manager?",
+   "3.85."
+  ],
+  [
+   "TU/TY hedge ratio?",
+   "1.69."
+  ],
+  [
+   "Nikkei fall 5 Aug 2024?",
+   "12.4%."
+  ]
+ ],
+ "mem": {
+  "cue": "Carry up the stairs, down the lift",
+  "idea": "Macro earns slowly and loses quickly; margin the gap.",
+  "pic": "globe"
+ }
+}

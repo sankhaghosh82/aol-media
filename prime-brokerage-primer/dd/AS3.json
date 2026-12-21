@@ -33,6 +33,14 @@
    "vars": [],
    "der": [
     [
+     "Best bid HK$44.98, best ask HK$45.00.",
+     "Bid=44.98,\\ Ask=45.00"
+    ],
+    [
+     "A short sale may not be priced below the best ask.",
+     "P_{short}\\ge45.00"
+    ],
+    [
      "Myna.",
      "\\ge \\text{HK\\$}45.00"
     ]

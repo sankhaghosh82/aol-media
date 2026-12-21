@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Half-spread earned.",
+     "S=+1.0\\text{c}"
+    ],
+    [
+     "Adverse selection.",
+     "AS=-1.0\\text{c}"
+    ],
+    [
+     "Rebate; no inventory gain or fee here.",
+     "R=+0.5\\text{c},\\ I=F=0"
+    ],
+    [
      "Net.",
      "0.5\\text{c}"
     ]

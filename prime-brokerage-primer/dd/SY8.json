@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Spread cost.",
+     "\\$7.353\\text{m}"
+    ],
+    [
+     "Margin at the 2.0% shadow price.",
+     "390\\times2.0\\%=\\$7.800\\text{m}"
+    ],
+    [
+     "Sum.",
+     "7.353+7.800"
+    ],
+    [
      "Cash.",
      "\\$15.153\\text{m}"
     ]
@@ -62,6 +74,14 @@
     ]
    ],
    "der": [
+    [
+     "Alpha times maturity factor.",
+     "1.4\\times0.30=0.42"
+    ],
+    [
+     "Times the add-on.",
+     "0.42\\times76.9=32.3"
+    ],
     [
      "EAD.",
      "\\$32\\text{m}"

@@ -96,8 +96,16 @@
    ],
    "der": [
     [
+     "NAV and fee rate.",
+     "\\$1\\text{bn}\\times1.5\\%"
+    ],
+    [
      "Annual.",
      "\\$15\\text{m}"
+    ],
+    [
+     "Per day.",
+     "15\\text{m}\\div365=\\$41{,}096"
     ]
    ]
   }

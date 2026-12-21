@@ -1,1 +1,174 @@
-{"why": "A borrow fee is a **price set by supply and demand**. Supply is lendable inventory net of what is on loan, recalled or restricted; demand comes from short sellers, convertible and merger arbitrageurs, market makers and fails. **Utilisation** (on loan ÷ lendable) is the best single gauge. Names are **GC** (~25–30bp), **warm**, or **special** (above **500bp**, EquiLend's line). Average equity fees in Q3 2026 were **0.84%** global, **0.42%** US and **1.66%** Asia-Pacific. Revenue is concentrated: US specials were **0.8%** of balances but **41.7%** of revenue in September 2026.", "flow": {"h": "Pricing a borrow", "s": [["Supply", "Lendable net of restrictions."], ["Demand", "Shorts, arb, fails."], ["Utilisation", "On loan ÷ lendable."], ["Events", "Convertibles, lock-ups."], ["Tier", "GC, warm, special."], ["Fee", "Street plus prime spread."]]}, "maths": [{"n": "Utilisation and days to cover", "tex": "u=\\frac{\\text{on loan}}{\\text{lendable}},\\quad DTC=\\frac{\\text{on loan}}{ADV}", "say": "The two best gauges of tightness.", "vars": [["\\text{on loan}", "$108m"], ["\\text{lendable}", "$180m"], ["ADV", "$12m"]], "der": [["Utilisation.", "60\\%"], ["Days to cover.", "9.0"]]}, {"n": "Daily fee", "tex": "f_d=\\frac{N\\cdot fee}{360}", "say": "Fee accrues on notional.", "vars": [["N", "$12m"], ["fee", "11%"]], "der": [["Daily.", "\\$3{,}667"]]}], "ex": [{"t": "Pricing a warm name: Lantern Robotics", "tag": "Illustrative (primer ch. 58)", "lines": ["Kestrel wants $15m of a Hong Kong mid-cap.", "Lendable $180m; on loan $108m: **60%** utilisation, up from 35% four weeks ago.", "Top two lenders hold 55%; days to cover **9.0**.", "A convertible in two weeks adds $30m of demand; a lock-up in five weeks adds $40m of supply.", "Northbridge covers 25% from its box."], "r": "Price the borrow on trend, concentration and events, not today's utilisation alone."}], "table": {"t": "Fee tiers and averages", "h": ["Tier / market", "Fee"], "r": [["GC", "~25–30bp"], ["Special", "> 500bp"], ["Global equities, Q3 2026", "0.84%"], ["US", "0.42%"], ["Asia-Pacific", "1.66%"], ["US specials, Sep 2026", "0.8% of balances, 41.7% of revenue"]], "cap": "Primer ch. 58, 64."}, "desk": ["Most balances are GC; revenue sits in specials.", "Concentrated supply means recall risk.", "Events move fees before they happen."], "wrong": ["**Reading average fees as typical.**", "**Ignoring supply events.**"], "links": ["SL1", "SL5", "SL8", "ST4"], "recall": [["Lantern utilisation?", "60%."], ["Special threshold?", "500bp."], ["US specials share of revenue?", "41.7%."]], "mem": {"cue": "Utilisation sets the price", "idea": "Fees are supply and demand; specials make the money.", "pic": "scale"}}
+{
+ "why": "A borrow fee is a **price set by supply and demand**. Supply is lendable inventory net of what is on loan, recalled or restricted; demand comes from short sellers, convertible and merger arbitrageurs, market makers and fails. **Utilisation** (on loan ÷ lendable) is the best single gauge. Names are **GC** (~25–30bp), **warm**, or **special** (above **500bp**, EquiLend's line). Average equity fees in Q3 2026 were **0.84%** global, **0.42%** US and **1.66%** Asia-Pacific. Revenue is concentrated: US specials were **0.8%** of balances but **41.7%** of revenue in September 2026.",
+ "flow": {
+  "h": "Pricing a borrow",
+  "s": [
+   [
+    "Supply",
+    "Lendable net of restrictions."
+   ],
+   [
+    "Demand",
+    "Shorts, arb, fails."
+   ],
+   [
+    "Utilisation",
+    "On loan ÷ lendable."
+   ],
+   [
+    "Events",
+    "Convertibles, lock-ups."
+   ],
+   [
+    "Tier",
+    "GC, warm, special."
+   ],
+   [
+    "Fee",
+    "Street plus prime spread."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Utilisation and days to cover",
+   "tex": "u=\\frac{\\text{on loan}}{\\text{lendable}},\\quad DTC=\\frac{\\text{on loan}}{ADV}",
+   "say": "The two best gauges of tightness.",
+   "vars": [
+    [
+     "\\text{on loan}",
+     "$108m"
+    ],
+    [
+     "\\text{lendable}",
+     "$180m"
+    ],
+    [
+     "ADV",
+     "$12m"
+    ]
+   ],
+   "der": [
+    [
+     "Utilisation.",
+     "60\\%"
+    ],
+    [
+     "Days to cover.",
+     "9.0"
+    ]
+   ]
+  },
+  {
+   "n": "Daily fee",
+   "tex": "f_d=\\frac{N\\cdot fee}{360}",
+   "say": "Fee accrues on notional.",
+   "vars": [
+    [
+     "N",
+     "$12m"
+    ],
+    [
+     "fee",
+     "11%"
+    ]
+   ],
+   "der": [
+    [
+     "Annual fee.",
+     "12\\text{m}\\times11\\%=\\$1.32\\text{m}"
+    ],
+    [
+     "Per day.",
+     "1{,}320{,}000\\div360"
+    ],
+    [
+     "Daily.",
+     "\\$3{,}667"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Pricing a warm name: Lantern Robotics",
+   "tag": "Illustrative (primer ch. 58)",
+   "lines": [
+    "Kestrel wants $15m of a Hong Kong mid-cap.",
+    "Lendable $180m; on loan $108m: **60%** utilisation, up from 35% four weeks ago.",
+    "Top two lenders hold 55%; days to cover **9.0**.",
+    "A convertible in two weeks adds $30m of demand; a lock-up in five weeks adds $40m of supply.",
+    "Northbridge covers 25% from its box."
+   ],
+   "r": "Price the borrow on trend, concentration and events, not today's utilisation alone."
+  }
+ ],
+ "table": {
+  "t": "Fee tiers and averages",
+  "h": [
+   "Tier / market",
+   "Fee"
+  ],
+  "r": [
+   [
+    "GC",
+    "~25–30bp"
+   ],
+   [
+    "Special",
+    "> 500bp"
+   ],
+   [
+    "Global equities, Q3 2026",
+    "0.84%"
+   ],
+   [
+    "US",
+    "0.42%"
+   ],
+   [
+    "Asia-Pacific",
+    "1.66%"
+   ],
+   [
+    "US specials, Sep 2026",
+    "0.8% of balances, 41.7% of revenue"
+   ]
+  ],
+  "cap": "Primer ch. 58, 64."
+ },
+ "desk": [
+  "Most balances are GC; revenue sits in specials.",
+  "Concentrated supply means recall risk.",
+  "Events move fees before they happen."
+ ],
+ "wrong": [
+  "**Reading average fees as typical.**",
+  "**Ignoring supply events.**"
+ ],
+ "links": [
+  "SL1",
+  "SL5",
+  "SL8",
+  "ST4"
+ ],
+ "recall": [
+  [
+   "Lantern utilisation?",
+   "60%."
+  ],
+  [
+   "Special threshold?",
+   "500bp."
+  ],
+  [
+   "US specials share of revenue?",
+   "41.7%."
+  ]
+ ],
+ "mem": {
+  "cue": "Utilisation sets the price",
+  "idea": "Fees are supply and demand; specials make the money.",
+  "pic": "scale"
+ }
+}

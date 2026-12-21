@@ -96,6 +96,18 @@
    ],
    "der": [
     [
+     "Collateral held.",
+     "C=\\$182\\text{m}"
+    ],
+    [
+     "Kept back: requirement $4.8m plus a $2.0m buffer.",
+     "K+B=\\$6.8\\text{m}"
+    ],
+    [
+     "First release.",
+     "182-6.8"
+    ],
+    [
      "Release.",
      "\\$175.2\\text{m}"
     ]

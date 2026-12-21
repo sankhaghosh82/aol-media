@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Debit.",
+     "D=\\$1\\text{bn}"
+    ],
+    [
+     "Spread charged over funding.",
+     "35\\text{bp}"
+    ],
+    [
+     "Multiply.",
+     "1{,}000\\text{m}\\times0.0035"
+    ],
+    [
      "Revenue.",
      "\\$3.5\\text{m}"
     ]
@@ -91,6 +103,18 @@
     ]
    ],
    "der": [
+    [
+     "Net income.",
+     "\\$45\\text{m}"
+    ],
+    [
+     "Leverage exposure.",
+     "\\$10\\text{bn}"
+    ],
+    [
+     "Divide.",
+     "45\\div10{,}000"
+    ],
     [
      "RoLE.",
      "0.45\\%"

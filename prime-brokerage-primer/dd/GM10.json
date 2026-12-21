@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Rebate rate: SOFR less 30bp.",
+     "3.92\\%-0.30\\%=3.62\\%"
+    ],
+    [
+     "Annual rebate on $10m.",
+     "10\\text{m}\\times3.62\\%=\\$362{,}000"
+    ],
+    [
+     "Thirty days on Actual/360.",
+     "362{,}000\\times30/360"
+    ],
+    [
      "30 days on \\$10m.",
      "\\$30{,}166.67"
     ]

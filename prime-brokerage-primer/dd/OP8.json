@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Normal batch.",
+     "T=4.5\\text{h}"
+    ],
+    [
+     "Disaster-recovery capacity.",
+     "c=50\\%"
+    ],
+    [
+     "Divide.",
+     "4.5\\div0.5"
+    ],
+    [
      "T_DR.",
      "9h"
     ]

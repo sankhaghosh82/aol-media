@@ -1,1 +1,162 @@
-{"why": "The **debit balance** is the prime's **margin loan**: the part of longs not paid for by equity or short proceeds, charged daily on the settled balance at **overnight benchmark + spread** (SOFR 3.92% on 5 November 2026; HF spreads ~30–100bp). Kestrel pays **SOFR + 40bp** on $510m; Northbridge funds at SOFR + 10bp and earns **$1.53m** a year. The prime funds debits **first from internal cash** (box-covered short proceeds), then **repo and stock loan** of rehypothecated longs within the 140% cap, then **treasury**. On Northbridge's $100bn of debits each basis point is **$10m** a year. **Term and evergreen** financing fix the spread and margin, not the benchmark; the LCR and NSFR are why primes value term. The Fed raised its target to **4.00–4.25%** on 9 December 2026.", "flow": {"h": "Funding the debit", "s": [["Debit", "Longs not funded by equity."], ["Internal", "Box-covered short proceeds."], ["Rehyp", "Repo and stock loan ≤ 140%."], ["Treasury", "Unsecured funding."], ["Price", "SOFR + spread."], ["Term", "Lock spread and margin."]]}, "maths": [{"n": "Debit interest", "tex": "I=D\\,(r+s)\\frac{d}{360}", "say": "Accrued daily on the settled balance.", "vars": [["D", "$510m"], ["r+s", "4.32%"]], "der": [["Daily.", "510\\times4.32\\%/360=\\$61{,}200"]]}, {"n": "Prime spread", "tex": "\\pi=D\\,(s_{client}-c_{blend})", "say": "What the prime keeps depends on where the debit funds.", "vars": [["s", "40bp"], ["c", "10bp"]], "der": [["Earned.", "510\\times30\\text{bp}=\\$1.53\\text{m}"], ["Internal falls \\$150m.", "c=16.2\\text{bp; }\\$1.21\\text{m}"]]}], "ex": [{"t": "Kestrel's debit and short credit, priced apart", "tag": "Illustrative (primer ch. 53)", "lines": ["Debit $510m at 4.32%: **$22.34m** a year.", "Short credit $690m at 3.62%: **$25.32m** a year.", "Kestrel nets +$2.99m.", "Netted at the rebate it would get $6.61m.", "The $3.62m difference is the 70bp gap on the overlapping $510m."], "r": "Financing and lending are priced separately; both are prime revenue."}], "table": {"t": "Funding stack", "h": ["Source", "Cost"], "r": [["Internal short proceeds", "Cheapest"], ["Repo / stock loan of rehyp longs", "Secured, ≤ 140%"], ["Treasury unsecured", "Dearest"], ["Blended (example)", "SOFR + 10bp; 16.2bp if internal falls $150m"]], "cap": "Primer ch. 53."}, "desk": ["$10m a year per bp on $100bn of debits.", "Term financing locks spread, not benchmark (~10bp for 90 days).", "Lose client shorts and the same debit costs more."], "wrong": ["**Assuming the prime's cost is SOFR.**", "**Ignoring term.** LCR and NSFR price it."], "links": ["MG5", "MG1", "BS4", "BS6"], "recall": [["Kestrel debit rate?", "SOFR + 40bp, 4.32%."], ["Northbridge earns on it?", "$1.53m."], ["Value of 1bp on $100bn?", "$10m a year."]], "mem": {"cue": "Debit is a loan; the stack sets its cost", "idea": "Internal first, rehyp second, treasury last.", "pic": "layers"}}
+{
+ "why": "The **debit balance** is the prime's **margin loan**: the part of longs not paid for by equity or short proceeds, charged daily on the settled balance at **overnight benchmark + spread** (SOFR 3.92% on 5 November 2026; HF spreads ~30–100bp). Kestrel pays **SOFR + 40bp** on $510m; Northbridge funds at SOFR + 10bp and earns **$1.53m** a year. The prime funds debits **first from internal cash** (box-covered short proceeds), then **repo and stock loan** of rehypothecated longs within the 140% cap, then **treasury**. On Northbridge's $100bn of debits each basis point is **$10m** a year. **Term and evergreen** financing fix the spread and margin, not the benchmark; the LCR and NSFR are why primes value term. The Fed raised its target to **4.00–4.25%** on 9 December 2026.",
+ "flow": {
+  "h": "Funding the debit",
+  "s": [
+   [
+    "Debit",
+    "Longs not funded by equity."
+   ],
+   [
+    "Internal",
+    "Box-covered short proceeds."
+   ],
+   [
+    "Rehyp",
+    "Repo and stock loan ≤ 140%."
+   ],
+   [
+    "Treasury",
+    "Unsecured funding."
+   ],
+   [
+    "Price",
+    "SOFR + spread."
+   ],
+   [
+    "Term",
+    "Lock spread and margin."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Debit interest",
+   "tex": "I=D\\,(r+s)\\frac{d}{360}",
+   "say": "Accrued daily on the settled balance.",
+   "vars": [
+    [
+     "D",
+     "$510m"
+    ],
+    [
+     "r+s",
+     "4.32%"
+    ]
+   ],
+   "der": [
+    [
+     "Rate times debit.",
+     "510\\times4.32\\%=\\$22.03\\text{m on a 360-day year}"
+    ],
+    [
+     "Daily.",
+     "510\\times4.32\\%/360=\\$61{,}200"
+    ],
+    [
+     "Over 365 days.",
+     "61{,}200\\times365=\\$22.34\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Prime spread",
+   "tex": "\\pi=D\\,(s_{client}-c_{blend})",
+   "say": "What the prime keeps depends on where the debit funds.",
+   "vars": [
+    [
+     "s",
+     "40bp"
+    ],
+    [
+     "c",
+     "10bp"
+    ]
+   ],
+   "der": [
+    [
+     "Earned.",
+     "510\\times30\\text{bp}=\\$1.53\\text{m}"
+    ],
+    [
+     "Internal falls \\$150m.",
+     "c=16.2\\text{bp; }\\$1.21\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel's debit and short credit, priced apart",
+   "tag": "Illustrative (primer ch. 53)",
+   "lines": [
+    "Debit $510m at 4.32%: **$22.34m** a year.",
+    "Short credit $690m at 3.62%: **$25.32m** a year.",
+    "Kestrel nets +$2.99m.",
+    "Netted at the rebate it would get $6.61m.",
+    "The $3.62m difference is the 70bp gap on the overlapping $510m."
+   ],
+   "r": "Financing and lending are priced separately; both are prime revenue."
+  }
+ ],
+ "table": {
+  "t": "Funding stack",
+  "h": [
+   "Source",
+   "Cost"
+  ],
+  "r": [
+   [
+    "Internal short proceeds",
+    "Cheapest"
+   ],
+   [
+    "Repo / stock loan of rehyp longs",
+    "Secured, ≤ 140%"
+   ],
+   [
+    "Treasury unsecured",
+    "Dearest"
+   ],
+   [
+    "Blended (example)",
+    "SOFR + 10bp; 16.2bp if internal falls $150m"
+   ]
+  ],
+  "cap": "Primer ch. 53."
+ },
+ "desk": [
+  "$10m a year per bp on $100bn of debits.",
+  "Term financing locks spread, not benchmark (~10bp for 90 days).",
+  "Lose client shorts and the same debit costs more."
+ ],
+ "wrong": [
+  "**Assuming the prime's cost is SOFR.**",
+  "**Ignoring term.** LCR and NSFR price it."
+ ],
+ "links": [
+  "MG5",
+  "MG1",
+  "BS4",
+  "BS6"
+ ],
+ "recall": [
+  [
+   "Kestrel debit rate?",
+   "SOFR + 40bp, 4.32%."
+  ],
+  [
+   "Northbridge earns on it?",
+   "$1.53m."
+  ],
+  [
+   "Value of 1bp on $100bn?",
+   "$10m a year."
+  ]
+ ],
+ "mem": {
+  "cue": "Debit is a loan; the stack sets its cost",
+  "idea": "Internal first, rehyp second, treasury last.",
+  "pic": "layers"
+ }
+}

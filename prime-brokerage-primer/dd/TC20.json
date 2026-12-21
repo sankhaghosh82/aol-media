@@ -42,6 +42,14 @@
    ],
    "der": [
     [
+     "Risk over one day.",
+     "0.606\\times10^6\\times\\sqrt{1/3}=\\$349.9\\text{k}"
+    ],
+    [
+     "Cost rises as T shrinks: at 2 hours, $278.8k; at 5 days, $80.5k.",
+     "C\\propto1/T"
+    ],
+    [
      "1 day.",
      "\\$132.5\\text{k},\\ \\$349.9\\text{k}"
     ]
@@ -58,6 +66,14 @@
     ]
    ],
    "der": [
+    [
+     "Illustrative: T = 1 day, η/α = 0.25.",
+     "v=X\\div1.25=0.8X"
+    ],
+    [
+     "Close share.",
+     "0.25\\div1.25=20\\%"
+    ],
     [
      "Close share.",
      "X\\frac{\\eta/\\alpha}{T+\\eta/\\alpha}"

@@ -50,8 +50,24 @@
    ],
    "der": [
     [
+     "Spread capture: half a cent on 1,000 fills of 200 shares.",
+     "1{,}000\\times200\\times\\$0.005=\\$1{,}000"
+    ],
+    [
+     "Adverse selection: 10% of fills move 3 cents against.",
+     "100\\times200\\times\\$0.03=\\$600"
+    ],
+    [
+     "Net.",
+     "1{,}000-600"
+    ],
+    [
      "\\Pi.",
      "\\$400"
+    ],
+    [
+     "Break-even informed share.",
+     "0.5\\div3=16.7\\%"
     ]
    ]
   }

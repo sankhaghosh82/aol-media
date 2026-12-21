@@ -46,6 +46,14 @@
    ],
    "der": [
     [
+     "Beta-hedged: the market term cancels.",
+     "r_s-\\beta r_m=2\\%"
+    ],
+    [
+     "On $40m.",
+     "40\\text{m}\\times0.02"
+    ],
+    [
      "Any market move.",
      "40\\text{m}\\times2\\%=\\$0.8\\text{m}"
     ]
@@ -71,6 +79,14 @@
    ],
    "der": [
     [
+     "Gains before costs.",
+     "+800{,}000-800{,}000=0"
+    ],
+    [
+     "Costs.",
+     "6{,}000+8{,}000=\\$14{,}000"
+    ],
+    [
      "Net.",
      "-\\$14{,}000"
     ]
@@ -88,8 +104,20 @@
    ],
    "der": [
     [
+     "Realised gain this year.",
+     "\\$2{,}500"
+    ],
+    [
+     "Realised loss from the sale.",
+     "-\\$1{,}000"
+    ],
+    [
      "Net gain.",
      "2{,}500-1{,}000=\\$1{,}500"
+    ],
+    [
+     "Illustrative 20% tax rate.",
+     "0.20\\times1{,}000=\\$200\\text{ saved}"
     ]
    ]
   }

@@ -46,8 +46,20 @@
    ],
    "der": [
     [
+     "Revenue less cost.",
+     "3{,}000-1{,}200=\\$1{,}800\\text{m}"
+    ],
+    [
+     "Over $240bn of LE.",
+     "1{,}800\\div240{,}000"
+    ],
+    [
      "r.",
      "75\\text{bp}"
+    ],
+    [
+     "Against the 64bp hurdle.",
+     "75>64"
     ]
    ]
   }

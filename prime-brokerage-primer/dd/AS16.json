@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Cost carried on the whole inventory.",
+     "c=3\\%"
+    ],
+    [
+     "Fee earned on the part lent.",
+     "f=8\\%"
+    ],
+    [
+     "Break-even when the fee on lent shares covers the cost.",
+     "u\\,f=c"
+    ],
+    [
      "u^*.",
      "37.5\\%"
     ]

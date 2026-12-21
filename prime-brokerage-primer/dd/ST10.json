@@ -113,6 +113,14 @@
    ],
    "der": [
     [
+     "Illustrative: aim 1,000, holding 500, a = 0.2 a day.",
+     "\\Delta q=0.2\\times(1{,}000-500)=100"
+    ],
+    [
+     "The aim itself sits short of the Markowitz target.",
+     "\\text{aim}=q_M\\,a/(a+\\kappa)"
+    ],
+    [
      "Aim.",
      "q_M\\,a/(a+\\kappa)"
     ]

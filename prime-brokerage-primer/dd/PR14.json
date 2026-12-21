@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Now.",
+     "t_{now}=\\text{Nov 2026}"
+    ],
+    [
+     "EU T+1.",
+     "t_{event}=11\\text{ Oct 2027}"
+    ],
+    [
+     "Months between.",
+     "12-1=11"
+    ],
+    [
      "From Nov 2026.",
      "\\approx11\\ months"
     ]

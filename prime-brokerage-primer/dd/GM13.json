@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Cost on the whole inventory.",
+     "c=0.40\\%"
+    ],
+    [
+     "Fee on lent shares.",
+     "f=1.004\\%"
+    ],
+    [
+     "Break-even.",
+     "0.40\\div1.004"
+    ],
+    [
      "u^*.",
      "39.8\\%"
     ]

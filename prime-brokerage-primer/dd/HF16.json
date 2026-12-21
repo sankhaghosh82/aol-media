@@ -50,6 +50,18 @@
    ],
    "der": [
     [
+     "Total gross to place.",
+     "\\textstyle\\sum G_i=\\$20\\text{bn}"
+    ],
+    [
+     "Each prime takes at least $1bn and at most $8bn; total margin at most $2.4bn.",
+     "1\\le G_i\\le8,\\ \\sum m_iG_i\\le2.4"
+    ],
+    [
+     "Illustrative: three primes ranked by cost; fill the cheapest first.",
+     "G=(8,\\ 8,\\ 4)"
+    ],
+    [
      "Solve.",
      "linear programme"
     ]

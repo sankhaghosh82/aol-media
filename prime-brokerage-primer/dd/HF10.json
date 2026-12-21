@@ -104,8 +104,24 @@
    ],
    "der": [
     [
+     "Dollar leg growth over 30 days.",
+     "1+3.92\\%\\times30/360=1.003267"
+    ],
+    [
+     "Euro leg growth.",
+     "1+1.90\\%\\times30/360=1.001583"
+    ],
+    [
+     "Forward.",
+     "1.1000\\times1.003267\\div1.001583"
+    ],
+    [
      "Forward.",
      "1.1018"
+    ],
+    [
+     "Class of €92m sold forward.",
+     "\\$101.2\\text{m}\\div1.1018=\\text{EUR }91.85\\text{m}"
     ]
    ]
   }

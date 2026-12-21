@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "A buy: q = +1.",
+     "q=+1"
+    ],
+    [
+     "Fill less mid.",
+     "40.03-40.02=\\$0.01"
+    ],
+    [
+     "Double it.",
+     "2\\times0.01"
+    ],
+    [
      "Value.",
      "2\\text{c}"
     ]
@@ -87,6 +99,14 @@
     ]
    ],
    "der": [
+    [
+     "Beta-weighted longs and shorts.",
+     "2.22-0.92=\\$1.30\\text{bn}"
+    ],
+    [
+     "Over $1.0bn of capital.",
+     "1.30\\div1.00"
+    ],
     [
      "Net.",
      "\\$1.30\\text{bn}=130\\%"

@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "Illustrative: S = K = $40, r = 4%, one year, no dividend.",
+     "S-PV(K)=40-40/1.04=1.54"
+    ],
+    [
+     "Observed C − P.",
+     "-2.86"
+    ],
+    [
+     "Borrow implied.",
+     "b=1.54+2.86=4.40=11\\%\\times40"
+    ],
+    [
      "Corvid.",
      "b\\approx11\\%"
     ]
@@ -44,6 +56,14 @@
    "say": "Long call spread plus short put spread pays K₂ − K₁: a listed loan.",
    "vars": [],
    "der": [
+    [
+     "Illustrative: strikes 100 apart, one year.",
+     "K_2-K_1=100"
+    ],
+    [
+     "Discount at SOFR + 30bp.",
+     "100\\div1.0422=95.95"
+    ],
     [
      "Typical.",
      "\\text{SOFR}+20\\text{–}40\\text{bp}"

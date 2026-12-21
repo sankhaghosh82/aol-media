@@ -38,8 +38,20 @@
    ],
    "der": [
     [
+     "US$10m bought and later sold; stamp duty 0.1% on each side.",
+     "r_{buy}+r_{sell}=0.2\\%"
+    ],
+    [
+     "Multiply.",
+     "10\\text{m}\\times0.2\\%"
+    ],
+    [
      "HK.",
      "US\\$20{,}000"
+    ],
+    [
+     "Cost in basis points of the notional.",
+     "20\\text{bp}"
     ]
    ]
   }

@@ -71,6 +71,14 @@
    ],
    "der": [
     [
+     "Pre-tax capital charge.",
+     "20.16\\div0.75=\\$26.88\\text{m}"
+    ],
+    [
+     "Add other costs.",
+     "26.88+5.6=\\$32.48\\text{m}"
+    ],
+    [
      "Spread.",
      "(26.88+5.6)/4{,}000=81\\text{bp}"
     ]
@@ -115,6 +123,14 @@
    "say": "Put USD and GBP rates on one basis.",
    "vars": [],
    "der": [
+    [
+     "SONIA quoted Actual/365.",
+     "r_{365}=3.7335\\%"
+    ],
+    [
+     "Convert.",
+     "3.7335\\%\\times360/365"
+    ],
     [
      "SONIA.",
      "3.7335\\%\\to3.6824\\%"

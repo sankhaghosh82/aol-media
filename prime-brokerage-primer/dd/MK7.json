@@ -1,1 +1,172 @@
-{"why": "After execution a trade is **allocated, confirmed and affirmed, cleared, settled and held**, with **reconciliation** at every layer. A **CCP** novates the trade, becoming buyer to every seller, which allows **multilateral netting**: NSCC cuts US equity payment obligations by about **98%** (98.64% in July 2026). The CCP protects itself with margin, a default fund and its own capital in a **default waterfall**. **DVP** removes principal risk. Cycles are shortening: US, Canada and Mexico have been **T+1 since May 2024**; the EU, UK and Switzerland move on **11 October 2027**. A CCP guarantee protects clearing members, not their clients: if the prime fails, the client's protection is how its assets were held.", "flow": {"h": "From trade to custody", "s": [["Allocate", "Split the block across funds."], ["Confirm / affirm", "Both sides agree terms."], ["Clear", "CCP novates and nets."], ["Settle", "DVP: securities against cash."], ["Hold", "Custody chain, segregation."], ["Reconcile", "Every layer, every day."]]}, "maths": [{"n": "Multilateral netting", "tex": "\\text{reduction}=1-\\frac{\\sum|\\text{net}_i|}{\\sum\\text{gross}_i}", "say": "Netting replaces many gross obligations with one net position per member.", "vars": [["\\text{gross}", "270,000 shares"], ["\\text{net}", "50,000"]], "der": [["Shares.", "1-50{,}000/270{,}000\\approx81\\%"], ["Cash.", "\\$13.5\\text{m}\\to\\$2.5\\text{m}"], ["NSCC actual.", "\\approx98\\%"]]}, {"n": "A CCP is always flat", "tex": "\\sum_i \\text{net}_i=0", "say": "Net positions across members sum to zero, in shares and cash.", "vars": [["\\text{net}", "+50,000, −40,000, −10,000"]], "der": [["Cash.", "-2.5+2.0+0.5=0"]]}], "ex": [{"t": "Netting four trades into three positions", "tag": "Illustrative (primer ch. 4)", "lines": ["Northbridge buys 130,000 and sells 80,000: net **+50,000**, pays $2.5m.", "Broker B: net −40,000, receives $2.0m. Broker C: net −10,000, receives $0.5m.", "Check: shares and cash sum to zero; the CCP is flat.", "Shares to move: 270,000 → 50,000 (−81%); cash $13.5m → $2.5m."], "r": "Real markets net far more: NSCC about 98%."}, {"t": "Kestrel's T+1 day", "tag": "Illustrative (primer ch. 112)", "lines": ["Tarnwell purchase split master 224,014 / SMA 25,986 at $84.2012 plus 1.5c commission.", "Euro cash sold at $1.12 for $18,872,000: $6,392.17 to spare; FX must be in CLS by 18:00 NY.", "Brackley short 120,000 located and borrowed for Thursday settlement.", "18:20 NY recall of 150,000 Orrin ($5.7m): re-borrowed before 23:59 at 1.8% (from 0.9%)."], "r": "T+1 compresses allocation, FX and borrow into one evening."}], "table": {"t": "Settlement cycles", "h": ["Market", "Cycle"], "r": [["US, Canada, Mexico", "T+1 since May 2024"], ["EU, UK, Switzerland", "T+1 from 11 Oct 2027"], ["Japan, Korea, Taiwan, HK, Australia", "T+2"], ["China A-shares", "T for stock, T+1 for cash"]], "cap": "Primer ch. 4; ESMA, T+1 framework complete."}, "desk": ["A CCP guarantee protects members, not their clients.", "Fails cost money: buy-ins and penalties.", "Reconcile prime, administrator and custodian positions daily."], "wrong": ["**Assuming cleared means settled.** A trade can clear and still fail.", "**Assuming the CCP protects the fund if its prime fails.** The claim is against the prime's estate."], "links": ["MK8", "OP1", "OP2", "LG2"], "recall": [["NSCC netting rate?", "About 98% (98.64%, July 2026)."], ["EU/UK T+1 date?", "11 October 2027."], ["What does DVP remove?", "Principal risk."]], "mem": {"cue": "Allocate, affirm, clear, settle, hold, reconcile", "idea": "Netting and novation shrink what moves.", "pic": "chain"}}
+{
+ "why": "After execution a trade is **allocated, confirmed and affirmed, cleared, settled and held**, with **reconciliation** at every layer. A **CCP** novates the trade, becoming buyer to every seller, which allows **multilateral netting**: NSCC cuts US equity payment obligations by about **98%** (98.64% in July 2026). The CCP protects itself with margin, a default fund and its own capital in a **default waterfall**. **DVP** removes principal risk. Cycles are shortening: US, Canada and Mexico have been **T+1 since May 2024**; the EU, UK and Switzerland move on **11 October 2027**. A CCP guarantee protects clearing members, not their clients: if the prime fails, the client's protection is how its assets were held.",
+ "flow": {
+  "h": "From trade to custody",
+  "s": [
+   [
+    "Allocate",
+    "Split the block across funds."
+   ],
+   [
+    "Confirm / affirm",
+    "Both sides agree terms."
+   ],
+   [
+    "Clear",
+    "CCP novates and nets."
+   ],
+   [
+    "Settle",
+    "DVP: securities against cash."
+   ],
+   [
+    "Hold",
+    "Custody chain, segregation."
+   ],
+   [
+    "Reconcile",
+    "Every layer, every day."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Multilateral netting",
+   "tex": "\\text{reduction}=1-\\frac{\\sum|\\text{net}_i|}{\\sum\\text{gross}_i}",
+   "say": "Netting replaces many gross obligations with one net position per member.",
+   "vars": [
+    [
+     "\\text{gross}",
+     "270,000 shares"
+    ],
+    [
+     "\\text{net}",
+     "50,000"
+    ]
+   ],
+   "der": [
+    [
+     "Shares.",
+     "1-50{,}000/270{,}000\\approx81\\%"
+    ],
+    [
+     "Cash.",
+     "\\$13.5\\text{m}\\to\\$2.5\\text{m}"
+    ],
+    [
+     "NSCC actual.",
+     "\\approx98\\%"
+    ]
+   ]
+  },
+  {
+   "n": "A CCP is always flat",
+   "tex": "\\sum_i \\text{net}_i=0",
+   "say": "Net positions across members sum to zero, in shares and cash.",
+   "vars": [
+    [
+     "\\text{net}",
+     "+50,000, −40,000, −10,000"
+    ]
+   ],
+   "der": [
+    [
+     "Net shares.",
+     "+50{,}000-40{,}000-10{,}000=0"
+    ],
+    [
+     "At $50 a share.",
+     "2.5\\text{m}\\div50{,}000=\\$50"
+    ],
+    [
+     "Cash.",
+     "-2.5+2.0+0.5=0"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Netting four trades into three positions",
+   "tag": "Illustrative (primer ch. 4)",
+   "lines": [
+    "Northbridge buys 130,000 and sells 80,000: net **+50,000**, pays $2.5m.",
+    "Broker B: net −40,000, receives $2.0m. Broker C: net −10,000, receives $0.5m.",
+    "Check: shares and cash sum to zero; the CCP is flat.",
+    "Shares to move: 270,000 → 50,000 (−81%); cash $13.5m → $2.5m."
+   ],
+   "r": "Real markets net far more: NSCC about 98%."
+  },
+  {
+   "t": "Kestrel's T+1 day",
+   "tag": "Illustrative (primer ch. 112)",
+   "lines": [
+    "Tarnwell purchase split master 224,014 / SMA 25,986 at $84.2012 plus 1.5c commission.",
+    "Euro cash sold at $1.12 for $18,872,000: $6,392.17 to spare; FX must be in CLS by 18:00 NY.",
+    "Brackley short 120,000 located and borrowed for Thursday settlement.",
+    "18:20 NY recall of 150,000 Orrin ($5.7m): re-borrowed before 23:59 at 1.8% (from 0.9%)."
+   ],
+   "r": "T+1 compresses allocation, FX and borrow into one evening."
+  }
+ ],
+ "table": {
+  "t": "Settlement cycles",
+  "h": [
+   "Market",
+   "Cycle"
+  ],
+  "r": [
+   [
+    "US, Canada, Mexico",
+    "T+1 since May 2024"
+   ],
+   [
+    "EU, UK, Switzerland",
+    "T+1 from 11 Oct 2027"
+   ],
+   [
+    "Japan, Korea, Taiwan, HK, Australia",
+    "T+2"
+   ],
+   [
+    "China A-shares",
+    "T for stock, T+1 for cash"
+   ]
+  ],
+  "cap": "Primer ch. 4; ESMA, T+1 framework complete."
+ },
+ "desk": [
+  "A CCP guarantee protects members, not their clients.",
+  "Fails cost money: buy-ins and penalties.",
+  "Reconcile prime, administrator and custodian positions daily."
+ ],
+ "wrong": [
+  "**Assuming cleared means settled.** A trade can clear and still fail.",
+  "**Assuming the CCP protects the fund if its prime fails.** The claim is against the prime's estate."
+ ],
+ "links": [
+  "MK8",
+  "OP1",
+  "OP2",
+  "LG2"
+ ],
+ "recall": [
+  [
+   "NSCC netting rate?",
+   "About 98% (98.64%, July 2026)."
+  ],
+  [
+   "EU/UK T+1 date?",
+   "11 October 2027."
+  ],
+  [
+   "What does DVP remove?",
+   "Principal risk."
+  ]
+ ],
+ "mem": {
+  "cue": "Allocate, affirm, clear, settle, hold, reconcile",
+  "idea": "Netting and novation shrink what moves.",
+  "pic": "chain"
+ }
+}

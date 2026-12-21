@@ -1,1 +1,178 @@
-{"why": "**Regulation T** (since 1934, 50% since 1974) sets initial margin for US securities credit: **50% for longs, 150% of a short's value** (50% beyond proceeds). **FINRA Rule 4210** sets maintenance at **25% long** and, for shorts at $5 or more, the greater of $5 a share or **30%**. **Portfolio margin** under 4210(g) charges the largest loss across ten TIMS points, **±15%** for single stocks. For Kestrel's US slice, Reg T is **$540m**, FINRA maintenance $290.7m, but allocated house margin of **$234m** binds against $360m of equity. Outside the US local rules apply: Taiwan raised short-sale margin to **130%** from 9 November 2026.", "flow": {"h": "Which margin binds", "s": [["Reg T", "Initial: 50% / 150%."], ["FINRA 4210", "Maintenance: 25% / 30%."], ["Portfolio margin", "±15% grid."], ["House", "Prime's model."], ["Binding", "Higher of regulatory and house."], ["Restricted", "Below initial, above maintenance."]]}, "maths": [{"n": "Reg T initial", "tex": "R_{T}=50\\%\\,LMV+50\\%\\,SMV", "say": "Beyond short proceeds, 50% of each side.", "vars": [["LMV", "$666m"], ["SMV", "$414m"]], "der": [["Reg T.", "333+207=\\$540\\text{m}"]]}, {"n": "FINRA maintenance", "tex": "R_{F}=25\\%\\,LMV+30\\%\\,SMV", "say": "For shorts above $16.67 the 30% leg applies.", "vars": [], "der": [["FINRA.", "166.5+124.2=\\$290.7\\text{m}"], ["Excess.", "360-290.7=\\$69.3\\text{m}"]]}, {"n": "Portfolio margin", "tex": "R_{PM}=\\max_k L(\\pm15\\%)", "say": "Largest loss on the TIMS grid.", "vars": [], "der": [["No offsets.", "15\\%\\times1{,}080=\\$162\\text{m}"]]}], "ex": [{"t": "FINRA maintenance on Kestrel's US slice", "tag": "Illustrative (primer ch. 51)", "lines": ["LMV $666m, SMV $414m, equity $360m.", "Maintenance: 25% × 666 + 30% × 414 = **$290.7m**; excess $69.3m.", "Kestrel could not have built the book under Reg T's $540m.", "Initial restrains new borrowing; maintenance decides when the broker acts.", "House margin $234m binds in practice."], "r": "Large funds live on house margin; Reg T is a ceiling for small accounts."}], "table": {"t": "US margin regimes", "h": ["Regime", "Long", "Short"], "r": [["Reg T initial", "50%", "150% of value"], ["FINRA maintenance", "25%", "30% (or $5/share)"], ["Portfolio margin", "±15% grid", "±15% grid"], ["Taiwan, from 9 Nov 2026", "–", "130%"]], "cap": "Primer ch. 51."}, "desk": ["Swap and non-US accounts avoid Reg T: house margin binds.", "Portfolio margin is not a floor: house can be higher.", "A restricted account cannot add risk."], "wrong": ["**Thinking portfolio margin is the minimum a large fund pays.**", "**Confusing initial with maintenance.**"], "links": ["MG1", "MG3", "RG1", "BS2"], "recall": [["Reg T on 666/414?", "$540m."], ["FINRA maintenance on it?", "$290.7m."], ["PM single-stock shock?", "±15%."]], "mem": {"cue": "50 in, 25 to stay", "idea": "Regulatory margin sets the floor; house margin binds.", "pic": "ladder"}}
+{
+ "why": "**Regulation T** (since 1934, 50% since 1974) sets initial margin for US securities credit: **50% for longs, 150% of a short's value** (50% beyond proceeds). **FINRA Rule 4210** sets maintenance at **25% long** and, for shorts at $5 or more, the greater of $5 a share or **30%**. **Portfolio margin** under 4210(g) charges the largest loss across ten TIMS points, **±15%** for single stocks. For Kestrel's US slice, Reg T is **$540m**, FINRA maintenance $290.7m, but allocated house margin of **$234m** binds against $360m of equity. Outside the US local rules apply: Taiwan raised short-sale margin to **130%** from 9 November 2026.",
+ "flow": {
+  "h": "Which margin binds",
+  "s": [
+   [
+    "Reg T",
+    "Initial: 50% / 150%."
+   ],
+   [
+    "FINRA 4210",
+    "Maintenance: 25% / 30%."
+   ],
+   [
+    "Portfolio margin",
+    "±15% grid."
+   ],
+   [
+    "House",
+    "Prime's model."
+   ],
+   [
+    "Binding",
+    "Higher of regulatory and house."
+   ],
+   [
+    "Restricted",
+    "Below initial, above maintenance."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Reg T initial",
+   "tex": "R_{T}=50\\%\\,LMV+50\\%\\,SMV",
+   "say": "Beyond short proceeds, 50% of each side.",
+   "vars": [
+    [
+     "LMV",
+     "$666m"
+    ],
+    [
+     "SMV",
+     "$414m"
+    ]
+   ],
+   "der": [
+    [
+     "50% of long market value.",
+     "0.5\\times666=\\$333\\text{m}"
+    ],
+    [
+     "50% of short market value.",
+     "0.5\\times414=\\$207\\text{m}"
+    ],
+    [
+     "Reg T.",
+     "333+207=\\$540\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "FINRA maintenance",
+   "tex": "R_{F}=25\\%\\,LMV+30\\%\\,SMV",
+   "say": "For shorts above $16.67 the 30% leg applies.",
+   "vars": [],
+   "der": [
+    [
+     "FINRA.",
+     "166.5+124.2=\\$290.7\\text{m}"
+    ],
+    [
+     "Excess.",
+     "360-290.7=\\$69.3\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Portfolio margin",
+   "tex": "R_{PM}=\\max_k L(\\pm15\\%)",
+   "say": "Largest loss on the TIMS grid.",
+   "vars": [],
+   "der": [
+    [
+     "Gross market value: longs plus shorts.",
+     "666+414=\\$1{,}080\\text{m}"
+    ],
+    [
+     "Shock every position by 15%, with no offsets between names.",
+     "L(\\pm15\\%)=15\\%\\times GMV"
+    ],
+    [
+     "No offsets.",
+     "15\\%\\times1{,}080=\\$162\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "FINRA maintenance on Kestrel's US slice",
+   "tag": "Illustrative (primer ch. 51)",
+   "lines": [
+    "LMV $666m, SMV $414m, equity $360m.",
+    "Maintenance: 25% × 666 + 30% × 414 = **$290.7m**; excess $69.3m.",
+    "Kestrel could not have built the book under Reg T's $540m.",
+    "Initial restrains new borrowing; maintenance decides when the broker acts.",
+    "House margin $234m binds in practice."
+   ],
+   "r": "Large funds live on house margin; Reg T is a ceiling for small accounts."
+  }
+ ],
+ "table": {
+  "t": "US margin regimes",
+  "h": [
+   "Regime",
+   "Long",
+   "Short"
+  ],
+  "r": [
+   [
+    "Reg T initial",
+    "50%",
+    "150% of value"
+   ],
+   [
+    "FINRA maintenance",
+    "25%",
+    "30% (or $5/share)"
+   ],
+   [
+    "Portfolio margin",
+    "±15% grid",
+    "±15% grid"
+   ],
+   [
+    "Taiwan, from 9 Nov 2026",
+    "–",
+    "130%"
+   ]
+  ],
+  "cap": "Primer ch. 51."
+ },
+ "desk": [
+  "Swap and non-US accounts avoid Reg T: house margin binds.",
+  "Portfolio margin is not a floor: house can be higher.",
+  "A restricted account cannot add risk."
+ ],
+ "wrong": [
+  "**Thinking portfolio margin is the minimum a large fund pays.**",
+  "**Confusing initial with maintenance.**"
+ ],
+ "links": [
+  "MG1",
+  "MG3",
+  "RG1",
+  "BS2"
+ ],
+ "recall": [
+  [
+   "Reg T on 666/414?",
+   "$540m."
+  ],
+  [
+   "FINRA maintenance on it?",
+   "$290.7m."
+  ],
+  [
+   "PM single-stock shock?",
+   "±15%."
+  ]
+ ],
+ "mem": {
+  "cue": "50 in, 25 to stay",
+  "idea": "Regulatory margin sets the floor; house margin binds.",
+  "pic": "ladder"
+ }
+}

@@ -38,6 +38,14 @@
    ],
    "der": [
     [
+     "Normal trading: 5m shares at 20% of 10m a day (illustrative).",
+     "D=\\frac{5}{0.2\\times10}=2.5\\text{ days}"
+    ],
+    [
+     "Trading suspended.",
+     "ADV=0"
+    ],
+    [
      "Suspended.",
      "D\\to\\infty"
     ]

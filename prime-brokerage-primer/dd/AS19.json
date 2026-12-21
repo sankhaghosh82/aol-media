@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Short interest before the trade.",
+     "185\\text{m}"
+    ],
+    [
+     "Add the new short.",
+     "185+20=205\\text{m}"
+    ],
+    [
+     "Divide by 2,000m shares outstanding.",
+     "205\\div2{,}000"
+    ],
+    [
      "s.",
      "10.25\\%"
     ]

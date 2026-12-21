@@ -38,6 +38,14 @@
    ],
    "der": [
     [
+     "Blended client fee on the special.",
+     "f_{blend}=18.5\\%"
+    ],
+    [
+     "Gross up so the outside fee keeps the 14:17 share.",
+     "18.5\\%\\times17\\div14"
+    ],
+    [
      "Special.",
      "22.46\\%"
     ]
@@ -55,8 +63,20 @@
    ],
    "der": [
     [
+     "Customer debit.",
+     "D=\\$200\\text{m}"
+    ],
+    [
+     "Reuse capped at 140%.",
+     "1.4\\times200"
+    ],
+    [
      "C.",
      "\\$280\\text{m}"
+    ],
+    [
+     "Excess securities segregated.",
+     "500-280=\\$220\\text{m}"
     ]
    ]
   }

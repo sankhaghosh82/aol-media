@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "Client longs to hedge.",
+     "\\sum L=\\$20\\text{m}"
+    ],
+    [
+     "Client shorts in the same names, internalised.",
+     "\\sum S=\\$5\\text{m}"
+    ],
+    [
+     "Net to hedge in the market.",
+     "20-5"
+    ],
+    [
      "Hedge.",
      "20-5=\\$15\\text{m}"
     ]

@@ -33,6 +33,14 @@
    "vars": [],
    "der": [
     [
+     "Reference-price-waiver volume.",
+     "\\text{EUR }150\\text{m}"
+    ],
+    [
+     "Total EU volume.",
+     "\\text{EUR }2.0\\text{bn}"
+    ],
+    [
      "Test.",
      "150/2{,}000=7.5\\%\\to\\text{suspend}"
     ]

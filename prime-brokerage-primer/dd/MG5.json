@@ -1,1 +1,170 @@
-{"why": "**Rehypothecation** is the prime's reuse of client collateral, through a **pledge with right of use** (US) or **outright title transfer** (UK). Once reused, the client holds **only a claim for equivalent assets**. Limits: **140% of the debit** under US Rule 15c3-3; UK contractual caps typically 140% (some 200%) with CASS 6; Hong Kong **140% of aggregate margin loans**. The **reserve formula** protects customer cash, computed daily above **$500m** of average credits from 30 June 2026; **SIPC** covers $500,000 per customer ($250,000 cash). LBIE showed what happens without limits: **£23bn** of client assets returned slowly by administrators.", "flow": {"h": "Reuse and protection", "s": [["Collateral", "Client longs."], ["Cap", "140% of debit."], ["Reuse", "Lend or repo."], ["Lock up", "Excess in possession."], ["Reserve", "Customer cash protected."], ["Failure", "Claim for equivalents."]]}, "maths": [{"n": "Reusable and locked-up", "tex": "U=1.4\\,D,\\quad X=L-1.4\\,D", "say": "Above 140% of the debit, longs must be held in possession or control.", "vars": [["D", "$1,000m"], ["L", "$2,500m"]], "der": [["Reusable.", "\\$1{,}400\\text{m}"], ["Locked up.", "\\$1{,}100\\text{m}"]]}, {"n": "Cash raised", "tex": "F=1.02\\,S_{lent}+(1-h)\\,S_{repo}", "say": "Stock loan against 102% cash plus repo at a haircut.", "vars": [["S_{lent}", "$600m"], ["S_{repo}", "$500m"], ["h", "15%"]], "der": [["Raised.", "612+425=\\$1{,}037\\text{m}"]]}], "ex": [{"t": "Funding $1bn of debits under 140%", "tag": "Illustrative (primer ch. 54)", "lines": ["Debits $1,000m on $2,500m of client securities.", "Reusable 140%: $1,400m; locked up: $1,100m.", "Lend $600m against 102% cash: $612m.", "Repo $500m at 15% haircut: $425m.", "Cash raised **$1,037m**, more than the debit."], "r": "Client collateral funds client debits; the cap protects the rest."}], "table": {"t": "Reuse caps and protection", "h": ["Regime", "Rule"], "r": [["US", "140% of debit (15c3-3)"], ["UK", "Contractual, typically 140%; CASS 6"], ["Hong Kong", "140% of aggregate margin loans"], ["SIPC", "$500,000 ($250,000 cash)"], ["LBIE", "£23bn returned by administrators"]], "cap": "Primer ch. 54."}, "desk": ["Title transfer makes the client an unsecured creditor.", "Daily reserve computation above $500m of credits.", "Treasury tracks exposure to each prime's failure."], "wrong": ["**Assuming UK title transfer works like a US pledge.**", "**Ignoring reuse in counterparty risk.**"], "links": ["MG4", "HF4", "LG3", "CS2"], "recall": [["US reuse cap?", "140% of the debit."], ["Cash raised in the example?", "$1,037m."], ["LBIE client assets?", "£23bn."]], "mem": {"cue": "140% and no more", "idea": "Reuse funds the debit; above the cap, assets are ring-fenced.", "pic": "vault"}}
+{
+ "why": "**Rehypothecation** is the prime's reuse of client collateral, through a **pledge with right of use** (US) or **outright title transfer** (UK). Once reused, the client holds **only a claim for equivalent assets**. Limits: **140% of the debit** under US Rule 15c3-3; UK contractual caps typically 140% (some 200%) with CASS 6; Hong Kong **140% of aggregate margin loans**. The **reserve formula** protects customer cash, computed daily above **$500m** of average credits from 30 June 2026; **SIPC** covers $500,000 per customer ($250,000 cash). LBIE showed what happens without limits: **£23bn** of client assets returned slowly by administrators.",
+ "flow": {
+  "h": "Reuse and protection",
+  "s": [
+   [
+    "Collateral",
+    "Client longs."
+   ],
+   [
+    "Cap",
+    "140% of debit."
+   ],
+   [
+    "Reuse",
+    "Lend or repo."
+   ],
+   [
+    "Lock up",
+    "Excess in possession."
+   ],
+   [
+    "Reserve",
+    "Customer cash protected."
+   ],
+   [
+    "Failure",
+    "Claim for equivalents."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Reusable and locked-up",
+   "tex": "U=1.4\\,D,\\quad X=L-1.4\\,D",
+   "say": "Above 140% of the debit, longs must be held in possession or control.",
+   "vars": [
+    [
+     "D",
+     "$1,000m"
+    ],
+    [
+     "L",
+     "$2,500m"
+    ]
+   ],
+   "der": [
+    [
+     "Reusable.",
+     "\\$1{,}400\\text{m}"
+    ],
+    [
+     "Locked up.",
+     "\\$1{,}100\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Cash raised",
+   "tex": "F=1.02\\,S_{lent}+(1-h)\\,S_{repo}",
+   "say": "Stock loan against 102% cash plus repo at a haircut.",
+   "vars": [
+    [
+     "S_{lent}",
+     "$600m"
+    ],
+    [
+     "S_{repo}",
+     "$500m"
+    ],
+    [
+     "h",
+     "15%"
+    ]
+   ],
+   "der": [
+    [
+     "Securities lent against 102% cash.",
+     "1.02\\times600=\\$612\\text{m}"
+    ],
+    [
+     "Repo at a 15% haircut.",
+     "(1-0.15)\\times500=\\$425\\text{m}"
+    ],
+    [
+     "Raised.",
+     "612+425=\\$1{,}037\\text{m}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Funding $1bn of debits under 140%",
+   "tag": "Illustrative (primer ch. 54)",
+   "lines": [
+    "Debits $1,000m on $2,500m of client securities.",
+    "Reusable 140%: $1,400m; locked up: $1,100m.",
+    "Lend $600m against 102% cash: $612m.",
+    "Repo $500m at 15% haircut: $425m.",
+    "Cash raised **$1,037m**, more than the debit."
+   ],
+   "r": "Client collateral funds client debits; the cap protects the rest."
+  }
+ ],
+ "table": {
+  "t": "Reuse caps and protection",
+  "h": [
+   "Regime",
+   "Rule"
+  ],
+  "r": [
+   [
+    "US",
+    "140% of debit (15c3-3)"
+   ],
+   [
+    "UK",
+    "Contractual, typically 140%; CASS 6"
+   ],
+   [
+    "Hong Kong",
+    "140% of aggregate margin loans"
+   ],
+   [
+    "SIPC",
+    "$500,000 ($250,000 cash)"
+   ],
+   [
+    "LBIE",
+    "£23bn returned by administrators"
+   ]
+  ],
+  "cap": "Primer ch. 54."
+ },
+ "desk": [
+  "Title transfer makes the client an unsecured creditor.",
+  "Daily reserve computation above $500m of credits.",
+  "Treasury tracks exposure to each prime's failure."
+ ],
+ "wrong": [
+  "**Assuming UK title transfer works like a US pledge.**",
+  "**Ignoring reuse in counterparty risk.**"
+ ],
+ "links": [
+  "MG4",
+  "HF4",
+  "LG3",
+  "CS2"
+ ],
+ "recall": [
+  [
+   "US reuse cap?",
+   "140% of the debit."
+  ],
+  [
+   "Cash raised in the example?",
+   "$1,037m."
+  ],
+  [
+   "LBIE client assets?",
+   "£23bn."
+  ]
+ ],
+ "mem": {
+  "cue": "140% and no more",
+  "idea": "Reuse funds the debit; above the cap, assets are ring-fenced.",
+  "pic": "vault"
+ }
+}

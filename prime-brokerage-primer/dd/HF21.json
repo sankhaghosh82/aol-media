@@ -71,6 +71,18 @@
    ],
    "der": [
     [
+     "Unlevered loss.",
+     "\\ell=2.83\\%"
+    ],
+    [
+     "Leverage.",
+     "k=4"
+    ],
+    [
+     "Multiply.",
+     "4\\times2.83\\%"
+    ],
+    [
      "Levered.",
      "11.33\\%"
     ]

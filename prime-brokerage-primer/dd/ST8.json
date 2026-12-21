@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Gross over NAV.",
+     "4.5"
+    ],
+    [
+     "Half the long–short spread.",
+     "2\\%\\div2=1\\%"
+    ],
+    [
+     "Multiply.",
+     "4.5\\times1\\%"
+    ],
+    [
      "Spread contribution.",
      "4.5\\%"
     ]
@@ -62,6 +74,18 @@
     ]
    ],
    "der": [
+    [
+     "Factor exposure ~0, so only specific risk remains.",
+     "x^\\top Fx\\approx0"
+    ],
+    [
+     "Illustrative: 100 names at 1%, specific vol 30%.",
+     "100\\times0.01^2\\times0.30^2=0.0009"
+    ],
+    [
+     "Volatility.",
+     "\\sqrt{0.0009}=3\\%"
+    ],
     [
      "Left.",
      "specific risk"
@@ -83,6 +107,18 @@
     ]
    ],
    "der": [
+    [
+     "Long beta dollars.",
+     "8\\text{m}\\times1.25=\\$10\\text{m}"
+    ],
+    [
+     "Short beta dollars.",
+     "10\\text{m}\\times1.00=\\$10\\text{m}"
+    ],
+    [
+     "2% market move.",
+     "10\\text{m}\\times2\\%=\\$200{,}000\\text{ each}"
+    ],
     [
      "Market P&L.",
      "200{,}000-200{,}000=0"

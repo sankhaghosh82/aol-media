@@ -71,6 +71,14 @@
    ],
    "der": [
     [
+     "Illustrative: sell (s = −1) at $40.00; mid one minute later $39.992.",
+     "\\frac{39.992-40.00}{40.00}=-0.0002"
+    ],
+    [
+     "Apply the sign and scale.",
+     "-1\\times(-0.0002)\\times10^4"
+    ],
+    [
      "Saltmarsh.",
      "+2.0\\text{bp}"
     ]

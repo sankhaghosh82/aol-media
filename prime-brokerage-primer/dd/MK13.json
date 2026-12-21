@@ -1,1 +1,167 @@
-{"why": "Prime balances are four different things: **debit balances** (cash lent), **short balances** (securities lent), **synthetic notional** (exposure through swaps) and **free credit balances** (cash owed to clients). 'Prime balances' usually means client **GMV across cash and synthetic**, but definitions vary. Industry numbers cover different universes: HFR's **$5.64tn** of capital and Form PF's **$5.51tn** of net assets are different funds on different dates. OFR data for Q2 2026 show qualifying hedge funds with **$13.86tn** gross assets, $5.51tn net and **$45.19tn** gross notional; Form PF prime borrowing was **$3.69tn**. A long/short fund can be self-funding: Kestrel at 300% gross has a cash position of **+$0.30bn**.", "flow": {"h": "From NAV to prime balances", "s": [["NAV", "$1.0bn equity."], ["GMV / NMV", "300% / 70%."], ["LMV / SMV", "$1.85bn / $1.15bn."], ["Debit", "$0.85bn before short credit."], ["Short balance", "$1.15bn of proceeds held."], ["Net cash", "+$0.30bn: self-funding."]]}, "maths": [{"n": "Longs and shorts from gross and net", "tex": "LMV=\\frac{GMV+NMV}{2},\\ SMV=\\frac{GMV-NMV}{2}", "say": "Half the sum and half the difference.", "vars": [["GMV", "$3.0bn"], ["NMV", "$0.70bn"]], "der": [["LMV.", "\\$1.85\\text{bn}"], ["SMV.", "\\$1.15\\text{bn}"], ["Long/short ratio.", "1.61"]]}, {"n": "Cash position", "tex": "C=E-LMV+SMV", "say": "Equity, less cash spent on longs, plus short proceeds.", "vars": [["E", "$1.0bn"]], "der": [["Kestrel.", "1.0-1.85+1.15=+\\$0.30\\text{bn}"]]}], "ex": [{"t": "Kestrel at 300% gross and 70% net", "tag": "Illustrative (primer ch. 12)", "lines": ["NAV $1.0bn: GMV $3.0bn, NMV $0.70bn.", "LMV $1.85bn, SMV $1.15bn; long leverage 185%, short 115%.", "Debit before short credit: $0.85bn.", "Short proceeds $1.15bn held as collateral.", "Net cash **+$0.30bn**: self-funding at 300% gross."], "r": "How the prime treats short proceeds decides the fund's financing cost (MG3)."}], "table": {"t": "Industry numbers, Q2 2026", "h": ["Series", "Value", "Source"], "r": [["HF gross assets / net / notional", "$13.86tn / $5.51tn / $45.19tn", "OFR (primer ch. 202)"], ["Prime borrowing / repo borrowing", "$3.69tn / $3.38tn", "Form PF (ch. 12)"], ["Gross equity long / short", "$6.19tn / $4.12tn", "Primer ch. 202"], ["HF capital", "$5.64tn", "HFR"]], "cap": "Different universes and dates: neither corrects the other."}, "desk": ["Always state period and basis with a number.", "Gross is often four times net: the balance sheet is large even when the market bet is small.", "Counts of relationships are not market share (MK15)."], "wrong": ["**Quoting a number without its period and basis.**", "**Adding HFR and Form PF.** Different universes."], "links": ["MK1", "MK14", "MG3", "BZ1"], "recall": [["Kestrel's LMV and SMV?", "$1.85bn and $1.15bn."], ["Form PF prime borrowing Q2 2026?", "$3.69tn."], ["Kestrel's net cash?", "+$0.30bn."]], "mem": {"cue": "Debit, short, synthetic, credit", "idea": "Four balances, many definitions: always state the basis.", "pic": "layers"}}
+{
+ "why": "Prime balances are four different things: **debit balances** (cash lent), **short balances** (securities lent), **synthetic notional** (exposure through swaps) and **free credit balances** (cash owed to clients). 'Prime balances' usually means client **GMV across cash and synthetic**, but definitions vary. Industry numbers cover different universes: HFR's **$5.64tn** of capital and Form PF's **$5.51tn** of net assets are different funds on different dates. OFR data for Q2 2026 show qualifying hedge funds with **$13.86tn** gross assets, $5.51tn net and **$45.19tn** gross notional; Form PF prime borrowing was **$3.69tn**. A long/short fund can be self-funding: Kestrel at 300% gross has a cash position of **+$0.30bn**.",
+ "flow": {
+  "h": "From NAV to prime balances",
+  "s": [
+   [
+    "NAV",
+    "$1.0bn equity."
+   ],
+   [
+    "GMV / NMV",
+    "300% / 70%."
+   ],
+   [
+    "LMV / SMV",
+    "$1.85bn / $1.15bn."
+   ],
+   [
+    "Debit",
+    "$0.85bn before short credit."
+   ],
+   [
+    "Short balance",
+    "$1.15bn of proceeds held."
+   ],
+   [
+    "Net cash",
+    "+$0.30bn: self-funding."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Longs and shorts from gross and net",
+   "tex": "LMV=\\frac{GMV+NMV}{2},\\ SMV=\\frac{GMV-NMV}{2}",
+   "say": "Half the sum and half the difference.",
+   "vars": [
+    [
+     "GMV",
+     "$3.0bn"
+    ],
+    [
+     "NMV",
+     "$0.70bn"
+    ]
+   ],
+   "der": [
+    [
+     "LMV.",
+     "\\$1.85\\text{bn}"
+    ],
+    [
+     "SMV.",
+     "\\$1.15\\text{bn}"
+    ],
+    [
+     "Long/short ratio.",
+     "1.61"
+    ]
+   ]
+  },
+  {
+   "n": "Cash position",
+   "tex": "C=E-LMV+SMV",
+   "say": "Equity, less cash spent on longs, plus short proceeds.",
+   "vars": [
+    [
+     "E",
+     "$1.0bn"
+    ]
+   ],
+   "der": [
+    [
+     "Equity.",
+     "E=\\$1.0\\text{bn}"
+    ],
+    [
+     "Long and short market values.",
+     "LMV=1.85,\\ SMV=1.15"
+    ],
+    [
+     "Kestrel.",
+     "1.0-1.85+1.15=+\\$0.30\\text{bn}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Kestrel at 300% gross and 70% net",
+   "tag": "Illustrative (primer ch. 12)",
+   "lines": [
+    "NAV $1.0bn: GMV $3.0bn, NMV $0.70bn.",
+    "LMV $1.85bn, SMV $1.15bn; long leverage 185%, short 115%.",
+    "Debit before short credit: $0.85bn.",
+    "Short proceeds $1.15bn held as collateral.",
+    "Net cash **+$0.30bn**: self-funding at 300% gross."
+   ],
+   "r": "How the prime treats short proceeds decides the fund's financing cost (MG3)."
+  }
+ ],
+ "table": {
+  "t": "Industry numbers, Q2 2026",
+  "h": [
+   "Series",
+   "Value",
+   "Source"
+  ],
+  "r": [
+   [
+    "HF gross assets / net / notional",
+    "$13.86tn / $5.51tn / $45.19tn",
+    "OFR (primer ch. 202)"
+   ],
+   [
+    "Prime borrowing / repo borrowing",
+    "$3.69tn / $3.38tn",
+    "Form PF (ch. 12)"
+   ],
+   [
+    "Gross equity long / short",
+    "$6.19tn / $4.12tn",
+    "Primer ch. 202"
+   ],
+   [
+    "HF capital",
+    "$5.64tn",
+    "HFR"
+   ]
+  ],
+  "cap": "Different universes and dates: neither corrects the other."
+ },
+ "desk": [
+  "Always state period and basis with a number.",
+  "Gross is often four times net: the balance sheet is large even when the market bet is small.",
+  "Counts of relationships are not market share (MK15)."
+ ],
+ "wrong": [
+  "**Quoting a number without its period and basis.**",
+  "**Adding HFR and Form PF.** Different universes."
+ ],
+ "links": [
+  "MK1",
+  "MK14",
+  "MG3",
+  "BZ1"
+ ],
+ "recall": [
+  [
+   "Kestrel's LMV and SMV?",
+   "$1.85bn and $1.15bn."
+  ],
+  [
+   "Form PF prime borrowing Q2 2026?",
+   "$3.69tn."
+  ],
+  [
+   "Kestrel's net cash?",
+   "+$0.30bn."
+  ]
+ ],
+ "mem": {
+  "cue": "Debit, short, synthetic, credit",
+  "idea": "Four balances, many definitions: always state the basis.",
+  "pic": "layers"
+ }
+}

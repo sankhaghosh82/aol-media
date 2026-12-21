@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "No borrowing demand, so nothing is lent.",
+     "u=0"
+    ],
+    [
+     "Revenue.",
+     "u\\,I\\,f=0"
+    ],
+    [
+     "Cost: 1% on PKR 2,000m.",
+     "c\\,I=1\\%\\times2{,}000=\\text{PKR }20\\text{m}"
+    ],
+    [
      "N.",
      "-PKR 20\\text{m}"
     ]

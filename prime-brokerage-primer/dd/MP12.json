@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Gross.",
+     "GMV=\\$1{,}600\\text{m}"
+    ],
+    [
+     "Capital.",
+     "K=\\$500\\text{m}"
+    ],
+    [
+     "Divide.",
+     "1{,}600\\div500"
+    ],
+    [
      "Leverage.",
      "3.2\\times"
     ]
@@ -63,8 +75,20 @@
    ],
    "der": [
     [
+     "Scale factor.",
+     "7\\div10=0.7"
+    ],
+    [
+     "New gross.",
+     "1.6\\text{bn}\\times0.7"
+    ],
+    [
      "New GMV.",
      "\\$1.12\\text{bn}"
+    ],
+    [
+     "Reduction, half longs and half shorts.",
+     "1.6-1.12=0.48=240+240"
     ]
    ]
   },
@@ -83,6 +107,14 @@
     ]
    ],
    "der": [
+    [
+     "Margin used.",
+     "12\\%\\times1.6\\text{bn}=\\$192\\text{m}"
+    ],
+    [
+     "Shadow price.",
+     "192\\times2.0\\%"
+    ],
     [
      "Charge.",
      "\\$3.84\\text{m}"

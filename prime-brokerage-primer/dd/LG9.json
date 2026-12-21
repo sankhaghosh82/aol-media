@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Siskin: $1.0bn NAV; positions sliced by % of NAV.",
+     "5\\%=\\$50\\text{m},\\ 10\\%=\\$100\\text{m}"
+    ],
+    [
+     "A position’s slice between 5% and 10% of NAV is charged 10%.",
+     "x_{5-10}\\in[\\$50\\text{m},\\$100\\text{m}]"
+    ],
+    [
+     "Above 10% the charge is 20%.",
+     "x_{>10}>\\$100\\text{m}"
+    ],
+    [
      "Siskin band.",
      "\\$50\\text{m}-\\$100\\text{m}"
     ]

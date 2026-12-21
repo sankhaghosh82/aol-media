@@ -108,8 +108,20 @@
    ],
    "der": [
     [
+     "Requirement.",
+     "\\$390\\text{m}"
+    ],
+    [
+     "Equity.",
+     "\\$600\\text{m}"
+    ],
+    [
      "Ratio.",
      "390/600=65\\%"
+    ],
+    [
+     "Excess.",
+     "600-390=\\$210\\text{m}"
     ]
    ]
   },
@@ -128,6 +140,14 @@
     ]
    ],
    "der": [
+    [
+     "Debit: long market value less equity.",
+     "1{,}110-600=\\$510\\text{m}"
+    ],
+    [
+     "Securities borrowed for the shorts.",
+     "SMV=\\$690\\text{m}"
+    ],
     [
      "Gross.",
      "510+690\\approx\\$1.2\\text{bn}"

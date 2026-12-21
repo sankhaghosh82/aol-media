@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Threshold over average wait.",
+     "0.28\\div2.81=0.1"
+    ],
+    [
+     "Exponential.",
+     "e^{-0.1}=0.905"
+    ],
+    [
+     "Share shorter.",
+     "1-0.905"
+    ],
+    [
      "Share.",
      "9.5\\%"
     ]

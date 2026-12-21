@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Client swap longs in the name (illustrative).",
+     "\\textstyle\\sum L=\\$120\\text{m}"
+    ],
+    [
+     "Client swap shorts.",
+     "\\textstyle\\sum S=\\$100\\text{m}"
+    ],
+    [
+     "Residual.",
+     "R=120-100=\\$20\\text{m}"
+    ],
+    [
      "Hedge.",
      "buy if R>0"
     ]

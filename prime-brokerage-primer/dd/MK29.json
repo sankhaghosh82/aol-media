@@ -104,6 +104,18 @@
    ],
    "der": [
     [
+     "Half the 12-cent spread.",
+     "12\\div2=6\\text{c}"
+    ],
+    [
+     "Less 3 cents of cost.",
+     "6-3=3\\text{c}"
+    ],
+    [
+     "600 trades of 100 shares.",
+     "600\\times\\$0.03\\times100"
+    ],
+    [
      "At 12 cents.",
      "600\\times(6-3)\\text{c}\\times100=\\$1{,}800"
     ]

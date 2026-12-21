@@ -96,6 +96,14 @@
    ],
    "der": [
     [
+     "Fixed amount.",
+     "\\$15\\text{m}"
+    ],
+    [
+     "1.5% of Kestrel’s $1bn NAV.",
+     "1.5\\%\\times1{,}000=\\$15\\text{m}"
+    ],
+    [
      "Kestrel.",
      "\\min(15,15)=\\$15\\text{m}"
     ]

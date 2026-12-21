@@ -38,6 +38,14 @@
    ],
    "der": [
     [
+     "At each price, count buys willing to pay at least p and sells willing to accept at most p.",
+     "D(p),\\ S(p)"
+    ],
+    [
+     "Matched volume is the smaller; pick the price that maximises it.",
+     "\\min\\{D,S\\}\\ \\text{peaks}"
+    ],
+    [
      "Halden.",
      "p^*=\\$40.48,\\ 170{,}000\\ \\text{shares}"
     ]
@@ -80,8 +88,24 @@
    ],
    "der": [
     [
+     "First fill.",
+     "250{,}000\\times39.95=\\$9{,}987{,}500"
+    ],
+    [
+     "Second fill.",
+     "50{,}000\\times39.97=\\$1{,}998{,}500"
+    ],
+    [
+     "Average.",
+     "11{,}986{,}000\\div300{,}000=\\$39.953"
+    ],
+    [
      "Cost.",
      "\\$20{,}000=16.7\\text{bp}"
+    ],
+    [
+     "As basis points of value.",
+     "20{,}000\\div11{,}986{,}000=16.7\\text{bp}"
     ]
    ]
   }

@@ -42,6 +42,26 @@
    ],
    "der": [
     [
+     "Booked revenue across five lines.",
+     "R=\\$8.0\\text{m}"
+    ],
+    [
+     "Funding, sourcing and operating cost.",
+     "F+S+C=\\$2.5\\text{m}"
+    ],
+    [
+     "Hurdle on $1.2bn of LE.",
+     "0.64\\%\\times1{,}200=\\$7.68\\text{m}"
+    ],
+    [
+     "G-SIB cost.",
+     "G=\\$0.30\\text{m}"
+    ],
+    [
+     "Economic profit.",
+     "8.0-2.5-7.68-0.30"
+    ],
+    [
      "Alder booked.",
      "-\\$2.48\\text{m}"
     ]

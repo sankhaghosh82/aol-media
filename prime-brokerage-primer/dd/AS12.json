@@ -38,8 +38,24 @@
    ],
    "der": [
     [
+     "Annual value traded.",
+     "VT=14.28"
+    ],
+    [
+     "Market capitalisation, same units.",
+     "MC=8.873"
+    ],
+    [
+     "Divide.",
+     "14.28\\div8.873=1.61"
+    ],
+    [
      "JPX.",
      "161\\%"
+    ],
+    [
+     "The market turns over about once every seven and a half months.",
+     "12\\div1.61\\approx7.5"
     ]
    ]
   }

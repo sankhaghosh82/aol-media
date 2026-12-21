@@ -1,1 +1,157 @@
-{"why": "After approval a **daily dashboard** tracks coverage, limits, NAV, leverage, concentration and liquidity. A loss means most against **its own history (z-score)** and **peers**: Heron Bay's −12% month was **−5.5σ** and **8.5 points** worse than peers. **Leverage rises when a fund loses money** even without trades. **Late or missed calls** are the most direct sign of cash strain. Capital and people signals: redemptions, gates, side pockets, departures; a **key-person event** works like a NAV trigger. An **early-warning framework** sets **amber and red** thresholds with named owners; amber exists so action comes before red.", "flow": {"h": "The first 48 hours", "s": [["Overnight run", "−12% estimate."], ["Triggers", "1, 3, 12 months."], ["Redemptions", "14% for year-end."], ["Call client", "Liquidity plan."], ["Re-margin", "If terms allow."], ["Escalate", "Amber to red."]]}, "maths": [{"n": "Loss z-score", "tex": "z=\\frac{r-\\bar r}{\\sigma_r}", "say": "How unusual this month is for this fund.", "vars": [], "der": [["Heron Bay.", "-5.5\\sigma"]]}, {"n": "Trigger tests", "tex": "D_{3m}=\\prod(1+r_i)-1", "say": "Compound monthly returns over the trigger window.", "vars": [["r", "+0.8%, −1.5%, −12%"]], "der": [["Three months.", "1.008\\times0.985\\times0.88-1=-12.6\\%"], ["vs trigger.", "25\\%"]]}], "ex": [{"t": "A fund down 12% in a month", "tag": "Illustrative (primer ch. 89)", "lines": ["Heron Bay October estimate −12%; NAV $1.76bn; equity at Northbridge $704m vs ~$260m requirement.", "Stress exposure $95m, 79% of $120m.", "Redemptions of 14% of NAV for 31 December, incl. the largest investor (11%).", "Triggers: 1m −12.0% vs 15%; 3m −12.6% vs 25%; 12m −8.1% vs 35%: none hit.", "Action comes from amber signals, not triggers."], "r": "Redemption notices arrive before NAV triggers."}], "table": {"t": "Early-warning signals", "h": ["Signal", "Meaning"], "r": [["Loss z-score", "Unusual for the fund"], ["Peer gap", "Idiosyncratic"], ["Late calls", "Cash strain"], ["Redemptions / gates", "Capital flight"], ["Key-person event", "Like a NAV trigger"]], "cap": "Primer ch. 89."}, "desk": ["Amber thresholds have named owners.", "Re-test leverage after losses.", "Information covenants bring redemption notices early."], "wrong": ["**Waiting for a NAV trigger.**", "**Ignoring late margin payments.**"], "links": ["RK2", "RK9", "HF8", "LG2"], "recall": [["Heron Bay z-score?", "−5.5σ."], ["Three-month decline?", "−12.6%."], ["Redemption notice?", "14% of NAV."]], "mem": {"cue": "Amber before red", "idea": "Watch calls, redemptions and people before triggers fire.", "pic": "lens"}}
+{
+ "why": "After approval a **daily dashboard** tracks coverage, limits, NAV, leverage, concentration and liquidity. A loss means most against **its own history (z-score)** and **peers**: Heron Bay's −12% month was **−5.5σ** and **8.5 points** worse than peers. **Leverage rises when a fund loses money** even without trades. **Late or missed calls** are the most direct sign of cash strain. Capital and people signals: redemptions, gates, side pockets, departures; a **key-person event** works like a NAV trigger. An **early-warning framework** sets **amber and red** thresholds with named owners; amber exists so action comes before red.",
+ "flow": {
+  "h": "The first 48 hours",
+  "s": [
+   [
+    "Overnight run",
+    "−12% estimate."
+   ],
+   [
+    "Triggers",
+    "1, 3, 12 months."
+   ],
+   [
+    "Redemptions",
+    "14% for year-end."
+   ],
+   [
+    "Call client",
+    "Liquidity plan."
+   ],
+   [
+    "Re-margin",
+    "If terms allow."
+   ],
+   [
+    "Escalate",
+    "Amber to red."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Loss z-score",
+   "tex": "z=\\frac{r-\\bar r}{\\sigma_r}",
+   "say": "How unusual this month is for this fund.",
+   "vars": [],
+   "der": [
+    [
+     "Heron Bay October.",
+     "r=-12\\%"
+    ],
+    [
+     "Illustrative: mean 0, monthly volatility 2.2%.",
+     "\\bar r=0,\\ \\sigma_r=2.2\\%"
+    ],
+    [
+     "Divide.",
+     "-12\\div2.2=-5.5"
+    ],
+    [
+     "Heron Bay.",
+     "-5.5\\sigma"
+    ]
+   ]
+  },
+  {
+   "n": "Trigger tests",
+   "tex": "D_{3m}=\\prod(1+r_i)-1",
+   "say": "Compound monthly returns over the trigger window.",
+   "vars": [
+    [
+     "r",
+     "+0.8%, −1.5%, −12%"
+    ]
+   ],
+   "der": [
+    [
+     "Three months.",
+     "1.008\\times0.985\\times0.88-1=-12.6\\%"
+    ],
+    [
+     "vs trigger.",
+     "25\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A fund down 12% in a month",
+   "tag": "Illustrative (primer ch. 89)",
+   "lines": [
+    "Heron Bay October estimate −12%; NAV $1.76bn; equity at Northbridge $704m vs ~$260m requirement.",
+    "Stress exposure $95m, 79% of $120m.",
+    "Redemptions of 14% of NAV for 31 December, incl. the largest investor (11%).",
+    "Triggers: 1m −12.0% vs 15%; 3m −12.6% vs 25%; 12m −8.1% vs 35%: none hit.",
+    "Action comes from amber signals, not triggers."
+   ],
+   "r": "Redemption notices arrive before NAV triggers."
+  }
+ ],
+ "table": {
+  "t": "Early-warning signals",
+  "h": [
+   "Signal",
+   "Meaning"
+  ],
+  "r": [
+   [
+    "Loss z-score",
+    "Unusual for the fund"
+   ],
+   [
+    "Peer gap",
+    "Idiosyncratic"
+   ],
+   [
+    "Late calls",
+    "Cash strain"
+   ],
+   [
+    "Redemptions / gates",
+    "Capital flight"
+   ],
+   [
+    "Key-person event",
+    "Like a NAV trigger"
+   ]
+  ],
+  "cap": "Primer ch. 89."
+ },
+ "desk": [
+  "Amber thresholds have named owners.",
+  "Re-test leverage after losses.",
+  "Information covenants bring redemption notices early."
+ ],
+ "wrong": [
+  "**Waiting for a NAV trigger.**",
+  "**Ignoring late margin payments.**"
+ ],
+ "links": [
+  "RK2",
+  "RK9",
+  "HF8",
+  "LG2"
+ ],
+ "recall": [
+  [
+   "Heron Bay z-score?",
+   "−5.5σ."
+  ],
+  [
+   "Three-month decline?",
+   "−12.6%."
+  ],
+  [
+   "Redemption notice?",
+   "14% of NAV."
+  ]
+ ],
+ "mem": {
+  "cue": "Amber before red",
+  "idea": "Watch calls, redemptions and people before triggers fire.",
+  "pic": "lens"
+ }
+}

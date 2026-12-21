@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "Illustrative weights in three names: fund A 40/30/30, fund B 50/20/30.",
+     "w_a,\\ w_b"
+    ],
+    [
+     "Sum the overlaps.",
+     "\\min(40,50)+\\min(30,20)+\\min(30,30)=90"
+    ],
+    [
+     "Divide by fund A’s total.",
+     "O=90\\div100=90\\%"
+    ],
+    [
      "High O.",
      "\\text{shared exit risk}"
     ]

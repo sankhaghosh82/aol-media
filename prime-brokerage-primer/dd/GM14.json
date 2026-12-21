@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Required collateral at 102% of the new value.",
+     "1.02\\times52.0=\\text{MXN }53.04\\text{m}"
+    ],
+    [
+     "Collateral held.",
+     "C=\\text{MXN }51.0\\text{m}"
+    ],
+    [
+     "Shortfall called the same day.",
+     "53.04-51.0"
+    ],
+    [
      "T.",
      "\\text{MXN }2.04\\text{m}"
     ]

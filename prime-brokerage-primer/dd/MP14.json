@@ -46,6 +46,14 @@
    ],
    "der": [
     [
+     "Illustrative: daily volatility 3%, one platform sells 10% of volume.",
+     "3\\%\\times\\sqrt{0.10}=0.95\\%"
+    ],
+    [
+     "Five platforms sell the same name together.",
+     "3\\%\\times\\sqrt{0.50}=2.12\\%"
+    ],
+    [
      "Joint selling.",
      "Q=\\sum\\ \\text{platforms}"
     ]
@@ -70,6 +78,14 @@
     ]
    ],
    "der": [
+    [
+     "Daily capacity at 20% participation.",
+     "0.20\\times7.88=\\$1.576\\text{bn}"
+    ],
+    [
+     "Position over capacity.",
+     "15.8\\div1.576=10.0"
+    ],
     [
      "Days.",
      "\\approx10"

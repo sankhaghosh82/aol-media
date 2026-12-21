@@ -1,1 +1,173 @@
-{"why": "Group treasury raises money, holds the pool and sells funding to businesses through **FTP**. An FTP rate has an **interest-rate component**, a **liquidity component** for behavioural tenor and a **contingent liquidity** component for the buffer (SR 16-3). The **marginal cost** of a new debit (**17.4bp**) is above the **average** (**10.1bp**). The **LCR charge** is the 8bp carry on the HQLA buffer per dollar of outflow (**$52.2m** on prime); the **NSFR** charge is a shadow price, 10bp (**$30.8m**). Capital is charged at the hurdle: **64bp of leverage exposure** (4% × a 12% after-tax hurdle ÷ 0.75). Currency matters too: yen prime looks cheap until the cross-currency basis is added.", "flow": {"h": "Building an FTP rate", "s": [["Rate", "Benchmark."], ["Liquidity", "Behavioural tenor."], ["Contingent", "LCR buffer carry."], ["NSFR", "Stable funding shadow price."], ["Capital", "64bp of LE."], ["Currency", "Basis."]]}, "maths": [{"n": "Capital hurdle", "tex": "h=\\frac{\\ell\\,k_e}{1-t}", "say": "Capital ratio times the after-tax hurdle, grossed up for tax.", "vars": [["k_e", "12%"], ["\\ell", "4%"], ["t", "25%"]], "der": [["Hurdle.", "64\\text{bp of LE}"]]}, {"n": "Synthetic yen", "tex": "c_{JPY}\\approx TONA+b+s_{USD}", "say": "Swapping dollars into yen.", "vars": [["TONA", "1.227%"], ["b", "−35bp"], ["s", "30bp"]], "der": [["Cost.", "1.177\\%=TONA-5\\text{bp}"], ["Surplus yen credit.", "0.877\\%"]]}], "ex": [{"t": "Why yen prime looks cheap until the basis is added", "tag": "Illustrative (primer ch. 97)", "lines": ["Short of yen: swap dollars into yen at TONA − 35bp + 30bp = **1.177%**.", "Long of yen (Japanese clients short-heavy): swap yen into dollars earning TONA − 35bp = **0.877%**.", "Treasury credits surplus yen 35bp lower than at TONA.", "Direction of the imbalance decides whether yen prime is cheap or dear."], "r": "FTP must follow the bank's currency position, not the client's."}], "table": {"t": "FTP components on prime", "h": ["Component", "Value"], "r": [["Average debit funding", "10.1bp"], ["Marginal debit funding", "17.4bp"], ["LCR charge", "$52.2m"], ["NSFR charge (10bp)", "$30.8m"], ["Capital hurdle", "64bp of LE"]], "cap": "Primer ch. 97."}, "desk": ["Price new business at the margin.", "Allocated equity = max(13% × RWA, 4% × LE).", "Basis can flip currency economics."], "wrong": ["**Pricing to average funding cost.**", "**Ignoring the cross-currency basis.**"], "links": ["BS4", "BS7", "BS11", "FX2"], "recall": [["Marginal vs average?", "17.4bp vs 10.1bp."], ["Capital hurdle?", "64bp of LE."], ["Synthetic yen cost?", "1.177%."]], "mem": {"cue": "Margin, not average", "idea": "FTP charges rate, liquidity, buffer and capital.", "pic": "pipe"}}
+{
+ "why": "Group treasury raises money, holds the pool and sells funding to businesses through **FTP**. An FTP rate has an **interest-rate component**, a **liquidity component** for behavioural tenor and a **contingent liquidity** component for the buffer (SR 16-3). The **marginal cost** of a new debit (**17.4bp**) is above the **average** (**10.1bp**). The **LCR charge** is the 8bp carry on the HQLA buffer per dollar of outflow (**$52.2m** on prime); the **NSFR** charge is a shadow price, 10bp (**$30.8m**). Capital is charged at the hurdle: **64bp of leverage exposure** (4% × a 12% after-tax hurdle ÷ 0.75). Currency matters too: yen prime looks cheap until the cross-currency basis is added.",
+ "flow": {
+  "h": "Building an FTP rate",
+  "s": [
+   [
+    "Rate",
+    "Benchmark."
+   ],
+   [
+    "Liquidity",
+    "Behavioural tenor."
+   ],
+   [
+    "Contingent",
+    "LCR buffer carry."
+   ],
+   [
+    "NSFR",
+    "Stable funding shadow price."
+   ],
+   [
+    "Capital",
+    "64bp of LE."
+   ],
+   [
+    "Currency",
+    "Basis."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Capital hurdle",
+   "tex": "h=\\frac{\\ell\\,k_e}{1-t}",
+   "say": "Capital ratio times the after-tax hurdle, grossed up for tax.",
+   "vars": [
+    [
+     "k_e",
+     "12%"
+    ],
+    [
+     "\\ell",
+     "4%"
+    ],
+    [
+     "t",
+     "25%"
+    ]
+   ],
+   "der": [
+    [
+     "Capital per dollar of LE times the cost of equity.",
+     "4\\%\\times12\\%=0.48\\%"
+    ],
+    [
+     "Gross up for 25% tax.",
+     "0.48\\%\\div0.75=0.64\\%"
+    ],
+    [
+     "Hurdle.",
+     "64\\text{bp of LE}"
+    ]
+   ]
+  },
+  {
+   "n": "Synthetic yen",
+   "tex": "c_{JPY}\\approx TONA+b+s_{USD}",
+   "say": "Swapping dollars into yen.",
+   "vars": [
+    [
+     "TONA",
+     "1.227%"
+    ],
+    [
+     "b",
+     "−35bp"
+    ],
+    [
+     "s",
+     "30bp"
+    ]
+   ],
+   "der": [
+    [
+     "Cost.",
+     "1.177\\%=TONA-5\\text{bp}"
+    ],
+    [
+     "Surplus yen credit.",
+     "0.877\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Why yen prime looks cheap until the basis is added",
+   "tag": "Illustrative (primer ch. 97)",
+   "lines": [
+    "Short of yen: swap dollars into yen at TONA − 35bp + 30bp = **1.177%**.",
+    "Long of yen (Japanese clients short-heavy): swap yen into dollars earning TONA − 35bp = **0.877%**.",
+    "Treasury credits surplus yen 35bp lower than at TONA.",
+    "Direction of the imbalance decides whether yen prime is cheap or dear."
+   ],
+   "r": "FTP must follow the bank's currency position, not the client's."
+  }
+ ],
+ "table": {
+  "t": "FTP components on prime",
+  "h": [
+   "Component",
+   "Value"
+  ],
+  "r": [
+   [
+    "Average debit funding",
+    "10.1bp"
+   ],
+   [
+    "Marginal debit funding",
+    "17.4bp"
+   ],
+   [
+    "LCR charge",
+    "$52.2m"
+   ],
+   [
+    "NSFR charge (10bp)",
+    "$30.8m"
+   ],
+   [
+    "Capital hurdle",
+    "64bp of LE"
+   ]
+  ],
+  "cap": "Primer ch. 97."
+ },
+ "desk": [
+  "Price new business at the margin.",
+  "Allocated equity = max(13% × RWA, 4% × LE).",
+  "Basis can flip currency economics."
+ ],
+ "wrong": [
+  "**Pricing to average funding cost.**",
+  "**Ignoring the cross-currency basis.**"
+ ],
+ "links": [
+  "BS4",
+  "BS7",
+  "BS11",
+  "FX2"
+ ],
+ "recall": [
+  [
+   "Marginal vs average?",
+   "17.4bp vs 10.1bp."
+  ],
+  [
+   "Capital hurdle?",
+   "64bp of LE."
+  ],
+  [
+   "Synthetic yen cost?",
+   "1.177%."
+  ]
+ ],
+ "mem": {
+  "cue": "Margin, not average",
+  "idea": "FTP charges rate, liquidity, buffer and capital.",
+  "pic": "pipe"
+ }
+}

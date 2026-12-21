@@ -71,8 +71,20 @@
    ],
    "der": [
     [
+     "Gate per quarter.",
+     "g=6.25\\%"
+    ],
+    [
+     "Invert.",
+     "1\\div0.0625"
+    ],
+    [
      "Quarters.",
      "16"
+    ],
+    [
+     "In years.",
+     "16\\div4=4"
     ]
    ]
   }

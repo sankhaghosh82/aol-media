@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "Stress loss less margin held, from the client book.",
+     "X=\\$104\\text{m}"
+    ],
+    [
+     "Limit.",
+     "\\$120\\text{m}"
+    ],
+    [
+     "Use of the limit.",
+     "104\\div120=87\\%"
+    ],
+    [
      "Heron Bay.",
      "\\$104\\text{m}=87\\%\\text{ of limit}"
     ]

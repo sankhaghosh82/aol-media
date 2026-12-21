@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "CET1 capital.",
+     "60"
+    ],
+    [
+     "Risk-weighted assets.",
+     "440"
+    ],
+    [
+     "Divide.",
+     "60\\div440"
+    ],
+    [
      "Ratio.",
      "13.64\\%"
     ]

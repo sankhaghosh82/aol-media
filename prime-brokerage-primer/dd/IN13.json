@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Gross flow across regions.",
+     "\\textstyle\\sum|f_i|=\\$2{,}000\\text{m}"
+    ],
+    [
+     "Net flow.",
+     "|\\sum f_i|=\\$150\\text{m}"
+    ],
+    [
+     "Netted internally.",
+     "(2{,}000-150)\\div2{,}000"
+    ],
+    [
      "\\rho.",
      "92.5\\%"
     ]

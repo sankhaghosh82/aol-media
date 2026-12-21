@@ -75,6 +75,18 @@
    ],
    "der": [
     [
+     "Payout rate.",
+     "\\rho=18\\%"
+    ],
+    [
+     "Profits of the winning pods.",
+     "\\textstyle\\sum P^+=\\$750\\text{m}"
+    ],
+    [
+     "Multiply.",
+     "0.18\\times750"
+    ],
+    [
      "Cost.",
      "\\$135\\text{m}"
     ]

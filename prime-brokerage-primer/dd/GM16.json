@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "German withholding on a €1m dividend.",
+     "1{,}000{,}000\\times26.375\\%=\\text{EUR }263{,}750"
+    ],
+    [
+     "Treaty rate the fund should bear.",
+     "1{,}000{,}000\\times15\\%=\\text{EUR }150{,}000"
+    ],
+    [
+     "Reclaim.",
+     "263{,}750-150{,}000"
+    ],
+    [
      "R.",
      "€113{,}750"
     ]

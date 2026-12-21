@@ -1,1 +1,191 @@
-{"why": "Every prime conversation is about borrowing and lending against assets, and four tools cover it. **Discounting**: $1m in a year at 4% is worth **$961,538** today; risk raises the rate and cuts the value. **Basis points**: 1bp on $3.69tn of hedge fund prime borrowing is **$369m a year**. **Leverage** magnifies gains and losses as a share of equity: a 10% fall costs a 2× fund 20%. **Expected loss = PD × LGD × EAD**: losses fall on equity first, so a lender is safe while the equity cushion lasts, and margin exists to keep the cushion thick.", "flow": {"h": "From money to margin", "s": [["Time value", "Money today beats money tomorrow."], ["Yield", "Price up, yield down."], ["Balance sheet", "Assets = liabilities + equity."], ["Leverage", "More assets than equity buys."], ["Loss order", "Equity absorbs losses first."], ["Margin", "Keep equity ahead of possible loss."]]}, "maths": [{"n": "Present value", "tex": "PV=\\frac{FV}{(1+r)^n}", "say": "Divide future cash by one plus the rate for each year.", "vars": [["FV", "$1m"], ["r", "4%"]], "der": [["One year.", "1{,}000{,}000/1.04=\\$961{,}538"], ["Two years.", "\\$924{,}556"], ["At 10%.", "\\$909{,}091\\ (\\$52{,}447\\text{ less: the price of risk})"]]}, {"n": "Leverage and return on equity", "tex": "ROE\\approx L\\,r_A-(L-1)\\,r_f", "say": "Leverage multiplies the asset return and adds financing cost on the borrowed part.", "vars": [["L", "leverage"], ["r_A", "asset return"], ["r_f", "financing rate"]], "der": [["3× and assets −10%.", "\\approx-30\\%\\text{ before financing}"], ["2× and assets −10%.", "-20\\%"]]}, {"n": "Expected loss", "tex": "EL=PD\\times LGD\\times EAD", "say": "Collateral with an adequate haircut shrinks LGD.", "vars": [["LGD", "≤10% if collateral covers 90% after haircut"]], "der": [["1bp on prime borrowing.", "0.0001\\times3.69\\text{tn}=\\$369\\text{m a year}"]]}], "ex": [{"t": "The present value of $1m in a year", "tag": "Illustrative (primer ch. 1)", "lines": ["Safe rate 4%: PV = $1,000,000 ÷ 1.04 = **$961,538**.", "Check: $961,538 × 1.04 = $1,000,000.", "At 5%: $952,381. At 10%: $909,091.", "Two years at 4%: $924,556.", "A one-year bond paying $100 for $96 yields 4.17%; at $97, 3.09%; at $95, 5.26%."], "r": "Higher rates make future money worth less; bond prices and yields move opposite ways."}], "table": {"t": "Three kinds of leverage", "h": ["Kind", "Measures", "Example"], "r": [["Balance-sheet", "On-balance-sheet borrowing", "Margin debit"], ["Economic", "All exposure ÷ equity", "Gross market value"], ["Embedded", "Exposure inside derivatives", "Futures, options, swaps"]], "cap": "Primer ch. 1, 8. A fund can be modest on one and heavy on another."}, "desk": ["Read gross, net, beta-adjusted net and concentration together.", "Banks fund long loans with short deposits: a run turns illiquidity into insolvency (SVB, March 2023).", "Goldman Sachs and Morgan Stanley became bank holding companies in September 2008."], "wrong": ["**Treating gross leverage as the risk.** 300% gross, 0% net in matched pairs can be safer than 120% net in one sector.", "**Forgetting financing.** Leverage adds cost on every borrowed dollar."], "links": ["MK1", "MK9", "MK10", "MG1"], "recall": [["PV of $1m in a year at 4%?", "$961,538."], ["1bp on $3.69tn?", "$369m a year."], ["3× fund, assets −10%?", "About −30%."]], "mem": {"cue": "Equity is the cushion; margin keeps the cushion thick", "idea": "Leverage magnifies; collateral shrinks loss given default.", "pic": "lever"}}
+{
+ "why": "Every prime conversation is about borrowing and lending against assets, and four tools cover it. **Discounting**: $1m in a year at 4% is worth **$961,538** today; risk raises the rate and cuts the value. **Basis points**: 1bp on $3.69tn of hedge fund prime borrowing is **$369m a year**. **Leverage** magnifies gains and losses as a share of equity: a 10% fall costs a 2× fund 20%. **Expected loss = PD × LGD × EAD**: losses fall on equity first, so a lender is safe while the equity cushion lasts, and margin exists to keep the cushion thick.",
+ "flow": {
+  "h": "From money to margin",
+  "s": [
+   [
+    "Time value",
+    "Money today beats money tomorrow."
+   ],
+   [
+    "Yield",
+    "Price up, yield down."
+   ],
+   [
+    "Balance sheet",
+    "Assets = liabilities + equity."
+   ],
+   [
+    "Leverage",
+    "More assets than equity buys."
+   ],
+   [
+    "Loss order",
+    "Equity absorbs losses first."
+   ],
+   [
+    "Margin",
+    "Keep equity ahead of possible loss."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Present value",
+   "tex": "PV=\\frac{FV}{(1+r)^n}",
+   "say": "Divide future cash by one plus the rate for each year.",
+   "vars": [
+    [
+     "FV",
+     "$1m"
+    ],
+    [
+     "r",
+     "4%"
+    ]
+   ],
+   "der": [
+    [
+     "One year.",
+     "1{,}000{,}000/1.04=\\$961{,}538"
+    ],
+    [
+     "Two years.",
+     "\\$924{,}556"
+    ],
+    [
+     "At 10%.",
+     "\\$909{,}091\\ (\\$52{,}447\\text{ less: the price of risk})"
+    ]
+   ]
+  },
+  {
+   "n": "Leverage and return on equity",
+   "tex": "ROE\\approx L\\,r_A-(L-1)\\,r_f",
+   "say": "Leverage multiplies the asset return and adds financing cost on the borrowed part.",
+   "vars": [
+    [
+     "L",
+     "leverage"
+    ],
+    [
+     "r_A",
+     "asset return"
+    ],
+    [
+     "r_f",
+     "financing rate"
+    ]
+   ],
+   "der": [
+    [
+     "3× and assets −10%.",
+     "\\approx-30\\%\\text{ before financing}"
+    ],
+    [
+     "2× and assets −10%.",
+     "-20\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Expected loss",
+   "tex": "EL=PD\\times LGD\\times EAD",
+   "say": "Collateral with an adequate haircut shrinks LGD.",
+   "vars": [
+    [
+     "LGD",
+     "≤10% if collateral covers 90% after haircut"
+    ]
+   ],
+   "der": [
+    [
+     "Illustrative: $100m exposure; collateral after haircut $90m.",
+     "LGD=(100-90)/100=10\\%"
+    ],
+    [
+     "PD 1%.",
+     "EL=0.01\\times0.10\\times100\\text{m}=\\$0.1\\text{m}"
+    ],
+    [
+     "1bp on prime borrowing.",
+     "0.0001\\times3.69\\text{tn}=\\$369\\text{m a year}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The present value of $1m in a year",
+   "tag": "Illustrative (primer ch. 1)",
+   "lines": [
+    "Safe rate 4%: PV = $1,000,000 ÷ 1.04 = **$961,538**.",
+    "Check: $961,538 × 1.04 = $1,000,000.",
+    "At 5%: $952,381. At 10%: $909,091.",
+    "Two years at 4%: $924,556.",
+    "A one-year bond paying $100 for $96 yields 4.17%; at $97, 3.09%; at $95, 5.26%."
+   ],
+   "r": "Higher rates make future money worth less; bond prices and yields move opposite ways."
+  }
+ ],
+ "table": {
+  "t": "Three kinds of leverage",
+  "h": [
+   "Kind",
+   "Measures",
+   "Example"
+  ],
+  "r": [
+   [
+    "Balance-sheet",
+    "On-balance-sheet borrowing",
+    "Margin debit"
+   ],
+   [
+    "Economic",
+    "All exposure ÷ equity",
+    "Gross market value"
+   ],
+   [
+    "Embedded",
+    "Exposure inside derivatives",
+    "Futures, options, swaps"
+   ]
+  ],
+  "cap": "Primer ch. 1, 8. A fund can be modest on one and heavy on another."
+ },
+ "desk": [
+  "Read gross, net, beta-adjusted net and concentration together.",
+  "Banks fund long loans with short deposits: a run turns illiquidity into insolvency (SVB, March 2023).",
+  "Goldman Sachs and Morgan Stanley became bank holding companies in September 2008."
+ ],
+ "wrong": [
+  "**Treating gross leverage as the risk.** 300% gross, 0% net in matched pairs can be safer than 120% net in one sector.",
+  "**Forgetting financing.** Leverage adds cost on every borrowed dollar."
+ ],
+ "links": [
+  "MK1",
+  "MK9",
+  "MK10",
+  "MG1"
+ ],
+ "recall": [
+  [
+   "PV of $1m in a year at 4%?",
+   "$961,538."
+  ],
+  [
+   "1bp on $3.69tn?",
+   "$369m a year."
+  ],
+  [
+   "3× fund, assets −10%?",
+   "About −30%."
+  ]
+ ],
+ "mem": {
+  "cue": "Equity is the cushion; margin keeps the cushion thick",
+  "idea": "Leverage magnifies; collateral shrinks loss given default.",
+  "pic": "lever"
+ }
+}

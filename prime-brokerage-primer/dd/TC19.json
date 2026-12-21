@@ -42,6 +42,14 @@
    ],
    "der": [
     [
+     "Square root of participation.",
+     "\\sqrt{0.10}=0.316"
+    ],
+    [
+     "Times daily volatility.",
+     "60.6\\times0.316=19.2\\text{c}"
+    ],
+    [
      "I.",
      "\\approx19\\text{c}"
     ]
@@ -62,6 +70,14 @@
     ]
    ],
    "der": [
+    [
+     "Lambda per share.",
+     "0.064\\div1{,}000=0.000064\\text{c}"
+    ],
+    [
+     "Order imbalance.",
+     "19{,}575\\times0.000064=1.25"
+    ],
     [
      "\\Delta P.",
      "1.25\\text{c}"

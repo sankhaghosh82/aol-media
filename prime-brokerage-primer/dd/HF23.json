@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "House stress loss on the book (illustrative).",
+     "L_{stress}=\\$300\\text{m}"
+    ],
+    [
+     "Margin requirement held.",
+     "R=\\$200\\text{m}"
+    ],
+    [
+     "Stress exposure.",
+     "\\max(0,\\ 300-200)=\\$100\\text{m}"
+    ],
+    [
      "Why R not equity.",
      "excess can be withdrawn"
     ]
@@ -62,6 +74,18 @@
     ]
    ],
    "der": [
+    [
+     "Loss over the three days, 7 to 9 August 2007.",
+     "\\ell=6.85\\%"
+    ],
+    [
+     "Normal daily volatility, scaled to three days.",
+     "0.52\\%\\times\\sqrt3=0.90\\%"
+    ],
+    [
+     "Divide.",
+     "6.85\\div0.90"
+    ],
     [
      "Primer’s multiple.",
      "7.6\\times"

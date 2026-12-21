@@ -50,6 +50,22 @@
    ],
    "der": [
     [
+     "$30bn of FX flow a day; 85% matched internally earns the full 0.3bp.",
+     "0.85\\times0.3=0.255\\text{bp}"
+    ],
+    [
+     "The rest earns the spread less 0.1bp of hedging cost.",
+     "0.15\\times(0.3-0.1)=0.03\\text{bp}"
+    ],
+    [
+     "Blend.",
+     "0.255+0.03=0.285\\text{bp}"
+    ],
+    [
+     "On $30bn.",
+     "30\\text{bn}\\times0.00285\\%"
+    ],
+    [
      "\\Pi.",
      "\\$0.855\\text{m}"
     ]

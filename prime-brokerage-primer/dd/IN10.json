@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Order size relative to volume.",
+     "\\sqrt{5\\%}=0.224"
+    ],
+    [
+     "Times daily volatility and the constant.",
+     "0.8\\times1.5\\%\\times0.224"
+    ],
+    [
+     "As a percentage.",
+     "=0.268\\%"
+    ],
+    [
      "I.",
      "26.8\\text{bp}"
     ]

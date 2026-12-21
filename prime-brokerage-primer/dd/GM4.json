@@ -33,6 +33,14 @@
    "vars": [],
    "der": [
     [
+     "Stamp duty is 0.5% of the purchase price.",
+     "0.5\\%"
+    ],
+    [
+     "On £10m.",
+     "0.005\\times10{,}000{,}000"
+    ],
+    [
      "On \\pounds10m.",
      "\\pounds50{,}000"
     ]

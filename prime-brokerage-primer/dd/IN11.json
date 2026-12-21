@@ -34,6 +34,14 @@
    ],
    "der": [
     [
+     "Buy at $50.00; mid five minutes later $50.05 (illustrative).",
+     "m=\\frac{50.05-50.00}{50.00}=+10\\text{bp}"
+    ],
+    [
+     "For a sale at the same price and mid.",
+     "m=-10\\text{bp}"
+    ],
+    [
      "Sale.",
      "sign flips"
     ]

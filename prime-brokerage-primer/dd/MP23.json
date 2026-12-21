@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Volatility over the delay.",
+     "0.25\\times\\sqrt{0.000875}=0.0074\\text{c}"
+    ],
+    [
+     "Log term.",
+     "\\ln\\frac{1}{2\\pi\\times0.0625\\times0.000875}=\\ln2{,}910=7.98"
+    ],
+    [
+     "Combine.",
+     "0.0074\\times\\sqrt{7.98}=0.0074\\times2.82=0.021"
+    ],
+    [
      "Cost.",
      "2.1\\%"
     ]

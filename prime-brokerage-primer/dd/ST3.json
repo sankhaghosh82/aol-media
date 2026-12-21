@@ -67,6 +67,14 @@
    ],
    "der": [
     [
+     "Mean reversion per day.",
+     "\\kappa=0.0454"
+    ],
+    [
+     "Log of 2.",
+     "\\ln2=0.693"
+    ],
+    [
      "Half-life.",
      "0.693/0.0454=15.3\\text{ days}"
     ]
@@ -87,6 +95,14 @@
     ]
    ],
    "der": [
+    [
+     "Pairs from 500 stocks.",
+     "500\\times499\\div2=124{,}750"
+    ],
+    [
+     "At 5%.",
+     "0.05\\times124{,}750=6{,}237.5"
+    ],
     [
      "Expected.",
      "\\approx6{,}240"

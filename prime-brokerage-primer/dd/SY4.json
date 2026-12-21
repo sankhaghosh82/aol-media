@@ -71,8 +71,24 @@
    ],
    "der": [
     [
+     "Future plus dividends.",
+     "7{,}381.00+9.53=7{,}390.53"
+    ],
+    [
+     "Over spot.",
+     "7{,}390.53\\div7{,}353.73=1.005004"
+    ],
+    [
+     "Annualise over 43 days.",
+     "0.005004\\times360/43=4.19\\%"
+    ],
+    [
      "Implied.",
      "4.19\\%=\\text{SOFR}+27\\text{bp}"
+    ],
+    [
+     "Less SOFR.",
+     "4.19-3.92=27\\text{bp}"
     ]
    ]
   }

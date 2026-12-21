@@ -50,6 +50,22 @@
    ],
    "der": [
     [
+     "Risk-free return.",
+     "r_f=4\\%"
+    ],
+    [
+     "Market premium times beta.",
+     "0.5\\times(12\\%-4\\%)=4\\%"
+    ],
+    [
+     "Explained return.",
+     "4\\%+4\\%=8\\%"
+    ],
+    [
+     "Alpha is the rest.",
+     "14\\%-8\\%"
+    ],
+    [
      "Alpha.",
      "6\\%"
     ]

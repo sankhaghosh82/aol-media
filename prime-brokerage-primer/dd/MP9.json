@@ -44,6 +44,14 @@
     [
      "Crossover.",
      "+1\\ \\text{if}\\ MA_{20}>MA_{120}"
+    ],
+    [
+     "Uncorrelated: $4.5m across 120 markets.",
+     "4.5\\times\\sqrt{120}=\\$49.3\\text{m}"
+    ],
+    [
+     "Against $1.5bn NAV.",
+     "49.3\\div1{,}500=3.3\\%"
     ]
    ]
   },
@@ -58,6 +66,14 @@
     ]
    ],
    "der": [
+    [
+     "Illustrative: one contract carries $15,000 of annual dollar volatility.",
+     "n=4.5\\text{m}\\div15{,}000=300"
+    ],
+    [
+     "If volatility doubles.",
+     "4.5\\text{m}\\div30{,}000=150"
+    ],
     [
      "Rises in calm.",
      "falls in stress"

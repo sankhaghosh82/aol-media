@@ -67,6 +67,14 @@
    ],
    "der": [
     [
+     "Illustrative: $50m position, $100m traded a day, 25% participation.",
+     "D=\\frac{50}{100\\times0.25}=2\\text{ days}"
+    ],
+    [
+     "At 10% participation.",
+     "D=\\frac{50}{100\\times0.10}=5\\text{ days}"
+    ],
+    [
      "Bands.",
      "0\\ \\text{for first 2 days}"
     ]

@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Requirement: 11.5% of standardised RWA.",
+     "11.5\\%\\times2{,}177{,}516=\\$250{,}414\\text{m}"
+    ],
+    [
+     "CET1 held.",
+     "\\$304{,}146\\text{m}"
+    ],
+    [
+     "Headroom.",
+     "304{,}146-250{,}414=\\$53{,}732\\text{m}"
+    ],
+    [
      "H.",
      "\\approx\\$53.7\\text{bn}"
     ]

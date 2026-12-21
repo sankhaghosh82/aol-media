@@ -67,6 +67,18 @@
    ],
    "der": [
     [
+     "Shares filled on displayed quotes.",
+     "5{,}000"
+    ],
+    [
+     "Total shares.",
+     "12{,}000"
+    ],
+    [
+     "Divide.",
+     "5{,}000\\div12{,}000=41.7\\%"
+    ],
+    [
      "Share.",
      "42\\%"
     ]

@@ -33,8 +33,16 @@
    "vars": [],
    "der": [
     [
+     "Illustrative LDI fund: £10m of DV01 on its gilt hedges.",
+     "DV01=\\pounds10\\text{m per bp}"
+    ],
+    [
      "Shock.",
      "\\Delta y\\approx140\\text{bp}"
+    ],
+    [
+     "Collateral call.",
+     "10\\text{m}\\times140=\\pounds1.4\\text{bn}"
     ]
    ]
   }

@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "On RMB 10m: handling fee on both the buy and the sale.",
+     "2\\times10\\text{m}\\times0.00841\\%=\\text{RMB }1{,}682"
+    ],
+    [
+     "Stamp duty on the sale only.",
+     "10\\text{m}\\times0.05\\%=\\text{RMB }5{,}000"
+    ],
+    [
+     "Add.",
+     "1{,}682+5{,}000"
+    ],
+    [
      "C.",
      "RMB 6{,}682"
     ]

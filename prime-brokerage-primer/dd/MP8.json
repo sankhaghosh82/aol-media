@@ -113,6 +113,14 @@
     [
      "Branching ratio: events triggered per event.",
      "n=\\alpha/\\beta"
+    ],
+    [
+     "Illustrative: bid queue +500, offer queue −300.",
+     "OFI=500-(-300)=800"
+    ],
+    [
+     "Illustrative: α = 0.6, β = 1.0.",
+     "n=0.6;\\ \\text{cascade}=1/(1-0.6)=2.5\\text{ events}"
     ]
    ]
   }

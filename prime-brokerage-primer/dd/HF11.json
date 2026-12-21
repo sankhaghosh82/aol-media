@@ -71,8 +71,24 @@
    ],
    "der": [
     [
+     "Spread the $600,000 gain over the four years held.",
+     "600{,}000\\div4=\\$150{,}000"
+    ],
+    [
+     "Tax each year’s share at the top rate.",
+     "150{,}000\\times37\\%=\\$55{,}500"
+    ],
+    [
+     "Four years.",
+     "4\\times55{,}500"
+    ],
+    [
      "Tax.",
      "\\$222{,}000+\\text{interest}"
+    ],
+    [
+     "Against long-term capital gain in a partnership.",
+     "600{,}000\\times20\\%=\\$120{,}000"
     ]
    ]
   },
@@ -91,6 +107,14 @@
     ]
    ],
    "der": [
+    [
+     "Delta-one swap.",
+     "\\Delta=1.0\\ge0.8"
+    ],
+    [
+     "At-the-money call.",
+     "\\Delta\\approx0.5<0.8"
+    ],
     [
      "Swap.",
      "specified"

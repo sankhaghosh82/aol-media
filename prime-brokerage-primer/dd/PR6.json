@@ -70,6 +70,18 @@
    ],
    "der": [
     [
+     "Excess.",
+     "E_x=\\$30\\text{m}"
+    ],
+    [
+     "Each $1 of fall releases 25 cents of requirement.",
+     "1-0.25=0.75"
+    ],
+    [
+     "Divide.",
+     "30\\div0.75"
+    ],
+    [
      "Room.",
      "\\$40\\text{m of market fall}"
     ]

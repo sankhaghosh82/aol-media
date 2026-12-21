@@ -42,6 +42,22 @@
    ],
    "der": [
     [
+     "Ten times average daily volume.",
+     "10\\times2.0\\text{m}=20\\text{m}"
+    ],
+    [
+     "10% of free float.",
+     "0.1\\times300\\text{m}=30\\text{m}"
+    ],
+    [
+     "The smaller cap binds.",
+     "\\min(20,30)=20\\text{m}"
+    ],
+    [
+     "Less shares already short.",
+     "20-15"
+    ],
+    [
      "H.",
      "5\\text{m}"
     ]

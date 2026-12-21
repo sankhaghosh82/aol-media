@@ -83,6 +83,18 @@
    ],
    "der": [
     [
+     "Debit spread: 0.5% on the $25m debit.",
+     "s_dD=0.5\\%\\times25=\\$0.125\\text{m}"
+    ],
+    [
+     "Borrow fees: 0.2% on $175m of shorts.",
+     "\\lambda f_b\\,SMV=0.2\\%\\times175=\\$0.35\\text{m}"
+    ],
+    [
+     "Short-proceeds spread: 0.3% on $175m.",
+     "s_p\\,SMV=0.3\\%\\times175=\\$0.525\\text{m}"
+    ],
+    [
      "Wallet.",
      "0.125+0.35+0.525\\approx\\$1.0\\text{m}"
     ]

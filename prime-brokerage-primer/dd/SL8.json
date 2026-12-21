@@ -1,1 +1,164 @@
-{"why": "A lending desk has **six functions**: **box management, sourcing, distribution, trading, pricing and technology**, run follow-the-sun from Hong Kong, London and New York. Northbridge earns **$652.8m of net spread on $170bn of shorts**. **Internalisation** (covering client shorts from client longs in the box) is worth about **30% of the spread** in avoided fees, plus a **funding credit ~$85m**, and saves capital. After **$128m of costs** the desk contributes ~$610m, about **28% pre-tax on ~$2.2bn of capital**. The value is in specials: a quiet specials market can halve revenue while balances barely change.", "flow": {"h": "The lending desk", "s": [["Box", "Client longs available."], ["Sourcing", "Agent lenders."], ["Distribution", "Client shorts."], ["Trading", "Specials and events."], ["Pricing", "Tiered fees."], ["Tech", "Locates, allocation."]]}, "maths": [{"n": "Desk spread", "tex": "\\pi=\\sum_k B_k\\,(f_k-c_k)", "say": "Balance × net spread by tier.", "vars": [], "der": [["GC.", "153\\times26\\text{bp}=\\$397.8\\text{m}"], ["Warm.", "10\\times0.75\\%=\\$75.0\\text{m}"], ["HTB.", "5\\times2.0\\%=\\$100.0\\text{m}"], ["Special.", "2\\times4.0\\%=\\$80.0\\text{m}"], ["Total.", "\\$652.8\\text{m}"]]}, {"n": "Optimal inventory", "tex": "u^{*}=\\frac{c}{f}", "say": "Hold lendable until marginal carry equals expected fee.", "vars": [], "der": [["Example.", "37.5\\%"]]}], "ex": [{"t": "Building Northbridge's lending P&L", "tag": "Illustrative (primer ch. 64)", "lines": ["GC: 30bp on $153bn = $459.0m; ~$82bn covered internally; net **$397.8m**.", "Warm $10bn at 1.0% vs 0.25%: $75.0m.", "HTB $5bn at 6.0% vs 4.0%: $100.0m.", "Special $2bn at 22.5% vs 18.5%: $80.0m.", "Total **$652.8m**; costs $128m; ~28% pre-tax on ~$2.2bn."], "r": "$17bn of scarce balances earn $255m: 39% of spread on 10% of balances."}], "table": {"t": "Desk economics", "h": ["Line", "Value"], "r": [["Net spread", "$652.8m"], ["Funding credit", "~$85m"], ["Costs", "$128m"], ["Contribution", "~$610m"], ["Return on capital", "~28% pre-tax"]], "cap": "Primer ch. 64, 201."}, "desk": ["Internalisation (92.5% illustrative) saves fees and capital.", "Follow-the-sun: HK, London, New York.", "Watch specials for revenue, GC for balances."], "wrong": ["**Valuing the desk on GC balances.**", "**Ignoring internalisation's capital benefit.**"], "links": ["SL4", "SL3", "BZ1", "BS4"], "recall": [["Northbridge net spread?", "$652.8m."], ["Desk return?", "~28% pre-tax."], ["Six functions?", "Box, sourcing, distribution, trading, pricing, tech."]], "mem": {"cue": "GC for volume, specials for money", "idea": "The box is the cheapest supply; specials are the profit.", "pic": "vault"}}
+{
+ "why": "A lending desk has **six functions**: **box management, sourcing, distribution, trading, pricing and technology**, run follow-the-sun from Hong Kong, London and New York. Northbridge earns **$652.8m of net spread on $170bn of shorts**. **Internalisation** (covering client shorts from client longs in the box) is worth about **30% of the spread** in avoided fees, plus a **funding credit ~$85m**, and saves capital. After **$128m of costs** the desk contributes ~$610m, about **28% pre-tax on ~$2.2bn of capital**. The value is in specials: a quiet specials market can halve revenue while balances barely change.",
+ "flow": {
+  "h": "The lending desk",
+  "s": [
+   [
+    "Box",
+    "Client longs available."
+   ],
+   [
+    "Sourcing",
+    "Agent lenders."
+   ],
+   [
+    "Distribution",
+    "Client shorts."
+   ],
+   [
+    "Trading",
+    "Specials and events."
+   ],
+   [
+    "Pricing",
+    "Tiered fees."
+   ],
+   [
+    "Tech",
+    "Locates, allocation."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Desk spread",
+   "tex": "\\pi=\\sum_k B_k\\,(f_k-c_k)",
+   "say": "Balance × net spread by tier.",
+   "vars": [],
+   "der": [
+    [
+     "GC.",
+     "153\\times26\\text{bp}=\\$397.8\\text{m}"
+    ],
+    [
+     "Warm.",
+     "10\\times0.75\\%=\\$75.0\\text{m}"
+    ],
+    [
+     "HTB.",
+     "5\\times2.0\\%=\\$100.0\\text{m}"
+    ],
+    [
+     "Special.",
+     "2\\times4.0\\%=\\$80.0\\text{m}"
+    ],
+    [
+     "Total.",
+     "\\$652.8\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Optimal inventory",
+   "tex": "u^{*}=\\frac{c}{f}",
+   "say": "Hold lendable until marginal carry equals expected fee.",
+   "vars": [],
+   "der": [
+    [
+     "Illustrative: cost 0.15% on inventory.",
+     "c=0.15\\%"
+    ],
+    [
+     "Fee 0.40% on loans.",
+     "f=0.40\\%"
+    ],
+    [
+     "Divide.",
+     "0.15\\div0.40=37.5\\%"
+    ],
+    [
+     "Example.",
+     "37.5\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Building Northbridge's lending P&L",
+   "tag": "Illustrative (primer ch. 64)",
+   "lines": [
+    "GC: 30bp on $153bn = $459.0m; ~$82bn covered internally; net **$397.8m**.",
+    "Warm $10bn at 1.0% vs 0.25%: $75.0m.",
+    "HTB $5bn at 6.0% vs 4.0%: $100.0m.",
+    "Special $2bn at 22.5% vs 18.5%: $80.0m.",
+    "Total **$652.8m**; costs $128m; ~28% pre-tax on ~$2.2bn."
+   ],
+   "r": "$17bn of scarce balances earn $255m: 39% of spread on 10% of balances."
+  }
+ ],
+ "table": {
+  "t": "Desk economics",
+  "h": [
+   "Line",
+   "Value"
+  ],
+  "r": [
+   [
+    "Net spread",
+    "$652.8m"
+   ],
+   [
+    "Funding credit",
+    "~$85m"
+   ],
+   [
+    "Costs",
+    "$128m"
+   ],
+   [
+    "Contribution",
+    "~$610m"
+   ],
+   [
+    "Return on capital",
+    "~28% pre-tax"
+   ]
+  ],
+  "cap": "Primer ch. 64, 201."
+ },
+ "desk": [
+  "Internalisation (92.5% illustrative) saves fees and capital.",
+  "Follow-the-sun: HK, London, New York.",
+  "Watch specials for revenue, GC for balances."
+ ],
+ "wrong": [
+  "**Valuing the desk on GC balances.**",
+  "**Ignoring internalisation's capital benefit.**"
+ ],
+ "links": [
+  "SL4",
+  "SL3",
+  "BZ1",
+  "BS4"
+ ],
+ "recall": [
+  [
+   "Northbridge net spread?",
+   "$652.8m."
+  ],
+  [
+   "Desk return?",
+   "~28% pre-tax."
+  ],
+  [
+   "Six functions?",
+   "Box, sourcing, distribution, trading, pricing, tech."
+  ]
+ ],
+ "mem": {
+  "cue": "GC for volume, specials for money",
+  "idea": "The box is the cheapest supply; specials are the profit.",
+  "pic": "vault"
+ }
+}

@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Scan risk, the worst loss across the price and volatility scenarios (illustrative).",
+     "\\text{scan}=10"
+    ],
+    [
+     "Add intra-commodity spread and delivery charges; subtract inter-commodity credit.",
+     "10+2+1-3=10"
+    ],
+    [
+     "Compare with the short-option minimum.",
+     "\\max(10,\\ 4)=10"
+    ],
+    [
      "Sum.",
      "across commodities"
     ]

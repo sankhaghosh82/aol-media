@@ -42,8 +42,20 @@
    ],
    "der": [
     [
+     "Morgan Stanley Financing, third quarter 2026.",
+     "R_{MS}=\\$3{,}430\\text{m}"
+    ],
+    [
+     "Goldman Sachs Equities financing.",
+     "R_{GS}=\\$3{,}365\\text{m}"
+    ],
+    [
      "\\Delta.",
      "\\$65\\text{m}"
+    ],
+    [
+     "Relative lead.",
+     "65\\div3{,}365=1.9\\%"
     ]
    ]
   }

@@ -46,6 +46,14 @@
    ],
    "der": [
     [
+     "Illustrative entry rule.",
+     "|z|>2:\\ 2.16>2"
+    ],
+    [
+     "Illustrative exit rule.",
+     "|z|<0.5:\\ 0.36<0.5"
+    ],
+    [
      "Trade.",
      "sell CCB, buy ICBC"
     ]
@@ -62,6 +70,14 @@
     ]
    ],
    "der": [
+    [
+     "Log.",
+     "\\ln(1-0.034)=-0.0346"
+    ],
+    [
+     "Divide.",
+     "-0.693\\div-0.0346=20.0"
+    ],
     [
      "Half-life.",
      "\\approx20\\ \\text{days}"

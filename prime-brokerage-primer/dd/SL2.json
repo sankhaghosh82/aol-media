@@ -83,6 +83,14 @@
    ],
    "der": [
     [
+     "Lender keeps 85% of gross.",
+     "(1-0.15)\\times6.0=\\$5.1\\text{m}"
+    ],
+    [
+     "On $24bn lent.",
+     "5.1\\div24{,}000=0.021\\%"
+    ],
+    [
      "Saltmarsh.",
      "\\$5.1\\text{m}=2.1\\text{bp}"
     ]

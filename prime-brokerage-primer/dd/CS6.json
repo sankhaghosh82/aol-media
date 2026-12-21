@@ -33,6 +33,14 @@
    "vars": [],
    "der": [
     [
+     "Floor removed at EUR/CHF 1.20.",
+     "1.20"
+    ],
+    [
+     "Trades near 0.85.",
+     "0.85\\div1.20=0.708"
+    ],
+    [
      "Move.",
      "-29\\%"
     ]

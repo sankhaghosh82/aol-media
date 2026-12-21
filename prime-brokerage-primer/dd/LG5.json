@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Base rate for a US mid cap.",
+     "m_{base}=20\\%"
+    ],
+    [
+     "Volatility add-on at 45%.",
+     "+5\\text{ pts}"
+    ],
+    [
+     "Grid rate.",
+     "20\\%+5\\%=25\\%"
+    ],
+    [
      "Long 1.",
      "25\\%\\times\\$120\\text{m}=\\$30.0\\text{m}"
     ]

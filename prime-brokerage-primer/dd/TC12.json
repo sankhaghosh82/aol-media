@@ -46,6 +46,14 @@
    ],
    "der": [
     [
+     "Illustrative: reference $50, collar 5%.",
+     "|p-50|\\le2.50"
+    ],
+    [
+     "Order at $53.",
+     "|53-50|=3>2.50"
+    ],
+    [
      "Breach.",
      "reject"
     ]

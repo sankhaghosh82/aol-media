@@ -112,6 +112,14 @@
    ],
    "der": [
     [
+     "Stop price less fill.",
+     "38.00-37.15=\\$0.85"
+    ],
+    [
+     "On 25 shares.",
+     "25\\times0.85"
+    ],
+    [
      "Slippage.",
      "25\\times0.85=\\$21.25"
     ]

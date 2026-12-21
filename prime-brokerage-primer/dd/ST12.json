@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Value left after senior claims.",
+     "1{,}200-1{,}050=\\$150\\text{m}"
+    ],
+    [
+     "Unsecured claim.",
+     "C_k=\\$500\\text{m}"
+    ],
+    [
+     "Divide.",
+     "150\\div500"
+    ],
+    [
      "Unsecured.",
      "30\\%"
     ]
@@ -63,6 +75,18 @@
    ],
    "der": [
     [
+     "New debt: exit loan, first lien, second lien.",
+     "200+600+250=\\$1{,}050\\text{m}"
+    ],
+    [
+     "Distributable value.",
+     "V=\\$1{,}200\\text{m}"
+    ],
+    [
+     "Subtract.",
+     "1{,}200-1{,}050"
+    ],
+    [
      "Equity.",
      "\\$150\\text{m}"
     ]
@@ -74,6 +98,14 @@
    "say": "Amount and number tests.",
    "vars": [],
    "der": [
+    [
+     "Illustrative: $500m voting; $400m yes.",
+     "400\\div500=80\\%\\ge66.7\\%"
+    ],
+    [
+     "30 of 50 holders vote yes.",
+     "30\\div50=60\\%>50\\%"
+    ],
     [
      "Cramdown.",
      "fair and equitable; absolute priority"

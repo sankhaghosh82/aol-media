@@ -46,6 +46,14 @@
    ],
    "der": [
     [
+     "Clock period.",
+     "1{,}000\\div644.53=1.552\\text{ ns}"
+    ],
+    [
+     "Nine stages.",
+     "9\\times1.552"
+    ],
+    [
      "L.",
      "13.96\\ \\text{ns}"
     ]

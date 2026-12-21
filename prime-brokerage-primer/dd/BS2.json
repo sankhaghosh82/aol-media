@@ -75,8 +75,20 @@
    ],
    "der": [
     [
+     "Single-name add-ons: 50 × 3.84 long, 50 × 2.56 short.",
+     "a_L=192,\\ a_S=-128"
+    ],
+    [
      "Systematic.",
      "0.5\\times(192-128)=32.0"
+    ],
+    [
+     "Idiosyncratic part.",
+     "(1-0.25)(192^2+128^2)=39{,}936"
+    ],
+    [
+     "Combine.",
+     "\\sqrt{32.0^2+39{,}936}=202.4"
     ]
    ]
   },
@@ -86,6 +98,18 @@
    "say": "RWA binds only if density exceeds this.",
    "vars": [],
    "der": [
+    [
+     "Leverage requirement on LE.",
+     "4\\%"
+    ],
+    [
+     "CET1 requirement on RWA.",
+     "13\\%"
+    ],
+    [
+     "Leverage binds when RWA density falls below the ratio.",
+     "RWA/LE<4\\%\\div13\\%"
+    ],
     [
      "Northbridge.",
      "4\\%/13\\%=30.8\\%"

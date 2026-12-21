@@ -75,6 +75,14 @@
    ],
    "der": [
     [
+     "Value times modified duration.",
+     "10\\text{m}\\times4.452=\\$44.52\\text{m}"
+    ],
+    [
+     "One basis point.",
+     "44.52\\text{m}\\times0.0001"
+    ],
+    [
      "Multiply.",
      "10\\text{m}\\times4.45\\times0.0001=\\$4{,}452"
     ]
@@ -95,6 +103,14 @@
     ]
    ],
    "der": [
+    [
+     "On loan and lendable, third quarter of 2026 (S&P Global).",
+     "4{,}191\\ /\\ 55{,}755"
+    ],
+    [
+     "The simple ratio is 7.5%; S&P Global publishes 6.0% on its own definition.",
+     "=7.5\\%\\ \\text{(simple)},\\ 6.0\\%\\ \\text{(published)}"
+    ],
     [
      "Divide.",
      "4{,}191/55{,}755=6.0\\%"

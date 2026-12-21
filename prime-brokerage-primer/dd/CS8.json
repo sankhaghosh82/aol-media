@@ -33,6 +33,14 @@
    "vars": [],
    "der": [
     [
+     "A one-day inverse product loses about the percentage rise in its futures.",
+     "r\\approx-\\Delta VIXF"
+    ],
+    [
+     "XIV’s loss implies its futures position rose about 96%.",
+     "\\Delta VIXF\\approx+96\\%"
+    ],
+    [
      "XIV.",
      "-96.3\\%"
     ]

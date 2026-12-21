@@ -38,6 +38,14 @@
    ],
    "der": [
     [
+     "Illustrative: 1,000 shares queued; cancels 50 and fills 30 a second; new orders 40 a second.",
+     "\\mu+c-\\lambda=50+30-40=40"
+    ],
+    [
+     "Expected life.",
+     "1{,}000\\div40=25\\text{ s}"
+    ],
+    [
      "Shrinks if.",
      "\\mu+c>\\lambda"
     ]

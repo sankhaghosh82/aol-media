@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "Original exchange ratio: JPMorgan shares per Bear Stearns share.",
+     "0.05473"
+    ],
+    [
+     "Revised ratio.",
+     "0.21753"
+    ],
+    [
+     "Divide.",
+     "0.21753\\div0.05473"
+    ],
+    [
      "Multiple.",
      "3.97\\times"
     ]

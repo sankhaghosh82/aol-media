@@ -104,6 +104,18 @@
    ],
    "der": [
     [
+     "Slippage on the fills.",
+     "200{,}000\\times\\$0.03=\\$6{,}000"
+    ],
+    [
+     "Order value at the decision price.",
+     "200{,}000\\times\\$40=\\$8\\text{m}"
+    ],
+    [
+     "Divide.",
+     "6{,}000\\div8\\text{m}=7.5\\text{bp}"
+    ],
+    [
      "Example.",
      "200{,}000\\ \\text{at}\\ +3\\text{¢ on}\\ \\$40\\Rightarrow7.5\\text{bp}"
     ]

@@ -46,8 +46,20 @@
    ],
    "der": [
     [
+     "Shares per bond.",
+     "CR=10"
+    ],
+    [
+     "Share price.",
+     "10\\times80"
+    ],
+    [
      "Parity.",
      "\\$800"
+    ],
+    [
+     "Illustrative bond price $1,000.",
+     "1{,}000\\div800-1=25\\%"
     ]
    ]
   },

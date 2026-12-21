@@ -33,6 +33,18 @@
    "vars": [],
    "der": [
     [
+     "Prices fall.",
+     "\\Delta P<0"
+    ],
+    [
+     "Portfolio insurers sell more as prices fall.",
+     "\\Delta Q=-k\\,\\Delta P"
+    ],
+    [
+     "Their sales push prices down again.",
+     "\\Delta P_{next}<0"
+    ],
+    [
      "Result.",
      "\\text{sales amplify the fall}"
     ]

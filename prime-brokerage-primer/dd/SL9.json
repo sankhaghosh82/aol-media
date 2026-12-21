@@ -34,6 +34,18 @@
    ],
    "der": [
     [
+     "BNY on loan.",
+     "\\$630\\text{bn}"
+    ],
+    [
+     "Lendable.",
+     "\\$6{,}600\\text{bn}"
+    ],
+    [
+     "Divide.",
+     "630\\div6{,}600=0.0955"
+    ],
+    [
      "u.",
      "\\approx9.5\\%"
     ]
@@ -54,6 +66,18 @@
     ]
    ],
    "der": [
+    [
+     "Replacement cost.",
+     "R=\\$21.0\\text{m}"
+    ],
+    [
+     "Collateral.",
+     "C=\\$20.4\\text{m}"
+    ],
+    [
+     "Subtract.",
+     "21.0-20.4"
+    ],
     [
      "S.",
      "\\$0.6\\text{m}"

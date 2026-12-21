@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Twice the half-spread.",
+     "2h=2\\times0.5=1.0"
+    ],
+    [
+     "Denominator.",
+     "1.0+0.25+0.3+1.4=2.95"
+    ],
+    [
+     "Divide.",
+     "1.4\\div2.95=0.475"
+    ],
+    [
      "p.",
      "\\approx47\\%"
     ]

@@ -42,8 +42,24 @@
    ],
    "der": [
     [
+     "Wallet: 0.40% of NAV.",
+     "w=0.40\\%"
+    ],
+    [
+     "Net share after costs.",
+     "74.3\\%"
+    ],
+    [
+     "Multiply.",
+     "0.40\\%\\times0.743"
+    ],
+    [
      "Yield.",
      "0.297\\%"
+    ],
+    [
+     "On $250m of NAV.",
+     "250\\times0.297\\%=\\$0.74\\text{m}"
     ]
    ]
   }

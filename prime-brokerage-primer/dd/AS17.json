@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Delta exposure in money.",
+     "0.331\\times\\text{RMB }100\\text{m}=\\text{RMB }33.1\\text{m}"
+    ],
+    [
+     "Value of one index future: index × RMB 200.",
+     "6{,}505.35\\times200=\\text{RMB }1.30\\text{m}"
+    ],
+    [
+     "Contracts.",
+     "33.1\\div1.30=25.4"
+    ],
+    [
      "\\Delta=0.331.",
      "\\approx25"
     ]

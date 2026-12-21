@@ -58,8 +58,20 @@
    "vars": [],
    "der": [
     [
+     "Emerging markets’ weight in ACWI.",
+     "w_{EM}=20.00\\%"
+    ],
+    [
+     "China’s weight within EM.",
+     "w_{China|EM}=11.2\\%"
+    ],
+    [
      "Weight.",
      "20.00\\%\\times11.2\\%=2.24\\%"
+    ],
+    [
+     "Against 10.2% of global market cap.",
+     "2.24\\%\\ll10.2\\%"
     ]
    ]
   }

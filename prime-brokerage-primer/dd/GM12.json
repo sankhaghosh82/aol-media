@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Fee earned on the lent part.",
+     "0.60\\times100\\text{m}\\times0.30\\%=\\text{C}\\$180{,}000"
+    ],
+    [
+     "Cost on the whole inventory.",
+     "0.10\\%\\times100\\text{m}=\\text{C}\\$100{,}000"
+    ],
+    [
+     "Net.",
+     "180{,}000-100{,}000"
+    ],
+    [
      "N.",
      "C\\$80{,}000"
     ]

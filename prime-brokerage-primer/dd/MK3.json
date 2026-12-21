@@ -1,1 +1,195 @@
-{"why": "A market matches buyers and sellers, discovers prices, provides liquidity and transfers risk. Shares trade on **exchanges, MTFs, ATSs and dark pools** and with **dealers**; in Q3 2026 **50.4%** of US share volume traded off exchange. A **limit order book** ranks orders by **price, then time** (Nasdaq puts displayed ahead of hidden at the same price). Every order has five parts: side, size, price instruction, time instruction and conditions. The spread is the price of immediacy; depth decides how fast cost rises with size. In the primer's example a 500,000-share market sell sweeps 12 levels and costs **32.4bp**, of which only $2,500 is half-spread and $29,950 is impact.", "flow": {"h": "An order's journey", "s": [["Decide", "Side, size, price, time, conditions."], ["Route", "Lit, dark, wholesaler or auction."], ["Queue", "Price, then display, then time."], ["Fill", "Takes liquidity or rests to provide it."], ["Impact", "Price moves; part temporary, part permanent."], ["Measure", "Shortfall vs arrival mid."]]}, "maths": [{"n": "Spread in basis points", "tex": "s_{bp}=\\frac{a-b}{m}\\times10^4", "say": "Spread over the mid, in basis points.", "vars": [["a-b", "1 cent"], ["m", "$40.405"]], "der": [["Halden.", "0.01/40.405\\times10^4=2.5\\text{bp}"]]}, {"n": "Implementation shortfall", "tex": "IS=(m_0-\\bar p)\\,Q+\\text{fees}", "say": "For a sale: arrival mid minus average fill, times shares.", "vars": [["m_0", "$20.005"], ["\\bar p", "$19.9401"], ["Q", "500,000"]], "der": [["Per share.", "\\$0.0649\\ (32.4\\text{bp})"], ["Total.", "\\$32{,}450"], ["Half-spread part.", "\\$2{,}500"], ["Impact.", "\\$29{,}950"]]}], "ex": [{"t": "Walking a 500,000-share sell order down the book", "tag": "Illustrative (primer ch. 3)", "lines": ["Calder trades 25m a day; bid $20.00, ask $20.01, mid $20.005; order ≈ $10.0m.", "Market sell sweeps 12 levels: 25,000 at $20.00 … last 25,000 at $19.89.", "Proceeds $9,970,050; average $19.9401; shortfall **32.4bp**, $32,450.", "After the sweep mid $19.895 (−55bp); it recovers to $19.955: 25bp permanent, 30bp temporary.", "Kestrel sold at the bottom of the temporary dip: patience would have cost less."], "r": "The displayed touch is a small part of liquidity; size pays impact."}, {"t": "Who buys 5,000 shares at $40.40?", "tag": "Illustrative (primer ch. 3C)", "lines": ["Resting: Avocet 2,000 shown, Larch 6,000 hidden, Kestrel 2,000 shown.", "Time only: Avocet 2,000, Larch 3,000, Kestrel 0.", "Display then time (Nasdaq): Avocet 2,000, Kestrel 2,000, Larch 1,000.", "Pro rata: 1,000 / 3,000 / 1,000."], "r": "Hiding costs queue position."}], "table": {"t": "Venues", "h": ["Venue", "Pre-trade quotes?", "Who trades"], "r": [["Exchange (lit)", "Yes", "All"], ["MTF / ATS", "Usually", "Members"], ["Dark pool", "No", "Institutions, mid-point"], ["Wholesaler / SI", "Quotes to clients", "Retail flow"], ["Auction", "Indicative price", "Index funds at close"]], "cap": "Primer ch. 3, 3B, 202. US has 18 equity exchanges; closing auction 15.39% of US volume (Dec 2025), Europe 34.82%."}, "desk": ["Index funds trade the close to match their benchmark.", "Best execution is a process duty (FINRA 5310, MiFID II Art. 27), not the best price on every trade.", "Exchange groups earn most from data, listings, indices and technology."], "wrong": ["**Taking the lit quote as the market.** Hidden depth and impact decide a large order's cost.", "**Thinking dark means unregulated.** Dark venues report trades afterwards."], "links": ["MK4", "MK5", "TC4", "MK8"], "recall": [["US off-exchange share, Q3 2026?", "50.4%."], ["Priority in a limit order book?", "Price, then time (display first on Nasdaq)."], ["Impact share of the 32.4bp?", "$29,950 of $32,450."]], "mem": {"cue": "Price, then time; lit shows before, dark shows after", "idea": "The book ranks orders; size pays impact.", "pic": "queue"}}
+{
+ "why": "A market matches buyers and sellers, discovers prices, provides liquidity and transfers risk. Shares trade on **exchanges, MTFs, ATSs and dark pools** and with **dealers**; in Q3 2026 **50.4%** of US share volume traded off exchange. A **limit order book** ranks orders by **price, then time** (Nasdaq puts displayed ahead of hidden at the same price). Every order has five parts: side, size, price instruction, time instruction and conditions. The spread is the price of immediacy; depth decides how fast cost rises with size. In the primer's example a 500,000-share market sell sweeps 12 levels and costs **32.4bp**, of which only $2,500 is half-spread and $29,950 is impact.",
+ "flow": {
+  "h": "An order's journey",
+  "s": [
+   [
+    "Decide",
+    "Side, size, price, time, conditions."
+   ],
+   [
+    "Route",
+    "Lit, dark, wholesaler or auction."
+   ],
+   [
+    "Queue",
+    "Price, then display, then time."
+   ],
+   [
+    "Fill",
+    "Takes liquidity or rests to provide it."
+   ],
+   [
+    "Impact",
+    "Price moves; part temporary, part permanent."
+   ],
+   [
+    "Measure",
+    "Shortfall vs arrival mid."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Spread in basis points",
+   "tex": "s_{bp}=\\frac{a-b}{m}\\times10^4",
+   "say": "Spread over the mid, in basis points.",
+   "vars": [
+    [
+     "a-b",
+     "1 cent"
+    ],
+    [
+     "m",
+     "$40.405"
+    ]
+   ],
+   "der": [
+    [
+     "Ask less bid.",
+     "40.41-40.40=\\$0.01"
+    ],
+    [
+     "Mid.",
+     "m=\\$40.405"
+    ],
+    [
+     "Halden.",
+     "0.01/40.405\\times10^4=2.5\\text{bp}"
+    ]
+   ]
+  },
+  {
+   "n": "Implementation shortfall",
+   "tex": "IS=(m_0-\\bar p)\\,Q+\\text{fees}",
+   "say": "For a sale: arrival mid minus average fill, times shares.",
+   "vars": [
+    [
+     "m_0",
+     "$20.005"
+    ],
+    [
+     "\\bar p",
+     "$19.9401"
+    ],
+    [
+     "Q",
+     "500,000"
+    ]
+   ],
+   "der": [
+    [
+     "Per share.",
+     "\\$0.0649\\ (32.4\\text{bp})"
+    ],
+    [
+     "Total.",
+     "\\$32{,}450"
+    ],
+    [
+     "Half-spread part.",
+     "\\$2{,}500"
+    ],
+    [
+     "Impact.",
+     "\\$29{,}950"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Walking a 500,000-share sell order down the book",
+   "tag": "Illustrative (primer ch. 3)",
+   "lines": [
+    "Calder trades 25m a day; bid $20.00, ask $20.01, mid $20.005; order ≈ $10.0m.",
+    "Market sell sweeps 12 levels: 25,000 at $20.00 … last 25,000 at $19.89.",
+    "Proceeds $9,970,050; average $19.9401; shortfall **32.4bp**, $32,450.",
+    "After the sweep mid $19.895 (−55bp); it recovers to $19.955: 25bp permanent, 30bp temporary.",
+    "Kestrel sold at the bottom of the temporary dip: patience would have cost less."
+   ],
+   "r": "The displayed touch is a small part of liquidity; size pays impact."
+  },
+  {
+   "t": "Who buys 5,000 shares at $40.40?",
+   "tag": "Illustrative (primer ch. 3C)",
+   "lines": [
+    "Resting: Avocet 2,000 shown, Larch 6,000 hidden, Kestrel 2,000 shown.",
+    "Time only: Avocet 2,000, Larch 3,000, Kestrel 0.",
+    "Display then time (Nasdaq): Avocet 2,000, Kestrel 2,000, Larch 1,000.",
+    "Pro rata: 1,000 / 3,000 / 1,000."
+   ],
+   "r": "Hiding costs queue position."
+  }
+ ],
+ "table": {
+  "t": "Venues",
+  "h": [
+   "Venue",
+   "Pre-trade quotes?",
+   "Who trades"
+  ],
+  "r": [
+   [
+    "Exchange (lit)",
+    "Yes",
+    "All"
+   ],
+   [
+    "MTF / ATS",
+    "Usually",
+    "Members"
+   ],
+   [
+    "Dark pool",
+    "No",
+    "Institutions, mid-point"
+   ],
+   [
+    "Wholesaler / SI",
+    "Quotes to clients",
+    "Retail flow"
+   ],
+   [
+    "Auction",
+    "Indicative price",
+    "Index funds at close"
+   ]
+  ],
+  "cap": "Primer ch. 3, 3B, 202. US has 18 equity exchanges; closing auction 15.39% of US volume (Dec 2025), Europe 34.82%."
+ },
+ "desk": [
+  "Index funds trade the close to match their benchmark.",
+  "Best execution is a process duty (FINRA 5310, MiFID II Art. 27), not the best price on every trade.",
+  "Exchange groups earn most from data, listings, indices and technology."
+ ],
+ "wrong": [
+  "**Taking the lit quote as the market.** Hidden depth and impact decide a large order's cost.",
+  "**Thinking dark means unregulated.** Dark venues report trades afterwards."
+ ],
+ "links": [
+  "MK4",
+  "MK5",
+  "TC4",
+  "MK8"
+ ],
+ "recall": [
+  [
+   "US off-exchange share, Q3 2026?",
+   "50.4%."
+  ],
+  [
+   "Priority in a limit order book?",
+   "Price, then time (display first on Nasdaq)."
+  ],
+  [
+   "Impact share of the 32.4bp?",
+   "$29,950 of $32,450."
+  ]
+ ],
+ "mem": {
+  "cue": "Price, then time; lit shows before, dark shows after",
+  "idea": "The book ranks orders; size pays impact.",
+  "pic": "queue"
+ }
+}

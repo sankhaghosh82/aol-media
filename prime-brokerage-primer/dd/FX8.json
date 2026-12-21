@@ -38,6 +38,14 @@
    ],
    "der": [
     [
+     "Maintenance margin.",
+     "MM=\\$74\\text{m}"
+    ],
+    [
+     "Initial is 110% of maintenance.",
+     "1.1\\times74=81.4"
+    ],
+    [
      "IM.",
      "\\approx\\$81\\text{m}"
     ]

@@ -71,8 +71,20 @@
    ],
    "der": [
     [
+     "This week’s net flow: longs −$6.4bn, shorts −$1.6bn.",
+     "x=-6.4-(-1.6)=-\\$4.8\\text{bn}"
+    ],
+    [
+     "Normal week.",
+     "\\mu=-\\$0.3\\text{bn},\\ \\sigma=\\$2.0\\text{bn}"
+    ],
+    [
      "Week.",
      "(-4.8+0.3)/2.0=-2.25"
+    ],
+    [
+     "Beyond −2: unusual de-risking.",
+     "z<-2"
     ]
    ]
   }

@@ -42,8 +42,24 @@
    ],
    "der": [
     [
+     "Held through Stock Connect.",
+     "C=60\\text{m}"
+    ],
+    [
+     "Held through the QFI.",
+     "Q=40\\text{m}"
+    ],
+    [
+     "Combined against 1,000m shares outstanding.",
+     "(60+40)\\div1{,}000"
+    ],
+    [
      "h.",
      "10\\%"
+    ],
+    [
+     "That is the foreign-holding cap for a single investor.",
+     "h=10\\%"
     ]
    ]
   }

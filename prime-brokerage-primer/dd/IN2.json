@@ -42,6 +42,14 @@
    ],
    "der": [
     [
+     "Bid–ask spread.",
+     "2\\text{ cents}"
+    ],
+    [
+     "Midpoint fill saves half of it for each side.",
+     "\\tfrac12\\times2"
+    ],
+    [
      "Per share.",
      "1\\text{ cent}"
     ]

@@ -100,6 +100,14 @@
    ],
    "der": [
     [
+     "Order as a share of volume.",
+     "50{,}000\\div5\\text{m}=1\\%"
+    ],
+    [
+     "Square root.",
+     "\\sqrt{0.01}=0.1"
+    ],
+    [
      "Impact.",
      "1.5\\%\\times0.1=15\\text{bp}"
     ]

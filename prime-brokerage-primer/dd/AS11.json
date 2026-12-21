@@ -137,6 +137,18 @@
    ],
    "der": [
     [
+     "Options turnover in ₹ crore, written in the Indian grouping.",
+     "1{,}03{,}17{,}127=10{,}317{,}127"
+    ],
+    [
+     "Cash-market turnover on the same basis.",
+     "29{,}225"
+    ],
+    [
+     "Divide.",
+     "10{,}317{,}127\\div29{,}225"
+    ],
+    [
      "Ratio.",
      "353\\times"
     ]

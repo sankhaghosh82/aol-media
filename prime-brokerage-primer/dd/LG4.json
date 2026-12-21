@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Six-month less overnight funding spread.",
+     "33-10=23\\text{bp}"
+    ],
+    [
+     "On $250m for 182 days.",
+     "250\\text{m}\\times0.23\\%=\\$575{,}000\\text{ a year}"
+    ],
+    [
+     "Pro rata.",
+     "575{,}000\\times182/360"
+    ],
+    [
      "Premium.",
      "250\\text{m}\\times0.23\\%\\times182/360=\\$290{,}694"
     ]

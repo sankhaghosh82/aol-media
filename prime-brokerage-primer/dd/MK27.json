@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Short interest.",
+     "3{,}000{,}000"
+    ],
+    [
+     "Average daily volume.",
+     "300{,}000"
+    ],
+    [
+     "Divide.",
+     "3{,}000{,}000\\div300{,}000"
+    ],
+    [
      "Days.",
      "10"
     ]
@@ -99,6 +111,14 @@
     ]
    ],
    "der": [
+    [
+     "Shares bought.",
+     "Q=300{,}000"
+    ],
+    [
+     "Price pushed up by 4 cents.",
+     "300{,}000\\times\\$0.04"
+    ],
     [
      "Extra cost.",
      "\\$12{,}000"

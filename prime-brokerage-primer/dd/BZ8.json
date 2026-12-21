@@ -37,6 +37,14 @@
    "vars": [],
    "der": [
     [
+     "Capital per dollar of LE times the cost of equity.",
+     "4\\%\\times12\\%=0.48\\%"
+    ],
+    [
+     "Gross up for 25% tax.",
+     "0.48\\%\\div0.75=0.64\\%"
+    ],
+    [
      "Hurdle.",
      "64\\text{bp}"
     ]

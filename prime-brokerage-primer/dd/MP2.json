@@ -81,6 +81,14 @@
     [
      "Combine several lookbacks and size each by volatility.",
      "\\text{position}=\\bar s_t\\times n_i"
+    ],
+    [
+     "Illustrative: price 105 today, 100 sixty days ago.",
+     "105-100=+5\\Rightarrow s_t=+1"
+    ],
+    [
+     "Annual volatility 20% on a $10m risk budget.",
+     "n=+1\\times10\\text{m}\\div20\\%=\\$50\\text{m}"
     ]
    ]
   },
@@ -90,6 +98,18 @@
    "say": "Notional is large; margin is set by risk.",
    "vars": [],
    "der": [
+    [
+     "Margin across 120 markets.",
+     "IM\\approx\\$182\\text{m}"
+    ],
+    [
+     "NAV.",
+     "\\$1{,}500\\text{m}"
+    ],
+    [
+     "Divide.",
+     "182\\div1{,}500=12.1\\%"
+    ],
     [
      "Godwit.",
      "12\\%"

@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Illustrative day: price +$1.2m, FX −$0.3m.",
+     "\\Delta P+\\Delta FX=+0.9"
+    ],
+    [
+     "Financing −$0.1m, dividends +$0.2m.",
+     "F+D=+0.1"
+    ],
+    [
+     "Daily P&L.",
+     "0.9+0.1=+\\$1.0\\text{m}"
+    ],
+    [
      "Daily.",
      "and MTD"
     ]

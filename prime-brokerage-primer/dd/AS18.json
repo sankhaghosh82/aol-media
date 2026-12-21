@@ -38,6 +38,18 @@
    ],
    "der": [
     [
+     "Client holding.",
+     "H=\\text{S}\\$50\\text{m}"
+    ],
+    [
+     "Lendable cap: 140% of the S$30m debit.",
+     "1.4\\times30=\\text{S}\\$42\\text{m}"
+    ],
+    [
+     "The smaller binds.",
+     "\\min(50,42)"
+    ],
+    [
      "I.",
      "S\\$42\\text{m}"
     ]

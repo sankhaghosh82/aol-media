@@ -96,6 +96,18 @@
    ],
    "der": [
     [
+     "Illustrative: gamma 0.05 per $, spot $100, one day.",
+     "\\tfrac12\\times0.05\\times100^2=250"
+    ],
+    [
+     "Realised 30% against implied 20%.",
+     "0.30^2-0.20^2=0.05"
+    ],
+    [
+     "One trading day.",
+     "250\\times0.05\\div252=\\$0.05\\text{ per option}"
+    ],
+    [
      "Seller.",
      "\\text{loses if }\\sigma_r>\\sigma_i"
     ]

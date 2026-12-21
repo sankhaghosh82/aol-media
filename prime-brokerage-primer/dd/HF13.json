@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Pod net profit, no loss carried forward.",
+     "P_{net}-L_{cf}=20-0=\\$20\\text{m}"
+    ],
+    [
+     "Payout rate.",
+     "\\rho=18\\%"
+    ],
+    [
+     "Multiply.",
+     "0.18\\times20"
+    ],
+    [
      "Payout.",
      "\\$3.6\\text{m}"
     ]
@@ -87,6 +99,18 @@
     ]
    ],
    "der": [
+    [
+     "Kestrel’s 12% gross on $1bn.",
+     "R=\\$120\\text{m}"
+    ],
+    [
+     "No pass-through expenses; management fee 1.5%.",
+     "E_{pt}=0,\\ F_m=\\$15\\text{m}"
+    ],
+    [
+     "Performance fee 20% of what is left.",
+     "F_p=20\\%\\times105=\\$21\\text{m}"
+    ],
     [
      "Kept.",
      "120-15-21=\\$84\\text{m}=70\\%"

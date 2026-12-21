@@ -71,8 +71,20 @@
    ],
    "der": [
     [
+     "Invoice: futures 107.6875 × CF 0.8870, plus accrued 1.4531.",
+     "107.6875\\times0.8870+1.4531=96.97"
+    ],
+    [
+     "Over the 96.401 dirty price, 51 days.",
+     "(96.97\\div96.401-1)\\times360/51=4.18\\%"
+    ],
+    [
      "Compare.",
      "market\\ repo\\ 3.95\\%"
+    ],
+    [
+     "Locked gain.",
+     "4.18\\%-3.95\\%=23\\text{bp}"
     ]
    ]
   },
@@ -87,6 +99,18 @@
     ]
    ],
    "der": [
+    [
+     "Illustrative: Treasury yield 30bp below swaps.",
+     "y_T-s=-0.30\\%"
+    ],
+    [
+     "SOFR 5bp below repo.",
+     "SOFR-repo=-0.05\\%"
+    ],
+    [
+     "Carry.",
+     "-0.30-0.05=-0.35\\%"
+    ],
     [
      "Sign.",
      "depends on spread and repo"

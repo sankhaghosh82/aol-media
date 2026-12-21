@@ -38,8 +38,20 @@
    ],
    "der": [
     [
+     "TL 100m long financed at 37.46%.",
+     "100\\text{m}\\times37.46\\%=\\text{TL }37.46\\text{m a year}"
+    ],
+    [
+     "Thirty days on Actual/365.",
+     "37.46\\times30/365"
+    ],
+    [
      "F.",
      "\\text{TL }3.08\\text{m}"
+    ],
+    [
+     "As a share of the position.",
+     "3.08\\div100=3.1\\%"
     ]
    ]
   }

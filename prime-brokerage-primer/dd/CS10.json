@@ -33,8 +33,16 @@
    "vars": [],
    "der": [
     [
+     "Lent shares can be sold and lent again, so shorts can exceed the float.",
+     "S>F"
+    ],
+    [
      "GME.",
      "109\\%"
+    ],
+    [
+     "Above 100%: more shares were sold short than are freely tradable.",
+     "SI>1"
     ]
    ]
   }

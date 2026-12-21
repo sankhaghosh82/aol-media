@@ -46,6 +46,18 @@
    ],
    "der": [
     [
+     "Dividend.",
+     "D=\\$2.40"
+    ],
+    [
+     "Required return.",
+     "r=6\\%"
+    ],
+    [
+     "Divide.",
+     "2.40\\div0.06"
+    ],
+    [
      "Price.",
      "\\$40.00"
     ]
@@ -91,6 +103,14 @@
     ]
    ],
    "der": [
+    [
+     "Fee saved per share.",
+     "\\$0.0020"
+    ],
+    [
+     "On 20m shares a month.",
+     "20\\text{m}\\times0.0020"
+    ],
     [
      "Saving.",
      "\\$40{,}000\\ \\text{a month}"

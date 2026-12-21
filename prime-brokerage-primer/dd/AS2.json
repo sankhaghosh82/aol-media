@@ -38,6 +38,14 @@
    ],
    "der": [
     [
+     "Base price.",
+     "P_{base}=\\text{JPY }2{,}000"
+    ],
+    [
+     "A 10% fall triggers the restriction.",
+     "0.90\\times2{,}000"
+    ],
+    [
      "Trigger.",
      "\\text{JPY }1{,}800"
     ]

@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Shares: 68% natural supply, 22% secured, 10% unsecured.",
+     "s=(68,22,10)"
+    ],
+    [
+     "Costs over SOFR: 4, 20 and 30bp.",
+     "68\\times4+22\\times20+10\\times30=1{,}012"
+    ],
+    [
+     "Divide by 100.",
+     "1{,}012\\div100"
+    ],
+    [
      "b.",
      "10.12\\text{bp}"
     ]

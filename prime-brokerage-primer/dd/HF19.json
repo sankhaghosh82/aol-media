@@ -42,6 +42,18 @@
    ],
    "der": [
     [
+     "Long securities.",
+     "\\$1.85\\text{bn}"
+    ],
+    [
+     "Short-sale proceeds held as cash.",
+     "\\$1.15\\text{bn}"
+    ],
+    [
+     "Gross: nothing is netted for the debit or the shares owed.",
+     "1.85+1.15"
+    ],
+    [
      "RAUM.",
      "\\$3.0\\text{bn}"
     ]

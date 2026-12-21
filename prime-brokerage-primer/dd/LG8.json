@@ -42,8 +42,24 @@
    ],
    "der": [
     [
+     "Base 18% on the $1.8bn GMV.",
+     "0.18\\times1{,}800=\\$324\\text{m}"
+    ],
+    [
+     "Liquidity and concentration add-ons.",
+     "+\\$21\\text{m}+\\$15\\text{m}"
+    ],
+    [
+     "Total.",
+     "324+21+15"
+    ],
+    [
      "IA.",
      "\\$360\\text{m}"
+    ],
+    [
+     "As a share of GMV.",
+     "360\\div1{,}800=20.0\\%"
     ]
    ]
   }

@@ -50,6 +50,18 @@
    ],
    "der": [
     [
+     "Debit across all three primes.",
+     "D=\\$850\\text{m}"
+    ],
+    [
+     "SOFR + 40bp.",
+     "3.92\\%+0.40\\%=4.32\\%"
+    ],
+    [
+     "Thirty days on Actual/360.",
+     "850\\times4.32\\%\\times30/360"
+    ],
+    [
      "Interest.",
      "\\$3.06\\text{m}"
     ]

@@ -46,6 +46,14 @@
    ],
    "der": [
     [
+     "Passive capture per share.",
+     "0.40\\text{c}=\\$0.004"
+    ],
+    [
+     "On 400m shares.",
+     "400\\text{m}\\times0.004"
+    ],
+    [
      "Passive.",
      "\\$1.6\\text{m}"
     ]
@@ -62,6 +70,18 @@
     ]
    ],
    "der": [
+    [
+     "First half hour.",
+     "T=30\\ \\text{min}"
+    ],
+    [
+     "Ticks.",
+     "n=11"
+    ],
+    [
+     "Divide.",
+     "30\\div11"
+    ],
     [
      "Interval.",
      "2.7\\ \\text{min}"
