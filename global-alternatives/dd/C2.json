@@ -116,8 +116,20 @@
    ],
    "der": [
     [
-     "$400m unitranche split 50:50, first-out +3.50%, last-out +7.00%.",
-     "0.5(3.50)+0.5(7.00)=5.25\\%"
+     "$400m unitranche split 50:50.",
+     "w_{FO}=w_{LO}=0.5"
+    ],
+    [
+     "First-out $200m at +3.50%.",
+     "200\\times3.50\\%=\\$7.0\\text{m}"
+    ],
+    [
+     "Last-out $200m at +7.00%.",
+     "200\\times7.00\\%=\\$14.0\\text{m}"
+    ],
+    [
+     "The borrower’s single margin.",
+     "(7.0+14.0)\\div400=5.25\\%"
     ]
    ]
   }

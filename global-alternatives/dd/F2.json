@@ -1,61 +1,202 @@
 {
-"why": "A strategy earns a premium only while it fills a gap that the two traditional channels, **the stock market and the bank loan**, leave open. Knowing which gap a strategy fills, what opened it and whether that cause is permanent is the fastest way to judge whether its returns will last or be competed away.",
-"flow": {"h": "How a gap opens, fills and closes", "s": [
- ["A channel stops doing a job", "A rule, book or accord changes what banks or public markets will do: Basel III capital, the 2013 US leveraged-lending guidance, fewer listings."],
- ["The gap widens", "Borrowers and sellers pay more for capital that can do the job: concentrated ownership, patient lending, 30-year funding or levered trading."],
- ["Specialists fill it", "Buyout funds, credit funds, infrastructure funds and hedge funds raise money from pensions and insurers with matching needs."],
- ["Capital floods in", "Returns attract entrants; dry powder builds; terms loosen."],
- ["The premium compresses", "Unitranche spreads fell from about S+650 to S+500 between 2023 and 2025 as banks returned and funds competed."],
- ["Durable or cyclical?", "If the original cause was a permanent rule, the gap persists at a lower premium; if it was one downturn, it closes."]
-]},
-"maths": [
- {"n": "Why a bank prices a levered loan out", "tex": "\\text{ROE}_{\\text{bank}}=\\frac{\\text{spread}-\\text{EL}-\\text{cost}}{\\text{RW}\\times \\text{CET1 ratio}}", "say": "A bank's return on a loan is its net margin divided by the capital it must hold. Higher risk weights cut the return on the same loan.", "vars": [["\\text{RW}","risk weight on the loan"],["\\text{EL}","expected loss a year"]], "der": [
-  ["Capital held per $100 of loan is the risk weight times the capital ratio.", "K=100\\times \\text{RW}\\times \\text{CET1}"],
-  ["A 6× levered loan at 150% RW and 12% CET1 needs $18 of capital.", "K=100\\times1.5\\times0.12=\\$18"],
-  ["With a 3.0% net margin after expected loss and costs, return on capital is modest.", "\\text{ROE}=\\frac{3.0}{18}=16.7\\%\\text{ pre-tax}"],
-  ["A fund lending the same loan with 1× leverage and no regulatory capital earns the full margin on its equity plus a levered spread, so it can accept a lower spread.", ""]
- ]},
- {"n": "The gap premium decays as capital arrives", "tex": "\\pi_t=\\pi_0\\,e^{-\\lambda\\,C_t}", "say": "A stylised way to think about it: the premium for filling a gap falls as competing capital C accumulates. λ is how fast competition bites.", "vars": [["\\pi","premium over a traditional alternative"],["C_t","specialist capital chasing the gap"]], "der": [
-  ["Doubling competing capital multiplies the premium by e^{−λC}, so early entrants earn most.", "\\frac{\\pi(2C)}{\\pi(C)}=e^{-\\lambda C}"]
- ]}
-],
-"ex": [
- {"t": "Four gaps, four strategies", "tag": "From the primer", "lines": [
-  "**Governance gap**: dispersed shareholders cannot replace managers or re-lever a company; a control owner can. Filled by **buyouts** (Jensen's 1989 'eclipse of the public corporation').",
-  "**Bank-capital gap**: after Basel III and the 2013 US guidance, a 6× levered loan cost a bank much more capital, so lenders without deposits took it. Filled by **private credit** (K2).",
-  "**Duration gap**: toll roads and grids need 30-year money; pensions and insurers have 30-year liabilities. Filled by **infrastructure** (R3, I3).",
-  "**Mandate gap**: long-only funds cannot short or lever. Filled by **hedge funds**."
- ], "r": "Each gap was opened by a specific decision, a book, a rule or an accord, so decisions can narrow it too.", "src": "Primer ch. 2, pp. 45–48"},
- {"t": "A gap that partly closed: banks return, 2024–26", "tag": "From the primer", "lines": [
-  "In December 2025 two of the three US agencies withdrew the 2013 leveraged-lending guidance.",
-  "Syndicated loan markets reopened in 2024–25 and banks refinanced private credit loans into cheaper broadly syndicated loans.",
-  "Unitranche spreads compressed from about **S+650 to S+500** (Primer ch. 104).",
-  "Banks kept arranging and lending to funds (subscription lines, back-leverage), a change of position rather than an exit."
- ], "r": "The bank-capital gap is part permanent (capital rules) and part cyclical (risk appetite): expect a lower, not a vanishing, premium.", "src": "Primer ch. 78, pp. 1481–1484"}
-],
-"table": {"t": "Which channel used to do the job", "h": ["Gap", "Traditional channel", "Why it stopped", "Permanent?"], "r": [
- ["Governance", "Public shareholders", "Dispersed owners cannot act; listing costs rose", "Largely: fewer US listed companies than in 1996"],
- ["Bank capital", "Bank balance sheet", "Basel III risk weights; 2013 guidance; hung-debt risk of 2022", "Mostly: capital rules stay even as guidance eased"],
- ["Duration", "Governments and utilities", "Fiscal limits; privatisation", "Yes, while liability-matching investors exist"],
- ["Mandate", "Long-only funds", "Rules and benchmarks bar leverage and shorting", "Yes, but liquid alternatives compete"]
-], "cap": "Ask of any strategy: who used to do this, why they stopped, and whether that reason is permanent."},
-"desk": [
- "**Durable reasons support durable returns.** Capital rules are durable; a bank retreat in one downturn is not.",
- "**The gaps tell you who competes with whom.** Private credit competes with syndicated loans, not with the stock market; buyouts compete with public shareholders and with strategic buyers.",
- "**Providers that last move between gaps.** The largest managers moved from buyouts to credit to insurance balance sheets as each gap widened.",
- "**Watch the rule book.** UK listing reforms of 2024, supervisors' scrutiny of bank lending to funds and retail access to private markets all change the terms on which a gap can be filled."
-],
-"wrong": [
- "**Assuming the gap is a free lunch.** Filling a gap earns a premium only while it is scarce; once capital floods in, the premium is competed away.",
- "**Calling a cyclical gap structural.** A bank pull-back in a single downturn reverses when markets reopen.",
- "**Forgetting the traditional channel can come back.** Banks re-entered leveraged lending in 2024–25 and compressed spreads within a year."
-],
-"links": ["F1", "F3", "K2", "C1"],
-"recall": [
- ["Name the four gaps and the strategy that fills each.", "Governance (buyouts), bank capital (private credit), duration (infrastructure), mandate (hedge funds)."],
- ["Which rule changes widened the private credit gap?", "Basel III capital and liquidity rules and the 2013 US interagency leveraged-lending guidance."],
- ["What closes a gap?", "New entrants, the return of the traditional channel, or a change in the rules."],
- ["How much did unitranche spreads compress in 2023–25?", "From about S+650 to about S+500."]
-],
-"mem": {"cue": "A missing plank between two cliffs", "idea": "Stocks on one cliff, banks on the other. Each alternative is a plank that fills one hole, and the toll for crossing falls as more planks arrive.", "pic": "bridge"}
+ "why": "A strategy earns a premium only while it fills a gap that the two traditional channels, **the stock market and the bank loan**, leave open. Knowing which gap a strategy fills, what opened it and whether that cause is permanent is the fastest way to judge whether its returns will last or be competed away.",
+ "flow": {
+  "h": "How a gap opens, fills and closes",
+  "s": [
+   [
+    "A channel stops doing a job",
+    "A rule, book or accord changes what banks or public markets will do: Basel III capital, the 2013 US leveraged-lending guidance, fewer listings."
+   ],
+   [
+    "The gap widens",
+    "Borrowers and sellers pay more for capital that can do the job: concentrated ownership, patient lending, 30-year funding or levered trading."
+   ],
+   [
+    "Specialists fill it",
+    "Buyout funds, credit funds, infrastructure funds and hedge funds raise money from pensions and insurers with matching needs."
+   ],
+   [
+    "Capital floods in",
+    "Returns attract entrants; dry powder builds; terms loosen."
+   ],
+   [
+    "The premium compresses",
+    "Unitranche spreads fell from about S+650 to S+500 between 2023 and 2025 as banks returned and funds competed."
+   ],
+   [
+    "Durable or cyclical?",
+    "If the original cause was a permanent rule, the gap persists at a lower premium; if it was one downturn, it closes."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Why a bank prices a levered loan out",
+   "tex": "\\text{ROE}_{\\text{bank}}=\\frac{\\text{spread}-\\text{EL}-\\text{cost}}{\\text{RW}\\times \\text{CET1 ratio}}",
+   "say": "A bank's return on a loan is its net margin divided by the capital it must hold. Higher risk weights cut the return on the same loan.",
+   "vars": [
+    [
+     "\\text{RW}",
+     "risk weight on the loan"
+    ],
+    [
+     "\\text{EL}",
+     "expected loss a year"
+    ]
+   ],
+   "der": [
+    [
+     "Capital held per $100 of loan is the risk weight times the capital ratio.",
+     "K=100\\times \\text{RW}\\times \\text{CET1}"
+    ],
+    [
+     "A 6× levered loan at 150% RW and 12% CET1 needs $18 of capital.",
+     "K=100\\times1.5\\times0.12=\\$18"
+    ],
+    [
+     "With a 3.0% net margin after expected loss and costs, return on capital is modest.",
+     "\\text{ROE}=\\frac{3.0}{18}=16.7\\%\\text{ pre-tax}"
+    ],
+    [
+     "A fund lending the same loan with 1× leverage and no regulatory capital earns the full margin on its equity plus a levered spread, so it can accept a lower spread.",
+     ""
+    ]
+   ]
+  },
+  {
+   "n": "The gap premium decays as capital arrives",
+   "tex": "\\pi_t=\\pi_0\\,e^{-\\lambda\\,C_t}",
+   "say": "A stylised way to think about it: the premium for filling a gap falls as competing capital C accumulates. λ is how fast competition bites.",
+   "vars": [
+    [
+     "\\pi",
+     "premium over a traditional alternative"
+    ],
+    [
+     "C_t",
+     "specialist capital chasing the gap"
+    ]
+   ],
+   "der": [
+    [
+     "Premium before competition 4%, with competing capital such that λC = 0.5 (illustrative).",
+     "\\pi(C)=4\\%\\times e^{-0.5}=2.43\\%"
+    ],
+    [
+     "Double the competing capital.",
+     "\\pi(2C)=4\\%\\times e^{-1}=1.47\\%"
+    ],
+    [
+     "Ratio.",
+     "\\frac{\\pi(2C)}{\\pi(C)}=e^{-\\lambda C}=0.61"
+    ],
+    [
+     "Early entrants earn most.",
+     "4\\%\\to2.43\\%\\to1.47\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Four gaps, four strategies",
+   "tag": "From the primer",
+   "lines": [
+    "**Governance gap**: dispersed shareholders cannot replace managers or re-lever a company; a control owner can. Filled by **buyouts** (Jensen's 1989 'eclipse of the public corporation').",
+    "**Bank-capital gap**: after Basel III and the 2013 US guidance, a 6× levered loan cost a bank much more capital, so lenders without deposits took it. Filled by **private credit** (K2).",
+    "**Duration gap**: toll roads and grids need 30-year money; pensions and insurers have 30-year liabilities. Filled by **infrastructure** (R3, I3).",
+    "**Mandate gap**: long-only funds cannot short or lever. Filled by **hedge funds**."
+   ],
+   "r": "Each gap was opened by a specific decision, a book, a rule or an accord, so decisions can narrow it too.",
+   "src": "Primer ch. 2, pp. 45–48"
+  },
+  {
+   "t": "A gap that partly closed: banks return, 2024–26",
+   "tag": "From the primer",
+   "lines": [
+    "In December 2025 two of the three US agencies withdrew the 2013 leveraged-lending guidance.",
+    "Syndicated loan markets reopened in 2024–25 and banks refinanced private credit loans into cheaper broadly syndicated loans.",
+    "Unitranche spreads compressed from about **S+650 to S+500** (Primer ch. 104).",
+    "Banks kept arranging and lending to funds (subscription lines, back-leverage), a change of position rather than an exit."
+   ],
+   "r": "The bank-capital gap is part permanent (capital rules) and part cyclical (risk appetite): expect a lower, not a vanishing, premium.",
+   "src": "Primer ch. 78, pp. 1481–1484"
+  }
+ ],
+ "table": {
+  "t": "Which channel used to do the job",
+  "h": [
+   "Gap",
+   "Traditional channel",
+   "Why it stopped",
+   "Permanent?"
+  ],
+  "r": [
+   [
+    "Governance",
+    "Public shareholders",
+    "Dispersed owners cannot act; listing costs rose",
+    "Largely: fewer US listed companies than in 1996"
+   ],
+   [
+    "Bank capital",
+    "Bank balance sheet",
+    "Basel III risk weights; 2013 guidance; hung-debt risk of 2022",
+    "Mostly: capital rules stay even as guidance eased"
+   ],
+   [
+    "Duration",
+    "Governments and utilities",
+    "Fiscal limits; privatisation",
+    "Yes, while liability-matching investors exist"
+   ],
+   [
+    "Mandate",
+    "Long-only funds",
+    "Rules and benchmarks bar leverage and shorting",
+    "Yes, but liquid alternatives compete"
+   ]
+  ],
+  "cap": "Ask of any strategy: who used to do this, why they stopped, and whether that reason is permanent."
+ },
+ "desk": [
+  "**Durable reasons support durable returns.** Capital rules are durable; a bank retreat in one downturn is not.",
+  "**The gaps tell you who competes with whom.** Private credit competes with syndicated loans, not with the stock market; buyouts compete with public shareholders and with strategic buyers.",
+  "**Providers that last move between gaps.** The largest managers moved from buyouts to credit to insurance balance sheets as each gap widened.",
+  "**Watch the rule book.** UK listing reforms of 2024, supervisors' scrutiny of bank lending to funds and retail access to private markets all change the terms on which a gap can be filled."
+ ],
+ "wrong": [
+  "**Assuming the gap is a free lunch.** Filling a gap earns a premium only while it is scarce; once capital floods in, the premium is competed away.",
+  "**Calling a cyclical gap structural.** A bank pull-back in a single downturn reverses when markets reopen.",
+  "**Forgetting the traditional channel can come back.** Banks re-entered leveraged lending in 2024–25 and compressed spreads within a year."
+ ],
+ "links": [
+  "F1",
+  "F3",
+  "K2",
+  "C1"
+ ],
+ "recall": [
+  [
+   "Name the four gaps and the strategy that fills each.",
+   "Governance (buyouts), bank capital (private credit), duration (infrastructure), mandate (hedge funds)."
+  ],
+  [
+   "Which rule changes widened the private credit gap?",
+   "Basel III capital and liquidity rules and the 2013 US interagency leveraged-lending guidance."
+  ],
+  [
+   "What closes a gap?",
+   "New entrants, the return of the traditional channel, or a change in the rules."
+  ],
+  [
+   "How much did unitranche spreads compress in 2023–25?",
+   "From about S+650 to about S+500."
+  ]
+ ],
+ "mem": {
+  "cue": "A missing plank between two cliffs",
+  "idea": "Stocks on one cliff, banks on the other. Each alternative is a plank that fills one hole, and the toll for crossing falls as more planks arrive.",
+  "pic": "bridge"
+ }
 }

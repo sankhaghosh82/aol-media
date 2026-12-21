@@ -1,213 +1,221 @@
 {
-"why": "Basel prices a bank's fund stake; the United States also **prohibits** much of it. Section 13 of the Bank Holding Company Act, the **Volcker rule**, bars a banking entity from owning a **covered fund**: in practice almost any private equity, hedge or private credit fund that relies on the 3(c)(1) or 3(c)(7) exemptions. Then it carves out exceptions: credit funds, venture funds, family wealth and customer facilitation vehicles since 2020; sponsored funds within **3%** limits; and investments made **solely outside the United States**. For a foreign bank with a New York branch, the rule applies worldwide. This page runs Pacific Crown's Harbourstone stake through the tests and shows how real banks report the result.",
-"flow": {
-"h": "Covered unless carved out",
-"s": [
-[
-"Banking entity",
-"Pacific Crown, through its New York branch: worldwide."
-],
-[
-"Covered fund",
-"Harbourstone admits US investors under 3(c)(7)."
-],
-[
-"Exclusion",
-"Credit-fund test fails: a 10% equity bucket."
-],
-[
-"Sponsor route",
-"Closed: not its fund, and 4.0% exceeds 3%."
-],
-[
-"SOTUS",
-"Decide, book and hedge in Hong Kong; no US offering."
-],
-[
-"Capital",
-"Then CRE60: $26.2m of equity on look-through (K5)."
-]
-]
-},
-"maths": [
-{
-"n": "Per-fund limit",
-"tex": "\\text{stake}_i\\le3\\%\\times\\text{ownership interests}_i",
-"say": "After a one-year seeding period, which the Fed may extend by up to two years.",
-"vars": [
-[
-"\\text{stake}_i",
-"bank's interest in sponsored fund i"
-]
-],
-"der": [
-[
-"Pacific Crown's Harbourstone stake: $100m of $2,500m.",
-"4.0\\%>3\\%"
-]
-]
-},
-{
-"n": "Aggregate limit and deduction",
-"tex": "\\textstyle\\sum_i\\text{stake}_i\\le3\\%\\times\\text{tier 1}",
-"say": "Measured at each quarter end; for a foreign bank against the top-tier group's tier 1 under home rules. Sponsored stakes are also deducted from tier 1.",
-"vars": [
-[
-"\\text{tier 1}",
-"$45.0bn for Pacific Crown"
-]
-],
-"der": [
-[
-"Pacific Crown's ceiling.",
-"3\\%\\times\\$45.0\\text{bn}=\\$1.35\\text{bn}"
-],
-[
-"Goldman's tier 1 deduction, end-2025 (end-2024: $669m).",
-"\\$504\\text{m}"
-]
-]
-},
-{
-"n": "What uncertainty costs",
-"tex": "\\text{share}_{\\mathrm{MBA}}=\\frac{\\mathrm{RWA}_{\\mathrm{MBA}}}{\\mathrm{RWA}_{\\text{funds}}}",
-"say": "Basel side: the mandate-based approach is used when the bank cannot see through the fund.",
-"vars": [
-[
-"\\mathrm{RWA}_{\\mathrm{MBA}}",
-"RWAs under the mandate-based approach"
-]
-],
-"der": [
-[
-"MUFG exposures: ¥981bn of ¥10,450bn.",
-"9.4\\%"
-],
-[
-"MUFG RWAs: ¥3,598bn of ¥9,870bn.",
-"36.5\\%"
-],
-[
-"Average weights, look-through vs mandate.",
-"62\\%\\text{ vs }367\\%"
-]
-]
-}
-],
-"ex": [
-{
-"t": "Pacific Crown's $100m Harbourstone commitment under Volcker",
-"tag": "Illustrative",
-"lines": [
-"Pacific Crown is a **banking entity** because it has a US branch; the rule follows it worldwide.",
-"The Cayman fund admits US investors under section 3(c)(7): a **covered fund** unless excluded.",
-"The **credit-fund exclusion** needs assets solely loans, debt and related rights; equity only if received with a loan. Harbourstone's 10% bucket for co-investments fails it.",
-"The **3% route** applies only to funds the bank or an affiliate organises and offers: closed, and 4.0% is too much anyway.",
-"Left: **SOTUS**. The decision and the people in Hong Kong; no booking or risk at a US branch; no part in a US offering. Then capital under CRE60."
-],
-"r": "The binding constraints are the look-through data test and the SOTUS conditions, not the headline risk weight. A pure-loan parallel vehicle would pass the credit-fund test.",
-"src": "Primer ch. 83, pp. 1587–1588"
-},
-{
-"t": "Goldman runs down its principal investments",
-"tag": "From the primer",
-"lines": [
-"Covered funds include Goldman's PE funds, some credit and real estate funds and its hedge funds: **3%** of each fund's NAV, **3%** of tier 1 in total.",
-"End-2025 investments in funds at NAV: **$1,739m** ($331m PE, $999m credit, $36m hedge, $373m real estate), down from $2,547m; unfunded $741m from $955m.",
-"Tier 1 deduction for covered funds: **$504m**, from $669m.",
-"Historical principal investments fell from **$9.4bn to $6.0bn** in 2025: $0.3bn added, $3.7bn sold."
-],
-"r": "Volcker's limits, plus the capital cost, pushed the US bank most attached to principal investing to become a manager of other people's money (K10).",
-"src": "Primer ch. 83, case file, p. 1589"
-}
-],
-"table": {
-"h": [
-"Jurisdiction",
-"Fund rule",
-"Equity weights",
-"Note"
-],
-"r": [
-[
-"United States",
-"No CRE60; simple and look-through approaches",
-"100/300/400/600%",
-"Volcker since 2010; 2020 exclusions"
-],
-[
-"European Union",
-"CRR2 (June 2021); CRR3 (2025)",
-"250% / 400% by 2030",
-"Phase-in 100% → 220% (2025–29)"
-],
-[
-"United Kingdom",
-"CRE60 onshored; Basel 3.1 from Jan 2027",
-"250% / 400% by 2030",
-"160% in 2027"
-],
-[
-"Hong Kong",
-"Part 6B, July 2022",
-"Final Basel III, Jan 2025",
-"Commitments at 100% CCF; Q&A 125 (2026)"
-],
-[
-"Singapore",
-"MAS Notice 637 (2016)",
-"400% / 250% by end-2028",
-"Five-step phase-in"
-],
-[
-"UAE",
-"CRE60 adopted",
-"1,250% fall-back",
-"Calibrated to 8%, local minimum 10.5%"
-]
-],
-"cap": "Primer ch. 83, Exhibit 83.9, at 19 November 2026."
-},
-"desk": [
-"**Timeline:** enacted July 2010; rule December 2013; conformance July 2015; legacy funds to July 2017; small banks removed 2018; covered-fund amendments effective October 2020.",
-"**Sponsoring your own funds** uses the asset management exemption (12 CFR 248.11): bona fide advisory services, no guarantee, no shared name, 3% limits, and disclosure that losses fall on investors.",
-"**Why it matters:** banks had to take sponsored SIVs back onto their balance sheets in 2007–08 to protect their names.",
-"**Asia outside the perimeter:** Japan Post Bank held ¥16.1tn in strategic investments at September 2026, ¥9.3tn of it in PE funds, under domestic capital rules.",
-"**Look-through wins at scale:** SuMi TRUST 51% look-through, 49% mandate-based; Chinese banks rely on mandate-based for wealth-management products."
-],
-"wrong": [
-"**Assuming a credit fund is automatically excluded.** One equity bucket for co-investments is enough to fail.",
-"**Thinking a US branch only matters for US deals.** It makes the whole foreign bank a banking entity.",
-"**Treating 3% as a capital rule.** It is an ownership limit, with a tier 1 deduction on top of any Basel charge.",
-"**Ignoring the unfunded commitment.** Basel brings it into scope at signing; in Hong Kong at a 100% CCF."
-],
-"links": [
-"K5",
-"K10",
-"K8",
-"L6"
-],
-"recall": [
-[
-"What makes a fund covered?",
-"Relying on 3(c)(1) or 3(c)(7), unless an exclusion applies."
-],
-[
-"The 2020 exclusions?",
-"Credit funds, venture capital funds, family wealth vehicles, customer facilitation vehicles."
-],
-[
-"The two 3% limits?",
-"3% of each sponsored fund after seeding; 3% of tier 1 in total, deducted from tier 1."
-],
-[
-"SOTUS in one line?",
-"Decided, booked and held outside the US, with no part in a US offering."
-]
-],
-"mem": {
-"cue": "Covered unless carved out; three and three, or offshore",
-"idea": "Volcker is a prohibition with exceptions; Basel is a price. A bank fund stake must pass both.",
-"pic": "vault"
-}
+ "why": "Basel prices a bank's fund stake; the United States also **prohibits** much of it. Section 13 of the Bank Holding Company Act, the **Volcker rule**, bars a banking entity from owning a **covered fund**: in practice almost any private equity, hedge or private credit fund that relies on the 3(c)(1) or 3(c)(7) exemptions. Then it carves out exceptions: credit funds, venture funds, family wealth and customer facilitation vehicles since 2020; sponsored funds within **3%** limits; and investments made **solely outside the United States**. For a foreign bank with a New York branch, the rule applies worldwide. This page runs Pacific Crown's Harbourstone stake through the tests and shows how real banks report the result.",
+ "flow": {
+  "h": "Covered unless carved out",
+  "s": [
+   [
+    "Banking entity",
+    "Pacific Crown, through its New York branch: worldwide."
+   ],
+   [
+    "Covered fund",
+    "Harbourstone admits US investors under 3(c)(7)."
+   ],
+   [
+    "Exclusion",
+    "Credit-fund test fails: a 10% equity bucket."
+   ],
+   [
+    "Sponsor route",
+    "Closed: not its fund, and 4.0% exceeds 3%."
+   ],
+   [
+    "SOTUS",
+    "Decide, book and hedge in Hong Kong; no US offering."
+   ],
+   [
+    "Capital",
+    "Then CRE60: $26.2m of equity on look-through (K5)."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Per-fund limit",
+   "tex": "\\text{stake}_i\\le3\\%\\times\\text{ownership interests}_i",
+   "say": "After a one-year seeding period, which the Fed may extend by up to two years.",
+   "vars": [
+    [
+     "\\text{stake}_i",
+     "bank's interest in sponsored fund i"
+    ]
+   ],
+   "der": [
+    [
+     "Pacific Crown’s stake in Harbourstone.",
+     "\\$100\\text{m}\\div\\$2{,}500\\text{m}=4.0\\%"
+    ],
+    [
+     "Limit after the seeding period.",
+     "3\\%\\times2{,}500=\\$75\\text{m}"
+    ],
+    [
+     "Excess to sell down or deduct.",
+     "100-75=\\$25\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Aggregate limit and deduction",
+   "tex": "\\textstyle\\sum_i\\text{stake}_i\\le3\\%\\times\\text{tier 1}",
+   "say": "Measured at each quarter end; for a foreign bank against the top-tier group's tier 1 under home rules. Sponsored stakes are also deducted from tier 1.",
+   "vars": [
+    [
+     "\\text{tier 1}",
+     "$45.0bn for Pacific Crown"
+    ]
+   ],
+   "der": [
+    [
+     "Pacific Crown's ceiling.",
+     "3\\%\\times\\$45.0\\text{bn}=\\$1.35\\text{bn}"
+    ],
+    [
+     "Goldman's tier 1 deduction, end-2025 (end-2024: $669m).",
+     "\\$504\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "What uncertainty costs",
+   "tex": "\\text{share}_{\\mathrm{MBA}}=\\frac{\\mathrm{RWA}_{\\mathrm{MBA}}}{\\mathrm{RWA}_{\\text{funds}}}",
+   "say": "Basel side: the mandate-based approach is used when the bank cannot see through the fund.",
+   "vars": [
+    [
+     "\\mathrm{RWA}_{\\mathrm{MBA}}",
+     "RWAs under the mandate-based approach"
+    ]
+   ],
+   "der": [
+    [
+     "MUFG exposures: ¥981bn of ¥10,450bn.",
+     "9.4\\%"
+    ],
+    [
+     "MUFG RWAs: ¥3,598bn of ¥9,870bn.",
+     "36.5\\%"
+    ],
+    [
+     "Average weights, look-through vs mandate.",
+     "62\\%\\text{ vs }367\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Pacific Crown's $100m Harbourstone commitment under Volcker",
+   "tag": "Illustrative",
+   "lines": [
+    "Pacific Crown is a **banking entity** because it has a US branch; the rule follows it worldwide.",
+    "The Cayman fund admits US investors under section 3(c)(7): a **covered fund** unless excluded.",
+    "The **credit-fund exclusion** needs assets solely loans, debt and related rights; equity only if received with a loan. Harbourstone's 10% bucket for co-investments fails it.",
+    "The **3% route** applies only to funds the bank or an affiliate organises and offers: closed, and 4.0% is too much anyway.",
+    "Left: **SOTUS**. The decision and the people in Hong Kong; no booking or risk at a US branch; no part in a US offering. Then capital under CRE60."
+   ],
+   "r": "The binding constraints are the look-through data test and the SOTUS conditions, not the headline risk weight. A pure-loan parallel vehicle would pass the credit-fund test.",
+   "src": "Primer ch. 83, pp. 1587–1588"
+  },
+  {
+   "t": "Goldman runs down its principal investments",
+   "tag": "From the primer",
+   "lines": [
+    "Covered funds include Goldman's PE funds, some credit and real estate funds and its hedge funds: **3%** of each fund's NAV, **3%** of tier 1 in total.",
+    "End-2025 investments in funds at NAV: **$1,739m** ($331m PE, $999m credit, $36m hedge, $373m real estate), down from $2,547m; unfunded $741m from $955m.",
+    "Tier 1 deduction for covered funds: **$504m**, from $669m.",
+    "Historical principal investments fell from **$9.4bn to $6.0bn** in 2025: $0.3bn added, $3.7bn sold."
+   ],
+   "r": "Volcker's limits, plus the capital cost, pushed the US bank most attached to principal investing to become a manager of other people's money (K10).",
+   "src": "Primer ch. 83, case file, p. 1589"
+  }
+ ],
+ "table": {
+  "h": [
+   "Jurisdiction",
+   "Fund rule",
+   "Equity weights",
+   "Note"
+  ],
+  "r": [
+   [
+    "United States",
+    "No CRE60; simple and look-through approaches",
+    "100/300/400/600%",
+    "Volcker since 2010; 2020 exclusions"
+   ],
+   [
+    "European Union",
+    "CRR2 (June 2021); CRR3 (2025)",
+    "250% / 400% by 2030",
+    "Phase-in 100% → 220% (2025–29)"
+   ],
+   [
+    "United Kingdom",
+    "CRE60 onshored; Basel 3.1 from Jan 2027",
+    "250% / 400% by 2030",
+    "160% in 2027"
+   ],
+   [
+    "Hong Kong",
+    "Part 6B, July 2022",
+    "Final Basel III, Jan 2025",
+    "Commitments at 100% CCF; Q&A 125 (2026)"
+   ],
+   [
+    "Singapore",
+    "MAS Notice 637 (2016)",
+    "400% / 250% by end-2028",
+    "Five-step phase-in"
+   ],
+   [
+    "UAE",
+    "CRE60 adopted",
+    "1,250% fall-back",
+    "Calibrated to 8%, local minimum 10.5%"
+   ]
+  ],
+  "cap": "Primer ch. 83, Exhibit 83.9, at 19 November 2026."
+ },
+ "desk": [
+  "**Timeline:** enacted July 2010; rule December 2013; conformance July 2015; legacy funds to July 2017; small banks removed 2018; covered-fund amendments effective October 2020.",
+  "**Sponsoring your own funds** uses the asset management exemption (12 CFR 248.11): bona fide advisory services, no guarantee, no shared name, 3% limits, and disclosure that losses fall on investors.",
+  "**Why it matters:** banks had to take sponsored SIVs back onto their balance sheets in 2007–08 to protect their names.",
+  "**Asia outside the perimeter:** Japan Post Bank held ¥16.1tn in strategic investments at September 2026, ¥9.3tn of it in PE funds, under domestic capital rules.",
+  "**Look-through wins at scale:** SuMi TRUST 51% look-through, 49% mandate-based; Chinese banks rely on mandate-based for wealth-management products."
+ ],
+ "wrong": [
+  "**Assuming a credit fund is automatically excluded.** One equity bucket for co-investments is enough to fail.",
+  "**Thinking a US branch only matters for US deals.** It makes the whole foreign bank a banking entity.",
+  "**Treating 3% as a capital rule.** It is an ownership limit, with a tier 1 deduction on top of any Basel charge.",
+  "**Ignoring the unfunded commitment.** Basel brings it into scope at signing; in Hong Kong at a 100% CCF."
+ ],
+ "links": [
+  "K5",
+  "K10",
+  "K8",
+  "L6"
+ ],
+ "recall": [
+  [
+   "What makes a fund covered?",
+   "Relying on 3(c)(1) or 3(c)(7), unless an exclusion applies."
+  ],
+  [
+   "The 2020 exclusions?",
+   "Credit funds, venture capital funds, family wealth vehicles, customer facilitation vehicles."
+  ],
+  [
+   "The two 3% limits?",
+   "3% of each sponsored fund after seeding; 3% of tier 1 in total, deducted from tier 1."
+  ],
+  [
+   "SOTUS in one line?",
+   "Decided, booked and held outside the US, with no part in a US offering."
+  ]
+ ],
+ "mem": {
+  "cue": "Covered unless carved out; three and three, or offshore",
+  "idea": "Volcker is a prohibition with exceptions; Basel is a price. A bank fund stake must pass both.",
+  "pic": "vault"
+ }
 }

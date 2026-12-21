@@ -1,75 +1,248 @@
 {
-"why": "Private assets have no trade price, so their value is an **estimate that moves partway each quarter**. The reported series is a moving average of the truth: the long-run average is right, but swings look smaller, lag the market and resemble each other. Any risk budget, optimiser or Sharpe ratio fed with raw private returns will overweight private assets. Unsmoothing is the correction.",
-"flow": {"h": "How a market fall passes through the valuation chain", "s": [
- ["The true value falls", "A warehouse, company or loan loses 20% of its exit-price value in one quarter."],
- ["Appraisers anchor", "With few comparable trades, the valuer starts from last quarter's value and moves it only partway towards the new evidence."],
- ["Appraisals are staggered", "If a third of the assets are revalued each quarter, the portfolio blends fresh and stale estimates."],
- ["Reports arrive late", "Funds of funds and pensions mark from the GP's quarterly report, weeks or months later; CalPERS and the HKMA use prior-quarter marks."],
- ["Sticky inputs hold", "Venture holds at the last round, performing loans at par, cap rates until deals confirm them."],
- ["The series looks calm", "The worst reported quarter is −8%, not −20%; the loss is spread over two years and the returns become serially correlated."]
-]},
-"maths": [
- {"n": "The smoothing model", "tex": "r^{*}_t=(1-\\phi)\\,r_t+\\phi\\,r^{*}_{t-1}", "say": "This quarter's reported return is part true return and part last quarter's report.", "vars": [["r^{*}_t","reported (appraisal) return"],["r_t","true underlying return"],["\\phi","smoothing weight on the past, typically 0.5–0.8"]], "der": [
-  ["A one-off true fall of −20% in quarter 1 with φ = 0.6.", "r^{*}_1=0.4\\times(-20\\%)=-8.0\\%"],
-  ["Next quarter the true return is zero, but the echo remains.", "r^{*}_2=0.6\\times(-8.0\\%)=-4.8\\%"],
-  ["And again.", "r^{*}_3=-2.9\\%,\\quad r^{*}_4=-1.7\\%"],
-  ["The sum converges to the true loss, so the mean is right.", "\\sum_{t\\ge1} r^{*}_t=\\frac{0.4\\times(-20\\%)}{1-0.6}=-20\\%"]
- ]},
- {"n": "Geltner unsmoothing", "tex": "r_t=\\frac{r^{*}_t-\\phi\\,r^{*}_{t-1}}{1-\\phi}", "say": "Invert the moving average: take out the echo of last quarter, then scale up by the weight on news.", "der": [
-  ["Rearrange the smoothing model for the true return.", "(1-\\phi)r_t=r^{*}_t-\\phi r^{*}_{t-1}"],
-  ["Estimate φ as the first-order autocorrelation ρ of reported returns.", "\\hat\\phi=\\rho_1(r^{*})"],
-  ["Reported 2.0% after 3.0%, φ = 0.6.", "r_t=\\frac{2.0-0.6\\times3.0}{0.4}=0.5\\%"]
- ]},
- {"n": "What smoothing does to risk", "tex": "\\sigma=\\sigma^{*}\\sqrt{\\frac{1+\\phi}{1-\\phi}},\\quad \\beta=\\frac{\\beta^{*}}{1-\\phi},\\quad \\rho=\\frac{\\rho^{*}}{\\sqrt{1-\\phi^{2}}}", "say": "Volatility, beta and correlation are all understated by the reported series; mean is not.", "der": [
-  ["Variance of an AR(1) smoother with independent true returns.", "\\operatorname{Var}(r^{*})=\\frac{(1-\\phi)^2}{1-\\phi^2}\\sigma^2=\\frac{1-\\phi}{1+\\phi}\\sigma^2"],
-  ["With φ = 0.6 the reported volatility is exactly half the true figure.", "\\sqrt{0.4/1.6}=0.5"],
-  ["With φ = 0.5, reported 8% volatility is really 13.9%.", "8\\%\\times\\sqrt{3}=13.9\\%"],
-  ["Reported beta 0.4 becomes 0.8; reported correlation 0.5 becomes 0.58.", "\\frac{0.4}{0.5}=0.8,\\ \\frac{0.5}{\\sqrt{0.75}}=0.58"]
- ]},
- {"n": "Dimson (summed) beta", "tex": "\\beta_{\\text{Dimson}}=\\sum_{k=0}^{K}\\beta_k\\ \\text{ from }\\ r^{*}_t=a+\\sum_{k=0}^{K}\\beta_k\\,r_{m,t-k}+\\varepsilon_t", "say": "Regress reported returns on current and lagged market returns and add the coefficients to capture exposure that shows up late.", "der": [
-  ["Same-quarter beta 0.35, one-quarter lag 0.30, two-quarter lag 0.20.", "\\beta=0.35+0.30+0.20=0.85"]
- ]}
-],
-"ex": [
- {"t": "A one-off 20% fall, seen through a smoother", "tag": "From the primer", "lines": [
-  "True value falls **20%** in quarter 1 and is flat afterwards. Reported return = 0.4 × true + 0.6 × last report.",
-  "Reported: **−8.0%**, −4.8%, −2.9%, −1.7%, −1.0%… The worst reported quarter is −8%, two-fifths of the true shock.",
-  "After two years almost all of the 20% has been reported, so the long-run average is right.",
-  "Reported volatility is half the true figure; the series now has strong positive autocorrelation."
- ], "r": "A reader of reported numbers would conclude the asset is half as risky as it is, and would see the loss arrive while listed markets were already recovering.", "src": "Primer ch. 4, Exhibit 4.2, p. 84"},
- {"t": "Sharpe ratio before and after unsmoothing", "tag": "Illustrative", "lines": [
-  "A private credit index reports **9.0%** a year with **3.0%** volatility; cash yields 4.0%.",
-  "Reported Sharpe = (9.0 − 4.0) ÷ 3.0 = **1.67**.",
-  "Autocorrelation φ = 0.7 ⇒ true volatility = 3.0 × √(1.7 ÷ 0.3) = **7.1%**.",
-  "Unsmoothed Sharpe = 5.0 ÷ 7.1 = **0.70**, close to high-yield bonds."
- ], "r": "The return was never the problem; the denominator was."}
-],
-"table": {"t": "Where smoothing comes from, by asset class", "h": ["Asset class", "Main source", "Typical lag", "Market check"], "r": [
- ["Real estate", "Appraisal anchoring; cap rates move only with deals", "2–4 quarters", "Listed REIT prices; NT REIT vs REIT gap"],
- ["Buyout", "Comparable multiples applied with lag; GP discretion", "1–2 quarters", "Secondary prices; listed PE firms"],
- ["Venture", "Held at last round until the next financing", "Until next round", "Down rounds; secondary bids"],
- ["Private credit", "Performing loans held near par", "Until default or amendment", "Listed BDC discounts (median −16% in Dec 2026)"],
- ["Fund of funds", "Marks taken from GP reports", "+1 quarter on top", "None directly"]
-], "cap": "After Exhibit 4.4, Primer ch. 4, p. 86."},
-"desk": [
- "**Smoothing is a property of appraisal, not a flaw to be fixed.** The useful questions are how long the lag is and whether you could be forced to sell before the marks catch up.",
- "**Fair value is an exit price.** ASC 820 and IFRS 13 put private assets in Level 3; judgement sits in comparables, discount rates and timing. The IPEV 2025 guidelines say a recent round price is not a default fair value.",
- "**Market prices are the unsmoothed view.** Secondary bids, listed REITs and BDC share prices show what the marks will become.",
- "**Volatility laundering cuts both ways.** Asness calls low reported volatility a marketed illusion; defenders note that investors who never sell are not exposed to interim prices. Both agree the risk is real for anyone who might need cash."
-],
-"wrong": [
- "**Feeding reported returns into an optimiser.** It will allocate far too much to private assets because their volatility and correlation look low.",
- "**Reading a low Sharpe denominator at face value.** A 3% reported volatility may be 7–9% true volatility.",
- "**Assuming smoothing changes the long-run return.** It changes the path and the measured risk, not the average.",
- "**Using same-period beta for private funds.** Exposure arrives with a lag; sum the lagged betas."
-],
-"links": ["F10", "F3", "TK3", "R1"],
-"recall": [
- ["Write the smoothing model.", "r*ₜ = (1 − φ) rₜ + φ r*ₜ₋₁."],
- ["Unsmooth a 2.0% report after 3.0% with φ = 0.6.", "(2.0 − 1.8) ÷ 0.4 = 0.5%."],
- ["With φ = 0.6, how does reported volatility compare with true?", "Exactly half: √(0.4/1.6) = 0.5."],
- ["Name the four forces that smooth private marks.", "Anchoring, staggered appraisals, reporting lags, sticky inputs."],
- ["What is a Dimson beta?", "The sum of betas from regressing returns on current and lagged market returns."]
-],
-"mem": {"cue": "Yesterday's echo", "idea": "A reported private return is mostly yesterday's echo and a little of today's news. Subtract the echo and scale up the news to hear what really happened.", "pic": "rope"}
+ "why": "Private assets have no trade price, so their value is an **estimate that moves partway each quarter**. The reported series is a moving average of the truth: the long-run average is right, but swings look smaller, lag the market and resemble each other. Any risk budget, optimiser or Sharpe ratio fed with raw private returns will overweight private assets. Unsmoothing is the correction.",
+ "flow": {
+  "h": "How a market fall passes through the valuation chain",
+  "s": [
+   [
+    "The true value falls",
+    "A warehouse, company or loan loses 20% of its exit-price value in one quarter."
+   ],
+   [
+    "Appraisers anchor",
+    "With few comparable trades, the valuer starts from last quarter's value and moves it only partway towards the new evidence."
+   ],
+   [
+    "Appraisals are staggered",
+    "If a third of the assets are revalued each quarter, the portfolio blends fresh and stale estimates."
+   ],
+   [
+    "Reports arrive late",
+    "Funds of funds and pensions mark from the GP's quarterly report, weeks or months later; CalPERS and the HKMA use prior-quarter marks."
+   ],
+   [
+    "Sticky inputs hold",
+    "Venture holds at the last round, performing loans at par, cap rates until deals confirm them."
+   ],
+   [
+    "The series looks calm",
+    "The worst reported quarter is −8%, not −20%; the loss is spread over two years and the returns become serially correlated."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "The smoothing model",
+   "tex": "r^{*}_t=(1-\\phi)\\,r_t+\\phi\\,r^{*}_{t-1}",
+   "say": "This quarter's reported return is part true return and part last quarter's report.",
+   "vars": [
+    [
+     "r^{*}_t",
+     "reported (appraisal) return"
+    ],
+    [
+     "r_t",
+     "true underlying return"
+    ],
+    [
+     "\\phi",
+     "smoothing weight on the past, typically 0.5–0.8"
+    ]
+   ],
+   "der": [
+    [
+     "A one-off true fall of −20% in quarter 1 with φ = 0.6.",
+     "r^{*}_1=0.4\\times(-20\\%)=-8.0\\%"
+    ],
+    [
+     "Next quarter the true return is zero, but the echo remains.",
+     "r^{*}_2=0.6\\times(-8.0\\%)=-4.8\\%"
+    ],
+    [
+     "And again.",
+     "r^{*}_3=-2.9\\%,\\quad r^{*}_4=-1.7\\%"
+    ],
+    [
+     "The sum converges to the true loss, so the mean is right.",
+     "\\sum_{t\\ge1} r^{*}_t=\\frac{0.4\\times(-20\\%)}{1-0.6}=-20\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Geltner unsmoothing",
+   "tex": "r_t=\\frac{r^{*}_t-\\phi\\,r^{*}_{t-1}}{1-\\phi}",
+   "say": "Invert the moving average: take out the echo of last quarter, then scale up by the weight on news.",
+   "der": [
+    [
+     "Rearrange the smoothing model for the true return.",
+     "(1-\\phi)r_t=r^{*}_t-\\phi r^{*}_{t-1}"
+    ],
+    [
+     "Estimate φ as the first-order autocorrelation ρ of reported returns.",
+     "\\hat\\phi=\\rho_1(r^{*})"
+    ],
+    [
+     "Reported 2.0% after 3.0%, φ = 0.6.",
+     "r_t=\\frac{2.0-0.6\\times3.0}{0.4}=0.5\\%"
+    ]
+   ]
+  },
+  {
+   "n": "What smoothing does to risk",
+   "tex": "\\sigma=\\sigma^{*}\\sqrt{\\frac{1+\\phi}{1-\\phi}},\\quad \\beta=\\frac{\\beta^{*}}{1-\\phi},\\quad \\rho=\\frac{\\rho^{*}}{\\sqrt{1-\\phi^{2}}}",
+   "say": "Volatility, beta and correlation are all understated by the reported series; mean is not.",
+   "der": [
+    [
+     "Variance of an AR(1) smoother with independent true returns.",
+     "\\operatorname{Var}(r^{*})=\\frac{(1-\\phi)^2}{1-\\phi^2}\\sigma^2=\\frac{1-\\phi}{1+\\phi}\\sigma^2"
+    ],
+    [
+     "With φ = 0.6 the reported volatility is exactly half the true figure.",
+     "\\sqrt{0.4/1.6}=0.5"
+    ],
+    [
+     "With φ = 0.5, reported 8% volatility is really 13.9%.",
+     "8\\%\\times\\sqrt{3}=13.9\\%"
+    ],
+    [
+     "Reported beta 0.4 becomes 0.8; reported correlation 0.5 becomes 0.58.",
+     "\\frac{0.4}{0.5}=0.8,\\ \\frac{0.5}{\\sqrt{0.75}}=0.58"
+    ]
+   ]
+  },
+  {
+   "n": "Dimson (summed) beta",
+   "tex": "\\beta_{\\text{Dimson}}=\\sum_{k=0}^{K}\\beta_k\\ \\text{ from }\\ r^{*}_t=a+\\sum_{k=0}^{K}\\beta_k\\,r_{m,t-k}+\\varepsilon_t",
+   "say": "Regress reported returns on current and lagged market returns and add the coefficients to capture exposure that shows up late.",
+   "der": [
+    [
+     "Regress reported returns on the market this quarter and two lagged quarters.",
+     "\\beta_0=0.35,\\ \\beta_1=0.30,\\ \\beta_2=0.20"
+    ],
+    [
+     "A same-quarter regression sees only the first term.",
+     "\\beta_{naive}=0.35"
+    ],
+    [
+     "Dimson adds exposure that shows up late.",
+     "\\beta=0.35+0.30+0.20=0.85"
+    ],
+    [
+     "Understatement from smoothing.",
+     "0.85-0.35=0.50"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "A one-off 20% fall, seen through a smoother",
+   "tag": "From the primer",
+   "lines": [
+    "True value falls **20%** in quarter 1 and is flat afterwards. Reported return = 0.4 × true + 0.6 × last report.",
+    "Reported: **−8.0%**, −4.8%, −2.9%, −1.7%, −1.0%… The worst reported quarter is −8%, two-fifths of the true shock.",
+    "After two years almost all of the 20% has been reported, so the long-run average is right.",
+    "Reported volatility is half the true figure; the series now has strong positive autocorrelation."
+   ],
+   "r": "A reader of reported numbers would conclude the asset is half as risky as it is, and would see the loss arrive while listed markets were already recovering.",
+   "src": "Primer ch. 4, Exhibit 4.2, p. 84"
+  },
+  {
+   "t": "Sharpe ratio before and after unsmoothing",
+   "tag": "Illustrative",
+   "lines": [
+    "A private credit index reports **9.0%** a year with **3.0%** volatility; cash yields 4.0%.",
+    "Reported Sharpe = (9.0 − 4.0) ÷ 3.0 = **1.67**.",
+    "Autocorrelation φ = 0.7 ⇒ true volatility = 3.0 × √(1.7 ÷ 0.3) = **7.1%**.",
+    "Unsmoothed Sharpe = 5.0 ÷ 7.1 = **0.70**, close to high-yield bonds."
+   ],
+   "r": "The return was never the problem; the denominator was."
+  }
+ ],
+ "table": {
+  "t": "Where smoothing comes from, by asset class",
+  "h": [
+   "Asset class",
+   "Main source",
+   "Typical lag",
+   "Market check"
+  ],
+  "r": [
+   [
+    "Real estate",
+    "Appraisal anchoring; cap rates move only with deals",
+    "2–4 quarters",
+    "Listed REIT prices; NT REIT vs REIT gap"
+   ],
+   [
+    "Buyout",
+    "Comparable multiples applied with lag; GP discretion",
+    "1–2 quarters",
+    "Secondary prices; listed PE firms"
+   ],
+   [
+    "Venture",
+    "Held at last round until the next financing",
+    "Until next round",
+    "Down rounds; secondary bids"
+   ],
+   [
+    "Private credit",
+    "Performing loans held near par",
+    "Until default or amendment",
+    "Listed BDC discounts (median −16% in Dec 2026)"
+   ],
+   [
+    "Fund of funds",
+    "Marks taken from GP reports",
+    "+1 quarter on top",
+    "None directly"
+   ]
+  ],
+  "cap": "After Exhibit 4.4, Primer ch. 4, p. 86."
+ },
+ "desk": [
+  "**Smoothing is a property of appraisal, not a flaw to be fixed.** The useful questions are how long the lag is and whether you could be forced to sell before the marks catch up.",
+  "**Fair value is an exit price.** ASC 820 and IFRS 13 put private assets in Level 3; judgement sits in comparables, discount rates and timing. The IPEV 2025 guidelines say a recent round price is not a default fair value.",
+  "**Market prices are the unsmoothed view.** Secondary bids, listed REITs and BDC share prices show what the marks will become.",
+  "**Volatility laundering cuts both ways.** Asness calls low reported volatility a marketed illusion; defenders note that investors who never sell are not exposed to interim prices. Both agree the risk is real for anyone who might need cash."
+ ],
+ "wrong": [
+  "**Feeding reported returns into an optimiser.** It will allocate far too much to private assets because their volatility and correlation look low.",
+  "**Reading a low Sharpe denominator at face value.** A 3% reported volatility may be 7–9% true volatility.",
+  "**Assuming smoothing changes the long-run return.** It changes the path and the measured risk, not the average.",
+  "**Using same-period beta for private funds.** Exposure arrives with a lag; sum the lagged betas."
+ ],
+ "links": [
+  "F10",
+  "F3",
+  "TK3",
+  "R1"
+ ],
+ "recall": [
+  [
+   "Write the smoothing model.",
+   "r*ₜ = (1 − φ) rₜ + φ r*ₜ₋₁."
+  ],
+  [
+   "Unsmooth a 2.0% report after 3.0% with φ = 0.6.",
+   "(2.0 − 1.8) ÷ 0.4 = 0.5%."
+  ],
+  [
+   "With φ = 0.6, how does reported volatility compare with true?",
+   "Exactly half: √(0.4/1.6) = 0.5."
+  ],
+  [
+   "Name the four forces that smooth private marks.",
+   "Anchoring, staggered appraisals, reporting lags, sticky inputs."
+  ],
+  [
+   "What is a Dimson beta?",
+   "The sum of betas from regressing returns on current and lagged market returns."
+  ]
+ ],
+ "mem": {
+  "cue": "Yesterday's echo",
+  "idea": "A reported private return is mostly yesterday's echo and a little of today's news. Subtract the echo and scale up the news to hear what really happened.",
+  "pic": "rope"
+ }
 }

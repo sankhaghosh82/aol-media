@@ -1,212 +1,215 @@
 {
-"why": "Has private equity beaten the stock market after fees? The careful answer is **yes on average, by less than the marketing says, and less than before**. Brown, Lundblad and Volckmann find a Kaplan–Schoar PME of **1.16** for North American buyout funds of 1988–2019 vintages, about **4% a year** over a fund's life. The edge roughly halves against size- and sector-matched benchmarks. It was largest for 2000–2005 vintages and close to zero for 2006–2010. Dispersion is wide, persistence has faded in buyouts, and fund reporting can flatter: a subscription line can push net IRR above gross. This page derives the PME, converts it to an annual rate, places Harbourstone VI, and adds the governance and ESG data LPs now ask for.",
-"flow": {
-"h": "Measure against the market, then ask who is in charge",
-"s": [
-[
-"IRR",
-"Absolute: what the LP earned. Sensitive to timing and to subscription lines."
-],
-[
-"PME",
-"Relative: invest every call in the index, sell at every distribution, compare."
-],
-[
-"Risk",
-"Match size, sector and leverage; buyout beta about 1, venture well above."
-],
-[
-"Dispersion",
-"Upper to lower quartile net IRR gap **8–15 points** in every vintage 2007–2022."
-],
-[
-"Persistence",
-"Faded in buyout since 2000 except at the bottom; still present in venture."
-],
-[
-"Governance",
-"Board control is the claim; EDCI gives a common ESG data set across about **10,000** companies."
-]
-]
-},
-"maths": [
-{
-"n": "Kaplan–Schoar PME",
-"tex": "\\mathrm{PME}=\\frac{\\sum_t D_t\\,\\frac{I_T}{I_t}+\\mathrm{NAV}_T}{\\sum_t C_t\\,\\frac{I_T}{I_t}}",
-"say": "Grow every distribution and every call by the index to the same date. A ratio above 1 means the fund beat the index.",
-"vars": [
-[
-"I_t",
-"index level at date t"
-],
-[
-"D_t,C_t",
-"distributions and calls"
-]
-],
-"der": [
-[
-"Brown, Lundblad and Volckmann, buyout 1988–2019.",
-"1.16"
-],
-[
-"Harbourstone VI against MSCI ACWI.",
-"0.87"
-],
-[
-"Shortfall on $5,745.6m called.",
-"\\$1{,}271.6\\text{m}"
-]
-]
-},
-{
-"n": "From a ratio to a yearly rate",
-"tex": "d=\\frac{\\ln\\mathrm{PME}}{\\ln(1+\\alpha)}\\quad\\Leftrightarrow\\quad \\alpha=\\mathrm{PME}^{1/d}-1",
-"say": "A lifetime ratio becomes an annual excess return once you know the fund's duration, about four years.",
-"vars": [
-[
-"d",
-"duration in years"
-],
-[
-"\\alpha",
-"direct alpha, a year"
-]
-],
-"der": [
-[
-"PME 1.16, direct alpha 4.0%.",
-"d=\\ln1.16\\div\\ln1.04=3.8"
-],
-[
-"PME 1.20 over four years.",
-"\\alpha\\approx4.7\\%"
-]
-]
-},
-{
-"n": "The subscription-line effect",
-"tex": "\\mathrm{IRR}_{\\text{net}}>\\mathrm{IRR}_{\\text{gross}}\\ \\text{only if LP cash goes in later than the fund's}",
-"say": "Borrowing to delay capital calls shortens the LP's holding period and raises IRR without changing the money multiple.",
-"vars": [],
-"der": [
-[
-"GTCR Fund XIV, calls up to 270 days late.",
-"62.3\\%\\ \\text{net vs}\\ 44.0\\%\\ \\text{gross}"
-],
-[
-"GIPS: show both unless repaid within.",
-"120\\text{ days}"
-]
-]
-},
-{
-"n": "Size and dispersion",
-"tex": "\\frac{\\mathrm{PME}_{\\text{small}}}{\\mathrm{PME}_{\\text{large}}}=\\frac{1.38}{1.28}",
-"say": "Smaller funds have a slightly higher average and a much wider spread.",
-"vars": [],
-"der": [
-[
-"IPC smallest vs largest quartile.",
-"1.078\\Rightarrow+7.8\\%"
-],
-[
-"Deal IRR interquartile range, small vs large.",
-"49.3\\ \\text{vs}\\ 37.9\\text{ pts}"
-]
-]
-}
-],
-"ex": [
-{
-"t": "The vintage record",
-"tag": "From the primer",
-"lines": [
-"Harris, Jenkinson and Kaplan (2016), capital-weighted buyout PMEs: **1.25** (1984–99), **1.46** (2000–05), **1.00** (2006–10).",
-"Venture: **1.78**, 0.96 and 1.05: six 1990s vintages carry the long-run average.",
-"Cambridge Associates US PE, ten years to June 2026: **15.01%** a year against 13.86% for the ACWI equivalent (+115 bps); five years: **−527 bps**.",
-"Median net IRR of 2021 buyout funds: **10.8%** (LP Data)."
-],
-"r": "The edge exists but depends on the vintage, the benchmark and the horizon."
-},
-{
-"t": "Placing Harbourstone VI and reading Quillon's ESG data",
-"tag": "Illustrative",
-"lines": [
-"Net IRR **8.3%** at end-2025 against an LP Data median of 11.4% for 2019 vintages: third quartile.",
-"KS-PME **0.87**, direct alpha **−3.6%** a year: before fees it only matched world equities.",
-"Quillon 2025 EDCI: Scope 1 **2,083 t**; Scope 2 market-based **8,433 t** (12% green tariffs).",
-"Intensity 10,516 t ÷ $1,410m = **7.46 t per $m** (2024: 8.14); staff turnover **28.9%**."
-],
-"r": "Fees turned parity into a shortfall; the ESG data show what a common template makes comparable."
-}
-],
-"table": {
-"t": "Return spread by fund size, 2009–2013 vintages",
-"h": [
-"Fund size",
-"Top quartile",
-"Median",
-"Bottom quartile",
-"Std. dev."
-],
-"r": [
-[
-"Below $1bn",
-"21.4%",
-"12.6%",
-"7.7%",
-"14.3"
-],
-[
-"Above $5bn",
-"19.0%",
-"14.6%",
-"13.4%",
-"4.9"
-]
-],
-"cap": "PitchBook data to end-2018, via Primer ch. 96."
-},
-"desk": [
-"Ask which benchmark: S&P 500, MSCI ACWI, or small-value with leverage. The answer moves the edge by about half.",
-"Ask for IRR with and without the subscription line; ILPA's template from Q1 2026 requires both.",
-"Top-quartile manager selection was easier when access was the edge: endowments earned nearly **21%** above average in the 1990s (Lerner, Schoar, Wongsunwai).",
-"ESG: EDCI started in 2021 with about $4tn behind it; ILPA became secretariat in 2022 with 195 participants and $22tn."
-],
-"wrong": [
-"**Comparing a fund IRR with an index return.** Use a PME on the same cash flows.",
-"**Reading a PME as an annual figure.** 1.16 over a life of about four years is about 4% a year.",
-"**Picking last fund's top quartile and expecting a repeat.** Buyout persistence has faded since 2000."
-],
-"links": [
-"F6",
-"F7",
-"PE1",
-"PE6",
-"PE7"
-],
-"recall": [
-[
-"What does a KS-PME of 1.16 mean?",
-"16% more money than the index on the same cash flows, about 4% a year."
-],
-[
-"Which buyout vintages did best and worst in Harris–Jenkinson–Kaplan?",
-"2000–05 best (1.46); 2006–10 matched the index (1.00)."
-],
-[
-"How can net IRR exceed gross IRR?",
-"A subscription line delays LP calls, so LP money is invested for less time."
-],
-[
-"Where did Harbourstone VI rank?",
-"Third quartile: 8.3% net against an 11.4% median; PME 0.87."
-]
-],
-"mem": {
-"cue": "Beat the market on the same cash flows, then halve it for risk",
-"idea": "Judge PE with a PME against a matched benchmark, mind the vintage, and expect wide dispersion.",
-"pic": "scale"
-}
+ "why": "Has private equity beaten the stock market after fees? The careful answer is **yes on average, by less than the marketing says, and less than before**. Brown, Lundblad and Volckmann find a Kaplan–Schoar PME of **1.16** for North American buyout funds of 1988–2019 vintages, about **4% a year** over a fund's life. The edge roughly halves against size- and sector-matched benchmarks. It was largest for 2000–2005 vintages and close to zero for 2006–2010. Dispersion is wide, persistence has faded in buyouts, and fund reporting can flatter: a subscription line can push net IRR above gross. This page derives the PME, converts it to an annual rate, places Harbourstone VI, and adds the governance and ESG data LPs now ask for.",
+ "flow": {
+  "h": "Measure against the market, then ask who is in charge",
+  "s": [
+   [
+    "IRR",
+    "Absolute: what the LP earned. Sensitive to timing and to subscription lines."
+   ],
+   [
+    "PME",
+    "Relative: invest every call in the index, sell at every distribution, compare."
+   ],
+   [
+    "Risk",
+    "Match size, sector and leverage; buyout beta about 1, venture well above."
+   ],
+   [
+    "Dispersion",
+    "Upper to lower quartile net IRR gap **8–15 points** in every vintage 2007–2022."
+   ],
+   [
+    "Persistence",
+    "Faded in buyout since 2000 except at the bottom; still present in venture."
+   ],
+   [
+    "Governance",
+    "Board control is the claim; EDCI gives a common ESG data set across about **10,000** companies."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Kaplan–Schoar PME",
+   "tex": "\\mathrm{PME}=\\frac{\\sum_t D_t\\,\\frac{I_T}{I_t}+\\mathrm{NAV}_T}{\\sum_t C_t\\,\\frac{I_T}{I_t}}",
+   "say": "Grow every distribution and every call by the index to the same date. A ratio above 1 means the fund beat the index.",
+   "vars": [
+    [
+     "I_t",
+     "index level at date t"
+    ],
+    [
+     "D_t,C_t",
+     "distributions and calls"
+    ]
+   ],
+   "der": [
+    [
+     "Brown, Lundblad and Volckmann, buyout 1988–2019.",
+     "1.16"
+    ],
+    [
+     "Harbourstone VI against MSCI ACWI.",
+     "0.87"
+    ],
+    [
+     "Shortfall on $5,745.6m called.",
+     "\\$1{,}271.6\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "From a ratio to a yearly rate",
+   "tex": "d=\\frac{\\ln\\mathrm{PME}}{\\ln(1+\\alpha)}\\quad\\Leftrightarrow\\quad \\alpha=\\mathrm{PME}^{1/d}-1",
+   "say": "A lifetime ratio becomes an annual excess return once you know the fund's duration, about four years.",
+   "vars": [
+    [
+     "d",
+     "duration in years"
+    ],
+    [
+     "\\alpha",
+     "direct alpha, a year"
+    ]
+   ],
+   "der": [
+    [
+     "PME 1.16, direct alpha 4.0%.",
+     "d=\\ln1.16\\div\\ln1.04=3.8"
+    ],
+    [
+     "PME 1.20 over four years.",
+     "\\alpha\\approx4.7\\%"
+    ]
+   ]
+  },
+  {
+   "n": "The subscription-line effect",
+   "tex": "\\mathrm{IRR}_{\\text{net}}>\\mathrm{IRR}_{\\text{gross}}\\ \\text{only if LP cash goes in later than the fund's}",
+   "say": "Borrowing to delay capital calls shortens the LP's holding period and raises IRR without changing the money multiple.",
+   "vars": [],
+   "der": [
+    [
+     "GTCR Fund XIV, calls up to 270 days late.",
+     "62.3\\%\\ \\text{net vs}\\ 44.0\\%\\ \\text{gross}"
+    ],
+    [
+     "GIPS: show both unless repaid within.",
+     "120\\text{ days}"
+    ]
+   ]
+  },
+  {
+   "n": "Size and dispersion",
+   "tex": "\\frac{\\mathrm{PME}_{\\text{small}}}{\\mathrm{PME}_{\\text{large}}}=\\frac{1.38}{1.28}",
+   "say": "Smaller funds have a slightly higher average and a much wider spread.",
+   "vars": [],
+   "der": [
+    [
+     "IPC smallest vs largest quartile.",
+     "1.078\\Rightarrow+7.8\\%"
+    ],
+    [
+     "Deal IRR interquartile range, small vs large.",
+     "49.3\\ \\text{vs}\\ 37.9\\text{ pts}"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The vintage record",
+   "tag": "From the primer",
+   "lines": [
+    "Harris, Jenkinson and Kaplan (2016), capital-weighted buyout PMEs: **1.25** (1984–99), **1.46** (2000–05), **1.00** (2006–10).",
+    "Venture: **1.78**, 0.96 and 1.05: six 1990s vintages carry the long-run average.",
+    "Cambridge Associates US PE, ten years to June 2026: **15.01%** a year against 13.86% for the ACWI equivalent (+115 bps); five years: **−527 bps**.",
+    "Median net IRR of 2021 buyout funds: **10.8%** (LP Data)."
+   ],
+   "r": "The edge exists but depends on the vintage, the benchmark and the horizon."
+  },
+  {
+   "t": "Placing Harbourstone VI and reading Quillon's ESG data",
+   "tag": "Illustrative",
+   "lines": [
+    "Net IRR **8.3%** at end-2025 against an LP Data median of 11.4% for 2019 vintages: third quartile.",
+    "KS-PME **0.87**, direct alpha **−3.6%** a year: before fees it only matched world equities.",
+    "Quillon 2025 EDCI: Scope 1 **2,083 t**; Scope 2 market-based **8,433 t** (12% green tariffs).",
+    "Intensity 10,516 t ÷ $1,410m = **7.46 t per $m** (2024: 8.14); staff turnover **28.9%**."
+   ],
+   "r": "Fees turned parity into a shortfall; the ESG data show what a common template makes comparable."
+  }
+ ],
+ "table": {
+  "t": "Return spread by fund size, 2009–2013 vintages",
+  "h": [
+   "Fund size",
+   "Top quartile",
+   "Median",
+   "Bottom quartile",
+   "Std. dev.",
+   "Top − bottom"
+  ],
+  "r": [
+   [
+    "Below $1bn",
+    "21.4%",
+    "12.6%",
+    "7.7%",
+    "14.3",
+    "13.7 pts"
+   ],
+   [
+    "Above $5bn",
+    "19.0%",
+    "14.6%",
+    "13.4%",
+    "4.9",
+    "5.6 pts"
+   ]
+  ],
+  "cap": "PitchBook data to end-2018, via Primer ch. 96; spread our calculation."
+ },
+ "desk": [
+  "Ask which benchmark: S&P 500, MSCI ACWI, or small-value with leverage. The answer moves the edge by about half.",
+  "Ask for IRR with and without the subscription line; ILPA's template from Q1 2026 requires both.",
+  "Top-quartile manager selection was easier when access was the edge: endowments earned nearly **21%** above average in the 1990s (Lerner, Schoar, Wongsunwai).",
+  "ESG: EDCI started in 2021 with about $4tn behind it; ILPA became secretariat in 2022 with 195 participants and $22tn."
+ ],
+ "wrong": [
+  "**Comparing a fund IRR with an index return.** Use a PME on the same cash flows.",
+  "**Reading a PME as an annual figure.** 1.16 over a life of about four years is about 4% a year.",
+  "**Picking last fund's top quartile and expecting a repeat.** Buyout persistence has faded since 2000."
+ ],
+ "links": [
+  "F6",
+  "F7",
+  "PE1",
+  "PE6",
+  "PE7"
+ ],
+ "recall": [
+  [
+   "What does a KS-PME of 1.16 mean?",
+   "16% more money than the index on the same cash flows, about 4% a year."
+  ],
+  [
+   "Which buyout vintages did best and worst in Harris–Jenkinson–Kaplan?",
+   "2000–05 best (1.46); 2006–10 matched the index (1.00)."
+  ],
+  [
+   "How can net IRR exceed gross IRR?",
+   "A subscription line delays LP calls, so LP money is invested for less time."
+  ],
+  [
+   "Where did Harbourstone VI rank?",
+   "Third quartile: 8.3% net against an 11.4% median; PME 0.87."
+  ]
+ ],
+ "mem": {
+  "cue": "Beat the market on the same cash flows, then halve it for risk",
+  "idea": "Judge PE with a PME against a matched benchmark, mind the vintage, and expect wide dispersion.",
+  "pic": "scale"
+ }
 }

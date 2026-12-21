@@ -108,8 +108,20 @@
    ],
    "der": [
     [
-     "From 11.5%.",
-     "c^{*}=13.35\\%\\ (+185\\text{ bps})"
+     "With warrants: the loan pays an 11.5% coupon and the pool yields 12.85% once the warrants’ expected value is counted.",
+     "IRR_{with}=12.85\\%"
+    ],
+    [
+     "Strip the warrants and raise the coupon until the pool yields the same.",
+     "IRR_{no\\,warrant}(c^{*})=12.85\\%"
+    ],
+    [
+     "Solving gives the equivalent coupon.",
+     "c^{*}=13.35\\%"
+    ],
+    [
+     "The warrant is worth the coupon gap.",
+     "13.35\\%-11.50\\%=1.85\\%=185\\text{ bps a year}"
     ]
    ]
   }

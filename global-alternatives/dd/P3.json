@@ -1,234 +1,242 @@
 {
-"why": "Behind every fund brand sit **three legal businesses**: the management company that employs people and earns fees, the general partner that legally controls each fund, and the carry vehicle that holds the profit share. The split keeps a steady fee business apart from a volatile profit share, ring-fences liability, and lets carry be divided as **points**. Knowing who sits where explains partner pay, key-person clauses and why most staff are not investors. This page values a carry point and draws Harbourstone's 750-person organisation.",
-"flow": {
-"h": "How a firm is wired",
-"s": [
-[
-"Management company",
-"Employs staff, signs leases, earns the **management fee**; pays salaries and bonuses."
-],
-[
-"General partner",
-"Controls the fund, makes decisions, bears unlimited liability (usually ring-fenced in an SPV)."
-],
-[
-"Carry vehicle",
-"Receives carried interest and allocates it by **points**, with vesting and leaver terms."
-],
-[
-"The GP commitment",
-"Partners put in **1–3%** of the fund so their own money is at risk."
-],
-[
-"The people",
-"Investment professionals are only about **31–45%** of staff; operations, IR, finance, legal and data are the rest."
-],
-[
-"The timing",
-"Fees arrive every year; Harbourstone VI's carry of $976.3m is paid mostly in 2029–2030."
-]
-]
-},
-"maths": [
-{
-"n": "Value of one carry point",
-"tex": "v=\\frac{K\\,(1-\\phi)}{P}",
-"say": "The carry pool K, less the share φ the firm keeps, divided across P points.",
-"vars": [
-[
-"K",
-"expected carry pool"
-],
-[
-"\\phi",
-"share retained by the firm"
-],
-[
-"P",
-"points in issue"
-]
-],
-"der": [
-[
-"Harbourstone VI: K = $976.3m, φ = 30%, 1,000 points.",
-"v=\\frac{976.3\\times0.70}{1{,}000}"
-],
-[
-"Per point.",
-"v=\\$0.683\\text{m}"
-],
-[
-"A principal with 25 points.",
-"25\\times0.683=\\$17.1\\text{m}"
-]
-]
-},
-{
-"n": "Partner pay",
-"tex": "\\text{Pay}=\\underbrace{w+b}_{\\text{fees}}+n\\,v",
-"say": "Salary w and bonus b come from fees and arrive now; n carry points worth v each arrive years later, if the fund performs and the partner stays.",
-"vars": [
-[
-"n",
-"points held"
-],
-[
-"v",
-"value per point at realisation"
-]
-],
-"der": [
-[
-"Fees fund the present.",
-"w+b\\ \\text{paid yearly}"
-],
-[
-"Carry is deferred 5–10 years and vests.",
-"n\\,v\\ \\text{conditional}"
-]
-]
-},
-{
-"n": "Pyramid and leverage of the team",
-"tex": "\\text{Leverage}=\\frac{N-N_P}{N_P}",
-"say": "Professionals per partner: how many people each senior deal-maker leads.",
-"vars": [
-[
-"N",
-"team size"
-],
-[
-"N_P",
-"partners and MDs"
-]
-],
-"der": [
-[
-"Harbourstone buyout: 105 people, 14 partners.",
-"\\frac{105-14}{14}=6.5"
-],
-[
-"Assets per buyout professional.",
-"\\frac{\\$62\\text{bn}}{105}=\\$590\\text{m}"
-],
-[
-"Investment staff share of the firm.",
-"\\frac{260}{750}=34.7\\%"
-]
-]
-}
-],
-"ex": [
-{
-"t": "Harbourstone's 750 people, end-2025",
-"tag": "Illustrative",
-"lines": [
-"$140bn AUM: buyout $62bn, credit $45bn, real estate $19bn, infrastructure $14bn.",
-"260 investment professionals (**34.7%**): buyout 105, credit 90, real estate 35, infrastructure 30; $538.5m per professional.",
-"The other 490: portfolio operations 35, capital formation and IR 75, finance and fund accounting 120, legal and compliance 45, technology and data 90, operations and executive 125.",
-"Offices: New York 430, London 160, Hong Kong 75, Singapore 45, Tokyo 40.",
-"Buyout pyramid: 14 partners and MDs, 20 principals, 22 VPs, 30 associates, 19 analysts: **6.5** per partner."
-],
-"r": "Between one and two people support every investor at a large firm, which is why margins depend on scale.",
-"src": "Primer ch. 28, worked example, pp. 518–519"
-},
-{
-"t": "A principal's carry in Harbourstone VI",
-"tag": "Illustrative",
-"lines": [
-"Expected carry pool **$976.3m** against $688.3m of lifetime fees.",
-"Firm keeps 30%; 1,000 points: $0.683m a point.",
-"25 points: about **$17.1m**, vesting over about five years, forfeited on bad leaver.",
-"Paid only after LPs receive capital plus the 8% preferred return: mostly 2029–2030."
-],
-"r": "Carry is long-dated, conditional and back-ended. It ties people to the fund for its whole life.",
-"src": "Primer ch. 28, p. 513 and module P3"
-}
-],
-"table": {
-"h": [
-"Firm (2025)",
-"All staff",
-"Investment professionals"
-],
-"r": [
-[
-"Carlyle",
-"2,500+",
-"770"
-],
-[
-"KKR asset management",
-"2,705",
-"about 980"
-],
-[
-"TPG",
-"1,900+",
-"about 690 (incl. operations)"
-],
-[
-"Bridgepoint",
-"542 FTE",
-"243"
-],
-[
-"CVC",
-"1,507 FTE",
-"577"
-],
-[
-"Ares",
-"4,250+",
-"1,650+"
-],
-[
-"Harbourstone (illustrative)",
-"750",
-"260"
-]
-],
-"cap": "Investment professionals are about 31–45% of staff. Annual reports and 10-K filings for 2025, via Primer ch. 28, Exhibit 28.4."
-},
-"desk": [
-"**Key-person clauses name individuals.** Losing them can suspend the investment period.",
-"**Entities sit in different places.** SEC adviser rules, AIFMD and carry taxation shape where each entity is domiciled.",
-"**Operating partners** improve companies rather than buy them: KKR Capstone has about 100 professionals.",
-"**Carry retention by the firm** funds future hires and the firm's own balance sheet."
-],
-"wrong": [
-"**Assuming the brand is one balance sheet.** Claims, regulation and tax sit at entity level.",
-"**Counting carry as income when the fund marks up.** It is paid on realisation and can be clawed back.",
-"**Thinking most staff are deal-makers.** Most support investors, funds and systems.",
-"**Ignoring vesting.** A partner who leaves early can forfeit most unvested points."
-],
-"links": [
-"P4",
-"F9",
-"P5",
-"F11"
-],
-"recall": [
-[
-"Three legal businesses in a private markets firm?",
-"Management company, general partner, carry vehicle."
-],
-[
-"Value of a point: pool $976.3m, firm keeps 30%, 1,000 points?",
-"$0.683m."
-],
-[
-"Investment professionals as a share of staff at large managers?",
-"About 31–45%."
-],
-[
-"Typical GP commitment?",
-"1–3% of the fund."
-]
-],
-"mem": {
-"cue": "Fees pay salaries, carry pays partners, GP holds the pen",
-"idea": "Three entities: the fee business, the controlling partner, and the profit share split by points.",
-"pic": "tree"
-}
+ "why": "Behind every fund brand sit **three legal businesses**: the management company that employs people and earns fees, the general partner that legally controls each fund, and the carry vehicle that holds the profit share. The split keeps a steady fee business apart from a volatile profit share, ring-fences liability, and lets carry be divided as **points**. Knowing who sits where explains partner pay, key-person clauses and why most staff are not investors. This page values a carry point and draws Harbourstone's 750-person organisation.",
+ "flow": {
+  "h": "How a firm is wired",
+  "s": [
+   [
+    "Management company",
+    "Employs staff, signs leases, earns the **management fee**; pays salaries and bonuses."
+   ],
+   [
+    "General partner",
+    "Controls the fund, makes decisions, bears unlimited liability (usually ring-fenced in an SPV)."
+   ],
+   [
+    "Carry vehicle",
+    "Receives carried interest and allocates it by **points**, with vesting and leaver terms."
+   ],
+   [
+    "The GP commitment",
+    "Partners put in **1–3%** of the fund so their own money is at risk."
+   ],
+   [
+    "The people",
+    "Investment professionals are only about **31–45%** of staff; operations, IR, finance, legal and data are the rest."
+   ],
+   [
+    "The timing",
+    "Fees arrive every year; Harbourstone VI's carry of $976.3m is paid mostly in 2029–2030."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Value of one carry point",
+   "tex": "v=\\frac{K\\,(1-\\phi)}{P}",
+   "say": "The carry pool K, less the share φ the firm keeps, divided across P points.",
+   "vars": [
+    [
+     "K",
+     "expected carry pool"
+    ],
+    [
+     "\\phi",
+     "share retained by the firm"
+    ],
+    [
+     "P",
+     "points in issue"
+    ]
+   ],
+   "der": [
+    [
+     "Harbourstone VI: K = $976.3m, φ = 30%, 1,000 points.",
+     "v=\\frac{976.3\\times0.70}{1{,}000}"
+    ],
+    [
+     "Per point.",
+     "v=\\$0.683\\text{m}"
+    ],
+    [
+     "A principal with 25 points.",
+     "25\\times0.683=\\$17.1\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Partner pay",
+   "tex": "\\text{Pay}=\\underbrace{w+b}_{\\text{fees}}+n\\,v",
+   "say": "Salary w and bonus b come from fees and arrive now; n carry points worth v each arrive years later, if the fund performs and the partner stays.",
+   "vars": [
+    [
+     "n",
+     "points held"
+    ],
+    [
+     "v",
+     "value per point at realisation"
+    ]
+   ],
+   "der": [
+    [
+     "Salary and bonus from fees, paid yearly (illustrative).",
+     "w+b=\\$1.0\\text{m}"
+    ],
+    [
+     "Carry pool: 20% of $1bn of fund profit.",
+     "0.2\\times1{,}000=\\$200\\text{m}"
+    ],
+    [
+     "Partner holds 5 of 100 points.",
+     "n\\,v=5\\times\\$2\\text{m}=\\$10\\text{m}"
+    ],
+    [
+     "Carry arrives 5–10 years later, vests and depends on performance.",
+     "n\\,v\\ \\text{conditional}"
+    ]
+   ]
+  },
+  {
+   "n": "Pyramid and leverage of the team",
+   "tex": "\\text{Leverage}=\\frac{N-N_P}{N_P}",
+   "say": "Professionals per partner: how many people each senior deal-maker leads.",
+   "vars": [
+    [
+     "N",
+     "team size"
+    ],
+    [
+     "N_P",
+     "partners and MDs"
+    ]
+   ],
+   "der": [
+    [
+     "Harbourstone buyout: 105 people, 14 partners.",
+     "\\frac{105-14}{14}=6.5"
+    ],
+    [
+     "Assets per buyout professional.",
+     "\\frac{\\$62\\text{bn}}{105}=\\$590\\text{m}"
+    ],
+    [
+     "Investment staff share of the firm.",
+     "\\frac{260}{750}=34.7\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Harbourstone's 750 people, end-2025",
+   "tag": "Illustrative",
+   "lines": [
+    "$140bn AUM: buyout $62bn, credit $45bn, real estate $19bn, infrastructure $14bn.",
+    "260 investment professionals (**34.7%**): buyout 105, credit 90, real estate 35, infrastructure 30; $538.5m per professional.",
+    "The other 490: portfolio operations 35, capital formation and IR 75, finance and fund accounting 120, legal and compliance 45, technology and data 90, operations and executive 125.",
+    "Offices: New York 430, London 160, Hong Kong 75, Singapore 45, Tokyo 40.",
+    "Buyout pyramid: 14 partners and MDs, 20 principals, 22 VPs, 30 associates, 19 analysts: **6.5** per partner."
+   ],
+   "r": "Between one and two people support every investor at a large firm, which is why margins depend on scale.",
+   "src": "Primer ch. 28, worked example, pp. 518–519"
+  },
+  {
+   "t": "A principal's carry in Harbourstone VI",
+   "tag": "Illustrative",
+   "lines": [
+    "Expected carry pool **$976.3m** against $688.3m of lifetime fees.",
+    "Firm keeps 30%; 1,000 points: $0.683m a point.",
+    "25 points: about **$17.1m**, vesting over about five years, forfeited on bad leaver.",
+    "Paid only after LPs receive capital plus the 8% preferred return: mostly 2029–2030."
+   ],
+   "r": "Carry is long-dated, conditional and back-ended. It ties people to the fund for its whole life.",
+   "src": "Primer ch. 28, p. 513 and module P3"
+  }
+ ],
+ "table": {
+  "h": [
+   "Firm (2025)",
+   "All staff",
+   "Investment professionals"
+  ],
+  "r": [
+   [
+    "Carlyle",
+    "2,500+",
+    "770"
+   ],
+   [
+    "KKR asset management",
+    "2,705",
+    "about 980"
+   ],
+   [
+    "TPG",
+    "1,900+",
+    "about 690 (incl. operations)"
+   ],
+   [
+    "Bridgepoint",
+    "542 FTE",
+    "243"
+   ],
+   [
+    "CVC",
+    "1,507 FTE",
+    "577"
+   ],
+   [
+    "Ares",
+    "4,250+",
+    "1,650+"
+   ],
+   [
+    "Harbourstone (illustrative)",
+    "750",
+    "260"
+   ]
+  ],
+  "cap": "Investment professionals are about 31–45% of staff. Annual reports and 10-K filings for 2025, via Primer ch. 28, Exhibit 28.4."
+ },
+ "desk": [
+  "**Key-person clauses name individuals.** Losing them can suspend the investment period.",
+  "**Entities sit in different places.** SEC adviser rules, AIFMD and carry taxation shape where each entity is domiciled.",
+  "**Operating partners** improve companies rather than buy them: KKR Capstone has about 100 professionals.",
+  "**Carry retention by the firm** funds future hires and the firm's own balance sheet."
+ ],
+ "wrong": [
+  "**Assuming the brand is one balance sheet.** Claims, regulation and tax sit at entity level.",
+  "**Counting carry as income when the fund marks up.** It is paid on realisation and can be clawed back.",
+  "**Thinking most staff are deal-makers.** Most support investors, funds and systems.",
+  "**Ignoring vesting.** A partner who leaves early can forfeit most unvested points."
+ ],
+ "links": [
+  "P4",
+  "F9",
+  "P5",
+  "F11"
+ ],
+ "recall": [
+  [
+   "Three legal businesses in a private markets firm?",
+   "Management company, general partner, carry vehicle."
+  ],
+  [
+   "Value of a point: pool $976.3m, firm keeps 30%, 1,000 points?",
+   "$0.683m."
+  ],
+  [
+   "Investment professionals as a share of staff at large managers?",
+   "About 31–45%."
+  ],
+  [
+   "Typical GP commitment?",
+   "1–3% of the fund."
+  ]
+ ],
+ "mem": {
+  "cue": "Fees pay salaries, carry pays partners, GP holds the pen",
+  "idea": "Three entities: the fee business, the controlling partner, and the profit share split by points.",
+  "pic": "tree"
+ }
 }

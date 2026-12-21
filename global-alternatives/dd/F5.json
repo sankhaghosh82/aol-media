@@ -1,68 +1,237 @@
 {
-"why": "A closed-end fund is a **promise, not a purchase**. The investor commits on day one, pays in when the manager finds deals and is paid back only as companies are sold. Fees start at once, value arrives later, so cumulative cash and early returns dip before they climb. The depth and length of that J decide how much cash an investor must keep ready, how many funds it can commit to and what a secondary buyer will pay.",
-"flow": {"h": "The five stages of a closed-end fund", "s": [
- ["Fundraising", "First to final close, typically 12–18 months; LPs sign commitments, not cheques."],
- ["Investment period", "Up to about six years (KKR's PE funds); the GP calls most of the commitment and charges the fee on commitments."],
- ["Harvest", "Improve and sell companies; the fee steps down to invested capital; distributions pass through the waterfall."],
- ["Extensions", "Usually two one-year extensions, the first at the GP's discretion, later ones with LPAC or LP consent."],
- ["Wind-down", "Residual assets sold, moved to a continuation vehicle or distributed in kind; reserves released; partnership dissolved."]
-]},
-"maths": [
- {"n": "Takahashi–Alexander capital calls", "tex": "C_t=RC_t\\,(CC-PIC_{t-1})", "say": "Each year the GP calls a fraction of whatever is still unfunded, so calls are front-loaded and decay.", "vars": [["CC","capital committed"],["PIC","paid-in capital to date"],["RC_t","rate of contribution in year t"]], "der": [
-  ["Commitment 100, paid in 25, rate of contribution 40%.", "C=0.40\\times(100-25)=30"],
-  ["Unfunded falls geometrically if RC is constant.", "CC-PIC_t=(CC)\\,(1-RC)^{t}"]
- ]},
- {"n": "Distributions rise with age", "tex": "D_t=RD_t\\,NAV_{t-1}(1+G),\\qquad RD_t=\\left(\\frac{t}{L}\\right)^{B}", "say": "The distribution rate starts near zero and accelerates towards the end of the fund's life L; B is the 'bow' that sets how late.", "vars": [["G","annual growth of NAV"],["L","fund life in years"],["B","bow factor, about 2.5"]], "der": [
-  ["Year 6 of a 12-year fund with B = 2.5.", "RD_6=(6/12)^{2.5}=17.7\\%"],
-  ["Prior NAV 120, growth 8%.", "D_6=0.177\\times120\\times1.08=22.9"]
- ]},
- {"n": "NAV roll-forward", "tex": "NAV_t=NAV_{t-1}(1+G)+C_t-D_t", "say": "NAV grows with value creation, rises with calls and drains with distributions.", "der": [
-  ["Using the numbers above.", "NAV_6=120\\times1.08+30-22.9=136.7"]
- ]},
- {"n": "The J-curve in multiples", "tex": "TVPI_t=\\underbrace{\\frac{\\sum D}{PIC}}_{DPI}+\\underbrace{\\frac{NAV_t}{PIC}}_{RVPI}", "say": "Early on, fees are called and new deals are held at cost, so TVPI starts below 1.0×; DPI stays near zero until exits begin.", "der": [
-  ["Year 1: 10 called, 1.5 of it fees, NAV 8.5.", "TVPI_1=\\frac{0+8.5}{10}=0.85\\times"]
- ]}
-],
-"ex": [
- {"t": "Harbourstone VI at end-2025, seven years in", "tag": "From the primer", "lines": [
-  "Commitments **$6.0bn** (2019 vintage); paid in **$5,745.6m**, PIC = 0.96.",
-  "Distributed **$1,800.0m**: DPI = 1,800 ÷ 5,745.6 = **0.31×**.",
-  "Net NAV **$6,017.2m**: RVPI = **1.05×**; TVPI = 0.31 + 1.05 = **1.36×**.",
-  "Cumulative net cash = 1,800 − 5,745.6 = **−$3.9bn**; the deepest point was **−$4.5bn** in 2023.",
-  "Share of counted value that is still an estimate: 1.05 ÷ 1.36 = **77%**."
- ], "r": "Seven years in, investors have had back less than a third of their cash. Exhibit 5.2 shows the base case needs the first extension.", "src": "Primer ch. 6, pp. 118–119"},
- {"t": "One Takahashi–Alexander year", "tag": "Illustrative", "lines": [
-  "Commitment 100; paid in 25; NAV last year **120**; growth 8%; year 6 of 12; B = 2.5; RC = 40%.",
-  "Call = 0.40 × (100 − 25) = **30**.",
-  "Distribution rate = (6/12)^2.5 = 17.7%; distribution = 0.177 × 120 × 1.08 = **22.9**.",
-  "NAV = 129.6 + 30 − 22.9 = **136.7**; net cash to the LP this year = 22.9 − 30 = **−7.1**."
- ], "r": "The model is crude but transparent; most institutions still pace commitments with it (TK2)."}
-],
-"table": {"t": "Typical life-cycle terms by strategy", "h": ["Strategy", "Term", "Investment period", "Notes"], "r": [
- ["Buyout", "10 years (56% of PE funds in Goodwin's data)", "Up to 6 years", "KKR: 10–12 years from first or last investment"],
- ["Venture", "10 years (72% of VC funds)", "4–6 years", "Long tails; reserves for follow-ons"],
- ["Infrastructure", "12+ years for half of funds", "4–6 years", "Core strategies run 25 years or are open-ended"],
- ["Real estate and credit", "9 years or less", "3–5 years (KKR credit: 4–5)", "Faster recycling of capital"]
-], "cap": "Exhibit 5.4, Primer ch. 5, p. 101."},
-"desk": [
- "**The J has lengthened.** Distributions have been under 15% of NAV for four years (MSCI 13% in 2025), so 2017–21 vintages have longer, flatter curves than pacing plans assumed.",
- "**Subscription lines change the shape, not the money.** Delaying calls shrinks the early IRR dip; investors still pay the interest (L2).",
- "**Plan for twelve years.** A ten-year fund with seven-year holds should be expected to run twelve years or more.",
- "**Secondaries buy past the bottom of the J.** That is part of why buyers accept paying close to NAV for mature, funded stakes (X1)."
-],
-"wrong": [
- "**Reading an early IRR as a verdict.** In years 1–3 IRRs reflect fees and cost marks; quartile rankings are unstable until year 5 or 6.",
- "**Treating commitment, calls and distributions as one number.** They are three different quantities on three different timetables.",
- "**Planning around the contractual term.** Extensions and tails are normal, not exceptions.",
- "**Counting TVPI as money.** RVPI is a manager's estimate; only DPI is cash."
-],
-"links": ["F6", "F10", "S8", "TK2"],
-"recall": [
- ["Four Cs of the life cycle?", "Commit, Call, Create, Cash out."],
- ["Takahashi–Alexander call with commitment 100, paid in 25, RC 40%?", "30."],
- ["Harbourstone VI DPI and TVPI at end-2025?", "0.31× and 1.36×."],
- ["Why does TVPI start below 1.0×?", "Fees and expenses are called before investments grow, and new investments are held at cost."],
- ["Name three things that shorten the J.", "Fast deployment with early winners, subscription-line delay (cosmetic), dividend recaps or NAV-loan distributions, buying secondaries."]
-],
-"mem": {"cue": "Commit, Call, Create, Cash out", "idea": "Four Cs over twelve years. The J is the gap between the second C and the fourth.", "pic": "cycle"}
+ "why": "A closed-end fund is a **promise, not a purchase**. The investor commits on day one, pays in when the manager finds deals and is paid back only as companies are sold. Fees start at once, value arrives later, so cumulative cash and early returns dip before they climb. The depth and length of that J decide how much cash an investor must keep ready, how many funds it can commit to and what a secondary buyer will pay.",
+ "flow": {
+  "h": "The five stages of a closed-end fund",
+  "s": [
+   [
+    "Fundraising",
+    "First to final close, typically 12–18 months; LPs sign commitments, not cheques."
+   ],
+   [
+    "Investment period",
+    "Up to about six years (KKR's PE funds); the GP calls most of the commitment and charges the fee on commitments."
+   ],
+   [
+    "Harvest",
+    "Improve and sell companies; the fee steps down to invested capital; distributions pass through the waterfall."
+   ],
+   [
+    "Extensions",
+    "Usually two one-year extensions, the first at the GP's discretion, later ones with LPAC or LP consent."
+   ],
+   [
+    "Wind-down",
+    "Residual assets sold, moved to a continuation vehicle or distributed in kind; reserves released; partnership dissolved."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "Takahashi–Alexander capital calls",
+   "tex": "C_t=RC_t\\,(CC-PIC_{t-1})",
+   "say": "Each year the GP calls a fraction of whatever is still unfunded, so calls are front-loaded and decay.",
+   "vars": [
+    [
+     "CC",
+     "capital committed"
+    ],
+    [
+     "PIC",
+     "paid-in capital to date"
+    ],
+    [
+     "RC_t",
+     "rate of contribution in year t"
+    ]
+   ],
+   "der": [
+    [
+     "Commitment 100, paid in 25, rate of contribution 40%.",
+     "C=0.40\\times(100-25)=30"
+    ],
+    [
+     "Unfunded falls geometrically if RC is constant.",
+     "CC-PIC_t=(CC)\\,(1-RC)^{t}"
+    ]
+   ]
+  },
+  {
+   "n": "Distributions rise with age",
+   "tex": "D_t=RD_t\\,NAV_{t-1}(1+G),\\qquad RD_t=\\left(\\frac{t}{L}\\right)^{B}",
+   "say": "The distribution rate starts near zero and accelerates towards the end of the fund's life L; B is the 'bow' that sets how late.",
+   "vars": [
+    [
+     "G",
+     "annual growth of NAV"
+    ],
+    [
+     "L",
+     "fund life in years"
+    ],
+    [
+     "B",
+     "bow factor, about 2.5"
+    ]
+   ],
+   "der": [
+    [
+     "Year 6 of a 12-year fund with B = 2.5.",
+     "RD_6=(6/12)^{2.5}=17.7\\%"
+    ],
+    [
+     "Prior NAV 120, growth 8%.",
+     "D_6=0.177\\times120\\times1.08=22.9"
+    ]
+   ]
+  },
+  {
+   "n": "NAV roll-forward",
+   "tex": "NAV_t=NAV_{t-1}(1+G)+C_t-D_t",
+   "say": "NAV grows with value creation, rises with calls and drains with distributions.",
+   "der": [
+    [
+     "Start NAV 120; value creation 8%.",
+     "120\\times1.08=129.6"
+    ],
+    [
+     "Add capital called.",
+     "129.6+30=159.6"
+    ],
+    [
+     "Less distributions.",
+     "NAV_6=159.6-22.9=136.7"
+    ]
+   ]
+  },
+  {
+   "n": "The J-curve in multiples",
+   "tex": "TVPI_t=\\underbrace{\\frac{\\sum D}{PIC}}_{DPI}+\\underbrace{\\frac{NAV_t}{PIC}}_{RVPI}",
+   "say": "Early on, fees are called and new deals are held at cost, so TVPI starts below 1.0×; DPI stays near zero until exits begin.",
+   "der": [
+    [
+     "Year 1: 10 called, of which 1.5 is fees; deals held at cost.",
+     "NAV_1=10-1.5=8.5"
+    ],
+    [
+     "No exits yet.",
+     "DPI_1=0\\div10=0"
+    ],
+    [
+     "Residual value.",
+     "RVPI_1=8.5\\div10=0.85\\times"
+    ],
+    [
+     "TVPI starts below 1: the bottom of the J.",
+     "TVPI_1=0+0.85=0.85\\times"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "Harbourstone VI at end-2025, seven years in",
+   "tag": "From the primer",
+   "lines": [
+    "Commitments **$6.0bn** (2019 vintage); paid in **$5,745.6m**, PIC = 0.96.",
+    "Distributed **$1,800.0m**: DPI = 1,800 ÷ 5,745.6 = **0.31×**.",
+    "Net NAV **$6,017.2m**: RVPI = **1.05×**; TVPI = 0.31 + 1.05 = **1.36×**.",
+    "Cumulative net cash = 1,800 − 5,745.6 = **−$3.9bn**; the deepest point was **−$4.5bn** in 2023.",
+    "Share of counted value that is still an estimate: 1.05 ÷ 1.36 = **77%**."
+   ],
+   "r": "Seven years in, investors have had back less than a third of their cash. Exhibit 5.2 shows the base case needs the first extension.",
+   "src": "Primer ch. 6, pp. 118–119"
+  },
+  {
+   "t": "One Takahashi–Alexander year",
+   "tag": "Illustrative",
+   "lines": [
+    "Commitment 100; paid in 25; NAV last year **120**; growth 8%; year 6 of 12; B = 2.5; RC = 40%.",
+    "Call = 0.40 × (100 − 25) = **30**.",
+    "Distribution rate = (6/12)^2.5 = 17.7%; distribution = 0.177 × 120 × 1.08 = **22.9**.",
+    "NAV = 129.6 + 30 − 22.9 = **136.7**; net cash to the LP this year = 22.9 − 30 = **−7.1**."
+   ],
+   "r": "The model is crude but transparent; most institutions still pace commitments with it (TK2)."
+  }
+ ],
+ "table": {
+  "t": "Typical life-cycle terms by strategy",
+  "h": [
+   "Strategy",
+   "Term",
+   "Investment period",
+   "Notes"
+  ],
+  "r": [
+   [
+    "Buyout",
+    "10 years (56% of PE funds in Goodwin's data)",
+    "Up to 6 years",
+    "KKR: 10–12 years from first or last investment"
+   ],
+   [
+    "Venture",
+    "10 years (72% of VC funds)",
+    "4–6 years",
+    "Long tails; reserves for follow-ons"
+   ],
+   [
+    "Infrastructure",
+    "12+ years for half of funds",
+    "4–6 years",
+    "Core strategies run 25 years or are open-ended"
+   ],
+   [
+    "Real estate and credit",
+    "9 years or less",
+    "3–5 years (KKR credit: 4–5)",
+    "Faster recycling of capital"
+   ]
+  ],
+  "cap": "Exhibit 5.4, Primer ch. 5, p. 101."
+ },
+ "desk": [
+  "**The J has lengthened.** Distributions have been under 15% of NAV for four years (MSCI 13% in 2025), so 2017–21 vintages have longer, flatter curves than pacing plans assumed.",
+  "**Subscription lines change the shape, not the money.** Delaying calls shrinks the early IRR dip; investors still pay the interest (L2).",
+  "**Plan for twelve years.** A ten-year fund with seven-year holds should be expected to run twelve years or more.",
+  "**Secondaries buy past the bottom of the J.** That is part of why buyers accept paying close to NAV for mature, funded stakes (X1)."
+ ],
+ "wrong": [
+  "**Reading an early IRR as a verdict.** In years 1–3 IRRs reflect fees and cost marks; quartile rankings are unstable until year 5 or 6.",
+  "**Treating commitment, calls and distributions as one number.** They are three different quantities on three different timetables.",
+  "**Planning around the contractual term.** Extensions and tails are normal, not exceptions.",
+  "**Counting TVPI as money.** RVPI is a manager's estimate; only DPI is cash."
+ ],
+ "links": [
+  "F6",
+  "F10",
+  "S8",
+  "TK2"
+ ],
+ "recall": [
+  [
+   "Four Cs of the life cycle?",
+   "Commit, Call, Create, Cash out."
+  ],
+  [
+   "Takahashi–Alexander call with commitment 100, paid in 25, RC 40%?",
+   "30."
+  ],
+  [
+   "Harbourstone VI DPI and TVPI at end-2025?",
+   "0.31× and 1.36×."
+  ],
+  [
+   "Why does TVPI start below 1.0×?",
+   "Fees and expenses are called before investments grow, and new investments are held at cost."
+  ],
+  [
+   "Name three things that shorten the J.",
+   "Fast deployment with early winners, subscription-line delay (cosmetic), dividend recaps or NAV-loan distributions, buying secondaries."
+  ]
+ ],
+ "mem": {
+  "cue": "Commit, Call, Create, Cash out",
+  "idea": "Four Cs over twelve years. The J is the gap between the second C and the fourth.",
+  "pic": "cycle"
+ }
 }

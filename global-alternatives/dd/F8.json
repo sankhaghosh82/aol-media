@@ -1,74 +1,264 @@
 {
-"why": "Every alternative is **sold on a gross return and lived on a net one**. Five places take money between the assets and the investor, each charged on a different base, at a different time, by a different party. Carry is the visible prize, but the management fee does more damage to IRR because it is paid early. Knowing the bridge from gross to net is how investors negotiate, compare funds and spot costs that have moved off the headline line.",
-"flow": {"h": "Where the money leaves, gross to net", "s": [
- ["Gross result", "What the investments earned: Harbourstone VI invests $5,250m and realises $10,859m, 2.07× and 13.2% gross IRR."],
- ["Management fee", "Paid from day one on commitments, then invested capital: $688.3m over life, 2.1 IRR points."],
- ["Fund expenses", "Legal, audit, administration, organisation, now often tech and compliance: $39m, 0.1 points."],
- ["Portfolio-company fees", "Transaction, monitoring and director fees charged to companies, offset 100% against the fee in this fund."],
- ["Financing costs", "Subscription lines, NAV facilities and asset-level debt interest."],
- ["Carried interest", "20% of profit after the 8% hurdle and full catch-up: $976.3m, 1.4 points. Net: 1.65×, 9.6%."]
-]},
-"maths": [
- {"n": "The gross-to-net bridge", "tex": "\\text{IRR}_{\\text{gross}}-\\text{IRR}_{\\text{net}}\\approx\\Delta_{\\text{fee}}+\\Delta_{\\text{exp}}+\\Delta_{\\text{carry}}", "say": "Each drag is the fall in IRR when that cost is added back to the cash flows, in order. The order matters a little because carry is charged on profit after fees.", "der": [
-  ["Harbourstone VI gross.", "13.2\\%"],
-  ["After management fees.", "13.2\\%-2.1=11.1\\%"],
-  ["After expenses.", "11.1\\%-0.1=11.0\\%"],
-  ["After carry: the 3.6-point gap.", "11.0\\%-1.4=9.6\\%"]
- ]},
- {"n": "Carry with a full catch-up", "tex": "\\text{Carry}=c\\,(D_{\\text{total}}-PIC)\\quad\\text{once } D_{\\text{total}}\\ge PIC(1+h)^{\\text{years}}", "say": "With a full catch-up, once the hurdle is cleared the GP ends up with exactly c of all profit, not just profit above the hurdle.", "vars": [["c","carry rate, 20%"],["h","preferred return, 8% compound"]], "der": [
-  ["Profit over everything paid in.", "10{,}859-5{,}977.3=4{,}881.7"],
-  ["Hurdle cleared, catch-up full.", "0.20\\times4{,}881.7=\\$976.3\\text{m}"]
- ]},
- {"n": "Annual cost of a fund", "tex": "\\text{TER}=\\frac{F+(1-o)\\,P+E}{\\text{capital-years}}", "say": "Total cost per year of capital at work: fees plus the unoffset share of portfolio fees plus expenses.", "vars": [["o","fee offset share"],["P","portfolio-company fees"]], "der": [
-  ["Fees 16, portfolio fees 5 at an 80% offset, expenses 3, over 1,000 capital-years.", "\\frac{16+0.2\\times5+3}{1000}=2.0\\%"]
- ]},
- {"n": "Pass-through hedge fund", "tex": "r_{\\text{net}}=(g-k)(1-f)", "say": "Multi-manager platforms charge all costs, including trader pay, to the fund before the performance fee.", "vars": [["g","gross return"],["k","pass-through costs"],["f","performance fee"]], "der": [
-  ["15% gross, 7% costs, 20% fee.", "(15\\%-7\\%)\\times0.8=6.4\\%"],
-  ["Share of gross kept by investors.", "6.4/15=43\\%"]
- ]}
-],
-"ex": [
- {"t": "The gross-to-net bridge for Harbourstone VI", "tag": "From the primer", "lines": [
-  "Invests **$5,250m**, realises **$10,859m**: gross MOIC 2.07×, gross IRR **13.2%**, gross profit **$5,609m**.",
-  "Fees: 1.50% × $6,000m = $90m a year for five years, then 1.25% of net invested from 15 March 2024 ($62.9m falling to $5.0m). Lifetime **$688.3m** = 11.5% of commitments, 12.3% of gross profit.",
-  "Expenses **$39m**. Paid in = 5,250 + 688.3 + 39 = **$5,977.3m** (99.6% of commitments).",
-  "Carry = 20% × (10,859 − 5,977.3) = **$976.3m**, paid 2029–30: 17.4% of gross profit.",
-  "LPs receive **$9,882.7m**: net TVPI **1.65×**, net IRR **9.6%**, profit $3,905.4m = **69.6%** of gross profit. Manager and suppliers take **30.4%**."
- ], "r": "In dollars carry is the largest slice; in IRR the management fee does more damage, because it is paid early.", "src": "Primer ch. 8, pp. 154–157"},
- {"t": "Fixed fees do most of the work", "tag": "From the primer", "lines": [
-  "Metrick and Yasuda, 238 funds raised 1993–2006.",
-  "Median buyout fund: PV of management fees **$10.34** per $100 committed vs **$5.21** of carry.",
-  "Venture: **$14.61** vs **$8.20**.",
-  "About **two-thirds** of expected manager revenue is fixed; buyout managers grew revenue mainly by raising larger funds."
- ], "r": "Negotiate the base and the step-down, not only the carry rate.", "src": "Primer ch. 8, p. 153"}
-],
-"table": {"t": "The layers of cost", "h": ["Layer", "Charged on", "When paid", "Typical level"], "r": [
- ["Management fee", "Commitments, then invested capital (PE); NAV (HF, evergreen)", "From day one", "1.25–2.0% (buyout); SMAs 0.75–1.0%"],
- ["Carry / performance fee", "Profit above a hurdle", "On realisation (PE); annually (HF)", "20% over 8%; up to 30% at top platforms"],
- ["Portfolio-company fees", "Charged to companies", "At deals and ongoing", "Now mostly 100% offset"],
- ["Financing costs", "Sub lines, NAV loans, asset debt", "Ongoing", "Base rate + 150–400 bp"],
- ["Fund expenses", "Fund", "Ongoing", "0.1–0.3% a year; pass-through far more"],
- ["Distribution (wealth)", "Feeder or platform", "Upfront and ongoing", "Placement and servicing fees"]
-], "cap": "After Exhibit 8.2, Primer ch. 8."},
-"desk": [
- "**Costs that can be counted get negotiated.** Attention has moved to fees inside portfolio companies, fund-level financing and the second layer in evergreen and feeder vehicles.",
- "**Large investors pay less than list.** Fee holidays for first close, fee-free co-investment and SMAs at 0.75–1.0%.",
- "**Disclosure is contractual in the US.** The SEC's private fund adviser quarterly-statement rule was vacated in 2024; ILPA's 2025 template asks for fees, expenses and carry in one place.",
- "**Pass-through models move cost off the headline.** Citadel and Millennium charge trader pay to the fund before the performance fee."
-],
-"wrong": [
- "**Comparing a fund's net IRR with an index's gross return.** Compare net with net; an index fund costs a few basis points.",
- "**Arguing only about carry.** Two-thirds of manager revenue is fixed fees.",
- "**Ignoring the fee base.** 1.5% of commitments in year one is a far bigger charge on money at work than 1.5% of NAV.",
- "**Forgetting fees are called on top.** The investor's cost base (paid-in) is larger than what the fund invests."
-],
-"links": ["F9", "F6", "S5", "HF2"],
-"recall": [
- ["Name the five places money leaves a fund.", "Management fee, carry, portfolio-company fees, financing costs, fund expenses (plus distribution fees for wealth investors)."],
- ["Harbourstone VI gross and net IRR?", "13.2% gross, 9.6% net: fee 2.1, expenses 0.1, carry 1.4 points."],
- ["What share of gross profit did LPs keep?", "69.6%."],
- ["Net return of a 15% gross pass-through fund with 7% costs and a 20% fee?", "6.4%."],
- ["Metrick–Yasuda: PV of fees vs carry per $100 in a median buyout fund?", "$10.34 vs $5.21."]
-],
-"mem": {"cue": "Fee, Carry, Costs, Company", "idea": "Four Cs between gross and net. Carry is the biggest in good years, the fee in bad ones, and the fee always hurts IRR most because it comes first.", "pic": "funnel"}
+ "why": "Every alternative is **sold on a gross return and lived on a net one**. Five places take money between the assets and the investor, each charged on a different base, at a different time, by a different party. Carry is the visible prize, but the management fee does more damage to IRR because it is paid early. Knowing the bridge from gross to net is how investors negotiate, compare funds and spot costs that have moved off the headline line.",
+ "flow": {
+  "h": "Where the money leaves, gross to net",
+  "s": [
+   [
+    "Gross result",
+    "What the investments earned: Harbourstone VI invests $5,250m and realises $10,859m, 2.07× and 13.2% gross IRR."
+   ],
+   [
+    "Management fee",
+    "Paid from day one on commitments, then invested capital: $688.3m over life, 2.1 IRR points."
+   ],
+   [
+    "Fund expenses",
+    "Legal, audit, administration, organisation, now often tech and compliance: $39m, 0.1 points."
+   ],
+   [
+    "Portfolio-company fees",
+    "Transaction, monitoring and director fees charged to companies, offset 100% against the fee in this fund."
+   ],
+   [
+    "Financing costs",
+    "Subscription lines, NAV facilities and asset-level debt interest."
+   ],
+   [
+    "Carried interest",
+    "20% of profit after the 8% hurdle and full catch-up: $976.3m, 1.4 points. Net: 1.65×, 9.6%."
+   ]
+  ]
+ },
+ "maths": [
+  {
+   "n": "The gross-to-net bridge",
+   "tex": "\\text{IRR}_{\\text{gross}}-\\text{IRR}_{\\text{net}}\\approx\\Delta_{\\text{fee}}+\\Delta_{\\text{exp}}+\\Delta_{\\text{carry}}",
+   "say": "Each drag is the fall in IRR when that cost is added back to the cash flows, in order. The order matters a little because carry is charged on profit after fees.",
+   "der": [
+    [
+     "Harbourstone VI gross.",
+     "13.2\\%"
+    ],
+    [
+     "After management fees.",
+     "13.2\\%-2.1=11.1\\%"
+    ],
+    [
+     "After expenses.",
+     "11.1\\%-0.1=11.0\\%"
+    ],
+    [
+     "After carry: the 3.6-point gap.",
+     "11.0\\%-1.4=9.6\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Carry with a full catch-up",
+   "tex": "\\text{Carry}=c\\,(D_{\\text{total}}-PIC)\\quad\\text{once } D_{\\text{total}}\\ge PIC(1+h)^{\\text{years}}",
+   "say": "With a full catch-up, once the hurdle is cleared the GP ends up with exactly c of all profit, not just profit above the hurdle.",
+   "vars": [
+    [
+     "c",
+     "carry rate, 20%"
+    ],
+    [
+     "h",
+     "preferred return, 8% compound"
+    ]
+   ],
+   "der": [
+    [
+     "Profit over everything paid in.",
+     "10{,}859-5{,}977.3=4{,}881.7"
+    ],
+    [
+     "Hurdle cleared, catch-up full.",
+     "0.20\\times4{,}881.7=\\$976.3\\text{m}"
+    ]
+   ]
+  },
+  {
+   "n": "Annual cost of a fund",
+   "tex": "\\text{TER}=\\frac{F+(1-o)\\,P+E}{\\text{capital-years}}",
+   "say": "Total cost per year of capital at work: fees plus the unoffset share of portfolio fees plus expenses.",
+   "vars": [
+    [
+     "o",
+     "fee offset share"
+    ],
+    [
+     "P",
+     "portfolio-company fees"
+    ]
+   ],
+   "der": [
+    [
+     "Management fees.",
+     "F=16"
+    ],
+    [
+     "Portfolio-company fees not offset: 20% of 5.",
+     "(1-0.8)\\times5=1"
+    ],
+    [
+     "Fund expenses.",
+     "E=3"
+    ],
+    [
+     "Per year of capital at work, over 1,000 capital-years.",
+     "\\text{TER}=\\frac{16+1+3}{1000}=2.0\\%"
+    ]
+   ]
+  },
+  {
+   "n": "Pass-through hedge fund",
+   "tex": "r_{\\text{net}}=(g-k)(1-f)",
+   "say": "Multi-manager platforms charge all costs, including trader pay, to the fund before the performance fee.",
+   "vars": [
+    [
+     "g",
+     "gross return"
+    ],
+    [
+     "k",
+     "pass-through costs"
+    ],
+    [
+     "f",
+     "performance fee"
+    ]
+   ],
+   "der": [
+    [
+     "15% gross, 7% costs, 20% fee.",
+     "(15\\%-7\\%)\\times0.8=6.4\\%"
+    ],
+    [
+     "Share of gross kept by investors.",
+     "6.4/15=43\\%"
+    ]
+   ]
+  }
+ ],
+ "ex": [
+  {
+   "t": "The gross-to-net bridge for Harbourstone VI",
+   "tag": "From the primer",
+   "lines": [
+    "Invests **$5,250m**, realises **$10,859m**: gross MOIC 2.07×, gross IRR **13.2%**, gross profit **$5,609m**.",
+    "Fees: 1.50% × $6,000m = $90m a year for five years, then 1.25% of net invested from 15 March 2024 ($62.9m falling to $5.0m). Lifetime **$688.3m** = 11.5% of commitments, 12.3% of gross profit.",
+    "Expenses **$39m**. Paid in = 5,250 + 688.3 + 39 = **$5,977.3m** (99.6% of commitments).",
+    "Carry = 20% × (10,859 − 5,977.3) = **$976.3m**, paid 2029–30: 17.4% of gross profit.",
+    "LPs receive **$9,882.7m**: net TVPI **1.65×**, net IRR **9.6%**, profit $3,905.4m = **69.6%** of gross profit. Manager and suppliers take **30.4%**."
+   ],
+   "r": "In dollars carry is the largest slice; in IRR the management fee does more damage, because it is paid early.",
+   "src": "Primer ch. 8, pp. 154–157"
+  },
+  {
+   "t": "Fixed fees do most of the work",
+   "tag": "From the primer",
+   "lines": [
+    "Metrick and Yasuda, 238 funds raised 1993–2006.",
+    "Median buyout fund: PV of management fees **$10.34** per $100 committed vs **$5.21** of carry.",
+    "Venture: **$14.61** vs **$8.20**.",
+    "About **two-thirds** of expected manager revenue is fixed; buyout managers grew revenue mainly by raising larger funds."
+   ],
+   "r": "Negotiate the base and the step-down, not only the carry rate.",
+   "src": "Primer ch. 8, p. 153"
+  }
+ ],
+ "table": {
+  "t": "The layers of cost",
+  "h": [
+   "Layer",
+   "Charged on",
+   "When paid",
+   "Typical level"
+  ],
+  "r": [
+   [
+    "Management fee",
+    "Commitments, then invested capital (PE); NAV (HF, evergreen)",
+    "From day one",
+    "1.25–2.0% (buyout); SMAs 0.75–1.0%"
+   ],
+   [
+    "Carry / performance fee",
+    "Profit above a hurdle",
+    "On realisation (PE); annually (HF)",
+    "20% over 8%; up to 30% at top platforms"
+   ],
+   [
+    "Portfolio-company fees",
+    "Charged to companies",
+    "At deals and ongoing",
+    "Now mostly 100% offset"
+   ],
+   [
+    "Financing costs",
+    "Sub lines, NAV loans, asset debt",
+    "Ongoing",
+    "Base rate + 150–400 bp"
+   ],
+   [
+    "Fund expenses",
+    "Fund",
+    "Ongoing",
+    "0.1–0.3% a year; pass-through far more"
+   ],
+   [
+    "Distribution (wealth)",
+    "Feeder or platform",
+    "Upfront and ongoing",
+    "Placement and servicing fees"
+   ]
+  ],
+  "cap": "After Exhibit 8.2, Primer ch. 8."
+ },
+ "desk": [
+  "**Costs that can be counted get negotiated.** Attention has moved to fees inside portfolio companies, fund-level financing and the second layer in evergreen and feeder vehicles.",
+  "**Large investors pay less than list.** Fee holidays for first close, fee-free co-investment and SMAs at 0.75–1.0%.",
+  "**Disclosure is contractual in the US.** The SEC's private fund adviser quarterly-statement rule was vacated in 2024; ILPA's 2025 template asks for fees, expenses and carry in one place.",
+  "**Pass-through models move cost off the headline.** Citadel and Millennium charge trader pay to the fund before the performance fee."
+ ],
+ "wrong": [
+  "**Comparing a fund's net IRR with an index's gross return.** Compare net with net; an index fund costs a few basis points.",
+  "**Arguing only about carry.** Two-thirds of manager revenue is fixed fees.",
+  "**Ignoring the fee base.** 1.5% of commitments in year one is a far bigger charge on money at work than 1.5% of NAV.",
+  "**Forgetting fees are called on top.** The investor's cost base (paid-in) is larger than what the fund invests."
+ ],
+ "links": [
+  "F9",
+  "F6",
+  "S5",
+  "HF2"
+ ],
+ "recall": [
+  [
+   "Name the five places money leaves a fund.",
+   "Management fee, carry, portfolio-company fees, financing costs, fund expenses (plus distribution fees for wealth investors)."
+  ],
+  [
+   "Harbourstone VI gross and net IRR?",
+   "13.2% gross, 9.6% net: fee 2.1, expenses 0.1, carry 1.4 points."
+  ],
+  [
+   "What share of gross profit did LPs keep?",
+   "69.6%."
+  ],
+  [
+   "Net return of a 15% gross pass-through fund with 7% costs and a 20% fee?",
+   "6.4%."
+  ],
+  [
+   "Metrick–Yasuda: PV of fees vs carry per $100 in a median buyout fund?",
+   "$10.34 vs $5.21."
+  ]
+ ],
+ "mem": {
+  "cue": "Fee, Carry, Costs, Company",
+  "idea": "Four Cs between gross and net. Carry is the biggest in good years, the fee in bad ones, and the fee always hurts IRR most because it comes first.",
+  "pic": "funnel"
+ }
 }
